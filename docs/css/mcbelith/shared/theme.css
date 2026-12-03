@@ -1,0 +1,18 @@
+/* mcbelith specific styles: what the mcbelith pages use beyond the shared theme in
+   css/shared/. Moved from mcbelith.github.io; keep shared rules in css/shared/. */
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--glass-strong);
+  color: var(--ink-900);
+  padding: .6rem 1rem;
+  border-radius: var(--radius-sm);
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}

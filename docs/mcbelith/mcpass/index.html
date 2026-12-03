@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCPass — MCBelith documentation</title>
+  <meta name="description" content="MCPass plugin documentation: Player Head activation, the one-active-pass rule, identity binding, menus, storage, commands, and the developer API.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcbelith";
+    window.PAGE_SECTION = "mcpass";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/mcbelith/shared/theme.css">
+  <link rel="stylesheet" href="../../css/mcbelith/mcpass/mcpass.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container narrow">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>MCPass</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">Plugin documentation</span>
+        <h1>MCPass</h1>
+        <p class="lead">A cross-platform pass system for Minecraft. Passes are
+          activated with a Player Head, only one is active at a time, and every
+          pass is bound to the player's active identity through MCIdentity.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://github.com/MCBelith/mcpass" rel="noopener">Source on GitHub ↗</a>
+          <a class="btn" href="#api">Developer API</a>
+        </div>
+      </section>
+
+      <div class="doc-toc">
+        <a class="chip" href="#activation">Activation</a>
+        <a class="chip" href="#one-active">One active pass</a>
+        <a class="chip" href="#identity">Identity binding</a>
+        <a class="chip" href="#menus">Menus</a>
+        <a class="chip" href="#editor">Editor</a>
+        <a class="chip" href="#storage">Storage</a>
+        <a class="chip" href="#commands">Commands</a>
+        <a class="chip" href="#schema">Schema</a>
+        <a class="chip" href="#api">API</a>
+      </div>
+
+      <section id="activation" class="section doc-section">
+        <h2>Player Head activation</h2>
+        <p>A pass is activated with a specific in-game item — a
+          <strong>Player Head</strong> tagged in its persistent data container
+          with the <code>mcpass_id</code> it activates and an
+          <code>account_type</code>. Right-clicking the head activates that pass
+          for the player's active identity when the account type is
+          <code>identity</code>. Admins hand these out with
+          <code>/mcpass give &lt;passId&gt; [player]</code>, and a player can grab
+          their own with <code>/mcpass get &lt;passId&gt;</code>.</p>
+        <div class="callout callout--info">
+          <span class="callout__icon" aria-hidden="true">ℹ</span>
+          <div><p>Activation reads <strong>only</strong> the persistent data
+            container — never the item's name or lore, which players can rename or
+            relore freely — so the head is self-describing and survives being
+            dropped, stored, renamed, or traded.</p></div>
+        </div>
+      </section>
+
+      <section id="one-active" class="section doc-section">
+        <h2>One active pass</h2>
+        <p>A player may own <strong>many passes at once, but only one is
+          active</strong>. Activating a pass — done only by right-clicking its
+          Player Head — creates it if needed, makes it active, and deactivates every
+          other pass the identity owns, all in one atomic operation.</p>
+      </section>
+
+      <section id="identity" class="section doc-section">
+        <h2>Identity binding</h2>
+        <p>Every pass row is keyed by the active <strong>identity UUID</strong>,
+          resolved through <code>MCIdentityProvider.getActiveIdentity(playerUuid)</code>
+          — never the player's base UUID. Each identity a player owns therefore
+          keeps its own independent passes, points, and progress.</p>
+        <div class="callout callout--danger">
+          <span class="callout__icon" aria-hidden="true">!</span>
+          <div><p><strong>Never key pass data by the player UUID.</strong> Doing so
+            would collapse a player's distinct characters into one shared pass.</p></div>
+        </div>
+      </section>
+
+      <section id="menus" class="section doc-section">
+        <h2>Player menus</h2>
+        <p>Open the menus with <code>/mcpass gui</code>. Both are a fixed six-row
+          inventory whose top five rows are the paginated content grid and whose
+          bottom row is a control bar; every empty slot is a tooltip-less black
+          stained glass pane. The page number is shown in the inventory title (for
+          example <code>Available Passes - Page 1</code>), not an item.</p>
+        <div class="tier-grid">
+          <div class="panel">
+            <div class="tier__label">Available</div>
+            <p>Owned passes that are not active and have not ended. The control bar
+              shows your <strong>active pass at slot 49</strong>, <strong>Previous at
+              slot 48</strong>, <strong>Next at slot 50</strong>, and a button at
+              <strong>slot 53</strong> that opens the Unavailable menu.</p>
+          </div>
+          <div class="panel">
+            <div class="tier__label">Unavailable</div>
+            <p>Ended passes, each labelled <span class="badge badge--ok">Succeeded</span>
+              or <span class="badge badge--warn">Expired</span> in its lore, with
+              <strong>Previous at slot 48</strong> and <strong>Next at slot 50</strong>.</p>
+          </div>
+        </div>
+        <p style="margin-top:1rem">Each pass's display head comes from its database
+          definition (<code>mcpass_id.head_texture</code>, a Base64 profile value) —
+          the old <code>texture:</code> config section has been removed. Set a texture
+          with <code>/mcpass texture &lt;passId&gt; &lt;base64&gt;</code> or from the
+          editor's <strong>Set Custom Head</strong> button; a pass without one renders
+          as a plain Player Head.</p>
+      </section>
+
+      <section id="editor" class="section doc-section">
+        <h2>In-game editor</h2>
+        <p>Operators design a pass's items in-game with
+          <code>/mcpass editor</code> (permission <code>mcpass.editor</code>, op by
+          default), so passes are defined in the database rather than a config file.
+          The editor has two tiers:</p>
+        <div class="tier-grid">
+          <div class="panel">
+            <div class="tier__label">Selection</div>
+            <p>A read-only, paginated list of every pass, titled
+              <code>Pass Editor - Page {n}</code>. Click a pass to edit it, or create
+              one with <code>/mcpass create &lt;passId&gt;</code> or
+              <code>/mcpass editor &lt;passId&gt;</code> (creating a new pass id needs
+              <code>mcpass.create</code>).</p>
+          </div>
+          <div class="panel">
+            <div class="tier__label">Item editor</div>
+            <p>A six-row menu titled <code>Pass {Id} Editor - Page {n}</code> whose
+              top five rows are a freely editable canvas and whose bottom row holds
+              an in-memory countdown&nbsp;(slot 45), Save&nbsp;(slot 46), and the
+              centered Previous&nbsp;(slot 48), Set Custom Head&nbsp;(slot 49), and
+              Next&nbsp;(slot 50) controls. The page number is in the title, not an
+              item.</p>
+          </div>
+        </div>
+        <p style="margin-top:1rem">Items keep their <strong>exact slot</strong> when
+          saved, so custom layouts are preserved, and a pass can hold several pages of
+          items. Empty slots show a tooltip-less black stained glass filler that is
+          stripped on save. <strong>Save</strong> writes the current page to the
+          database as Base64 and immediately re-opens it, so what you see always
+          matches what is stored. The <strong>Previous</strong> and
+          <strong>Next</strong> arrows appear only when there is a page to turn to.</p>
+        <p style="margin-top:1rem"><strong>Set Custom Head</strong> (slot 49) copies
+          the texture of a player head you are holding onto the pass, so it renders
+          with that head in every menu — the in-game equivalent of
+          <code>/mcpass texture</code>, with no Base64 string to paste. Creating a
+          brand-new pass id is gated behind its own <code>mcpass.create</code>
+          permission, so editing existing passes and defining new ones can be granted
+          separately.</p>
+        <div class="callout callout--warn">
+          <span class="callout__icon" aria-hidden="true">!</span>
+          <div><p>The editor is intended for operators, typically in creative mode.
+            Placing an item consumes it into the layout, like a kit editor — close the
+            menu with <strong>Save</strong> to keep your changes.</p></div>
+        </div>
+        <p style="margin-top:1rem"><strong>Bounded memory.</strong> The editor loads
+          only the page you open, never every page of every pass. A loaded page stays
+          in memory while anyone is viewing it and for
+          <code>GUI.in_memory_count_down</code> minutes (default 5) after the last
+          viewer leaves; reopening the page resets that countdown, which the clock at
+          slot 45 shows.</p>
+        <p style="margin-top:1rem">See the
+          <a href="logs/0/4/0/index.html">0.4.0 change log</a> for the full list of
+          activation, command, and editor changes.</p>
+      </section>
+
+      <section id="storage" class="section doc-section">
+        <h2>Storage backends</h2>
+        <p>Choose a backend with <code>database.type</code> in <code>config.yml</code>.
+          Every backend implements the same <code>IMCPassDB</code> contract.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Backend</th><th><code>database.type</code></th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>SQLite</td><td><code>sqlite</code></td><td>Default, zero-config local file.</td></tr>
+              <tr><td>MySQL / MariaDB</td><td><code>mysql</code></td><td>For an existing MySQL-compatible server.</td></tr>
+              <tr><td>PostgreSQL</td><td><code>postgresql</code></td><td>Downloaded driver at runtime.</td></tr>
+              <tr><td>MongoDB</td><td><code>mongodb</code></td><td>Document-oriented storage.</td></tr>
+              <tr><td>Central server</td><td><code>central</code></td><td>Shared REST server across a network.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="commands" class="section doc-section">
+        <h2>Commands</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Command</th><th>Description</th><th>Permission</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>/mcpass gui</code></td><td>Open the Available menu (the Unavailable menu is reached from a button inside it).</td><td>—</td></tr>
+              <tr><td><code>/mcpass get &lt;passId&gt;</code></td><td>Get your own activation item for an existing pass, to right-click and activate it.</td><td>—</td></tr>
+              <tr><td><code>/mcpass list</code></td><td>List your active identity's passes.</td><td>—</td></tr>
+              <tr><td><code>/mcpass active</code></td><td>Show your active pass and points.</td><td>—</td></tr>
+              <tr><td><code>/mcpass create &lt;passId&gt; [headTexture]</code></td><td>Create a pass definition. The head texture is optional; omit it for the default plain head.</td><td><code>mcpass.create</code></td></tr>
+              <tr><td><code>/mcpass editor [passId]</code></td><td>Open the pass item editor (selection menu, or a pass directly). Naming a pass that does not exist creates it.</td><td><code>mcpass.editor</code>; new pass id also needs <code>mcpass.create</code></td></tr>
+              <tr><td><code>/mcpass give &lt;passId&gt; [player]</code></td><td>Give a pass activation head.</td><td><code>mcpass.admin</code></td></tr>
+              <tr><td><code>/mcpass texture &lt;passId&gt; &lt;base64&gt;</code></td><td>Set a pass's head texture.</td><td><code>mcpass.admin</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="schema" class="section doc-section">
+        <h2>Database schema</h2>
+        <p>Pass data spans three tables (or their document equivalents): ownership,
+          pass definitions, and editor item pages.</p>
+        <div class="accordion">
+          <details class="acc" open>
+            <summary>The <code>mcpass_accounts</code> table (ownership)</summary>
+            <div class="acc__body">
+              <p>Ownership rows (formerly the <code>mcpass</code> table). The
+                <code>account_type</code> and <code>account_uuid</code> columns
+                generalize ownership beyond a single identity; MCPass always writes
+                <code>account_type = "identity"</code> with the active identity UUID.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Column</th><th>Type</th><th>Purpose</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>id</code></td><td>BIGINT AUTO_INCREMENT PK</td><td>Row id.</td></tr>
+                    <tr><td><code>identity_uuid</code></td><td>VARCHAR(36) NOT NULL</td><td>Owning identity UUID.</td></tr>
+                    <tr><td><code>mcpass_id</code></td><td>VARCHAR(255) NOT NULL</td><td>Pass definition code.</td></tr>
+                    <tr><td><code>account_type</code></td><td>VARCHAR(64) NOT NULL DEFAULT 'identity'</td><td>Account kind (identity, world, guild, clan…).</td></tr>
+                    <tr><td><code>account_uuid</code></td><td>VARCHAR(36)</td><td>Account UUID; equals the identity for identity accounts.</td></tr>
+                    <tr><td><code>is_active</code></td><td>BOOLEAN NOT NULL DEFAULT FALSE</td><td>The active pass.</td></tr>
+                    <tr><td><code>points</code></td><td>INT NOT NULL DEFAULT 0</td><td>Progress points.</td></tr>
+                    <tr><td><code>time_end</code></td><td>TIMESTAMP NULL</td><td>Expiry, or null.</td></tr>
+                    <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>Creation time.</td></tr>
+                    <tr><td><code>updated_at</code></td><td>TIMESTAMP</td><td>Last update time.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>The <code>mcpass_id</code> table (pass definitions)</summary>
+            <div class="acc__body">
+              <p>One row per pass, holding the head texture shown in the menus (the
+                Base64 value that replaced the old config section).</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Column</th><th>Type</th><th>Purpose</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>id</code></td><td>VARCHAR(255) PRIMARY KEY</td><td>Pass id (its name).</td></tr>
+                    <tr><td><code>head_texture</code></td><td>TEXT NOT NULL</td><td>Base64 head texture; blank for a plain head.</td></tr>
+                    <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>Creation time.</td></tr>
+                    <tr><td><code>updated_at</code></td><td>TIMESTAMP</td><td>Last update time.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>The <code>mcpass_items</code> table (editor item pages)</summary>
+            <div class="acc__body">
+              <p>The item layouts built in the editor, one row per page, so a pass can
+                hold several pages. <code>contents</code> is the Base64 serialization
+                of the page's canvas, preserving each item's slot.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Column</th><th>Type</th><th>Purpose</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>pass_id</code></td><td>VARCHAR(255) NOT NULL → <code>mcpass_id(id)</code></td><td>Owning pass.</td></tr>
+                    <tr><td><code>index</code></td><td>INT NOT NULL DEFAULT 1</td><td>One-based page index (quoted, a reserved word).</td></tr>
+                    <tr><td><code>contents</code></td><td>TEXT</td><td>Base64 item layout for the page.</td></tr>
+                    <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>Creation time.</td></tr>
+                    <tr><td><code>updated_at</code></td><td>TIMESTAMP</td><td>Last update time.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="api" class="section doc-section">
+        <h2>Developer API</h2>
+        <p>Resolve the active identity through MCIdentity, then key everything by
+          that identity UUID:</p>
+        <span class="code-label">Java</span>
+<pre><code>import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
+import io.github.mcbelith.mcpass.common.MCPassProvider;
+
+if (!MCIdentityProvider.hasDatabase() || !MCPassProvider.hasDatabase()) return;
+
+UUID playerUuid = player.getUniqueId();
+MCIdentityProvider.instance.getActiveIdentity(playerUuid).thenAccept(opt -&gt; {
+    if (opt.isEmpty()) return;              // no identity → hold, never use player UUID
+    UUID identityUuid = opt.get();
+    MCPassProvider.instance.setActivePass(identityUuid, "season1");
+    MCPassProvider.instance.addPoints(identityUuid, "season1", 25);
+});</code></pre>
+        <p>Full reference: see <code>wiki/api.md</code> in the
+          <a href="https://github.com/MCBelith/mcpass" rel="noopener">mcpass repository</a>.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../js/site.js"></script>
+</body>
+</html>

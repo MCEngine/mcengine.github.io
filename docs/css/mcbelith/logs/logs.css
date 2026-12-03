@@ -1,0 +1,34 @@
+/* mcbelith specific styles: what the mcbelith pages use beyond the shared theme in
+   css/shared/. Moved from mcbelith.github.io; keep shared rules in css/shared/. */
+
+.logs-nav .pill {
+  font-size: .62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: .12em .5em;
+  border-radius: 999px;
+  background: rgba(31, 122, 84, .12);
+  color: var(--ok);
+  border: 1px solid var(--hairline);
+}
+
+.log-entry__summary {
+  color: var(--ink-500);
+}
+
+.log-group__title {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 .5rem;
+}
+
+.log-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.log-list li {
+  margin: .35rem 0;
+}

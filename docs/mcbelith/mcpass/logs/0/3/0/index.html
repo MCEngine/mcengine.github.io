@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCPass 0.3.0 — Change log — MCBelith documentation</title>
+  <meta name="description" content="MCPass 0.3.0 change log: item-only pass activation, a new create command, a two-menu player redesign, and page numbers moved into the inventory title.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcbelith";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcbelith/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcbelith/logs/logs.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container narrow">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../../../../index.html">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../index.html">Change log</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>0.3.0</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">Change log</span>
+        <h1>MCPass 0.3.0</h1>
+        <p class="lead">Pass activation is now item-only, passes can be created
+          from a command, the player menus become two clear GUIs, and every menu
+          shows its page number in the title.</p>
+      </section>
+
+      <div class="logs-layout">
+        <div class="logs-main">
+          <article class="panel log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">0.3.0</span>
+              <span class="log-entry__date">2026-07-21</span>
+            </div>
+            <p class="log-entry__summary">The player menus are reorganized into an
+              Available and an Unavailable GUI, a create command joins the editor,
+              and passes are activated only by their item.</p>
+
+            <div class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--new">Added</span></div>
+              <ul class="log-list">
+                <li><strong>Create command.</strong>
+                  <code>/mcpass create &lt;passId&gt; [headTexture]</code> defines a
+                  pass from the command line (permission <code>mcpass.create</code>).
+                  The head texture is optional — omit it to use the default plain
+                  Player Head — and the command will not overwrite a pass that
+                  already exists.</li>
+                <li><strong>Active pass in the menu.</strong> The Available menu now
+                  shows your active pass in its control row (slot 49), and a button
+                  (slot 53) opens the Unavailable menu of ended passes.</li>
+              </ul>
+            </div>
+
+            <div class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--improve">Changed</span></div>
+              <ul class="log-list">
+                <li><strong>Two player menus.</strong> The Active, Available, and
+                  Ended tiers become two fixed six-row menus: <strong>Available</strong>
+                  (owned, inactive passes) and <strong>Unavailable</strong> (ended
+                  passes, each labelled Succeeded or Expired). Both paginate with
+                  Previous at slot 48 and Next at slot 50. <code>/mcpass gui</code>
+                  opens the Available menu; the tier argument is gone.</li>
+                <li><strong>Page number in the title.</strong> Every menu shows its
+                  page in the inventory title — for example
+                  <code>Available Passes - Page 1</code>,
+                  <code>Pass Editor - Page 1</code>, and
+                  <code>Pass Vip Editor - Page 1</code> — and the page-indicator item
+                  is removed from the editor and player menus.</li>
+              </ul>
+            </div>
+
+            <div class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--note">Notes</span></div>
+              <ul class="log-list">
+                <li><strong>Activation is item-only.</strong> The
+                  <code>/mcpass activate</code> command has been removed — a pass is
+                  activated only by right-clicking its Player Head.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <nav class="logs-nav" aria-label="Versions">
+          <p class="logs-nav__title">Versions</p>
+          <ul>
+            <li>
+              <a href="../../4/0/index.html">
+                <span>0.4.0</span><span class="pill">Latest</span>
+              </a>
+            </li>
+            <li>
+              <a class="is-current" href="index.html" aria-current="page">
+                <span>0.3.0</span>
+              </a>
+            </li>
+            <li><a href="../../2/0/index.html"><span>0.2.0</span></a></li>
+            <li><a href="../../1/0/index.html"><span>0.1.0</span></a></li>
+            <li><a href="../../0/0/index.html"><span>0.0.0</span></a></li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCBelith — MCPass documentation</title>
+  <meta name="description" content="Documentation for MCPass, a cross-platform pass plugin for SpigotMC, PaperMC, and Folia, built on MCIdentity.">
+  <script>
+    window.SITE_ROOT = "../";
+    window.PAGE_SCOPE = "mcbelith";
+    window.PAGE_SECTION = "home";
+  </script>
+  <link rel="stylesheet" href="../css/shared/main.css">
+  <link rel="stylesheet" href="../css/shared/layout.css">
+  <link rel="stylesheet" href="../css/shared/components.css">
+  <link rel="stylesheet" href="../css/mcbelith/shared/theme.css">
+  <link rel="stylesheet" href="../css/mcbelith/home/home.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container">
+
+      <section class="hero home-hero">
+        <span class="eyebrow">MCBelith · Minecraft plugins</span>
+        <h1>MCPass — one active pass per identity, across every platform.</h1>
+        <p class="lead">MCPass gives every character its own collection of passes.
+          Own many at once, keep exactly one active, and track points and expiry —
+          all bound to the active identity through MCIdentity, never the base
+          player. One universal jar runs on SpigotMC, PaperMC, and Folia.</p>
+
+        <div class="home-hero__actions">
+          <a class="btn btn--primary" href="mcpass/index.html">Read the MCPass docs</a>
+          <a class="btn" href="https://github.com/MCBelith/mcpass" rel="noopener">View on GitHub ↗</a>
+        </div>
+
+        <div class="home-hero__meta">
+          <span class="chip">Java 25</span>
+          <span class="chip">SpigotMC</span>
+          <span class="chip">PaperMC</span>
+          <span class="chip">Folia</span>
+          <span class="chip">Depends on MCIdentity</span>
+        </div>
+      </section>
+
+      <h2 class="home-section-title">What MCPass does</h2>
+      <div class="card-grid">
+        <a class="card" href="mcpass/index.html#activation">
+          <span class="card__icon" aria-hidden="true">🎫</span>
+          <span class="card__title">Player Head activation</span>
+          <span class="card__desc">Activate a pass by right-clicking a specific
+            in-game item — a Player Head tagged with the pass it activates.</span>
+          <span class="card__more">How it works →</span>
+        </a>
+        <a class="card" href="mcpass/index.html#one-active">
+          <span class="card__icon" aria-hidden="true">⭐</span>
+          <span class="card__title">One active pass</span>
+          <span class="card__desc">Own as many passes as you like; activating one
+            automatically deactivates the rest.</span>
+          <span class="card__more">The rule →</span>
+        </a>
+        <a class="card" href="mcpass/index.html#identity">
+          <span class="card__icon" aria-hidden="true">🧬</span>
+          <span class="card__title">Identity-bound</span>
+          <span class="card__desc">Every pass is keyed by the active identity UUID
+            from MCIdentity, so characters never share progress.</span>
+          <span class="card__more">Why it matters →</span>
+        </a>
+        <a class="card" href="mcpass/index.html#menus">
+          <span class="card__icon" aria-hidden="true">🗂️</span>
+          <span class="card__title">Multi-tier menus</span>
+          <span class="card__desc">Active, Available, and Ended pass menus with
+            dynamic sizing, pagination, and custom textures.</span>
+          <span class="card__more">See the menus →</span>
+        </a>
+        <a class="card" href="mcpass/index.html#editor">
+          <span class="card__icon" aria-hidden="true">🛠️</span>
+          <span class="card__title">In-game editor</span>
+          <span class="card__desc">Design a pass's items across multiple pages and
+            set its head texture from an in-game GUI, saved to the database.</span>
+          <span class="card__more">Open the editor →</span>
+        </a>
+        <a class="card" href="mcpass/index.html#storage">
+          <span class="card__icon" aria-hidden="true">💾</span>
+          <span class="card__title">Five storage backends</span>
+          <span class="card__desc">SQLite, MySQL, PostgreSQL, MongoDB, or the
+            central REST server — one contract, chosen in config.</span>
+          <span class="card__more">Configure storage →</span>
+        </a>
+        <a class="card" href="mcpass/index.html#api">
+          <span class="card__icon" aria-hidden="true">🔌</span>
+          <span class="card__title">Developer API</span>
+          <span class="card__desc">Integrate through MCPassProvider, keyed by the
+            active identity UUID.</span>
+          <span class="card__more">Read the API →</span>
+        </a>
+      </div>
+
+      <section class="section" style="margin-top:2rem">
+        <h2>Runs everywhere, from one jar</h2>
+        <p>The universal engine jar detects the running server at enable time and
+          installs the matching scheduler, so a single artifact supports the whole
+          Bukkit family.</p>
+        <div class="home-platforms">
+          <span class="badge badge--ok">SpigotMC</span>
+          <span class="badge badge--ok">PaperMC</span>
+          <span class="badge badge--ok">Folia (region-aware)</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../js/site.js"></script>
+</body>
+</html>

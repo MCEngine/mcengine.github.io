@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Change log — MCBelith documentation</title>
+  <meta name="description" content="MCPass change log. The latest release is 0.4.0: persistent-data-container activation, a get command for your own pass item, and bounded editor memory that keeps only the open page.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcbelith";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcbelith/shared/theme.css">
+  <link rel="stylesheet" href="../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../css/mcbelith/logs/logs.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container narrow">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>Change log</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">Change log</span>
+        <h1>Change log</h1>
+        <p class="lead">Every published MCPass build and what changed for users and
+          integrators. The latest release is shown below; each version has its own
+          permanent page.</p>
+      </section>
+
+      <div class="logs-layout">
+        <div class="logs-main">
+          <article class="panel log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">0.4.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2026-07-21</span>
+            </div>
+            <p class="log-entry__summary">Pass items are self-describing through
+              their data container, a get command hands you your own item, and
+              editor pages are loaded on demand and dropped after a countdown.</p>
+
+            <div class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--new">Added</span></div>
+              <ul class="log-list">
+                <li><strong>Get your pass item.</strong>
+                  <code>/mcpass get &lt;passId&gt;</code> gives you your own
+                  activation item for an existing pass, so you can obtain the head
+                  you right-click without an admin handing it to you.</li>
+                <li><strong>In-memory retention setting.</strong> A new
+                  <code>GUI.in_memory_count_down</code> option (default 5 minutes)
+                  controls how long an editor page is kept in memory after the last
+                  operator leaves it, shown on a clock at editor slot 45.</li>
+              </ul>
+            </div>
+
+            <div class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--improve">Changed</span></div>
+              <ul class="log-list">
+                <li><strong>Container-only activation.</strong> A pass item now
+                  carries its <code>mcpass_id</code> and an <code>account_type</code>
+                  in its persistent data container, and activation reads only that
+                  container — never the item's name or lore. An
+                  <code>identity</code> item activates the pass for your active
+                  identity; the item survives being renamed, relored, or traded.</li>
+                <li><strong>Bounded editor memory.</strong> The editor loads only
+                  the page you open, never every page of every pass. A page stays
+                  while anyone views it and for the configured window afterwards;
+                  reopening it resets the countdown, and saving refreshes the
+                  retained copy.</li>
+              </ul>
+            </div>
+
+            <div class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--note">Notes</span></div>
+              <ul class="log-list">
+                <li>Only <code>identity</code> pass items activate for now; other
+                  account types are reserved for a later release.</li>
+                <li>Full permalink for this build:
+                  <a href="0/4/0/index.html">0.4.0</a>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <nav class="logs-nav" aria-label="Versions">
+          <p class="logs-nav__title">Versions</p>
+          <ul>
+            <li>
+              <a href="0/4/0/index.html">
+                <span>0.4.0</span><span class="pill">Latest</span>
+              </a>
+            </li>
+            <li><a href="0/3/0/index.html"><span>0.3.0</span></a></li>
+            <li><a href="0/2/0/index.html"><span>0.2.0</span></a></li>
+            <li><a href="0/1/0/index.html"><span>0.1.0</span></a></li>
+            <li><a href="0/0/0/index.html"><span>0.0.0</span></a></li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js"></script>
+</body>
+</html>

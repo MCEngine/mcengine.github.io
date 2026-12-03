@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Home — page-specific layout only (composes shared components)
+   ========================================================================== */
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin-top: 1.4rem;
+}
+
+.home-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.4rem;
+}
+
+.home-section-title {
+  margin: 2.2rem 0 1rem;
+}
+
+.home-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}

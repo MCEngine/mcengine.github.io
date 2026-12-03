@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCPass 0.2.0 — Change log — MCBelith documentation</title>
+  <meta name="description" content="MCPass 0.2.0 change log: a dedicated create-pass permission, an in-game Set Custom Head button, and a centered editor control bar with pagination that appears only when reachable.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcbelith";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcbelith/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcbelith/logs/logs.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container narrow">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../../../../index.html">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../index.html">Change log</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>0.2.0</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">Change log</span>
+        <h1>MCPass 0.2.0</h1>
+        <p class="lead">A dedicated create-pass permission, an in-game Set Custom
+          Head button, and a centered editor control bar whose page arrows appear
+          only when there is a page to turn to.</p>
+      </section>
+
+      <div class="logs-layout">
+        <div class="logs-main">
+          <article class="panel log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">0.2.0</span>
+              <span class="log-entry__date">2026-07-21</span>
+            </div>
+            <p class="log-entry__summary">Creating a new pass id is now its own
+              permission, pass heads can be set entirely in-game, and the editor
+              control bar is reorganized around clearer pagination.</p>
+
+            <div class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--new">Added</span></div>
+              <ul class="log-list">
+                <li><strong>Create-pass permission.</strong> Defining a brand-new
+                  pass id through <code>/mcpass editor &lt;newPassId&gt;</code> now
+                  requires <code>mcpass.create</code> (op by default). Editing an
+                  existing pass still needs only <code>mcpass.editor</code>, so a
+                  server can let staff edit passes while reserving creation of new
+                  ids for admins.</li>
+                <li><strong>Set Custom Head button.</strong> The item editor gains a
+                  <strong>Set Custom Head</strong> control at slot 49: hold a player
+                  head and click it to copy that head's texture onto the pass, so it
+                  renders with that head in every menu. It is the in-game equivalent
+                  of <code>/mcpass texture</code> and needs no Base64 string.</li>
+              </ul>
+            </div>
+
+            <div class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--improve">Changed</span></div>
+              <ul class="log-list">
+                <li><strong>Centered editor controls.</strong> The item editor
+                  control bar now centers Previous Page at slot 48, Set Custom Head
+                  at slot 49, and Next Page at slot 50, with Save and the page
+                  indicator alongside them.</li>
+                <li><strong>Pagination only when reachable.</strong> The Previous
+                  and Next arrows appear only when there is a page to turn to:
+                  Previous once past the first page, and Next when a later saved page
+                  exists or the current page already holds an item (which starts a
+                  new page, created on save). The read-only selection menu uses the
+                  same slot 48 / 50 pagination.</li>
+              </ul>
+            </div>
+
+            <div class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--note">Notes</span></div>
+              <ul class="log-list">
+                <li>Both ways of setting a pass head — <strong>Set Custom Head</strong>
+                  and <code>/mcpass texture</code> — write the same Base64
+                  profile-property value, so they are interchangeable.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <nav class="logs-nav" aria-label="Versions">
+          <p class="logs-nav__title">Versions</p>
+          <ul>
+            <li>
+              <a href="../../4/0/index.html">
+                <span>0.4.0</span><span class="pill">Latest</span>
+              </a>
+            </li>
+            <li><a href="../../3/0/index.html"><span>0.3.0</span></a></li>
+            <li>
+              <a class="is-current" href="index.html" aria-current="page">
+                <span>0.2.0</span>
+              </a>
+            </li>
+            <li><a href="../../1/0/index.html"><span>0.1.0</span></a></li>
+            <li><a href="../../0/0/index.html"><span>0.0.0</span></a></li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js"></script>
+</body>
+</html>
