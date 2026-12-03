@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What it configures — MCEngine build logic</title>
+  <meta name="description" content="What io.github.mcengine.build-logic configures on the root project and each subproject.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "gradle-plugin";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/repo/repo.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../index.html">Gradle plugin</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">What it configures</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Gradle plugin</span>
+      <h1>What it configures</h1>
+      <p class="lead">Everything the plugin sets, project by project. A root build that only applies it gets all of this.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Every project</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>group</code></td><td><code>project-group</code> from <code>gradle.properties</code>, when set</td></tr>
+            <tr><td><code>version</code></td><td><code>project-version</code> from <code>gradle.properties</code>, when set</td></tr>
+            <tr><td>Repositories</td><td><code>mavenCentral()</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The root project also gets a <code>clean</code> task that deletes its <code>build/</code> folder, unless the root build declares one itself.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Every subproject with a build file</h2>
+      <p>A subproject without a <code>build.gradle</code>, such as an intermediate <code>platforms</code> folder, is left bare. The others get:</p>
+      <ul>
+        <li>the <code>java</code> plugin;</li>
+        <li>the Java toolchain, 25 unless <a href="../configuration/index.html"><code>javaVersion</code></a> says otherwise;</li>
+        <li>UTF-8 encoding for every <code>JavaCompile</code> task.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Published modules</h2>
+      <p>A subproject whose name or path is in <code>publishedModules</code> (default <code>api</code>, <code>common</code>, <code>bukkit</code>) also gets <code>maven-publish</code> and the settings in <a href="../publishing/index.html">Publishing</a>. If it declares no publication of its own, the plugin adds <code>mavenJava</code> from its <code>java</code> component.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Shaded modules</h2>
+      <p>A subproject whose name or path is in <code>shadowModules</code> (default <code>engine</code>) gets <code>com.gradleup.shadow</code> applied. Shadow 9.4.1 is a dependency of the plugin, so it is on the build classpath for every module, and any module can apply <code>id 'com.gradleup.shadow'</code> with no version.</p>
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">&#9432;</span>
+        <div class="callout__body">
+          <p>To build with a newer Shadow, declare it in the root build beside this plugin: <code>id 'com.gradleup.shadow' version '9.6.1' apply false</code>. The root declaration wins the classpath.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">When it happens</h2>
+      <p>Each subproject is configured just before its own build file runs. By then the root build script has finished, so its <code>mcengineBuild { }</code> values are known, and a module's build file already sees <code>java</code> and <code>maven-publish</code> applied and can configure them.</p>
+      <p>Module lists match a subproject by name (<code>engine</code>) or by full path (<code>:platforms:engine</code>).</p>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../getting-started/index.html">&larr; Getting started</a>
+      <a class="btn" href="../configuration/index.html">Configuration &rarr;</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

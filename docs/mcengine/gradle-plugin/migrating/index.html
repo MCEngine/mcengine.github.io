@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Migrating a build — MCEngine build logic</title>
+  <meta name="description" content="Migrate a copied root build.gradle to io.github.mcengine.build-logic.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "gradle-plugin";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/repo/repo.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../index.html">Gradle plugin</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Migrating a build</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Gradle plugin</span>
+      <h1>Migrating a build</h1>
+      <p class="lead">Move an existing build to the plugin without changing what it builds or publishes.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Before</h2>
+      <p>A copied root <code>build.gradle</code> usually carries <code>allprojects { }</code> setting <code>group</code>, <code>version</code> and <code>mavenCentral()</code>; <code>subprojects { }</code> applying <code>java</code>, the toolchain and, for the library modules, <code>maven-publish</code> with a GitHub Packages repository and a <code>${rootProject.name}-${project.name}</code> artifactId; and a root <code>clean</code> task.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Steps</h2>
+      <ol>
+        <li>Make sure <code>gradle.properties</code> has <code>project-group</code>, <code>project-version</code>,
+          <code>git-org-name</code> and <code>git-repository</code>.</li>
+        <li>Replace the root <code>build.gradle</code> with the <code>plugins { }</code> block, plus an
+          <code>mcengineBuild { }</code> block for anything that differs from the defaults.</li>
+        <li>Remove the version from every <code>id 'com.gradleup.shadow'</code> in the module builds. Gradle refuses a
+          version for a plugin that is already on the classpath.</li>
+        <li>Leave the module builds otherwise as they are. A module's own <code>publishing { }</code> block keeps
+          working, because <code>maven-publish</code> is applied before the module's build file runs.</li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>The old root build</th><th>Becomes</th></tr></thead>
+          <tbody>
+            <tr><td>publishes <code>api</code>, <code>common</code>, <code>bukkit</code></td><td>nothing: the default</td></tr>
+            <tr><td>also publishes <code>tools</code></td><td><code>publishedModules.add('tools')</code></td></tr>
+            <tr><td>has a POM <code>url</code> other than the GitHub repository</td><td><code>pomUrl = 'https://...'</code></td></tr>
+            <tr><td>names a developer in the POM</td><td><code>developerId</code>, <code>developerName</code>, <code>developerUrl</code></td></tr>
+            <tr><td>uses another Java version</td><td><code>javaVersion = 21</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Check the result</h2>
+      <span class="code-label">Terminal</span>
+<pre><code>./gradlew build
+./gradlew publishToMavenLocal</code></pre>
+      <p>The build passes, the engine jar is in <code>platforms/engine/build/libs/</code>, and <code>~/.m2/repository/{group path}/</code> holds one folder per published module, each POM with the same <code>&lt;url&gt;</code> as before.</p>
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">&#9432;</span>
+        <div class="callout__body">
+          <p>To try an unreleased version of the plugin, put <code>includeBuild '../gradle-plugin'</code> in <code>pluginManagement { }</code> of <code>settings.gradle</code> and drop the version from the root <code>plugins { }</code> block.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../publishing/index.html">&larr; Publishing</a>
+      <a class="btn" href="../logs/index.html">Change log &rarr;</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

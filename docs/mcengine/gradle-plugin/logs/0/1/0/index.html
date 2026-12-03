@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v0.1.0 — MCEngine build logic</title>
+  <meta name="description" content="Change log for the io.github.mcengine.build-logic Gradle plugin, version 0.1.0.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "gradle-plugin";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../index.html">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../../index.html">Gradle plugin</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../index.html">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.1.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.1.0</h1>
+      <p class="lead">Permanent page for version 0.1.0.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.1.0</span>
+            <span class="log-entry__date">2026-11-08 &middot; First release</span>
+          </div>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span> The convention plugin</h3>
+            <ul>
+              <li>Applied to a root project, gives every subproject with a build file the <code>java</code> plugin, the Java 25 toolchain, UTF-8 compilation, <code>mavenCentral()</code>, and <code>group</code> and <code>version</code> from <code>gradle.properties</code>.</li>
+              <li><code>mcengineBuild { }</code> with <code>publishedModules</code>, <code>shadowModules</code>, <code>javaVersion</code>, <code>pomUrl</code> and developer fields.</li>
+              <li>GitHub Packages publishing with <code>{rootProject.name}-{module}</code> artifactIds, and Shadow 9.4.1 on the build classpath, applied to <code>shadowModules</code>.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a href="../../../index.html">0.2.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../2/index.html">0.1.2</a></li>
+          <li><a href="../1/index.html">0.1.1</a></li>
+          <li><a class="is-current" href="index.html">0.1.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
