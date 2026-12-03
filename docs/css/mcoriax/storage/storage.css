@@ -1,5 +1,5 @@
 /* Storage page specifics */
-.backend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1.4rem 0; }
+.backend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 1rem; margin: 1.4rem 0; }
 .backend {
   padding: 1.15rem 1.25rem;
   border-radius: var(--radius);

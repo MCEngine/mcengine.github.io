@@ -37,9 +37,9 @@
   background: linear-gradient(150deg, #e35d8b, var(--sponsor));
   box-shadow: var(--shadow-sm);
 }
-.sponsor-block__url { display: block; margin-top: 1rem; font-family: var(--mono); font-size: 0.82rem; color: var(--ink-400); }
+.sponsor-block__url { display: block; overflow-wrap: anywhere; margin-top: 1rem; font-family: var(--mono); font-size: 0.82rem; color: var(--ink-400); }
 
-.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.6rem 0; }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1rem; margin: 1.6rem 0; }
 .tier { padding: 1.2rem; border-radius: var(--radius); background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm); text-align: center; }
 .tier h3 { margin: 0 0 0.4rem; }
 .tier p { margin: 0; color: var(--ink-500); font-size: 0.9rem; }
