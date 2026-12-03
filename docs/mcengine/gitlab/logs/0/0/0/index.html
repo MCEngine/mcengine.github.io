@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>github v0.0.0 — MCEngine</title>
-  <meta name="description" content="Permanent change-log page for the MCEngine github module version 0.0.0.">
+  <title>gitlab v0.0.0 — MCEngine</title>
+  <meta name="description" content="Permanent change-log page for the MCEngine gitlab module version 0.0.0.">
   <script>
-    window.SITE_ROOT = "../../../../../";
-    window.PAGE_SECTION = "github";
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_ORG = "mcengine";
+    window.PAGE_SECTION = "gitlab";
   </script>
-  <link rel="stylesheet" href="../../../../../css/main.css">
-  <link rel="stylesheet" href="../../../../../css/shared/layout.css">
-  <link rel="stylesheet" href="../../../../../css/shared/components.css">
-  <link rel="stylesheet" href="../../../../../css/logs/logs.css">
-  <script src="../../../../../js/site.js" defer></script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
 </head>
 <body>
   <div id="site-header"></div>
@@ -22,7 +23,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="../../../../../index.html">Home</a>
       <span class="sep" aria-hidden="true">/</span>
-      <a href="../../../../index.html">github</a>
+      <a href="../../../../index.html">gitlab</a>
       <span class="sep" aria-hidden="true">/</span>
       <a href="../../../index.html">Change log</a>
       <span class="sep" aria-hidden="true">/</span>
@@ -32,7 +33,7 @@
     <div class="logs-layout">
       <div class="logs-main">
         <section class="hero">
-          <span class="eyebrow">github</span>
+          <span class="eyebrow">gitlab</span>
           <h1>Version 0.0.0</h1>
           <p class="lead">Permanent page for this release. The
             <a href="../../../index.html">change log</a> always shows the latest version.</p>
@@ -43,15 +44,15 @@
             <h2 class="log-entry__version">v0.0.0</h2>
             <span class="log-entry__date">2026-07-19</span>
           </div>
-          <p>Initial release of the <code>github</code> module.</p>
+          <p>Initial release of the <code>gitlab</code> module.</p>
 
           <div class="log-group">
             <h3><span class="log-tag log-tag--new">Added</span> Platform API</h3>
             <ul>
-              <li><code>GitHubPlatform</code> — the single source-of-truth class consumers import.</li>
+              <li><code>GitLabPlatform</code> — the single source-of-truth class consumers import.</li>
               <li><code>getLatestTag()</code>, <code>getTag(String)</code>, and
                 <code>CompareVersion(String)</code>, each returning a <code>CompletableFuture</code>.</li>
-              <li><code>GitHubTag</code> read-only interface (<code>getName()</code>, <code>getCommitSha()</code>).</li>
+              <li><code>GitLabTag</code> read-only interface (<code>getName()</code>, <code>getCommitSha()</code>).</li>
             </ul>
           </div>
 
@@ -60,6 +61,7 @@
             <ul>
               <li>Java 21 toolchain, built with Gradle (Groovy DSL).</li>
               <li>No third-party dependencies; only the Java Platform.</li>
+              <li>Addresses the GitLab project by its URL-encoded path; authenticates with the <code>PRIVATE-TOKEN</code> header.</li>
               <li>Published to GitHub Packages using <code>GITHUB_ACTOR</code> / <code>GITHUB_TOKEN</code>.</li>
             </ul>
           </div>
@@ -69,7 +71,7 @@
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a href="../../../0/1/0/index.html">0.1.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../1/0/index.html">0.1.0 <span class="logs-nav__pill">Latest</span></a></li>
           <li><a class="is-current" href="index.html">0.0.0</a></li>
         </ul>
       </aside>
