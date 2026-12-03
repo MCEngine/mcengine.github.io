@@ -1,0 +1,32 @@
+/* mcclauneck specific styles: what the mcclauneck pages use beyond the shared theme in
+   css/shared/. Moved from mcclauneck.github.io; keep shared rules in css/shared/. */
+
+.section__head {
+  margin-bottom: 1.1rem;
+}
+
+.feature-list__row {
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+  padding: .9rem 1rem;
+  background: var(--glass-faint);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+}
+
+.feature-list__row .ic {
+  flex: 0 0 auto;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.feature-list__row b {
+  color: var(--ink-900);
+}
+
+.callout .ic {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  flex: 0 0 auto;
+}
