@@ -30,7 +30,7 @@ silver gradient backdrop. Calm, airy, and neutral so it fits any brand.
 
 ## 2. Design tokens
 
-Declared once on `:root` (see `css/main.css`). Reuse these names verbatim.
+Declared once on `:root` (see `css/shared/main.css`). Reuse these names verbatim.
 
 ### Palette — white & silver
 
@@ -180,18 +180,17 @@ genuinely page-specific layouts (e.g. a slot map, stat bars).
 
 ---
 
-## 6. Runtime include system (portable)
+## 6. Runtime include system
 
 The header/footer are injected at runtime so navigation lives in one place.
-This pattern is repo-agnostic:
 
-* **Partials:** `partials/header.html` and `partials/footer.html`. Internal
-  links inside them use a `{{ROOT}}` token.
-* **Loader:** `js/site.js` reads two globals the page sets in `<head>` —
-  `window.SITE_ROOT` (relative path back to the site root, e.g. `""`, `"../"`,
-  `"../../"`) and `window.PAGE_SECTION` (for active-nav highlighting). It fetches
-  the partials, replaces `{{ROOT}}` with `SITE_ROOT`, wires the mobile menu and
-  active link, injects a favicon, and stamps the footer year.
+* **Partials:** `partials/header.html` and `footer.html` for site wide pages, and
+  `partials/{scope}/` for an org or org plugin. Internal links use `{{ROOT}}` (the
+  scope folder) and `{{SITE}}` (the site root).
+* **Loader:** `js/site.js` reads `window.SITE_ROOT`, `window.PAGE_SCOPE` and
+  `window.PAGE_SECTION`, fetches the partials, resolves the tokens, wires the mobile
+  menu and active link, builds the log version picker, injects a favicon, and stamps
+  the footer year.
 * **Mount points:** each page has `<div id="site-header"></div>` and
   `<div id="site-footer"></div>`.
 
@@ -203,32 +202,30 @@ Because it uses `fetch()`, always serve over HTTP when testing.
 
 ```
 css/
-  main.css              # :root tokens + base element styles
   shared/
+    main.css            # :root tokens + base element styles
     layout.css          # header, nav, footer, breadcrumbs
-    components.css       # cards, accordions, tables, badges, buttons, callouts
-  <section>/
-    <section>.css        # page-specific layout only
+    components.css      # cards, accordions, tables, badges, buttons, callouts
+  <folder>/
+    <name>.css          # section layout any org may use (home, logs, repo)
+  <org>/<folder>/
+    <name>.css          # styles only that org's pages use
 ```
 
-A page links, in order: `main.css` → `shared/layout.css` →
-`shared/components.css` → `<section>/<section>.css`.
+A page links, in order: `shared/main.css` → `shared/layout.css` →
+`shared/components.css` → section or org stylesheets.
 
 ---
 
-## 8. Reusing in another repository
+## 8. Adding a section for another org
 
-1. Copy `css/main.css`, `css/shared/`, `js/site.js`, and `partials/` into the
-   new repo's site root.
-2. Rebrand by editing **tokens only** in `main.css` (palette, accent, radius,
-   fonts) — components inherit automatically. To move off silver, adjust the
-   `--silver-*`, `--accent*`, and the body background gradient; leave the
-   `--glass-*`, shadow, and geometry tokens for a consistent feel.
-3. Edit `partials/header.html` / `footer.html` for the new site's nav and
-   branding (keep the `{{ROOT}}` tokens and `data-section` attributes).
-4. Author pages against the components in §4; add a `<section>/<section>.css`
-   only when a page needs bespoke layout.
-5. Keep it self-contained (§1) and accessible (§1.4).
+Every MCEngine family org lives in this one site, so there is nothing to copy:
+
+1. Add `partials/{org}/header.html` and `footer.html` (keep the `{{ROOT}}` and
+   `{{SITE}}` tokens and `data-section` attributes).
+2. Author pages under `docs/{org}/` against the components in §4.
+3. Put any style the shared theme lacks in `css/{org}/{folder}/`, built from tokens.
+4. Keep it self-contained (§1) and accessible (§1.4).
 
 ---
 
