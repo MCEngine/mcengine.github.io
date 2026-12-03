@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCIdentityRune — Runes equipped per identity</title>
+  <meta name="description" content="MCIdentityRune is a standalone add-on for MCIdentity. Runes are equipped into slots that belong to an identity, stored in the add-on's own database, and opened with /rune.">
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/addon/addon.css">
+  <script>window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "extension";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../mcidentity/index.html">Home</a><span class="sep">/</span><span>Rune Add-on</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Add-on plugin · MCIdentityRune</span>
+      <h1>Runes belong to the identity, not the player.</h1>
+      <p class="lead">
+        <strong>MCIdentityRune</strong> is a standalone add-on that gives every MCIdentity identity
+        its own set of <strong>rune slots</strong>. It ships as its own jar, keeps its own database,
+        and installs alongside the core plugin. Open it with /rune.
+      </p>
+      <div class="addon-hero__badges">
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge badge--accent">Own database</span>
+        <span class="badge">Requires MCIdentity 4.2.0+</span>
+      </div>
+    </section>
+
+    <!-- The architectural change -->
+    <section class="section">
+      <h2>What changed: runes left the core plugin</h2>
+      <p class="lead">
+        The rune system used to live inside MCIdentity, sharing its tables and its GUI.
+        MCIdentity 4.0.0 removed it, and this add-on picked it up — along with the
+        storage, which it now owns outright.
+      </p>
+
+      <div class="addon-split">
+        <div class="addon-split__card">
+          <span class="addon-split__tag addon-split__tag--was">Previously</span>
+          <h3>Runes inside MCIdentity</h3>
+          <ul>
+            <li>The list of rune types and every identity's rune slots lived in the core plugin's own database.</li>
+            <li>Slot 6 of the main identity menu opened a rune GUI the core plugin drew.</li>
+            <li>Handing out runes was an admin command of the core plugin.</li>
+            <li>Every rune change meant a release of the whole identity plugin.</li>
+          </ul>
+        </div>
+        <div class="addon-split__card">
+          <span class="addon-split__tag addon-split__tag--now">Now</span>
+          <h3>Runes in MCIdentityRune</h3>
+          <ul>
+            <li>The add-on creates and owns its data in <strong>its own</strong> database, with no link to anything the core plugin stores.</li>
+            <li>Its own /rune command and its own menu, on its own version line.</li>
+            <li>It reads one thing from the core: which identity you are currently wearing.</li>
+            <li>Either plugin can be upgraded without waiting for the other.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout--warn">
+        <span class="callout__icon" aria-hidden="true">⚠️</span>
+        <div class="callout__body">
+          <p>
+            Upgrading the core to 4.0.0 <strong>deletes</strong> the old rune data from its database, and this add-on starts empty rather than importing it. Existing rune assignments are
+            <strong>not recoverable</strong> — back the database up first if you want to keep them.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Identity scoped -->
+    <section class="section">
+      <h2>Every row is keyed by identity</h2>
+      <p class="lead">
+        A rune is equipped by an <em>identity</em>, never by a player. Two identities owned by the
+        same person wear entirely separate runes, and swapping identity swaps the whole rune set
+        with it.
+      </p>
+      <p>
+        This is the invariant the whole add-on is built around: every read and every write is
+        tied to the identity the core plugin says you are wearing, never to the player. A player with no active identity has nothing to read and nothing to write to.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situation</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Wearing a profession identity</td><td><span class="addon-verdict addon-verdict--allow">allowed</span> — reads and writes that identity's slots</td></tr>
+            <tr><td>Wearing the base Player profession</td><td><span class="addon-verdict addon-verdict--deny">denied</span> — the base profession may not use runes</td></tr>
+            <tr><td>No active identity</td><td><span class="addon-verdict addon-verdict--deny">denied</span> — there is nothing to key the row by</td></tr>
+            <tr><td>Core plugin unreachable</td><td><span class="addon-verdict addon-verdict--deny">denied</span> — the add-on fails closed rather than guessing</td></tr>
+            <tr><td>Identity swapped mid-interaction</td><td>The write still lands on the identity that was resolved when the action started, never on the new one.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">🔒</span>
+        <div class="callout__body">
+          <p>
+            A failed read returns <strong>an empty result, never another identity's runes</strong>.
+            There is no fallback that could show one identity the equipment of another.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The menu -->
+    <section class="section">
+      <h2>The rune menu</h2>
+      <p>
+        /rune with no arguments opens a six-row menu for the identity you are wearing.
+        Equipped slots show the rune's display name; empty slots show a placeholder. The layout is
+        fixed, because the slot numbers are stored in the database and existing rows reference them.
+      </p>
+
+      <div class="slot-map" role="img" aria-label="Rune menu layout: ten rune slots across six rows, with the tenth reserved for the ultimate rune and a close button on the bottom-left">
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--rune" title="Rune slot 1">1</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--rune" title="Rune slot 2">2</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--rune" title="Rune slot 3">3</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--rune" title="Rune slot 4">4</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--rune" title="Rune slot 5">5</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--rune" title="Rune slot 6">6</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--rune" title="Rune slot 7">7</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--close" title="Close button">✕</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--rune" title="Rune slot 8">8</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--rune" title="Rune slot 9">9</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--ultimate" title="Rune slot 10 (ultimate)">10</div>
+      </div>
+      <p class="slot-map__legend">
+        <span class="is-rune">Rune slots 1–9</span>
+        <span class="is-ultimate">Slot 10 — ultimate rune</span>
+        <span class="is-close">Close</span>
+      </p>
+
+      <p>
+        Ten slots per identity. The last one is the <strong>ultimate</strong> slot, set apart in the
+        layout but stored exactly like the others. Clicking a slot equips or clears it; every other
+        click in the menu is cancelled so nothing can be dragged out of it.
+      </p>
+    </section>
+
+    <!-- Commands -->
+    <section class="section">
+      <h2>Commands &amp; permissions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Command</th><th>Description</th><th>Permission</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td>/rune</td><td>Open the rune menu for the identity you are wearing.</td><td>mcoriax.mcidentity.rune.command.use</td><td>everyone</td></tr>
+            <tr><td>/rune list</td><td>List every registered rune type.</td><td>mcoriax.mcidentity.rune.command.list</td><td>everyone</td></tr>
+            <tr><td>/rune register &lt;code&gt; &lt;display name&gt;</td><td>Register a rune type. Idempotent — registering an existing code keeps the original.</td><td>mcoriax.mcidentity.rune.command.register</td><td>operators</td></tr>
+            <tr><td>/rune set &lt;slot&gt; &lt;code&gt;</td><td>Equip a rune into an <strong>empty</strong> slot of your active identity.</td><td>mcoriax.mcidentity.rune.command.set</td><td>operators</td></tr>
+            <tr><td>/rune clear &lt;slot&gt;</td><td>Empty a slot. The only way an assignment is ever removed.</td><td>mcoriax.mcidentity.rune.command.clear</td><td>operators</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>mcoriax.mcidentity.rune.admin grants every operator command at once, and mcoriax.mcidentity.rune.* grants everything.</p>
+
+      <h3>Registering and equipping a rune</h3>
+      <p>
+        An operator first registers a rune type with a short code and a display name, for example
+        the code ember with the name Ember Sigil. They can then place it into a numbered slot of the
+        identity they are wearing, and clear that slot again later.
+      </p>
+      <p>
+        Rune codes ignore capital letters and surrounding spaces, so Ember and ember are the same
+        rune. A slot number outside 1 to 10 is refused before anything is saved.
+      </p>
+
+      <h3>Setting a rune fills a slot, it does not swap</h3>
+      <p>
+        An assignment is permanent, so setting a rune refuses rather than writing over
+        what is already there:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Case</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>The slot already holds a rune</td><td>Refused. Clear the slot first.</td></tr>
+            <tr><td>The identity already holds that rune in another slot</td><td>Refused. A rune is held in one slot or none.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Moving a rune is therefore deliberate: clear the slot, then set the rune again. Clearing is the only way a slot is emptied, and it stays an
+        operator's command: it exists to correct a bad row, not to swap runes around.
+      </p>
+    </section>
+
+    <!-- Storage -->
+    <section class="section">
+      <h2>Storage</h2>
+      <p class="lead">
+        The add-on keeps its own storage and picks its backend the same way the core plugin does,
+        in its own configuration file.
+      </p>
+      <ul class="addon-backends">
+        <li class="is-default">SQLite — default, zero configuration</li>
+        <li>MySQL / MariaDB</li>
+        <li>PostgreSQL</li>
+        <li>MongoDB</li>
+        <li>MCIdentity Central Server (needs MCIdentity 4.7.0 or newer)</li>
+      </ul>
+
+      <p>
+        It stores two things: the list of rune types, each with its code, display name, and an
+        optional item that shows what the rune looks like; and which rune sits in which slot of
+        each identity.
+      </p>
+
+      <h3>What a rune looks like</h3>
+      <p>
+        When an operator registers a rune while holding an item, that item is saved as the rune's
+        look. An empty hand registers the rune without one. The look describes what a rune
+        <em>is</em>, not what anyone has equipped, so a rune can later be handed out, inspected, or
+        browsed as a real item.
+      </p>
+
+      <p>
+        Nothing in the add-on's storage depends on the core plugin's storage. That is deliberate:
+        it lets the two plugins be upgraded, and even kept in different databases, independently.
+        Storage is set up automatically on every start, and every query is built safely from fixed
+        templates.
+      </p>
+
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">💡</span>
+        <div class="callout__body">
+          <p>
+            Every database call runs off the game thread on the add-on's own worker pool, so a slow
+            or unreachable database never stalls the server — see the core plugin's
+            <a href="../../mcidentity/storage/index.html">Data Storage</a> page for the same model applied to identities.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="section">
+      <h2>Installing</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Requirement</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Java 25 or newer</td><td>Matches the core plugin.</td></tr>
+            <tr><td>SpigotMC, PaperMC, or Folia</td><td>One universal jar; the server type is detected at startup.</td></tr>
+            <tr><td><strong>MCIdentity 4.2.0 or newer</strong></td><td>Hard dependency. It owns the identity a rune is attached to, and 4.2.0 is the first release that shares its scheduling with the add-ons. On an older core the add-on logs an error and switches itself off.</td></tr>
+            <tr><td>MCIdentity 4.7.0 or newer</td><td>Only when the add-on stores its data on the central server, because it reuses the core plugin's connection to it.</td></tr>
+            <tr><td>A database</td><td>Optional in practice: SQLite is the default and needs no setup.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ol class="addon-flow">
+        <li>Put the MCIdentityRune jar into your server's plugins folder, alongside MCIdentity.</li>
+        <li>Start the server once. The add-on writes its configuration file and then switches itself off, because it ships disabled so it never does anything you did not ask for.</li>
+        <li>Turn the add-on on in that file, and choose a different storage backend if you do not want SQLite.</li>
+        <li>Restart the server.</li>
+      </ol>
+
+      <p>
+        If MCIdentity is missing, the add-on logs an error and switches itself off. It never runs
+        with runes attached to nothing.
+      </p>
+    </section>
+
+    <!-- Developer API -->
+    <section class="section">
+      <h2>For developers</h2>
+      <p>
+        The add-on publishes its own developer library, in the same three-part shape as the core
+        plugin's. Plugins that build on it should list MCIdentityRune as a dependency so it loads
+        first.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Event</th><th>Fires when</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Rune set</strong></td><td>A rune is about to be equipped into, or cleared from, a slot. Cancellable — cancelling refuses the change before it reaches the database.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        The event tells you the player, the <strong>identity</strong> the change targets, the slot
+        number, and the rune (none when the slot is being cleared). Store your own data against
+        the identity, never the player — that is the key the add-on itself uses.
+      </p>
+
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">📖</span>
+        <div class="callout__body">
+          <p>
+            The core plugin's own integration surface is on the
+            <a href="../../mcidentity/api/index.html">Developer API</a> and <a href="../../mcidentity/listeners/index.html">Events &amp; Listeners</a>
+            pages. For this add-on's release history, see the
+            <a href="logs/index.html">MCIdentityRune change logs</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js" defer></script>
+</body>
+</html>

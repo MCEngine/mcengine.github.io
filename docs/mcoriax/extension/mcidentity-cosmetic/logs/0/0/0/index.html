@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.0.0 — MCIdentityCosmetic</title>
+  <meta name="description" content="Release notes for MCIdentityCosmetic version 0.0.0 — the initial release.">
+  <link rel="stylesheet" href="../../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../../mcidentity/index.html">Home</a><span class="sep">/</span>
+      <a href="../../../../../../mcidentity/logs/index.html">Change Logs</a><span class="sep">/</span>
+      <a href="../../../index.html">MCIdentityCosmetic</a><span class="sep">/</span><span>0.0.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentityCosmetic</span>
+    <h1>Change Log — MCIdentityCosmetic 0.0.0</h1>
+    <p class="lead">Permalink for MCIdentityCosmetic version 0.0.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.0.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-07-31 · Initial release</span>
+        </div>
+        <p class="lead">The first release of <a href="../../../../index.html">MCIdentityCosmetic</a>, the standalone cosmetic add-on for MCIdentity. Every identity wears its own skin and aura, stored in the add-on's own database and opened with /cosmetic.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> A skin and an aura per identity</h3>
+          <ul>
+            <li>Two independent fields: a skin (a Base64 texture blob) and an aura (a system code). Either may be absent, and a blank value means the same thing as an absent one.</li>
+            <li>Each field is written by its own statement, so <strong>changing one never clears the other</strong> — even when two changes race.</li>
+            <li>The skin is deliberately not length-capped: a full profile-property texture is a large value, and truncating it would produce a broken skin rather than a rejected one. The aura is trimmed and capped at 255 characters.</li>
+            <li>Every read and write is tied to the <strong>identity</strong> MCIdentity says the player is wearing, never to the player, so two identities owned by one player can look completely different.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> Its own storage</h3>
+          <ul>
+            <li>The cosmetic data is created and owned by this add-on, with no link to anything MCIdentity stores.</li>
+            <li>Backends: <strong>SQLite</strong> (default, zero configuration), MySQL, PostgreSQL, MongoDB, or the shared central server, chosen in the add-on's configuration file.</li>
+            <li>The column a write targets comes from a frozen two-entry allow-list; anything else is rejected before a statement is built.</li>
+            <li>All database work runs off the game thread on the add-on's own worker pool, and a failed read yields an empty result rather than another identity's cosmetics.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> Menu, commands, and developer API</h3>
+          <ul>
+            <li>/cosmetic opens the one-row cosmetic menu for the identity you are wearing. /cosmetic info reads back what it currently wears.</li>
+            <li>/cosmetic skin &lt;texture|clear&gt; and /cosmetic aura &lt;code|clear&gt; require mcidentitycosmetic.admin.</li>
+            <li>A cancellable cosmetic set event, telling listeners the player, the identity, which field is changing, and the new value (none when clearing).</li>
+            <li>A published developer library in three modules, matching the core plugin's shape.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Requirements</h3>
+          <ul>
+            <li>One universal jar for <strong>SpigotMC</strong>, <strong>PaperMC</strong>, and <strong>Folia</strong>; the server type is detected at startup.</li>
+            <li><strong>MCIdentity 4.0.0</strong> or newer is a hard dependency — that is the release where the core stopped shipping a cosmetic system of its own. An older core logs a warning at startup.</li>
+            <li><strong>Every</strong> profession may wear cosmetics, the base player profession included. The profession restriction that applies to <a href="../../../../../mcidentity-rune/index.html">runes</a> was never a cosmetic rule.</li>
+            <li>Skins and auras from MCIdentity 3.x are <strong>not</strong> migrated. The core drops its own table on upgrade and this add-on starts empty.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../../js/site.js" defer></script>
+</body>
+</html>

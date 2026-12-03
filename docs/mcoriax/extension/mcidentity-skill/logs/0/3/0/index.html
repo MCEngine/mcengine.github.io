@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.3.0 — MCIdentitySkill</title>
+  <meta name="description" content="Release notes for MCIdentitySkill version 0.3.0 — an identity holds a given skill in at most one slot.">
+  <link rel="stylesheet" href="../../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../../mcidentity/index.html">Home</a><span class="sep">/</span>
+      <a href="../../../../../../mcidentity/logs/index.html">Change Logs</a><span class="sep">/</span>
+      <a href="../../../index.html">MCIdentitySkill</a><span class="sep">/</span><span>0.3.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentitySkill</span>
+    <h1>Change Log — 0.3.0</h1>
+    <p class="lead">Permalink for MCIdentitySkill version 0.3.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.3.0</span>
+          <span class="log-entry__date">2026-08-03 · A skill is held once</span>
+        </div>
+        <p class="lead">An identity may now hold a given skill in at most one slot. Equipping a skill it already has equipped elsewhere is refused, so the slots are a set of distinct skills rather than somewhere to stack one skill for extra effect.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> A skill is held once</h3>
+          <ul>
+            <li>Equipping a skill the identity already holds in another slot is refused, in the menu and through /skill equip alike. The refusal names the reason rather than looking like a failed click.</li>
+            <li>The check reads the skill code out of each filled slot's item. The item is where a skill's code lives and no column records it, so nothing was added to storage — the rows and the items cannot drift apart.</li>
+            <li>Codes are compared trimmed and lower-cased. A code is a MythicMobs ID typed by hand into /skill give, so Quarry Sense and quarry sense are one skill; treating them as two would let the rule be sidestepped with the shift key.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> When a slot cannot be read</h3>
+          <ul>
+            <li>A filled slot whose item cannot be decoded refuses the equip. Its code is unknowable, so allowing would assert the slots differ without having checked, and a restriction that cannot be proved denies.</li>
+            <li>The practical cost: one corrupt row blocks equipping for that identity until an administrator clears that slot. The alternative — letting an unreadable slot pass silently — is worse.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> For server owners and integrators</h3>
+          <ul>
+            <li><strong>Nothing is rewritten.</strong> An identity that already holds the same skill in two slots keeps both. The rule applies to new equips only.</li>
+            <li>Slot permanence is unchanged and was already enforced: a filled slot has never been replaceable.</li>
+            <li>No item format change and no schema change. Skill items already in players' inventories carry the same data and keep working.</li>
+            <li>The developer library moves to version 0.3.0. A plugin that sets up the equip service itself now has to give it the item reader as well.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../../js/site.js" defer></script>
+</body>
+</html>

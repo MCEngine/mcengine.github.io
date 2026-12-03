@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Storage — MCIdentity</title>
+  <meta name="description" content="Choose between SQLite, MySQL, PostgreSQL, MongoDB, and the MCIdentity central server for identity data storage.">
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/storage/storage.css">
+  <script>window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "storage";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span><span>Data Storage</span>
+    </nav>
+
+    <span class="eyebrow">Configuration</span>
+    <h1>Data Storage</h1>
+    <p class="lead">MCIdentity can keep its data in five places: <strong>SQLite</strong> (the default), <strong>MySQL</strong>, <strong>PostgreSQL</strong>, <strong>MongoDB</strong>, or the <strong>MCIdentity Central Server</strong>. You pick one in the plugin's configuration file.</p>
+    <p>A single server can run entirely on the zero-configuration SQLite file. A network can share one MySQL, PostgreSQL, or MongoDB database, or point every game server at the central server so none of them touches a database directly.</p>
+
+    <section class="section">
+      <h2>Choosing a backend</h2>
+      <div class="backend-grid">
+        <div class="backend">
+          <div class="backend__name">SQLite</div>
+          <p>A local file in the plugin's folder. Best for a single server; works out of the box with no setup.</p>
+        </div>
+        <div class="backend">
+          <div class="backend__name">MySQL</div>
+          <p>A MySQL or MariaDB server. Best for networks that already run a MySQL-compatible database.</p>
+        </div>
+        <div class="backend">
+          <div class="backend__name">PostgreSQL</div>
+          <p>A PostgreSQL server. Best for networks that prefer PostgreSQL.</p>
+        </div>
+        <div class="backend">
+          <div class="backend__name">MongoDB</div>
+          <p>A MongoDB deployment. Best for document storage or existing MongoDB infrastructure.</p>
+        </div>
+        <div class="backend">
+          <div class="backend__name">Central server</div>
+          <p>The <a href="../server/index.html">MCIdentity Central Server</a>. Best for whole networks that want one authenticated service to own all identity data.</p>
+        </div>
+      </div>
+      <p>Each database backend has its own connection section in the configuration file, where you enter the host, port, database name, and login (or, for MongoDB, a connection address). The central server needs only its address, the API token it was started with, and an optional timeout.</p>
+    </section>
+
+    <section class="section">
+      <h2>How it works</h2>
+      <ul>
+        <li>Every backend offers the plugin exactly the same set of operations, so gameplay behaves identically whichever one is active.</li>
+        <li>The three SQL databases share the same logic and differ only in small dialect details. MongoDB keeps each identity as a single document holding its properties and stats.</li>
+        <li>The central server backend sends each operation to the central server over the network, authenticated with the configured token, instead of talking to a database.</li>
+        <li>Every read and write runs in the background on its own worker threads, so the game never pauses to wait for storage.</li>
+        <li>Data that is in use is cached in memory, so most reads never reach the backend at all.</li>
+        <li>If a read fails, the plugin falls back to a safe empty answer and logs the problem, so the server keeps running.</li>
+        <li>Stat names are checked against a fixed list before they are stored, both by the plugin and, for the central server, by the server as well.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Drivers</h2>
+      <p>The SQLite and MySQL drivers come with SpigotMC, PaperMC, and Folia, and the PostgreSQL and MongoDB drivers are packaged inside the plugin. No backend needs an extra download.</p>
+    </section>
+
+    <section class="section">
+      <h2>Setup and upgrades</h2>
+      <p>The database backends create everything they need automatically the first time the server starts. The SQLite layout is the same one the central server uses, so a SQLite file can move between a game server and a central server deployment.</p>
+
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">ℹ️</span>
+        <div class="callout__body">
+          <p><strong>Upgrading from 4.0.x:</strong> the alias field is added automatically on the first start after upgrading. Nothing is removed and no data is touched; every existing identity simply starts without an alias.</p>
+        </div>
+      </div>
+
+      <div class="callout callout--warn">
+        <span class="callout__icon" aria-hidden="true">⚠️</span>
+        <div class="callout__body">
+          <p><strong>Upgrading from 3.x:</strong> runes and cosmetics moved into the standalone <a href="../../extension/mcidentity-rune/index.html">MCIdentityRune</a> and <a href="../../extension/mcidentity-cosmetic/index.html">MCIdentityCosmetic</a> add-ons, which keep their own data. The first start after upgrading <strong>deletes</strong> the old rune and cosmetic data from the core plugin's storage. It cannot be recovered and the add-ons do not import it, so back up your database first if you want to keep it.</p>
+          <p><strong>Upgrading from 2.x:</strong> abilities moved into the standalone <a href="../../extension/mcidentity-skill/index.html">MCIdentitySkill</a> add-on, where a skill lives on the item itself. The first start after upgrading <strong>deletes</strong> the old ability data. It cannot be recovered, so back up your database first if you want to keep it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="alias">
+      <h2>Identity aliases</h2>
+      <p>A player can give each identity they own a name of its own, called an alias. While that identity is equipped, the alias replaces the player's Minecraft name in chat and in the tab list.</p>
+      <ul>
+        <li>An alias uses letters and numbers only, up to 32 characters.</li>
+        <li>It is unique across the whole server or network, and the check ignores capital letters: once someone holds Alex, nobody else can take alex or ALEX. It is still shown exactly as it was typed.</li>
+        <li>The uniqueness check and the save happen together, so two players can never end up with the same alias.</li>
+        <li>A player claims an alias once and cannot rename it afterwards, and the base Player identity can never have one. Other plugins and administrative tools can still correct or release a name through the developer API.</li>
+        <li>Showing the alias costs nothing extra, because it is read from the session already held in memory.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Data stored</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What</th><th>Contents</th></tr></thead>
+          <tbody>
+            <tr><td>Professions</td><td>The shared list of professions that identities belong to.</td></tr>
+            <tr><td>Identities</td><td>Each identity's unique ID and its profession.</td></tr>
+            <tr><td>Properties</td><td>The optional alias, level, experience, unspent stat points, head texture, and the identity's own inventory and ender chest.</td></tr>
+            <tr><td>Stats</td><td>The nine attributes: energy, health, food, strength, defense, wisdom, luck, agility, and resilience.</td></tr>
+            <tr><td>Sessions</td><td>Which identity each player is wearing right now, together with the identity item itself.</td></tr>
+            <tr><td>Base identity slots</td><td>How many extra base identities each player has unlocked.</td></tr>
+            <tr><td>Audit log</td><td>A permanent record of every equip, unequip, death drop, and admin removal.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The add-ons store their own data separately, always against the identity rather than the player.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js" defer></script>
+</body>
+</html>

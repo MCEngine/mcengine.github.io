@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Key Features — MCIdentity</title>
+  <meta name="description" content="An overview of what the MCIdentity plugin offers: multi-platform support, GUIs, base identities, passive leveling, and more.">
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/features/features.css">
+  <script>window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "features";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span><span>Features</span>
+    </nav>
+
+    <span class="eyebrow">Overview</span>
+    <h1>Key Features</h1>
+    <p class="lead">A high-level tour of what MCIdentity brings to your server.</p>
+
+    <div class="features-grid">
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🧱</span> Multi-Platform Support</h3>
+        <p>Fully supports <strong>SpigotMC</strong>, <strong>PaperMC</strong>, and <strong>Folia</strong>, including native compatibility with Folia's regionalized multi-threading architecture.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🗂️</span> Interactive GUI System</h3>
+        <p>Multi-tier virtual menus for managing identities and their stats. See the <a href="../gui/index.html">GUI System</a> page for the full layout.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">✦</span> Skills, Runes, and Cosmetics as Separate Add-ons</h3>
+        <p>Skills live in <a href="../../extension/mcidentity-skill/index.html">MCIdentitySkill</a>, runes in <a href="../../extension/mcidentity-rune/index.html">MCIdentityRune</a>, and skins and auras in <a href="../../extension/mcidentity-cosmetic/index.html">MCIdentityCosmetic</a>. Sigils, Relics, and Perks are coming in <a href="../../extension/mcidentity-perks/index.html">MCIdentityPerks</a>, which is in development. Each add-on owns its own storage, always saved against the identity. The core plugin owns identities, stats, and sessions only: abilities left it in version 3.0.0, and runes and cosmetics in version 4.0.0.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🧵</span> Regionalized Threading</h3>
+        <p>Fully compatible with Folia's region threading, so every task runs on the thread that owns the region it touches.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🗄️</span> Multi-Database Storage</h3>
+        <p>Identity data can live in SQLite (the zero-configuration default), MySQL, PostgreSQL, or MongoDB, chosen in the configuration file, or on the MCIdentity Central Server. Every backend behaves the same and runs in the background. See <a href="../storage/index.html">Data Storage</a>.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🌐</span> Central Server Storage</h3>
+        <p>Alternatively, all identity data can live on the <a href="../server/index.html">MCIdentity Central Server</a>, reached over an authenticated web API, so every game server on the network shares one consistent data set.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🧩</span> Extensible API</h3>
+        <p>Gives other plugins one supported way to read and change identities, and a set of events to react to. See the <a href="../api/index.html">Developer API</a>.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🔐</span> Secure Commands</h3>
+        <p>Every command has its own permission node. Player commands are open to everyone by default and admin commands to operators only, and a permission plugin can change either. See <a href="../commands/index.html">Commands &amp; Permissions</a>.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🪪</span> Visual Identity Keys</h3>
+        <p>Identities are represented as physical items in the game. An identity item is <strong>named by its alias</strong>, in a colour derived from the identity so it stays the same across relogs, and carries its <strong>profession</strong> and <strong>level</strong> in the lore. An identity with no alias yet is named after its profession.</p>
+        <p>The name and the lore are decoration only. The plugin recognises an identity <strong>solely by the item's persistent data</strong>, so renaming an identity item or clearing its lore breaks nothing — equipping, levelling, and everything else keep working, and the text is simply rewritten the next time the identity is rendered.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🔓</span> Unbound Identities</h3>
+        <p>Identity items created with /identity get are initially "unbound" — they lack a unique ID and database entry. Both the unique ID and the identity's initial stats are generated and registered in the database only when the item is first used.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">👤</span> Base "Player" Profession</h3>
+        <p>Every player permanently owns a built-in Player profession, created automatically on first join and tied to the player's own account. It is the fallback state whenever an identity is unequipped, dropped on death (only when the drop on death option is turned on, which it is not by default), or fails to equip, so a player is never without a profession. It can never be deleted or turned into an identity key item.</p>
+        <p><strong>Note:</strong> the base profession is built into the plugin. Unlike the other professions it has no profession file and cannot be changed by server owners.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🎭</span> Alternative Base Identities</h3>
+        <p>On top of the <strong>Primary</strong> base identity — the one Player profession, tied to the player's own account, players can unlock additional, fully independent identities of any other profession (random or chosen). Each one is numbered and always gets the same ID, so it survives across servers and restarts. Admins grant them with /identity base add; all owned base identities appear in the paginated Player Identity GUI and can be equipped by clicking their heads.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">❄️</span> Cold-Boot Login Protection</h3>
+        <p>When the central server is the backend, the plugin checks that the server is reachable while each player is logging in. That check also wakes up a central server that was sleeping. Players are politely refused while storage initialization has not finished, or while the server is offline, so nobody joins with unreachable data. Initialization retries automatically every 10 seconds. All checks run off the main game thread.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">📈</span> Passive Base Leveling</h3>
+        <p>Base identities level without limit from passive playtime EXP on two tracks. The <strong>Primary</strong> identity gains 1 EXP per second for every online player — even while another identity is equipped — and levels at 86,400 EXP per level (one level per day of play). An <strong>Alternative</strong> identity gains its 1 EXP per second only while equipped, and levels at 3,600 EXP per level (one level per hour of active play). Gains are buffered in memory and flushed in bulk every five minutes and on quit.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🚫</span> Base Profession Restrictions</h3>
+        <p>Which professions may use an add-on's feature is decided by that add-on. <a href="../../extension/mcidentity-rune/index.html">MCIdentityRune</a> blocks the base profession from equipping runes; <a href="../../extension/mcidentity-cosmetic/index.html">MCIdentityCosmetic</a> allows every profession, base included.</p>
+      </div>
+      <div class="feature-item">
+        <h3><span class="ic" aria-hidden="true">🎒</span> Always-On Storage Isolation</h3>
+        <p>Each identity's inventory and ender chest are always isolated and stored with the identity; the old options to turn this off have been removed.</p>
+      </div>
+    </div>
+
+    <div class="callout callout--info">
+      <span class="callout__icon" aria-hidden="true">➡️</span>
+      <div class="callout__body">
+        <p>Ready to try it? Head to <a href="../installation/index.html">Installation &amp; Setup</a>, or browse the <a href="../profession/index.html">bundled professions</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCIdentityCosmetic &mdash; Skins and auras per identity</title>
+  <meta name="description" content="MCIdentityCosmetic is a standalone add-on for MCIdentity. Each identity wears its own skin and aura, stored in the add-on's own database and opened with /cosmetic.">
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/addon/addon.css">
+  <script>window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "extension";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../mcidentity/index.html">Home</a><span class="sep">/</span><span>Cosmetic Add-on</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Add-on plugin &middot; MCIdentityCosmetic</span>
+      <h1>Every identity wears its own look.</h1>
+      <p class="lead">
+        <strong>MCIdentityCosmetic</strong> is a standalone add-on that gives every MCIdentity
+        identity its own <strong>skin</strong> and <strong>aura</strong>. It ships as its own jar,
+        keeps its own database, and installs alongside the core plugin. Open it with
+        /cosmetic.
+      </p>
+      <div class="addon-hero__badges">
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge badge--accent">Own database</span>
+        <span class="badge">Requires MCIdentity 4.2.0+</span>
+      </div>
+    </section>
+
+    <!-- The architectural change -->
+    <section class="section">
+      <h2>What changed: cosmetics left the core plugin</h2>
+      <p class="lead">
+        Skins and auras used to be columns on the core plugin's own tables, drawn by a menu the core
+        plugin owned. MCIdentity 4.0.0 removed them, and this add-on picked them up
+        &mdash; storage included.
+      </p>
+
+      <div class="addon-split">
+        <div class="addon-split__card">
+          <span class="addon-split__tag addon-split__tag--was">Previously</span>
+          <h3>Cosmetics inside MCIdentity</h3>
+          <ul>
+            <li>Each identity's skin and aura were stored in the core plugin's own database, as part of the identity itself.</li>
+            <li>Slot 8 of the main identity menu opened a cosmetic GUI the core plugin drew.</li>
+            <li>Loading a session fetched cosmetics whether anything used them or not.</li>
+            <li>Every cosmetic change meant a release of the whole identity plugin.</li>
+          </ul>
+        </div>
+        <div class="addon-split__card">
+          <span class="addon-split__tag addon-split__tag--now">Now</span>
+          <h3>Cosmetics in MCIdentityCosmetic</h3>
+          <ul>
+            <li>The add-on creates and owns its table, in <strong>its own</strong> database &mdash; with no foreign key onto anything the core plugin owns.</li>
+            <li>Its own /cosmetic command and its own menu, on its own version line.</li>
+            <li>It reads one thing from the core: which identity you are currently wearing.</li>
+            <li>Either plugin can be upgraded without waiting for the other.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout--warn">
+        <span class="callout__icon" aria-hidden="true">&#9888;&#65039;</span>
+        <div class="callout__body">
+          <p>
+            Upgrading the core to 4.0.0 <strong>deletes</strong> the old cosmetic data from its
+            database, and this add-on starts with an
+            empty table rather than migrating it. Existing skins and auras are
+            <strong>not recoverable</strong> &mdash; back the database up first if you want to keep them.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What it stores -->
+    <section class="section">
+      <h2>Two independent fields</h2>
+      <p class="lead">
+        An identity wears a <strong>skin</strong> and an <strong>aura</strong>, and the two are
+        entirely independent. Changing one never clears the other.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Field</th><th>What it holds</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Skin</td><td>A Minecraft skin texture</td><td>Kept at full length on purpose: a skin texture is a large value, and cutting it short would produce a broken skin.</td></tr>
+            <tr><td>Aura</td><td>A short aura code</td><td>Surrounding spaces are removed and it is limited to 255 characters, like every other code in the project.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Both are optional. A blank value and an absent value mean the same thing &mdash; nothing worn
+        &mdash; so clearing a field and never setting it are indistinguishable, by design. An identity
+        that has never touched the add-on reads back as wearing neither, not as missing.
+      </p>
+
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">&#128161;</span>
+        <div class="callout__body">
+          <p>
+            Each field is saved on its own, so saving a skin can never erase an aura and saving an aura
+            can never erase a skin, even when two changes happen at the same moment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Identity scoped -->
+    <section class="section">
+      <h2>Every row is keyed by identity</h2>
+      <p class="lead">
+        A cosmetic is worn by an <em>identity</em>, never by a player. Two identities owned by the
+        same person can look completely different, and swapping identity swaps the look with it.
+      </p>
+      <p>
+        Every read and every write is tied to the identity the core plugin says you are wearing,
+        never to the player. A player with no active identity has nothing to
+        read and nothing to write to.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situation</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Wearing a profession identity</td><td><span class="addon-verdict addon-verdict--allow">allowed</span></td></tr>
+            <tr><td>Wearing the base Player profession</td><td><span class="addon-verdict addon-verdict--allow">allowed</span> &mdash; the base profession may wear cosmetics like any other</td></tr>
+            <tr><td>No active identity</td><td><span class="addon-verdict addon-verdict--deny">denied</span> &mdash; there is nothing to key the row by</td></tr>
+            <tr><td>Core plugin unreachable</td><td><span class="addon-verdict addon-verdict--deny">denied</span> &mdash; the add-on fails closed rather than guessing</td></tr>
+            <tr><td>Identity swapped mid-interaction</td><td>The write still lands on the identity that was resolved when the action started, never on the new one.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">&#128274;</span>
+        <div class="callout__body">
+          <p>
+            Unlike <a href="../mcidentity-rune/index.html">runes</a>, cosmetics are <strong>not</strong> restricted
+            by profession. The base Player identity is a real identity that may wear a
+            skin and an aura like any other &mdash; the restriction that applies to runes was never a
+            cosmetic rule.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The menu -->
+    <section class="section">
+      <h2>The cosmetic menu</h2>
+      <p>
+        /cosmetic with no arguments opens a one-row menu for the identity you are
+        wearing, showing what it currently wears in each of the two slots.
+      </p>
+
+      <div class="slot-map" style="max-width:22rem;" role="img" aria-label="Cosmetic menu layout: a nine-slot row with a close button on the left, a skin slot, and an aura slot">
+          <div class="slot-map__cell slot-map__cell--close" title="Close button">&#10005;</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--rune" title="Skin slot">Skin</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell slot-map__cell--ultimate" title="Aura slot">Aura</div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+          <div class="slot-map__cell" aria-hidden="true"></div>
+      </div>
+      <p class="slot-map__legend">
+        <span class="is-rune">Skin</span>
+        <span class="is-ultimate">Aura</span>
+        <span class="is-close">Close</span>
+      </p>
+
+      <p>
+        Every click in the menu is cancelled, so nothing can be dragged out of it. The menu is only
+        reachable while an identity is equipped.
+      </p>
+    </section>
+
+    <!-- Commands -->
+    <section class="section">
+      <h2>Commands &amp; permissions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Command</th><th>Description</th><th>Permission</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td>/cosmetic</td><td>Open the cosmetic menu for the identity you are wearing.</td><td>mcoriax.mcidentity.cosmetic.command.use</td><td>everyone</td></tr>
+            <tr><td>/cosmetic info</td><td>Show what your active identity currently wears.</td><td>mcoriax.mcidentity.cosmetic.command.info</td><td>everyone</td></tr>
+            <tr><td>/cosmetic skin &lt;texture|clear&gt;</td><td>Set or clear the skin.</td><td>mcoriax.mcidentity.cosmetic.command.skin</td><td>operators</td></tr>
+            <tr><td>/cosmetic aura &lt;code|clear&gt;</td><td>Set or clear the aura.</td><td>mcoriax.mcidentity.cosmetic.command.aura</td><td>operators</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>mcoriax.mcidentity.cosmetic.admin grants both operator commands at once, and mcoriax.mcidentity.cosmetic.* grants everything.</p>
+
+      <h3>Setting and clearing</h3>
+      <p>
+        An operator sets an aura by its code, such as ember, sets a skin by giving its texture, and
+        clears either one with the word clear.
+      </p>
+      <p>
+        Clearing one field leaves the other exactly as it was. /cosmetic info reads the saved
+        values back, so it is the way to confirm what an identity actually wears.
+      </p>
+    </section>
+
+    <!-- Storage -->
+    <section class="section">
+      <h2>Storage</h2>
+      <p class="lead">
+        The add-on keeps its own storage and picks its backend the same way the core plugin does,
+        in its own configuration file.
+      </p>
+      <ul class="addon-backends">
+        <li class="is-default">SQLite &mdash; default, zero configuration</li>
+        <li>MySQL / MariaDB</li>
+        <li>PostgreSQL</li>
+        <li>MongoDB</li>
+        <li>MCIdentity Central Server (needs MCIdentity 4.7.0 or newer)</li>
+      </ul>
+
+      <p>
+        It stores one record per identity: its skin and its aura, either of which may be empty.
+      </p>
+
+      <p>
+        Nothing in the add-on's storage depends on the core plugin's storage. That is deliberate:
+        it lets the two plugins be upgraded, and even kept in different databases, independently.
+        Storage is set up automatically on every start, and every query is built safely from fixed
+        templates.
+      </p>
+    </section>
+
+    <!-- Install -->
+    <section class="section">
+      <h2>Installing</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Requirement</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Java 25 or newer</td><td>Matches the core plugin.</td></tr>
+            <tr><td>SpigotMC, PaperMC, or Folia</td><td>One universal jar; the server type is detected at startup.</td></tr>
+            <tr><td><strong>MCIdentity 4.2.0 or newer</strong></td><td>Hard dependency. It owns the identity a cosmetic is attached to, and 4.2.0 is the first release that shares its scheduling with the add-ons. On an older core the add-on logs an error and switches itself off.</td></tr>
+            <tr><td>MCIdentity 4.7.0 or newer</td><td>Only when the add-on stores its data on the central server, because it reuses the core plugin's connection to it.</td></tr>
+            <tr><td>A database</td><td>Optional in practice: SQLite is the default and needs no setup.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ol class="addon-flow">
+        <li>Put the MCIdentityCosmetic jar into your server's plugins folder, alongside MCIdentity.</li>
+        <li>Start the server once. The add-on writes its configuration file and then switches itself off, because it ships disabled so it never does anything you did not ask for.</li>
+        <li>Turn the add-on on in that file, and choose a different storage backend if you do not want SQLite.</li>
+        <li>Restart the server.</li>
+      </ol>
+
+      <p>
+        If MCIdentity is missing, the add-on logs an error and switches itself off.
+      </p>
+    </section>
+
+    <!-- Developer API -->
+    <section class="section">
+      <h2>For developers</h2>
+      <p>
+        The add-on publishes its own developer library, in the same three-part shape as the core
+        plugin's. Plugins that build on it should list MCIdentityCosmetic as a dependency so it loads first.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Event</th><th>Fires when</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cosmetic set</strong></td><td>A skin or an aura is about to be set or cleared. Cancellable &mdash; cancelling refuses the change before it reaches the database.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        The event tells you the player, the <strong>identity</strong> the change targets, which of the
+        two fields is changing, and the new value (none when the field is being cleared). Store your
+        own data against the identity, never the player &mdash; that is the
+        key the add-on itself uses.
+      </p>
+
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">&#128214;</span>
+        <div class="callout__body">
+          <p>
+            The core plugin's own integration surface is on the
+            <a href="../../mcidentity/api/index.html">Developer API</a> and <a href="../../mcidentity/listeners/index.html">Events &amp; Listeners</a>
+            pages. For this add-on's release history, see the
+            <a href="logs/index.html">MCIdentityCosmetic change logs</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js" defer></script>
+</body>
+</html>

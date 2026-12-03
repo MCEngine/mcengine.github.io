@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Installation &amp; Setup — MCIdentity</title>
+  <meta name="description" content="Get the MCIdentity plugin running on SpigotMC, PaperMC, or Folia, pick a storage backend, and connect it to the central server.">
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/installation/installation.css">
+  <script>window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "installation";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span><span>Installation</span>
+    </nav>
+
+    <span class="eyebrow">Getting started</span>
+    <h1>Installation &amp; Setup</h1>
+    <p class="lead">The plugin runs on <strong>SpigotMC</strong>, <strong>PaperMC</strong>, and <strong>Folia</strong> servers. Use the build for your platform and follow the steps below.</p>
+
+    <section class="section">
+      <h2>Steps</h2>
+      <ol class="steps">
+        <li><p>Place the plugin JAR in your server's plugins folder.</p></li>
+        <li><p>Start the server once. The plugin writes its default configuration file, config.yml, into its own folder.</p></li>
+        <li>
+          <p>Choose where identity data is stored (see <a href="../storage/index.html">Data Storage</a>). The default is <strong>SQLite</strong>, a local file that needs no setup at all, so most servers can skip this step.</p>
+          <p>MySQL, PostgreSQL, and MongoDB each have their own connection section in the configuration: fill in the host, database name, and login for the one you pick. To share data across a whole network through the <a href="../server/index.html">MCIdentity Central Server</a> instead, switch the storage type to the central server and give the plugin two things: the address of your deployment and the API token that deployment was started with. An optional timeout controls how long the plugin waits for an answer.</p>
+        </li>
+        <li><p>Restart the server. The plugin connects to the selected storage on startup and logs a clear error if it cannot reach it.</p></li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>Death behaviour</h2>
+      <p>By default a player keeps their equipped identity when they die and continues wearing it after respawning.</p>
+      <p>Server owners who want death to matter can turn on the <strong>drop on death</strong> option. The equipped identity key then drops like any other item, and the player falls back to the base Player profession until they pick it up again or equip another. The option is off by default.</p>
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">🌐</span>
+        <div class="callout__body">
+          <p>With a shared backend (MySQL, PostgreSQL, MongoDB, or the central server), every game server on the network uses the same connection settings, so identities follow players between servers automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="requirements">
+      <h2>Requirements</h2>
+      <ul>
+        <li><strong>Java 25</strong> or newer on the server.</li>
+        <li>A <strong>SpigotMC</strong>, <strong>PaperMC</strong>, or <strong>Folia</strong> server on the 26.1 API line.</li>
+        <li>MCIdentity is a plugin for those servers, not a standalone application.</li>
+        <li>No external database by default. MySQL, PostgreSQL, MongoDB, or a reachable central server are needed only when you choose them as the backend. Every driver the plugin needs is already included, so there is nothing extra to download.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="testing">
+      <h2>Quality</h2>
+      <p>Every release is built and checked by an automated test suite before it is published. The tests cover the identity manager and the public provider, the connection to the central server (exercised against a stand-in server), and the logic that saves and restores sessions.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js" defer></script>
+</body>
+</html>

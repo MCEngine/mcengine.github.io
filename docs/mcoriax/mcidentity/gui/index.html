@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUI System — MCIdentity</title>
+  <meta name="description" content="The multi-tier interactive menu system for managing identities and switching between the base identities a player owns.">
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/gui/gui.css">
+  <script>window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "gui";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span><span>GUI System</span>
+    </nav>
+
+    <span class="eyebrow">Player experience</span>
+    <h1>GUI System</h1>
+    <p class="lead">The plugin features a robust, multi-tier GUI system for a seamless player experience.</p>
+
+    <section class="section">
+      <h2>Main Identity GUI <span class="badge">1-row</span></h2>
+      <p>Opened by typing /identity on its own. It provides:</p>
+      <div class="slotmap" aria-hidden="true">
+        <div class="slot is-filled"><small>0</small>🧑</div>
+        <div class="slot is-empty"><small>1</small></div>
+        <div class="slot is-empty"><small>2</small></div>
+        <div class="slot is-empty"><small>3</small></div>
+        <div class="slot is-filled"><small>4</small>🪪</div>
+        <div class="slot is-empty"><small>5</small></div>
+        <div class="slot is-empty"><small>6</small></div>
+        <div class="slot is-empty"><small>7</small></div>
+        <div class="slot is-empty"><small>8</small></div>
+      </div>
+      <ul>
+        <li><strong>Slot 0</strong> — a button rendered as your own player head, named <em>"Player Identity"</em>. Opens the <strong>Player Identity GUI</strong>.</li>
+        <li><strong>Slot 4</strong> — interactive slot to equip / unequip your <strong>Identity Key</strong>.</li>
+      </ul>
+      <p>Runes and cosmetics have their own menus in their own plugins, opened with /rune and /cosmetic — see the <a href="../../extension/mcidentity-rune/index.html">Rune add-on</a> and the <a href="../../extension/mcidentity-cosmetic/index.html">Cosmetic add-on</a>.</p>
+    </section>
+
+    <section class="section">
+      <h2>Player Identity GUI <span class="badge">dynamic · paginated</span></h2>
+      <p>Opened from Slot 0 of the Main Identity GUI. It lists every base "player" identity you own — the always-available <strong>Primary</strong> identity plus every unlocked <strong>Alternative</strong> identity (see <a href="../features/index.html">Key Features</a>) — and lets you switch between them.</p>
+      <ul>
+        <li><strong>Title:</strong> "Player Identity - Page" followed by the page number.</li>
+        <li><strong>Alternative identities:</strong> listed from <strong>Slot 0</strong> upward (index 1…n), up to 45 per page across the content rows. Each is shown as a head textured with a texture picked at random from its own profession's available textures (stable per identity), <strong>named by that identity's alias</strong>, with its <strong>profession</strong> and <strong>level</strong> on the lines below in the lore. An identity that has not claimed an alias yet is named after its profession, so a head is never blank. Clicking an alternative identity head equips that identity.</li>
+        <li><strong>Dynamic sizing:</strong> the content area scales with your unlocked identities — 9 alternatives need one content row, 10 need two, and so on. A bottom control row is always appended below the content.</li>
+        <li><strong>Primary identity:</strong> shown as your own player head at the center of the control row, keeping its fixed <em>"Primary Identity"</em> name — the base Player identity always goes by your Minecraft name and never carries an alias — with its profession and level in the lore like every other head. On any multi-page view the GUI uses the full six rows, placing the primary identity permanently at <strong>Slot 49</strong>. Clicking it equips the Primary identity.</li>
+        <li><strong>No identity UUIDs:</strong> neither the alternative heads nor the primary head print an identity UUID. Which identity a head stands for is carried in the item's persistent data rather than in its text, so a click resolves the same way whatever the head is labelled.</li>
+        <li><strong>Equipped marker:</strong> the currently equipped base identity shows <em>"Currently equipped."</em> in its lore; every other head shows <em>"Click to equip."</em></li>
+        <li><strong>Back button:</strong> the first slot of the control row (Slot 45 on six-row views) returns to the Main Identity GUI.</li>
+        <li><strong>Pagination:</strong> on six-row views, <strong>Slot 48</strong> is "Previous Page" and <strong>Slot 50</strong> is "Next Page". Each button appears only when the corresponding page exists.</li>
+        <li><strong>Switching rules:</strong> switching here works between base identities only — a regular profession identity must be unequipped first so its key item is handed back. Each identity keeps its own isolated inventory and ender chest, saved and restored on every switch, and the identity swap cooldown applies.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Menus owned by the add-ons</h2>
+      <p>The Rune GUI and the Cosmetic GUI are <strong>not</strong> part of this plugin. They ship with, and are documented by, the add-ons that own the data behind them:</p>
+      <ul>
+        <li><a href="../../extension/mcidentity-rune/index.html">MCIdentityRune</a> — the six-row Rune GUI, opened with /rune.</li>
+        <li><a href="../../extension/mcidentity-cosmetic/index.html">MCIdentityCosmetic</a> — the one-row Cosmetic GUI for skins and auras, opened with /cosmetic.</li>
+      </ul>
+      <p>Both add-ons read the equipped identity from this plugin's session cache, so they are only usable while an identity is equipped.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js" defer></script>
+</body>
+</html>

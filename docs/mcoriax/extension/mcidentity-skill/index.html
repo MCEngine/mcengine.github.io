@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCIdentitySkill — Profession restricted skill items</title>
+  <meta name="description" content="MCIdentitySkill is a standalone add-on for MCIdentity. Skill items store their data on the item itself with the Persistent Data Container, are restricted by profession, and are cast through MythicMobs.">
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/skill/skill.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/addon/addon.css">
+  <script>window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "extension";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../mcidentity/index.html">Home</a><span class="sep">/</span><span>Skill Add-on</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Add-on plugin · MCIdentitySkill</span>
+      <h1>Skills live on the item.</h1>
+      <p class="lead">
+        <strong>MCIdentitySkill</strong> is a standalone add-on that adds <strong>skill items</strong>
+        to MCIdentity: items that cast a MythicMobs skill, and that only one profession
+        may hold and use. It ships as its own jar, on its own version line, and installs
+        alongside the core plugin.
+      </p>
+      <div class="skill-hero__badges">
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge badge--accent">Own database</span>
+        <span class="badge">Requires MCIdentity 4.2.0+ and MythicMobs</span>
+      </div>
+    </section>
+
+    <!-- The architectural change -->
+    <section class="section">
+      <h2>What changed: abilities are no longer stored in the database</h2>
+      <p class="lead">
+        The skill system used to live inside the core plugin, with an abilities table in its
+        database. It has been split into this add-on — and the storage did not come with it.
+        Skill data now lives <strong>on the Minecraft item itself</strong>, in the hidden data every item can carry.
+      </p>
+
+      <div class="skill-split">
+        <div class="skill-split__card">
+          <span class="skill-split__tag skill-split__tag--was">Previously</span>
+          <h3>Abilities in the database</h3>
+          <ul>
+            <li>Ability types and equipped abilities were stored in the core plugin's database, until MCIdentity 3.0.0 removed them.</li>
+            <li>An ability item pointed at a row; the row was the truth.</li>
+            <li>Every ability read meant a database lookup.</li>
+            <li>Duplicating or destroying an item could disagree with the stored rows.</li>
+          </ul>
+        </div>
+        <div class="skill-split__card">
+          <span class="skill-split__tag skill-split__tag--now">Now</span>
+          <h3>Skills on the item</h3>
+          <ul>
+            <li>A skill's <em>definition</em> lives on the item, not in a table — no registry row can contradict what a player is holding.</li>
+            <li>The item <em>is</em> the record. Trade it, drop it, or chest it and its data goes with it.</li>
+            <li>Reads are in-memory: the data is already in the item you are holding.</li>
+            <li>Nothing can be orphaned, and no lookup can disagree with what the player holds.</li>
+            <li>A database records two narrower things: which type exists on the server, and which item an identity has <strong>equipped</strong> in which slot.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">💡</span>
+        <div class="callout__body">
+          <p>
+            The core <a href="../../mcidentity/storage/index.html">MCIdentity storage</a> is unchanged for
+            everything else — identities, professions, stats, and sessions are still stored in
+            your chosen backend. Only skills moved onto the item.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout--warn">
+        <span class="callout__icon" aria-hidden="true">⚠️</span>
+        <div class="callout__body">
+          <p>
+            One consequence is worth stating plainly: there is <strong>no way to list which skills
+            a player owns</strong>, and no command that could answer it. A player owns exactly the
+            skill items in their inventory, and the only way to see them is to look at the items.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What a skill item stores -->
+    <section class="section">
+      <h2>What a skill item stores</h2>
+      <p>
+        An item is a skill item exactly when its hidden item data says so; there is no list to add it
+        to. Every value is labelled as belonging to this add-on, so it can never be confused with
+        another plugin's data or with anything Minecraft itself stores.
+      </p>
+
+      <div class="skill-item-card">
+        <div class="skill-item-card__head">
+          <span class="skill-item-card__glyph" aria-hidden="true">📜</span>
+          <span>What every skill item carries</span>
+        </div>
+        <ul class="skill-item-card__keys">
+          <li>Skill <span class="skill-item-card__req">required</span> <span>The MythicMobs skill cast when the item is used.</span></li>
+          <li>Profession <span class="skill-item-card__req">required</span> <span>The MCIdentity profession allowed to hold and cast the item.</span></li>
+          <li>Display name <span>The name shown in messages; falls back to the skill.</span></li>
+          <li>Look <span>Which model the item uses; falls back to the default look.</span></li>
+          <li>Cooldown <span>A light re-use guard in seconds; none or zero leaves cooldowns entirely to MythicMobs.</span></li>
+        </ul>
+      </div>
+
+      <p>
+        The profession ignores capital letters and surrounding spaces, so an item created for
+        Miner still matches a player playing miner. Text values are capped
+        at 128 characters and the cooldown is clamped between 0 and 86400 seconds.
+      </p>
+
+      <h3>Malformed items</h3>
+      <p>
+        An item carrying <strong>some</strong> of these keys but missing the skill or the
+        profession is malformed, and malformed items are always denied — never repaired,
+        and never treated as usable by everyone. A missing profession meaning "anyone may use this"
+        would invert the restriction the add-on exists to enforce.
+      </p>
+      <p>
+        An item carrying <strong>none</strong> of these keys is an ordinary item. The add-on has no
+        opinion about it and never blocks it.
+      </p>
+    </section>
+
+    <!-- Profession restriction -->
+    <section class="section">
+      <h2>Profession restriction</h2>
+      <p class="lead">
+        A player may equip or use a skill item only while the profession of their currently active
+        MCIdentity identity matches the profession stored on the item.
+      </p>
+      <p>
+        Matching is <strong>case-insensitive</strong> and ignores surrounding whitespace, because
+        profession codes are typed by hand in both places. It is otherwise <strong>exact</strong>:
+        there is no wildcard, no "any", no prefix match, and no list of alternates. A skill
+        item belongs to exactly one profession.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item profession</th><th>Active profession</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>miner</td><td>miner</td><td><span class="skill-verdict skill-verdict--allow">allowed</span></td></tr>
+            <tr><td>Miner</td><td>&nbsp;&nbsp;MINER&nbsp;</td><td><span class="skill-verdict skill-verdict--allow">allowed</span></td></tr>
+            <tr><td>miner</td><td>archer</td><td><span class="skill-verdict skill-verdict--deny">denied</span></td></tr>
+            <tr><td>miner</td><td>mine</td><td><span class="skill-verdict skill-verdict--deny">denied</span> — no prefix match</td></tr>
+            <tr><td>*</td><td>miner</td><td><span class="skill-verdict skill-verdict--deny">denied</span> — no wildcard</td></tr>
+            <tr><td><em>(blank)</em></td><td>miner</td><td><span class="skill-verdict skill-verdict--deny">denied</span> — malformed item</td></tr>
+            <tr><td>miner</td><td><em>(no active identity)</em></td><td><span class="skill-verdict skill-verdict--deny">denied</span></td></tr>
+            <tr><td>miner</td><td>player</td><td><span class="skill-verdict skill-verdict--deny">denied</span> — the base identity</td></tr>
+            <tr><td>player</td><td>player</td><td><span class="skill-verdict skill-verdict--deny">denied</span> — the base identity</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>The base Player identity owns no skills</h3>
+      <p>
+        player is the reserved profession of the base identity every player starts with,
+        and it is the one profession that <strong>never</strong> matches. While the base identity is
+        worn, a skill item cannot be equipped or used whatever profession it asks for, the
+        /skill menu does not open, and no slot can be filled.
+      </p>
+      <p>
+        Stamping an item with player does not work around this — the base identity is
+        answered <em>before</em> the professions are compared, so no item can be built that gives it a
+        skill. Skills belong to a chosen profession, so a player picks one first.
+      </p>
+      <div class="callout"><span class="callout__icon" aria-hidden="true">💬</span><div class="callout__body"><p>"Your base player identity has no skills. Wear an identity with a profession to use one."</p></div></div>
+
+      <h3>When the check runs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Action</th><th>Trigger</th></tr></thead>
+          <tbody>
+            <tr><td>Equip</td><td>Moving or dragging the item into a slot, or selecting the hotbar slot it already sits in.</td></tr>
+            <tr><td>Use</td><td>Right-clicking with the item in the main hand.</td></tr>
+            <tr><td>Place</td><td>Always refused — a skill item is equipment, never a block.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The hotbar-selection case matters because an item can reach a player's hand without ever
+        passing through the add-on — dropped by a mob, moved by a hopper, or simply still held
+        after an identity swap.
+      </p>
+
+      <h3>Denials name the profession</h3>
+      <p>So a player can tell an item they will never be able to use from one they only need to swap identity for:</p>
+      <div class="callout"><span class="callout__icon" aria-hidden="true">💬</span><div class="callout__body"><p>"This skill belongs to the miner profession, but you are playing as archer."</p></div></div>
+
+      <h3>Skill items are never placeable</h3>
+      <p>
+        A skill item is built on a <strong>player head</strong>, which vanilla treats as a placeable
+        block. Placing one would strip the item into a block state and leave a head anyone could
+        break and pick up, so <strong>every</strong> attempt to place a skill item is cancelled —
+        regardless of profession, and even for a malformed item. Skill items are equipment: they are
+        held and right-clicked, never set down.
+      </p>
+
+      <div class="callout callout--warn">
+        <span class="callout__icon" aria-hidden="true">🔒</span>
+        <div class="callout__body">
+          <p>
+            The restriction <strong>fails closed and cannot be switched off</strong>. Anything that
+            stops the add-on proving a player is allowed — unreadable item data, no active identity,
+            the base Player identity, or an unreachable core plugin — denies the action.
+            There is no config setting that makes skill items work regardless of profession.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MythicMobs -->
+    <section class="section">
+      <h2>MythicMobs owns the behaviour</h2>
+      <p>
+        <strong>MythicMobs is a hard dependency.</strong> The skill stored on an item
+        <em>is</em> a MythicMobs skill ID, and casting an item means asking MythicMobs to run that skill
+        with the player as caster. Damage, targeting, particles, and effect timing are all authored in
+        your MythicMobs configuration — if a change is about how a skill behaves, it belongs there and
+        not in this add-on.
+      </p>
+
+      <h3>Order of operations</h3>
+      <ol class="skill-flow">
+        <li><strong>Read the item</strong> from the player's hand — one persistent data container read per action.</li>
+        <li class="is-stop"><strong>Check the profession.</strong> A denial stops here; MythicMobs is never consulted for a player in the wrong profession.</li>
+        <li><strong>Check any local cooldown</strong> set on the item.</li>
+        <li><strong>Fire a cancellable event</strong> so other plugins can add restrictions of their own.</li>
+        <li><strong>Hand the skill to MythicMobs</strong> — and only now does anything actually happen.</li>
+      </ol>
+
+      <h3>Failure behaviour</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situation</th><th>Behaviour</th></tr></thead>
+          <tbody>
+            <tr><td>MythicMobs or MCIdentity missing at startup</td><td>The add-on logs a severe message and disables itself. Loading with unrestricted skills, or skills that silently do nothing, would be worse than not loading.</td></tr>
+            <tr><td>Unknown skill ID at cast time</td><td>Logged as a warning; the player is told the skill could not be cast. Nothing is thrown onto the game thread.</td></tr>
+            <tr><td>Skill ID unknown when the item is created</td><td>Giving the item warns immediately, but still creates the item — the skill may live in a MythicMobs pack that loads later.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Commands -->
+    <section class="section">
+      <h2>Commands &amp; permissions</h2>
+      <p class="lead">
+        A player has one command and no arguments to remember. Everything else is an
+        operator's.
+      </p>
+
+      <h3>The player's command</h3>
+      <p>
+        Typing /skill on its own opens the skill menu of the identity you are wearing. Equipping happens inside that
+        menu — hold a skill item and click an empty slot to put it there. That is the whole of
+        what a player does with this add-on, so there is nothing else to learn.
+      </p>
+      <p>
+        A slot that already holds a skill refuses the click and says so: an equipped skill is
+        permanent. So does a skill you already have equipped somewhere else — a skill is held in
+        one slot or none. Wearing the base Player identity, the menu does not open at
+        all.
+      </p>
+
+      <h3>Every command</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Command</th><th>Description</th><th>Permission</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td>/skill</td><td>Open your skill menu, and equip into it.</td><td>mcoriax.mcidentity.skill.command.gui</td><td>everyone</td></tr>
+            <tr><td>/skill info</td><td>Show what the item in your main hand stores, and whether you can use it.</td><td>mcoriax.mcidentity.skill.command.info</td><td>operators</td></tr>
+            <tr><td>/skill equip &lt;slot&gt;</td><td>Fill an empty slot with the held skill item. Does what a click in the menu does, for the cases a click cannot cover.</td><td>mcoriax.mcidentity.skill.command.equip</td><td>operators</td></tr>
+            <tr><td>/skill give &lt;player&gt; &lt;skill&gt; &lt;profession&gt; [cooldown]</td><td>Create a skill item and give it to a player.</td><td>mcoriax.mcidentity.skill.command.give</td><td>operators</td></tr>
+            <tr><td>/skill clear</td><td>Strip skill data from the held item, turning it back into an ordinary item.</td><td>mcoriax.mcidentity.skill.command.clear</td><td>operators</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Permission nodes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Node</th><th>Default</th><th>Grants</th></tr></thead>
+          <tbody>
+            <tr><td>mcoriax.mcidentity.skill.command.gui</td><td>everyone</td><td>/skill, the menu</td></tr>
+            <tr><td>mcoriax.mcidentity.skill.admin</td><td>operators</td><td>Every subcommand at once</td></tr>
+            <tr><td>mcoriax.mcidentity.skill.*</td><td>operators</td><td>Every command in the add-on</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        mcoriax.mcidentity.skill.command.gui is the only node a player holds.
+        Revoking it takes the add-on away from that player entirely; there is nothing smaller to
+        revoke, because there is nothing else they can run.
+      </p>
+
+      <h3>Creating a skill item</h3>
+      <p>
+        An operator gives a player a skill item by naming the player, the MythicMobs skill, the
+        profession allowed to use it, and optionally a cooldown in seconds. For example, Steve can
+        be given an item that casts a skill called quarry sense, usable only while playing a Miner,
+        with a 45 second re-use guard. Without a cooldown, cooldowns are left entirely to MythicMobs.
+      </p>
+
+      <h3>Reading a skill item back</h3>
+      <p>
+        A skill's definition lives on the item, so reading the item is how you see it. /skill info
+        shows what the held item stores (the skill, the profession, and the cooldown) and whether
+        you can use it, with the reason when you cannot.
+      </p>
+    </section>
+
+    <!-- Install -->
+    <section class="section">
+      <h2>Installing</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Requirement</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Java 25 or newer</td><td>Matches the core plugin.</td></tr>
+            <tr><td>SpigotMC, PaperMC, or Folia</td><td>One universal jar; the server type is detected at startup.</td></tr>
+            <tr><td><strong>MCIdentity 4.2.0 or newer</strong></td><td>Hard dependency. It owns the identity every skill item is attached to, and 4.2.0 is the first release that shares its scheduling with the add-ons. On an older core the add-on logs an error and switches itself off.</td></tr>
+            <tr><td>MCIdentity 4.7.0 or newer</td><td>Only when the add-on stores its data on the central server, because it reuses the core plugin's connection to it.</td></tr>
+            <tr><td><strong>MythicMobs</strong></td><td>Hard dependency. It owns and runs every skill.</td></tr>
+            <tr><td>A database</td><td>Optional in practice: SQLite is the default and needs no setup.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ol class="addon-flow">
+        <li>Put the MCIdentitySkill jar into your server's plugins folder, alongside MCIdentity and MythicMobs.</li>
+        <li>Start the server once. The add-on writes its configuration file and then switches itself off, because it ships disabled so it never does anything you did not ask for.</li>
+        <li>Turn the add-on on in that file, and choose a different storage backend if you do not want SQLite.</li>
+        <li>Restart the server.</li>
+      </ol>
+
+      <p>
+        If MCIdentity or MythicMobs is missing, the add-on logs an error and switches itself off.
+      </p>
+    </section>
+
+    <!-- Storage -->
+    <section class="section">
+      <h2>Storage</h2>
+      <p class="lead">
+        It stores two things, in the same way as <a href="../mcidentity-rune/index.html">MCIdentityRune</a>. A skill's own
+        definition is not in either of them — that still lives on the item.
+      </p>
+
+      <ul class="addon-backends">
+        <li class="is-default">SQLite — default, zero configuration</li>
+        <li>MySQL / MariaDB</li>
+        <li>PostgreSQL</li>
+        <li>MongoDB</li>
+        <li>MCIdentity Central Server (needs MCIdentity 4.7.0 or newer)</li>
+      </ul>
+
+      <ul>
+        <li><strong>Skill types:</strong> each type's code, display name, and an optional item showing what it looks like.</li>
+        <li><strong>Equipped skills:</strong> which skill item each identity has in which slot. The slot keeps a copy of the item itself.</li>
+      </ul>
+
+      <p>
+        The two are <strong>independent</strong>. A type existing does not equip it, and equipping
+        does not require a registered type — a slot keeps the item itself rather than pointing at
+        a type, so the two can never contradict each other.
+      </p>
+
+      <div class="callout callout--warn">
+        <span class="callout__icon" aria-hidden="true">&#128274;</span>
+        <div class="callout__body">
+          <p>
+            <strong>An equipped skill is permanent.</strong> A player may fill an empty slot and may
+            never empty a filled one. The menu cancels every click before deciding what it meant, so
+            a skill cannot be dragged back out, and the equip rules refuse to write to an occupied
+            slot, so no command or API path can take a skill off either. Only an administrator can
+            clear a slot, to correct a bad row.
+          </p>
+          <p>
+            <strong>A skill is held once.</strong> An identity may hold a given skill code in at
+            most one slot, so the slots are a set of distinct skills rather than somewhere to stack
+            one skill for extra effect. The check reads the code out of each filled slot's item,
+            because the item is where a skill lives. Codes ignore capital letters
+            and surrounding spaces, so one skill cannot fill two slots under two
+            spellings.
+          </p>
+          <p>
+            The base Player identity has no menu and no slots at all: wearing it, the
+            menu does not open and nothing can be equipped.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer API -->
+    <section class="section">
+      <h2>For developers</h2>
+      <p>
+        The add-on publishes its own developer library, in the same three-part shape as the core
+        plugin's. Plugins that build on it should list MCIdentitySkill as a dependency so it loads first.
+      </p>
+
+      <p>Two cancellable events are fired, both <strong>after</strong> the profession check has already passed — a listener never has to repeat it:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Event</th><th>Fires when</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Skill equip</strong></td><td>A player is about to equip an allowed skill item.</td></tr>
+            <tr><td><strong>Skill use</strong></td><td>A player is about to cast an allowed skill item, before MythicMobs is consulted.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Cancelling either one adds a restriction of your own; set a cancel reason and the player is
+        told it. An access check reports <em>why</em> it denied — the profession the item requires and
+        the one the player has — rather than a plain yes or no, so you can write your own message.
+      </p>
+
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">📖</span>
+        <div class="callout__body">
+          <p>
+            The core plugin's own integration surface is unchanged — see the
+            <a href="../../mcidentity/api/index.html">Developer API</a> and <a href="../../mcidentity/listeners/index.html">Events &amp; Listeners</a>
+            pages. For this add-on's release history, see the
+            <a href="logs/index.html">MCIdentitySkill change logs</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js" defer></script>
+</body>
+</html>

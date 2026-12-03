@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.0.0 — MCIdentitySkill</title>
+  <meta name="description" content="Release notes for MCIdentitySkill version 0.0.0 — the first release of the profession restricted, PDC based skill add-on for MCIdentity.">
+  <link rel="stylesheet" href="../../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../../mcidentity/index.html">Home</a><span class="sep">/</span>
+      <a href="../../../../../../mcidentity/logs/index.html">Change Logs</a><span class="sep">/</span>
+      <a href="../../../index.html">MCIdentitySkill</a><span class="sep">/</span><span>0.0.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentitySkill</span>
+    <h1>Change Log — 0.0.0</h1>
+    <p class="lead">Permalink for MCIdentitySkill version 0.0.0. The current release is <a href="../../../index.html">0.1.0</a>.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.0.0</span>
+          <span class="log-entry__date">2026-07-28 · Initial release</span>
+        </div>
+        <p class="lead">The first release of <a href="../../../../index.html">MCIdentitySkill</a>, the standalone skill add-on for MCIdentity. Skill items store their data on the item itself, are restricted to a single profession, and are cast through MythicMobs.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> Skill items stored on the item (PDC)</h3>
+          <ul>
+            <li>Every skill item carries its data <strong>on the item itself</strong>, in the hidden data every Minecraft item can hold. There is no database, no schema, and no migration — the item <em>is</em> the record.</li>
+            <li>Each item holds, labelled as belonging to this add-on: the skill and the profession (both required), plus an optional display name, look, and cooldown.</li>
+            <li>Item data is treated as untrusted input: values are trimmed, length-capped, and range-clamped, and an item missing a required key is denied rather than partially honoured.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> Profession restriction</h3>
+          <ul>
+            <li>A player may equip or use a skill item only while their active MCIdentity profession matches the item's profession.</li>
+            <li>Matching is case-insensitive and ignores whitespace, but is otherwise exact — no wildcard, no prefix match, no alternates.</li>
+            <li>Enforced on inventory click, drag, hotbar selection, and right-click use. Every denial names the profession the item requires.</li>
+            <li>The check <strong>fails closed</strong>: a malformed item, no active identity, or an unreachable core plugin all deny. There is no setting that turns it off.</li>
+            <li>Skill items are built on player heads and can <strong>never be placed</strong> as a block — they are equipment, not building material.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> MythicMobs casting</h3>
+          <ul>
+            <li>A skill item's skill is a MythicMobs skill. Using an allowed item asks MythicMobs to cast it with the player as caster.</li>
+            <li>The profession check runs first, so MythicMobs is never consulted for a player in the wrong profession.</li>
+            <li>An unknown skill ID logs a warning and tells the player, never throwing onto the game thread. /skill give warns at creation time when MythicMobs cannot resolve the ID.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> Commands and developer API</h3>
+          <ul>
+            <li>/skill info shows what the held item stores and whether you can use it. /skill give &lt;player&gt; &lt;skill&gt; &lt;profession&gt; [cooldown] and /skill clear require mcidentityskill.admin.</li>
+            <li>Cancellable skill equip and skill use events, both fired after the profession check has already passed.</li>
+            <li>A published developer library in three modules, matching the core plugin's shape.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Requirements</h3>
+          <ul>
+            <li>One universal jar for <strong>SpigotMC</strong>, <strong>PaperMC</strong>, and <strong>Folia</strong>; the server type is detected at startup.</li>
+            <li><strong>MCIdentity 3.0.0</strong> and <strong>MythicMobs</strong> are hard dependencies. Without either, the plugin logs a severe message and refuses to enable rather than leaving skills unrestricted or inert.</li>
+            <li>No database is required. The whole configuration file is a single on and off switch, which starts off.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../../js/site.js" defer></script>
+</body>
+</html>

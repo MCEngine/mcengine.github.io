@@ -1,0 +1,12 @@
+/* mcoriax specific styles: what the mcoriax pages use beyond the shared theme in
+   css/shared/. Moved from mcoriax.github.io; keep shared rules in css/shared/. */
+
+.log-section {
+  margin-top: 1.6rem;
+}
+
+.log-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

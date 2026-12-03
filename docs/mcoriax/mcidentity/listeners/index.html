@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events &amp; Listeners — MCIdentity</title>
+  <meta name="description" content="How MCIdentity's listener system works: the custom Bukkit events you can hook into, and the gameplay listeners that drive profession EXP.">
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/listeners/listeners.css">
+  <script>window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "listeners";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span><span>Events &amp; Listeners</span>
+    </nav>
+
+    <span class="eyebrow">Integration &amp; gameplay</span>
+    <h1>Events &amp; Listeners</h1>
+    <p class="lead">MCIdentity has two sides to its listener system: the <strong>events</strong> other plugins can react to, and the <strong>internal gameplay listeners</strong> that translate player actions into profession experience.</p>
+
+    <section class="section panel">
+      <h2>How events work</h2>
+      <p>Whenever something happens to an identity, MCIdentity announces it as a server event that any other plugin can listen for. The events work the same on <strong>SpigotMC</strong>, <strong>PaperMC</strong>, and <strong>Folia</strong>. On Folia an event may arrive on a region thread instead of the main thread, so a listening plugin must be safe to run there and should hand main-thread-only work back to the right scheduler.</p>
+      <p>Some events can be cancelled. Cancelling one stops the action it announces, which is how another plugin can add its own rules, such as "this identity needs an active membership".</p>
+    </section>
+
+    <section class="section">
+      <h2>Identity events</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Event</th><th>When it fires</th><th>What it tells you</th><th>Cancellable</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Identity created</strong></td><td>A new identity is created, for example the first time an unbound identity key is used.</td><td>The new identity, its profession, and its starting properties and stats.</td><td>No</td></tr>
+            <tr><td><strong>Before equip</strong></td><td>A player tries to equip an identity, before anything changes.</td><td>The player, the identity key, and whether they used the item directly or the menu. A plugin that cancels it can give the player a reason.</td><td>Yes</td></tr>
+            <tr><td><strong>Equip</strong></td><td>A player puts an identity on.</td><td>The player, the identity, and its key item. This is the moment to load data kept for that identity.</td><td>Yes</td></tr>
+            <tr><td><strong>Unequip</strong></td><td>A player takes an identity off.</td><td>The player and the identity. This is the moment to save that identity's data.</td><td>Yes</td></tr>
+            <tr><td><strong>Death</strong></td><td>A player wearing an identity dies.</td><td>The player, the identity, the key item, and whether it drops. A plugin can change whether it drops.</td><td>No</td></tr>
+            <tr><td><strong>Stat added</strong></td><td>One of an identity's stats is raised or lowered.</td><td>The identity, which stat, and by how much. The player is missing when the change came from the system rather than a player.</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">🧩</span>
+        <div class="callout__body"><p>For how equip and unequip fit into a full integration, see the <a href="../api/index.html#integration">Developer API</a> page.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Internal gameplay listeners</h2>
+      <p>Alongside the public events, MCIdentity runs a set of modular gameplay listeners that award profession experience for what players do. They are grouped by category so each stays focused on one kind of action, and every reward respects anti-farm safeguards (location-once rewards, rate limiting, and vanilla gating). The exact EXP values are set per profession in each profession's file — see <a href="../profession/index.html">Professions &amp; EXP</a>.</p>
+      <div class="listener-cat">
+        <div class="listener-cat__item"><h3>EXP-gain listeners</h3><p>Modular listeners grouped by category (combat, defense, gathering, crafting, exploration, farming, and more) translate player actions into profession EXP according to each profession's configuration.</p></div>
+        <div class="listener-cat__item"><h3>Identity, inventory &amp; stats listeners</h3><p>Handle equipping and unequipping identities, isolating each identity's inventory and ender chest, and applying stat-driven behaviour.</p></div>
+        <div class="listener-cat__item"><h3>Respawn stat restoration</h3><p>Restores an identity's stats after respawn, keeping health, energy, and food consistent with the active identity.</p></div>
+        <div class="listener-cat__item"><h3>Cold-boot login protection</h3><p>While a player is logging in, and only when the central server is the backend, checks that the central server is reachable and politely turns players away while a cold-started server is still waking up or storage is still initializing.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js" defer></script>
+</body>
+</html>
