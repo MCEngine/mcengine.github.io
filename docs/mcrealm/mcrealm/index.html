@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCRealm — MCEngine docs</title>
+  <meta name="description" content="MCRealm splits a network into isolated realms. A realm holds one or more worlds, and a player&#x27;s inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "mcrealm";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Main plugin · MCRealm</span>
+      <h1>MCRealm</h1>
+      <p class="lead">MCRealm splits a network into isolated realms. A realm holds one or more worlds, and a player's inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.1.1</span>
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge">No plugin dependencies</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="https://github.com/MCRealm/mcrealm" target="_blank" rel="noopener">Source on GitHub</a>
+        <a class="btn" href="api/index.html">Developer API</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Realms</h2>
+      <p>A <strong>realm</strong> is an isolated universe: one or more worlds whose players share
+        nothing with any other realm. An account's inventory pages, equipment, ender chest pages
+        and the chests of the realm's worlds are stored under the realm, so entering a new realm
+        is like starting a new game, and leaving it keeps everything for the next visit.</p>
+      <ul>
+        <li>A <strong>realm type</strong> classifies realms, such as <code>global</code>,
+          <code>personal</code> or <code>cyberpunk</code>. Types are seeded from
+          <code>realm_types</code> in <code>config.yml</code>.</li>
+        <li>Every world sits in exactly one realm. New worlds join the <code>global</code> realm,
+          which always exists and cannot be deleted.</li>
+        <li>A player's realm is the realm of the world they stand in. Changing realm saves
+          everything under the old realm and loads the new one.</li>
+        <li><code>/realm personal</code> gives each player a personal realm of their own.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Commands</h2>
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/realm list</code></td><td>Lists every realm with its type and worlds.</td></tr>
+          <tr><td><code>/realm info [realm]</code></td><td>Shows a realm's type, owner and worlds.</td></tr>
+          <tr><td><code>/realm create &lt;name&gt; &lt;type&gt;</code></td><td>Creates a realm of a configured type.</td></tr>
+          <tr><td><code>/realm world add &lt;realm&gt; &lt;world&gt;</code></td><td>Moves a loaded world into a realm.</td></tr>
+          <tr><td><code>/realm join &lt;realm&gt;</code></td><td>Teleports to a realm's spawn.</td></tr>
+          <tr><td><code>/realm personal</code></td><td>Creates your personal realm on first use and takes you there.</td></tr>
+          <tr><td><code>/enderchest [page]</code></td><td>Opens your ender chest pages in your current realm.</td></tr>
+        </tbody>
+      </table>
+      <p>Every command and permission node is listed in the
+        <a href="https://github.com/MCRealm/mcrealm/blob/master/wiki/commands.md" target="_blank" rel="noopener">commands reference</a>.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Install</h2>
+      <p>Download <code>MCRealm-0.1.1.jar</code> from the
+        <a href="https://github.com/MCRealm/mcrealm/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
+        <code>plugins/</code>. The one jar runs on SpigotMC, PaperMC and Folia and needs no other plugin.
+        Storage is SQLite by default; MySQL, PostgreSQL and a central server are also supported.</p>
+      <div class="callout callout--warn">
+        <span class="callout__icon" aria-hidden="true">&#9888;</span>
+        <div class="callout__body">
+          <p>MCRealm and <a href="../../mcmultiverse/mcmultiverse/index.html">MCMultiverse</a> share their tables by name, so a server runs one of the two, never both.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Developer API</h2>
+      <p>Other plugins reach MCRealm through <code>MCRealmApi</code>, registered with the Bukkit
+        <code>ServicesManager</code> on enable:</p>
+      <span class="code-label">Java</span>
+<pre><code>MCRealmApi api = Bukkit.getServicesManager().load(MCRealmApi.class);</code></pre>
+      <p>The dependency coordinates are on the <a href="api/index.html">API module</a> page.</p>
+    </section>
+
+    <section class="panel" id="modules">
+      <h2 class="section-title">Modules</h2>
+      <p>MCRealm is built from these modules. Each page says what the module holds and, for a
+        published one, how to depend on it.</p>
+      <ul>
+          <li><a href="api/index.html">API</a> &mdash; The pure Java storage contract and immutable models, with no platform or database dependency. <code>MCRealmApi</code> lives here.</li>
+          <li><a href="common/index.html">Common</a> &mdash; The canonical table definitions per backend, the SQLite, MySQL and PostgreSQL backends, and the central server client.</li>
+          <li><a href="bukkit/index.html">Bukkit</a> &mdash; The shared Bukkit layer: bootstrap, scheduling, configuration, realms, listeners, menus and commands.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

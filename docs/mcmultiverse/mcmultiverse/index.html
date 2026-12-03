@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="MCMultiverse makes one universe out of many worlds. An account&#x27;s inventory pages, equipment and ender chest pages are the same in every world and on every server that shares the database.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "mcmultiverse";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Main plugin · MCMultiverse</span>
+      <h1>MCMultiverse</h1>
+      <p class="lead">MCMultiverse makes one universe out of many worlds. An account's inventory pages, equipment and ender chest pages are the same in every world and on every server that shares the database.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.1.1</span>
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge">No plugin dependencies</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="https://github.com/MCMultiverse/mcmultiverse" target="_blank" rel="noopener">Source on GitHub</a>
+        <a class="btn" href="api/index.html">Developer API</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">One inventory everywhere</h2>
+      <p>An account's inventory pages, equipment and ender chest pages are the same in every
+        world and on every server that shares the database. Worlds differ only in their physical
+        rules, such as a build world and a farm world.</p>
+      <ul>
+        <li><strong>Inventory pages:</strong> the hotbar, armor and offhand are shared by every
+          page; the 25 slots in between page with buttons in the inventory.</li>
+        <li><strong>Ender chest pages:</strong> paged ender chests, shared across worlds.</li>
+        <li><strong>World chests:</strong> chest contents are kept in the database.</li>
+        <li>A session lock stops two servers from writing one account's inventory at once.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Commands</h2>
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/mv world create &lt;name&gt;</code></td><td>Creates a world and registers it.</td></tr>
+          <tr><td><code>/mv world register &lt;name&gt;</code></td><td>Adopts a world that is already loaded.</td></tr>
+          <tr><td><code>/mv world list</code></td><td>Lists the registered worlds.</td></tr>
+          <tr><td><code>/mv tp &lt;world&gt;</code></td><td>Teleports you to a registered world's spawn.</td></tr>
+        </tbody>
+      </table>
+      <p>Every command and permission node is listed in the
+        <a href="https://github.com/MCMultiverse/mcmultiverse/blob/master/wiki/commands.md" target="_blank" rel="noopener">commands reference</a>.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Install</h2>
+      <p>Download <code>MCMultiverse-0.1.1.jar</code> from the
+        <a href="https://github.com/MCMultiverse/mcmultiverse/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
+        <code>plugins/</code>. The one jar runs on SpigotMC, PaperMC and Folia and needs no other plugin.
+        Storage is SQLite by default; MySQL, PostgreSQL and a central server are also supported.</p>
+      <div class="callout callout--warn">
+        <span class="callout__icon" aria-hidden="true">&#9888;</span>
+        <div class="callout__body">
+          <p>MCMultiverse and <a href="../../mcrealm/mcrealm/index.html">MCRealm</a> share their tables by name, so a server runs one of the two, never both.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Developer API</h2>
+      <p>Other plugins reach MCMultiverse through <code>MCMultiverseApi</code>, registered with the Bukkit
+        <code>ServicesManager</code> on enable:</p>
+      <span class="code-label">Java</span>
+<pre><code>MCMultiverseApi api = Bukkit.getServicesManager().load(MCMultiverseApi.class);</code></pre>
+      <p>The dependency coordinates are on the <a href="api/index.html">API module</a> page.</p>
+    </section>
+
+    <section class="panel" id="modules">
+      <h2 class="section-title">Modules</h2>
+      <p>MCMultiverse is built from these modules. Each page says what the module holds and, for a
+        published one, how to depend on it.</p>
+      <ul>
+          <li><a href="api/index.html">API</a> &mdash; Pure Java models and the asynchronous <code>MultiverseStorage</code> facade, with no platform or database dependency.</li>
+          <li><a href="common/index.html">Common</a> &mdash; The canonical table definitions per backend and the storage backends.</li>
+          <li><a href="bukkit/index.html">Bukkit</a> &mdash; The shared Bukkit bootstrap, listeners, menus and commands, reused by every platform.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
