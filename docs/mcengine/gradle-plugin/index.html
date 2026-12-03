@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradle plugin — MCEngine build logic</title>
+  <meta name="description" content="io.github.mcengine.build-logic: a Gradle convention plugin for multi-module Minecraft server plugins (Bukkit, Spigot, Paper, Folia) that sets the toolchain, GitHub Packages publishing and Shadow from one line.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "gradle-plugin";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <link rel="stylesheet" href="../../css/home/home.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Gradle plugin</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Gradle convention plugin</span>
+      <h1>Build logic for Minecraft server plugins</h1>
+      <p class="lead"><code>io.github.mcengine.build-logic</code> configures a whole multi-module Bukkit, Spigot, Paper or Folia plugin build from one <code>plugins { }</code> line: the Java toolchain, UTF-8, repositories, GitHub Packages publishing for the modules other plugins compile against, and Shadow for the module that becomes the server jar.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.2.0</span>
+        <span class="badge badge--accent">Gradle 9</span>
+        <span class="badge">Java 17+ to run Gradle</span>
+        <span class="badge badge--ok">Shadow 9.4.1 included</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="getting-started/index.html">Get started</a>
+        <a class="btn" href="https://github.com/MCEngine/gradle-plugin" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Why it exists</h2>
+      <p>A Minecraft plugin that runs on several server platforms is usually split into modules: a pure Java <code>api</code> other plugins compile against, a <code>common</code> core, a <code>bukkit</code> layer, one thin entry point per platform, and an <code>engine</code> module that shades them all into the one jar a server loads. Every such project ends up with the same 60 line root <code>build.gradle</code>: <code>allprojects { }</code> for group, version and repositories, <code>subprojects { }</code> for the toolchain and encoding, publishing for the library modules, and Shadow for the jar. Copied between repositories, those blocks drift.</p>
+      <p>This plugin is that root build, versioned and tested. Applying it replaces the copied blocks, and every repository that applies the same version builds the same way.</p>
+      <p>It is used by more than fifteen plugins in the MCEngine family, but it assumes nothing about them: the names it publishes under and the modules it touches come from your own <code>gradle.properties</code> and an optional <code>mcengineBuild { }</code> block.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">A whole root build</h2>
+      <p>With the plugin, a root <code>build.gradle</code> is this:</p>
+      <span class="code-label">build.gradle</span>
+<pre><code>plugins {
+    id 'io.github.mcengine.build-logic' version '0.2.0'
+}</code></pre>
+      <p>and <code>gradle.properties</code> names the project:</p>
+      <span class="code-label">gradle.properties</span>
+<pre><code>project-group=io.github.example
+project-version=1.0.0
+git-org-name=Example
+git-repository=example-plugin</code></pre>
+      <p>Every module with a build file then compiles with the Java 25 toolchain; <code>api</code>, <code>common</code> and <code>bukkit</code> publish to <code>https://maven.pkg.github.com/Example/example-plugin</code> as <code>example-plugin-api</code> and so on; and <code>engine</code> builds the shaded jar. Each of those choices can be changed in <a href="configuration/index.html"><code>mcengineBuild { }</code></a>.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What it configures</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Projects</th><th>Gets</th></tr></thead>
+          <tbody>
+            <tr><td>Every project</td><td><code>group</code> and <code>version</code> from <code>project-group</code> and <code>project-version</code>; <code>mavenCentral()</code></td></tr>
+            <tr><td>Every subproject with a build file</td><td>The <code>java</code> plugin, the Java toolchain (25 by default) and UTF-8 compilation</td></tr>
+            <tr><td>Modules in <code>publishedModules</code></td><td><code>maven-publish</code>, the GitHub Packages repository, a <code>{rootProject.name}-{module}</code> artifactId and the POM</td></tr>
+            <tr><td>Modules in <code>shadowModules</code></td><td><code>com.gradleup.shadow</code>, which the plugin puts on the build classpath</td></tr>
+            <tr><td>The root project</td><td>A <code>clean</code> task, unless the root build declares one</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The details, and when each step runs, are in <a href="conventions/index.html">What it configures</a>.</p>
+    </section>
+
+    <section class="home-section">
+      <div class="home-section__head">
+        <h2 class="section-title">Documentation</h2>
+      </div>
+      <div class="card-grid">
+        <a class="card" href="getting-started/index.html">
+          <h3 class="card__title">Getting started</h3>
+          <p class="card__desc">Apply the plugin to a new or existing multi-module plugin build in three files.</p>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+        <a class="card" href="conventions/index.html">
+          <h3 class="card__title">What it configures</h3>
+          <p class="card__desc">Group and version, the Java toolchain, repositories, publishing and Shadow, project by project.</p>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+        <a class="card" href="configuration/index.html">
+          <h3 class="card__title">Configuration</h3>
+          <p class="card__desc">The <code>mcengineBuild { }</code> block: every property, its default, and the errors it raises.</p>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+        <a class="card" href="publishing/index.html">
+          <h3 class="card__title">Publishing</h3>
+          <p class="card__desc">How the listed modules publish to GitHub Packages with collision free artifactIds.</p>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+        <a class="card" href="migrating/index.html">
+          <h3 class="card__title">Migrating a build</h3>
+          <p class="card__desc">Replace a copied <code>allprojects</code> and <code>subprojects</code> root build without changing its output.</p>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+        <a class="card" href="logs/index.html">
+          <h3 class="card__title">Change log</h3>
+          <p class="card__desc">What changed in each release.</p>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Requirements</h2>
+      <ul>
+        <li>Gradle 9. The plugin is compiled for Java 17, the lowest JVM Gradle 9 runs on.</li>
+        <li>A JDK for the toolchain you build with (Java 25 by default). With the
+          <code>org.gradle.toolchains.foojay-resolver-convention</code> settings plugin Gradle downloads it.</li>
+        <li>Apply it to the root project only. Applied to a module it stops the build with an error.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

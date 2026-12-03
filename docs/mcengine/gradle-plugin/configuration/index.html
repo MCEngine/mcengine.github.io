@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuration — MCEngine build logic</title>
+  <meta name="description" content="The mcengineBuild { } extension of io.github.mcengine.build-logic: properties, defaults and errors.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "gradle-plugin";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/repo/repo.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../index.html">Gradle plugin</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Configuration</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Gradle plugin</span>
+      <h1>Configuration</h1>
+      <p class="lead">Every value has a default, so the block is only needed where your build differs.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">The mcengineBuild block</h2>
+      <p>Set it in the root <code>build.gradle</code>, after the <code>plugins { }</code> block. Values are read when the first subproject is configured and are final from then on, so a module build cannot change them.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Property</th><th>Type</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td><code>publishedModules</code></td><td><code>List&lt;String&gt;</code></td><td><code>['api', 'common', 'bukkit']</code></td></tr>
+            <tr><td><code>shadowModules</code></td><td><code>List&lt;String&gt;</code></td><td><code>['engine']</code></td></tr>
+            <tr><td><code>javaVersion</code></td><td><code>Integer</code></td><td><code>25</code></td></tr>
+            <tr><td><code>gitOrgName</code></td><td><code>String</code></td><td><code>git-org-name</code> from <code>gradle.properties</code></td></tr>
+            <tr><td><code>gitRepository</code></td><td><code>String</code></td><td><code>git-repository</code> from <code>gradle.properties</code></td></tr>
+            <tr><td><code>pomUrl</code></td><td><code>String</code></td><td><code>https://github.com/{gitOrgName}/{gitRepository}</code></td></tr>
+            <tr><td><code>developerId</code></td><td><code>String</code></td><td>none; when empty the POM has no <code>&lt;developers&gt;</code> block</td></tr>
+            <tr><td><code>developerName</code></td><td><code>String</code></td><td>none</td></tr>
+            <tr><td><code>developerUrl</code></td><td><code>String</code></td><td>none</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Examples</h2>
+      <p>The two lists start with a value, so you can extend or replace them:</p>
+      <span class="code-label">build.gradle</span>
+<pre><code>mcengineBuild {
+    publishedModules.add('tools')                              // extend the default
+    publishedModules = ['api', 'common', 'bukkit', 'tools']    // or replace it
+}</code></pre>
+      <p>A plugin that publishes only its API, builds on Java 21 and names its author in the POM:</p>
+      <span class="code-label">build.gradle</span>
+<pre><code>mcengineBuild {
+    publishedModules = ['api']
+    javaVersion = 21
+    pomUrl = 'https://example.github.io/example-plugin/'
+    developerId = 'example'
+    developerName = 'Example'
+    developerUrl = 'https://github.com/example'
+}</code></pre>
+      <p>A plugin that publishes nothing and shades nothing automatically:</p>
+      <span class="code-label">build.gradle</span>
+<pre><code>mcengineBuild {
+    publishedModules = []
+    shadowModules = []
+}</code></pre>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Errors</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Message</th><th>Cause</th></tr></thead>
+          <tbody>
+            <tr><td><code>publishes to GitHub Packages but has no git-org-name</code> (or <code>git-repository</code>)</td><td>A published module exists and neither <code>gradle.properties</code> nor the block names the repository.</td></tr>
+            <tr><td><code>configures a whole build: apply it to the root project, not :api</code></td><td>The plugin was applied in a module build.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../conventions/index.html">&larr; What it configures</a>
+      <a class="btn" href="../publishing/index.html">Publishing &rarr;</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

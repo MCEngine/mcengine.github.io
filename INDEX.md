@@ -51,7 +51,7 @@ layout and how to add pages are in
 |---|---|
 | `docs/index.html` | `/`: hub, one card per org. |
 | `docs/important/index.html` | `/important/`: contributing, open-core policy, support, AI-usage notice. |
-| `docs/mcengine/` | MCEngine: org page, `github/` and `gitlab/` libraries with logs. |
+| `docs/mcengine/` | MCEngine: org page, `github/` and `gitlab/` libraries with logs, and `gradle-plugin/` (overview, getting-started, conventions, configuration, publishing, migrating, logs). |
 | `docs/mcoriax/` | MCOriax: `mcidentity/` (features, professions, commands, modules, logs, ...) and `extension/mcidentity-{skill,rune,cosmetic,perks}/`. |
 | `docs/mcclauneck/` | MCClauneck: `mceconomy/` and `extension/{mcmarket,mcslayer-rewards}/`, each with modules and logs. |
 | `docs/mcpaimon/` | MCPaimon: `mcagents/` with modules and logs, and `extension/{mcagents-chat,mcagents-npc}/`. |

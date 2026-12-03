@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change log — MCEngine build logic</title>
+  <meta name="description" content="Change log for the io.github.mcengine.build-logic Gradle plugin.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "gradle-plugin";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/logs/logs.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../index.html">Gradle plugin</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Change log</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log</h1>
+      <p class="lead">What changed in each release of <code>io.github.mcengine.build-logic</code>, newest first.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.2.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-03 &middot; Ready for the Gradle Plugin Portal</span>
+          </div>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Changed</span> No personal POM defaults</h3>
+            <ul>
+              <li><code>developerId</code>, <code>developerName</code> and <code>developerUrl</code> have no default any more, so a published POM has no <code>&lt;developers&gt;</code> block unless the build sets one. Set the three properties to keep it.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span> Clearer Plugin Portal listing</h3>
+            <ul>
+              <li>The display name, description and tags now say what the plugin does for any multi-module Bukkit, Spigot, Paper or Folia build.</li>
+              <li>The website is this documentation, <code>https://mcengine.github.io/mcengine/gradle-plugin/</code>.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="index.html">0.2.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/1/2/index.html">0.1.2</a></li>
+          <li><a href="0/1/1/index.html">0.1.1</a></li>
+          <li><a href="0/1/0/index.html">0.1.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting started — MCEngine build logic</title>
+  <meta name="description" content="Apply io.github.mcengine.build-logic to a multi-module Minecraft plugin build.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "gradle-plugin";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/repo/repo.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../index.html">Gradle plugin</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Getting started</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Gradle plugin</span>
+      <h1>Getting started</h1>
+      <p class="lead">Three files turn a multi-module plugin project into a build the plugin configures.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">1. Apply the plugin</h2>
+      <p>Add the plugin to the root <code>build.gradle</code>. It resolves from the Gradle Plugin Portal, which every build searches by default:</p>
+      <span class="code-label">build.gradle</span>
+<pre><code>plugins {
+    id 'io.github.mcengine.build-logic' version '0.2.0'
+}</code></pre>
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">&#9432;</span>
+        <div class="callout__body">
+          <p>Releases are also published to <code>https://maven.pkg.github.com/MCEngine/gradle-plugin</code>. To resolve from there instead, add that repository with <code>GITHUB_ACTOR</code> and a <code>GITHUB_TOKEN</code> that can read packages to <code>pluginManagement { repositories { } }</code> in <code>settings.gradle</code>, beside <code>gradlePluginPortal()</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">2. Name the project in gradle.properties</h2>
+      <p>The plugin reads four properties:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Property</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td><code>project-group</code></td><td>The <code>group</code> of every project</td></tr>
+            <tr><td><code>project-version</code></td><td>The <code>version</code> of every project</td></tr>
+            <tr><td><code>git-org-name</code></td><td>The GitHub owner the published modules go to</td></tr>
+            <tr><td><code>git-repository</code></td><td>The GitHub repository the published modules go to</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="code-label">gradle.properties</span>
+<pre><code>project-group=io.github.example
+project-version=1.0.0
+git-org-name=Example
+git-repository=example-plugin</code></pre>
+      <p>The last two are needed only when a module is published.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">3. Lay out the modules</h2>
+      <p>A typical <code>settings.gradle</code>. Folders without a build file, such as <code>platforms</code>, are left alone:</p>
+      <span class="code-label">settings.gradle</span>
+<pre><code>plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'example-plugin'
+
+include 'api'
+include 'common'
+include 'bukkit'
+include 'platforms:spigotmc'
+include 'platforms:papermc'
+include 'platforms:foliamc'
+include 'platforms:engine'</code></pre>
+      <p>Module builds keep only what is theirs: dependencies, resources and, in the engine, the Shadow configuration. The engine applies Shadow without a version, because the plugin already put it on the classpath:</p>
+      <span class="code-label">platforms/engine/build.gradle</span>
+<pre><code>plugins {
+    id 'com.gradleup.shadow'
+}
+
+dependencies {
+    implementation project(':bukkit')
+    implementation project(':platforms:spigotmc')
+    implementation project(':platforms:papermc')
+    implementation project(':platforms:foliamc')
+}</code></pre>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">4. Build</h2>
+      <span class="code-label">Terminal</span>
+<pre><code>./gradlew build                  # compile and test every module
+./gradlew :platforms:engine:shadowJar  # the server jar
+./gradlew publish                # the published modules, with GITHUB_ACTOR and GITHUB_TOKEN set</code></pre>
+      <p>Anything that differs from the defaults goes in <a href="../configuration/index.html"><code>mcengineBuild { }</code></a>.</p>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../conventions/index.html">What it configures &rarr;</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

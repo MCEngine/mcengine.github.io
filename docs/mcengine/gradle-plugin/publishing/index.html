@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publishing — MCEngine build logic</title>
+  <meta name="description" content="How io.github.mcengine.build-logic publishes a plugin build&#x27;s library modules to GitHub Packages.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "gradle-plugin";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/repo/repo.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../index.html">Gradle plugin</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Publishing</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Gradle plugin</span>
+      <h1>Publishing</h1>
+      <p class="lead">Library modules publish to GitHub Packages under names that never collide across plugins.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Your modules</h2>
+      <p>Each module in <code>publishedModules</code> is published by <code>./gradlew publish</code> with:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Setting</th><th>Value</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Repository</td><td><code>GitHubPackages</code>, <code>https://maven.pkg.github.com/{gitOrgName}/{gitRepository}</code></td><td><code>https://maven.pkg.github.com/Example/example-plugin</code></td></tr>
+            <tr><td>Credentials</td><td><code>GITHUB_ACTOR</code> and <code>GITHUB_TOKEN</code> environment variables</td><td></td></tr>
+            <tr><td><code>groupId</code></td><td><code>project-group</code></td><td><code>io.github.example</code></td></tr>
+            <tr><td><code>artifactId</code></td><td><code>{rootProject.name}-{module}</code></td><td><code>example-plugin-api</code></td></tr>
+            <tr><td><code>version</code></td><td><code>project-version</code></td><td><code>1.0.0</code></td></tr>
+            <tr><td>POM <code>&lt;url&gt;</code></td><td><code>pomUrl</code></td><td><code>https://github.com/Example/example-plugin</code></td></tr>
+            <tr><td>POM <code>&lt;developers&gt;</code></td><td>the <code>developer*</code> properties, when set</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The artifactId is qualified with the project name because every plugin in a group has an <code>api</code> module: bare module names would make two plugins publish the same <code>io.github.example:api</code>, and a consumer could not depend on both.</p>
+      <p>The artifactId and POM are set on every Maven publication of the module, including one the module declares itself, so a module's own <code>pom { name = ... }</code> is kept.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">In CI</h2>
+      <p>In GitHub Actions the workflow token can publish to the repository's own packages:</p>
+      <span class="code-label">.github/workflows/publish.yml</span>
+<pre><code>permissions:
+  contents: read
+  packages: write
+steps:
+  - uses: actions/checkout@v4
+  - uses: actions/setup-java@v4
+    with:
+      distribution: temurin
+      java-version: 25
+  - run: ./gradlew publish
+    env:
+      GITHUB_ACTOR: ${{ github.actor }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}</code></pre>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Consuming a published module</h2>
+      <p>Another plugin compiles against a published module without shading it, because the plugin that owns it is installed on the server:</p>
+      <span class="code-label">build.gradle</span>
+<pre><code>repositories {
+    maven {
+        url = uri('https://maven.pkg.github.com/Example/example-plugin')
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.example:example-plugin-api:1.0.0'
+}</code></pre>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">The plugin itself</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Where</th><th>Coordinates</th></tr></thead>
+          <tbody>
+            <tr><td>Gradle Plugin Portal</td><td><code>plugins { id 'io.github.mcengine.build-logic' version '0.2.0' }</code></td></tr>
+            <tr><td>GitHub Packages, the jar</td><td><code>io.github.mcengine:gradle-plugin:0.2.0</code> at <code>https://maven.pkg.github.com/MCEngine/gradle-plugin</code></td></tr>
+            <tr><td>GitHub Packages, the plugin marker</td><td><code>io.github.mcengine.build-logic:io.github.mcengine.build-logic.gradle.plugin:0.2.0</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The jar depends on <code>com.gradleup.shadow:shadow-gradle-plugin:9.4.1</code>, which is how Shadow reaches your build classpath.</p>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../configuration/index.html">&larr; Configuration</a>
+      <a class="btn" href="../migrating/index.html">Migrating a build &rarr;</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
