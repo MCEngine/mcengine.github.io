@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 4.5.0 — MCIdentity</title>
+  <meta name="description" content="Release notes for MCIdentity version 4.5.0 — identities are named by their alias, with profession and level in the lore.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../index.html">Home</a><span class="sep">/</span>
+      <a href="../../../index.html">Change Logs</a><span class="sep">/</span><span>4.5.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes</span>
+    <h1>Change Log — 4.5.0</h1>
+    <p class="lead">Permalink for version 4.5.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">4.5.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-08-02 &middot; Identities go by name</span>
+        </div>
+        <p class="lead">An identity stops introducing itself by its class and starts going by its name. The item you carry, and every alternative identity head in the Player Identity GUI, is now titled with that identity's <strong>alias</strong>, with its <strong>profession</strong> and <strong>level</strong> moved down into the lore. Identity UUIDs are gone from the menus entirely.</p>
+
+        <div class="callout callout--info">
+          <span class="callout__icon" aria-hidden="true">&#8505;&#65039;</span>
+          <div class="callout__body">
+            <p><strong>Nothing to turn on and nothing to migrate.</strong> No schema change and no new configuration key. In this release an identity item already in circulation is re-titled on its next <strong>level up</strong>, which is the only moment the item is rebuilt. <a href="../1/index.html">4.5.1</a> adds the two refreshes that were missing here, so an item is also re-titled the moment an alias is claimed and whenever the identity is equipped.</p>
+          </div>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> Identities are named by their alias</h3>
+          <ul>
+            <li>An identity item is titled with the alias claimed for it, in a colour derived from the identity itself, so it keeps the same colour across relogs instead of being recoloured each time it is rebuilt.</li>
+            <li>Its <strong>profession</strong> and <strong>level</strong> sit below in the lore, and the level shows as MAX once the profession's cap is reached.</li>
+            <li>An identity that has not claimed an alias yet is titled with its profession name, so an item is never left blank.</li>
+            <li>See <a href="../../../../commands/index.html">Commands &amp; Permissions</a> for how to claim an alias.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> The same in the Player Identity GUI</h3>
+          <ul>
+            <li>Every <strong>alternative</strong> identity head is titled with that identity's alias and carries its profession and level in the lore, matching the item.</li>
+            <li>The <strong>primary</strong> identity head keeps its fixed <em>"Primary Identity"</em> name, because the base player identity always goes by your Minecraft name and never carries an alias. Its profession and level are shown in its lore all the same.</li>
+            <li>See <a href="../../../../gui/index.html">GUI System</a> for the full menu reference.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Identity UUIDs are no longer shown</h3>
+          <ul>
+            <li>The line showing the identity's ID is gone from both the alternative and the primary identity heads.</li>
+            <li>Which identity a head stands for is carried in the item's persistent data instead, so clicking one resolves the same way with nothing printed on screen.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Fixed</span> Renaming an identity item no longer breaks it</h3>
+          <ul>
+            <li>Levelling up used to update an item by reading the level back out of its own display name. A player who renamed their identity item silently stopped getting level updates on it.</li>
+            <li>The item is now rebuilt from the identity's stored data, and nothing anywhere reads an item's name or lore to decide what it is.</li>
+            <li>Renaming an identity item or clearing its lore is therefore purely cosmetic: equipping, levelling, and everything else keep working, and the text is rewritten the next time the identity is rendered.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Server owners</h3>
+          <ul>
+            <li>Drop the new jar in and restart. No schema change, no configuration change, and nothing to migrate on any backend, the central server included.</li>
+            <li>Behaviour is identical on SpigotMC, PaperMC, and Folia.</li>
+            <li>Opening the Player Identity GUI costs no extra database round trip: the alias and level are read in the lookup pass that already fetched each head's texture.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>

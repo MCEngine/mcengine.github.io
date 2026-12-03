@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.2.0 — MCIdentitySkill</title>
+  <meta name="description" content="Release notes for MCIdentitySkill version 0.2.0 — a player has one command, /skill, which opens the menu they equip in.">
+  <link rel="stylesheet" href="../../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../../mcidentity/index.html">Home</a><span class="sep">/</span>
+      <a href="../../../../../../mcidentity/logs/index.html">Change Logs</a><span class="sep">/</span>
+      <a href="../../../index.html">MCIdentitySkill</a><span class="sep">/</span><span>0.2.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentitySkill</span>
+    <h1>Change Log — 0.2.0</h1>
+    <p class="lead">Permalink for MCIdentitySkill version 0.2.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.2.0</span>
+          <span class="log-entry__date">2026-08-03 · One command for players</span>
+        </div>
+        <p class="lead">A player now has one command. /skill opens their skill menu, equipping happens inside that menu, and every subcommand became an operator's. There is nothing else for a player to learn.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> /skill opens the menu</h3>
+          <ul>
+            <li>A bare /skill now opens the skill menu of the identity you are wearing. It previously printed a list of subcommands.</li>
+            <li>/skill gui is gone. The bare command replaces it, so a player has no argument to remember.</li>
+            <li>The base player identity still has no menu, and /skill refuses for it and says which fix applies: wear an identity with a profession first.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> Equipping happens in the menu</h3>
+          <ul>
+            <li>Hold a skill item and click an empty slot in the menu to equip it there. That one action is the whole of what a player does with this add-on.</li>
+            <li>The menu is redrawn from storage after a successful equip, so the slot shows the skill it now holds.</li>
+            <li>Clicking a slot with nothing relevant in hand explains what the slot is instead of looking like a failed click.</li>
+            <li>Every rule is unchanged and still decided in one place: an occupied slot is refused because an equipped skill is permanent, and the base player identity and a missing identity are refused exactly as they were.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Every subcommand is an operator's</h3>
+          <ul>
+            <li>/skill info and /skill equip &lt;slot&gt; now default to op. /skill give and /skill clear already did.</li>
+            <li>All four sit under mcoriax.mcidentity.skill.admin, so one node grants the administrative surface.</li>
+            <li>mcoriax.mcidentity.skill.command.gui is now the only node granted to everyone — it opens the menu, and it is the whole of what a player holds.</li>
+            <li>Tab completion returns nothing without the admin node, and the usage summary lists the subcommands only to a sender who can run them.</li>
+            <li>/skill equip &lt;slot&gt; stays as an administrative command for the cases a click cannot cover. It obeys the same rules and still has no inverse.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> For server owners</h3>
+          <ul>
+            <li><strong>Re-check your permissions.</strong> A server that granted mcoriax.mcidentity.skill.command.info or mcoriax.mcidentity.skill.command.equip to players explicitly keeps granting them. A server relying on the old defaults loses them for players, which is the intent.</li>
+            <li><strong>Update any /skill gui you have written down.</strong> A command block, sign, NPC, or menu plugin pointing at it must now point at /skill.</li>
+            <li>Nothing about the item changed. Skill items already in players' inventories carry the same data and keep working.</li>
+            <li>The developer library moves to version 0.2.0.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../../js/site.js" defer></script>
+</body>
+</html>

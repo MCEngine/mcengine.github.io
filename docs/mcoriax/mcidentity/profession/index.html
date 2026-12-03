@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professions &amp; EXP — MCIdentity</title>
+  <meta name="description" content="Browse MCIdentity's 21 bundled professions and configure profession experience with worked examples for every one of the 73 EXP gain actions.">
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/profession/profession.css">
+  <script>window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "profession";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span><span>Professions</span>
+    </nav>
+    <span class="eyebrow">Classes &amp; leveling</span>
+    <h1>Professions &amp; EXP</h1>
+    <p class="lead">Each identity is characterised by its profession. MCIdentity ships with <strong>21 bundled professions</strong>, each with its own starting stats, max level, and action-based EXP rules. Pick one to see exactly how it levels up.</p>
+    <div class="prof-grid">
+      <a class="prof-card" href="acrobat/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🤸</span>
+        <span><span class="prof-card__name">Acrobat</span><br><span class="prof-card__theme">Agility &amp; acrobatics</span></span>
+      </a>
+      <a class="prof-card" href="archaeologist/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🏺</span>
+        <span><span class="prof-card__name">Archaeologist</span><br><span class="prof-card__theme">Discovery &amp; excavation</span></span>
+      </a>
+      <a class="prof-card" href="archer/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🏹</span>
+        <span><span class="prof-card__name">Archer</span><br><span class="prof-card__theme">Ranged combat</span></span>
+      </a>
+      <a class="prof-card" href="builder/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🧱</span>
+        <span><span class="prof-card__name">Builder</span><br><span class="prof-card__theme">Building &amp; art</span></span>
+      </a>
+      <a class="prof-card" href="chef/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🍳</span>
+        <span><span class="prof-card__name">Chef</span><br><span class="prof-card__theme">Cooking &amp; provisions</span></span>
+      </a>
+      <a class="prof-card" href="crafter/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🛠️</span>
+        <span><span class="prof-card__name">Crafter</span><br><span class="prof-card__theme">Crafting &amp; processing</span></span>
+      </a>
+      <a class="prof-card" href="enchanter/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">✨</span>
+        <span><span class="prof-card__name">Enchanter</span><br><span class="prof-card__theme">Magic, alchemy &amp; repair</span></span>
+      </a>
+      <a class="prof-card" href="engineer/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">⚙️</span>
+        <span><span class="prof-card__name">Engineer</span><br><span class="prof-card__theme">Engineering &amp; mechanics</span></span>
+      </a>
+      <a class="prof-card" href="explorer/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🧭</span>
+        <span><span class="prof-card__name">Explorer</span><br><span class="prof-card__theme">Exploration &amp; travel</span></span>
+      </a>
+      <a class="prof-card" href="farmer/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🌾</span>
+        <span><span class="prof-card__name">Farmer</span><br><span class="prof-card__theme">Agriculture &amp; ranching</span></span>
+      </a>
+      <a class="prof-card" href="fighter/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">⚔️</span>
+        <span><span class="prof-card__name">Fighter</span><br><span class="prof-card__theme">Melee combat &amp; bosses</span></span>
+      </a>
+      <a class="prof-card" href="fisher/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🎣</span>
+        <span><span class="prof-card__name">Fisher</span><br><span class="prof-card__theme">Fishing</span></span>
+      </a>
+      <a class="prof-card" href="gatherer/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🧺</span>
+        <span><span class="prof-card__name">Gatherer</span><br><span class="prof-card__theme">Foraging</span></span>
+      </a>
+      <a class="prof-card" href="guard/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🛡️</span>
+        <span><span class="prof-card__name">Guard</span><br><span class="prof-card__theme">Raid defense &amp; protection</span></span>
+      </a>
+      <a class="prof-card" href="lumberjack/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🪓</span>
+        <span><span class="prof-card__name">Lumberjack</span><br><span class="prof-card__theme">Woodcutting</span></span>
+      </a>
+      <a class="prof-card" href="mariner/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">⛵</span>
+        <span><span class="prof-card__name">Mariner</span><br><span class="prof-card__theme">Seafaring &amp; aquatic</span></span>
+      </a>
+      <a class="prof-card" href="merchant/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">💰</span>
+        <span><span class="prof-card__name">Merchant</span><br><span class="prof-card__theme">Trade &amp; economy</span></span>
+      </a>
+      <a class="prof-card" href="miner/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">⛏️</span>
+        <span><span class="prof-card__name">Miner</span><br><span class="prof-card__theme">Mining &amp; cave hazards</span></span>
+      </a>
+      <a class="prof-card" href="supporter/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">💚</span>
+        <span><span class="prof-card__name">Supporter</span><br><span class="prof-card__theme">Team &amp; community aid</span></span>
+      </a>
+      <a class="prof-card" href="tamer/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🐾</span>
+        <span><span class="prof-card__name">Tamer</span><br><span class="prof-card__theme">Animal handling</span></span>
+      </a>
+      <a class="prof-card" href="tanker/index.html">
+        <span class="prof-card__emoji" aria-hidden="true">🪨</span>
+        <span><span class="prof-card__name">Tanker</span><br><span class="prof-card__theme">Defense &amp; mitigation</span></span>
+      </a>
+    </div>
+    <section class="section panel" id="custom">
+      <h2>How profession EXP works</h2>
+      <p>Every profession is described by its own file in the plugin's professions folder. Server owners can change how any profession levels by editing its file, or create a new profession by adding one. New professions are registered automatically the next time the server starts.</p>
+      <h3>What a profession file sets</h3>
+      <ul><li><strong>A unique name</strong>, written in lower case, that identifies the profession.</li><li><strong>A display name</strong> that players see.</li><li><strong>The maximum level</strong> and <strong>the EXP needed per level</strong>.</li><li><strong>Starting stats</strong> for all nine attributes: energy, health, food, strength, defense, wisdom, luck, agility, and resilience.</li><li><strong>Bonus points</strong>, optionally spread at random across the six primary attributes when an identity is created.</li><li><strong>Skins</strong>, one of which is chosen at random for each new identity.</li><li><strong>EXP rules</strong>: which of the actions below earn experience, and how much.</li></ul>
+      <div class="callout"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><p>Editing or deleting a default file does not bring it back automatically; defaults are only written when the file is missing.</p></div></div>
+    </section>
+    <section class="section" id="actions">
+      <h2>EXP gain actions</h2>
+      <p>These are the actions a profession can reward. Open one to see what triggers it, how its reward can vary, and worked examples. A reward is either a fixed amount, such as 10 EXP, or a range, such as 10 to 20 EXP, which awards a fresh random amount between the two every time. The small name beside each title is the name the action goes by in a profession file. All <strong>73 actions</strong> are listed.</p>
+      <h3>Combat</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Deal melee damage <span class="action-name">deal_damage</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player deals melee damage to another entity.</p>
+            <p>Takes one amount for every case, or different amounts for different ranges of the final damage dealt, such as 1 to 10 and 11 to 50. Anything outside every range earns nothing.</p>
+            <p class="example-label">Same EXP for any hit</p>
+            <p class="example-flat">Every time: <strong>5 EXP</strong></p>
+            <p class="example-label">Bigger hits award more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Final damage dealt</th><th>EXP</th></tr></thead><tbody><tr><td>1 to 10</td><td>2 to 5 EXP</td></tr><tr><td>11 to 50</td><td>10 to 20 EXP</td></tr><tr><td>51 to 100</td><td>30 to 50 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Kill an entity <span class="action-name">kill_mob</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player kills an entity.</p>
+            <p>Takes one amount for every case, or a different amount for each entity type. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for any kill</p>
+            <p class="example-flat">Every time: <strong>15 EXP</strong></p>
+            <p class="example-label">Per entity type</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Entity type</th><th>EXP</th></tr></thead><tbody><tr><td>Zombie</td><td>20 to 30 EXP</td></tr><tr><td>Skeleton</td><td>25 to 35 EXP</td></tr><tr><td>Creeper</td><td>40 to 60 EXP</td></tr><tr><td>Enderman</td><td>100 to 150 EXP</td></tr><tr><td>Ender dragon</td><td>1000 to 2000 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Deal projectile damage <span class="action-name">deal_ranged_damage</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player deals damage with a projectile, for example a bow.</p>
+            <p>Takes one amount for every case, or different amounts for different ranges of the final damage dealt, such as 1 to 10 and 11 to 50. Anything outside every range earns nothing.</p>
+            <p class="example-label">Same EXP for any shot</p>
+            <p class="example-flat">Every time: <strong>8 EXP</strong></p>
+            <p class="example-label">Rewarding accurate, fully drawn shots</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Final damage dealt</th><th>EXP</th></tr></thead><tbody><tr><td>1 to 10</td><td>3 to 6 EXP</td></tr><tr><td>11 to 50</td><td>12 to 22 EXP</td></tr><tr><td>51 to 100</td><td>35 to 55 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Land a critical melee hit <span class="action-name">critical_hit</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player lands a critical melee hit.</p>
+            <p>Takes one amount for every case, or different amounts for different ranges of the final damage dealt, such as 1 to 10 and 11 to 50. Anything outside every range earns nothing.</p>
+            <p class="example-label">Same EXP for any critical hit</p>
+            <p class="example-flat">Every time: <strong>15 to 25 EXP</strong></p>
+            <p class="example-label">Scaled by the damage of the critical hit</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Final damage dealt</th><th>EXP</th></tr></thead><tbody><tr><td>1 to 10</td><td>5 to 10 EXP</td></tr><tr><td>11 to 50</td><td>15 to 25 EXP</td></tr><tr><td>51 to 100</td><td>40 to 60 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+      </div>
+      <h3>Defense</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Take damage <span class="action-name">receive_damage</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player takes damage.</p>
+            <p>Takes one amount for every case, or different amounts for different ranges of the damage taken, such as 1 to 10 and 11 to 50. Anything outside every range earns nothing.</p>
+            <p class="example-label">Same EXP for any hit taken</p>
+            <p class="example-flat">Every time: <strong>10 EXP</strong></p>
+            <p class="example-label">Surviving heavier hits pays more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Damage taken</th><th>EXP</th></tr></thead><tbody><tr><td>1 to 10</td><td>5 to 10 EXP</td></tr><tr><td>11 to 50</td><td>20 to 40 EXP</td></tr><tr><td>51 to 100</td><td>60 to 100 EXP</td></tr><tr><td>101 to 1000</td><td>150 to 300 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Block damage with a shield <span class="action-name">shield_block</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player blocks incoming damage with a shield.</p>
+            <p>Takes one amount for every case, or different amounts for different ranges of the blocked damage, such as 1 to 10 and 11 to 50. Anything outside every range earns nothing.</p>
+            <p class="example-label">Same EXP for any block</p>
+            <p class="example-flat">Every time: <strong>10 to 18 EXP</strong></p>
+            <p class="example-label">Scaled by the damage absorbed</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Blocked damage</th><th>EXP</th></tr></thead><tbody><tr><td>1 to 10</td><td>5 EXP</td></tr><tr><td>11 to 50</td><td>15 to 30 EXP</td></tr><tr><td>51 to 100</td><td>40 to 70 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Evade incoming damage <span class="action-name">dodge_action</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player evades incoming damage. The dodge chance scales with the identity's agility stat, and a successful dodge fully negates the damage.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Fixed reward per dodge</p>
+            <p class="example-flat">Every time: <strong>20 EXP</strong></p>
+          </div>
+        </details>
+      </div>
+      <h3>Gathering</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Break an ore block <span class="action-name">break_ore</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player breaks an ore block.</p>
+            <p>Takes one amount for every case, or a different amount for each ore material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every ore</p>
+            <p class="example-flat">Every time: <strong>3 EXP</strong></p>
+            <p class="example-label">Rarer ores pay more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Ore material</th><th>EXP</th></tr></thead><tbody><tr><td>Coal ore</td><td>2 EXP</td></tr><tr><td>Iron ore</td><td>4 EXP</td></tr><tr><td>Gold ore</td><td>6 EXP</td></tr><tr><td>Diamond ore</td><td>20 EXP</td></tr><tr><td>Emerald ore</td><td>25 EXP</td></tr><tr><td>Ancient debris</td><td>50 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Break a log block <span class="action-name">chop_tree</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player breaks a log block.</p>
+            <p>Takes one amount for every case, or a different amount for each log material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every log</p>
+            <p class="example-flat">Every time: <strong>2 to 4 EXP</strong></p>
+            <p class="example-label">Per wood type</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Log material</th><th>EXP</th></tr></thead><tbody><tr><td>Oak log</td><td>2 EXP</td></tr><tr><td>Birch log</td><td>2 EXP</td></tr><tr><td>Dark oak log</td><td>3 EXP</td></tr><tr><td>Warped stem</td><td>5 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Break a fully grown crop <span class="action-name">harvest_crop</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player breaks a fully grown crop.</p>
+            <p>Takes one amount for every case, or a different amount for each crop material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every crop</p>
+            <p class="example-flat">Every time: <strong>1 to 3 EXP</strong></p>
+            <p class="example-label">Per crop</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Crop material</th><th>EXP</th></tr></thead><tbody><tr><td>Wheat</td><td>2 EXP</td></tr><tr><td>Carrots</td><td>2 EXP</td></tr><tr><td>Potatoes</td><td>2 EXP</td></tr><tr><td>Beetroots</td><td>3 EXP</td></tr><tr><td>Nether wart</td><td>4 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Reel in a fish <span class="action-name">fish_caught</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player reels in a fish.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per catch</p>
+            <p class="example-flat">Every time: <strong>4 to 8 EXP</strong></p>
+          </div>
+        </details>
+      </div>
+      <h3>Crafting &amp; Processing</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Craft an item <span class="action-name">craft_item</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player crafts an item.</p>
+            <p>Takes one amount for every case, or a different amount for each result material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every recipe</p>
+            <p class="example-flat">Every time: <strong>2 EXP</strong></p>
+            <p class="example-label">Valuable recipes pay more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Result material</th><th>EXP</th></tr></thead><tbody><tr><td>Stick</td><td>1 EXP</td></tr><tr><td>Iron pickaxe</td><td>8 EXP</td></tr><tr><td>Diamond sword</td><td>30 EXP</td></tr><tr><td>Enchanting table</td><td>50 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Take a smelted item from a furnace <span class="action-name">smelt_furnace</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player extracts a smelted item from a furnace.</p>
+            <p>Takes one amount for every case, or a different amount for each result material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every smelt</p>
+            <p class="example-flat">Every time: <strong>3 EXP</strong></p>
+            <p class="example-label">Per smelted result</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Result material</th><th>EXP</th></tr></thead><tbody><tr><td>Cooked beef</td><td>3 EXP</td></tr><tr><td>Iron ingot</td><td>5 EXP</td></tr><tr><td>Gold ingot</td><td>6 EXP</td></tr><tr><td>Netherite scrap</td><td>40 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Collect a brewed potion <span class="action-name">brew_potion</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player collects a brewed potion from a brewing stand.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Fixed reward per potion</p>
+            <p class="example-flat">Every time: <strong>12 EXP</strong></p>
+          </div>
+        </details>
+      </div>
+      <h3>Interaction &amp; Exploration</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Tame an animal <span class="action-name">tame_animal</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player tames an animal.</p>
+            <p>Takes one amount for every case, or a different amount for each entity type. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every tame</p>
+            <p class="example-flat">Every time: <strong>25 to 40 EXP</strong></p>
+            <p class="example-label">Per animal</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Entity type</th><th>EXP</th></tr></thead><tbody><tr><td>Wolf</td><td>25 EXP</td></tr><tr><td>Cat</td><td>30 EXP</td></tr><tr><td>Llama</td><td>30 EXP</td></tr><tr><td>Parrot</td><td>35 EXP</td></tr><tr><td>Horse</td><td>40 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Breed two animals <span class="action-name">breed_animal</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player breeds two animals.</p>
+            <p>Takes one amount for every case, or a different amount for each entity type. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every pairing</p>
+            <p class="example-flat">Every time: <strong>8 to 12 EXP</strong></p>
+            <p class="example-label">Harder animals pay more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Entity type</th><th>EXP</th></tr></thead><tbody><tr><td>Cow</td><td>8 EXP</td></tr><tr><td>Sheep</td><td>8 EXP</td></tr><tr><td>Turtle</td><td>30 EXP</td></tr><tr><td>Panda</td><td>40 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Enter a new biome <span class="action-name">explore_biome</span></summary>
+          <div class="acc__body">
+            <p>Triggered the first time the player enters a given biome during the current server session.</p>
+            <p>Takes one amount for every case, or a different amount for each biome name. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every new biome</p>
+            <p class="example-flat">Every time: <strong>30 EXP</strong></p>
+            <p class="example-label">Remote biomes pay more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Biome name</th><th>EXP</th></tr></thead><tbody><tr><td>Plains</td><td>10 EXP</td></tr><tr><td>Desert</td><td>15 EXP</td></tr><tr><td>Jungle</td><td>30 EXP</td></tr><tr><td>Deep dark</td><td>80 EXP</td></tr><tr><td>End highlands</td><td>120 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Heal another entity <span class="action-name">heal_target</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player heals another entity with a splash potion.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Fixed reward per heal</p>
+            <p class="example-flat">Every time: <strong>20 EXP</strong></p>
+          </div>
+        </details>
+      </div>
+      <h3>Magic &amp; Economy</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Enchant an item <span class="action-name">enchant_item</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player enchants an item at an enchanting table.</p>
+            <p>Takes one amount for every case, or a different amount for each item material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every enchant</p>
+            <p class="example-flat">Every time: <strong>20 to 35 EXP</strong></p>
+            <p class="example-label">Per enchanted item</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Item material</th><th>EXP</th></tr></thead><tbody><tr><td>Book</td><td>15 EXP</td></tr><tr><td>Diamond sword</td><td>35 EXP</td></tr><tr><td>Netherite chestplate</td><td>60 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Complete a villager trade <span class="action-name">villager_trade</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player collects the result of a villager trade.</p>
+            <p>Takes one amount for every case, or a different amount for each result material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every trade</p>
+            <p class="example-flat">Every time: <strong>5 EXP</strong></p>
+            <p class="example-label">Per traded result</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Result material</th><th>EXP</th></tr></thead><tbody><tr><td>Emerald</td><td>4 EXP</td></tr><tr><td>Experience bottle</td><td>12 EXP</td></tr><tr><td>Enchanted book</td><td>30 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Repair or combine an item on an anvil <span class="action-name">repair_item</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player takes a repaired or combined item out of an anvil. Only durability-bearing items qualify.</p>
+            <p>Takes one amount for every case, or a different amount for each result material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every repair</p>
+            <p class="example-flat">Every time: <strong>8 to 15 EXP</strong></p>
+            <p class="example-label">Per repaired item</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Result material</th><th>EXP</th></tr></thead><tbody><tr><td>Iron pickaxe</td><td>8 EXP</td></tr><tr><td>Diamond chestplate</td><td>20 EXP</td></tr><tr><td>Elytra</td><td>40 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+      </div>
+      <h3>Building &amp; Survival</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Place a block <span class="action-name">place_block</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player places a block. A location is rewarded only once, preventing the place / break / replace EXP farm.</p>
+            <p>Takes one amount for every case, or a different amount for each block material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every block</p>
+            <p class="example-flat">Every time: <strong>1 to 2 EXP</strong></p>
+            <p class="example-label">Decorative blocks pay more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Block material</th><th>EXP</th></tr></thead><tbody><tr><td>Stone</td><td>1 EXP</td></tr><tr><td>Oak planks</td><td>1 EXP</td></tr><tr><td>Quartz block</td><td>3 EXP</td></tr><tr><td>Sea lantern</td><td>5 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Eat a food item <span class="action-name">consume_food</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player eats a food item. Non-food consumables such as potions and milk are ignored.</p>
+            <p>Takes one amount for every case, or a different amount for each food material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every meal</p>
+            <p class="example-flat">Every time: <strong>2 to 4 EXP</strong></p>
+            <p class="example-label">Per dish</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Food material</th><th>EXP</th></tr></thead><tbody><tr><td>Bread</td><td>2 EXP</td></tr><tr><td>Cooked beef</td><td>4 EXP</td></tr><tr><td>Golden carrot</td><td>10 EXP</td></tr><tr><td>Enchanted golden apple</td><td>50 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Shear an entity <span class="action-name">shear_entity</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player shears an entity such as a sheep.</p>
+            <p>Takes one amount for every case, or a different amount for each entity type. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every shear</p>
+            <p class="example-flat">Every time: <strong>4 EXP</strong></p>
+            <p class="example-label">Per entity</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Entity type</th><th>EXP</th></tr></thead><tbody><tr><td>Sheep</td><td>4 EXP</td></tr><tr><td>Snow golem</td><td>6 EXP</td></tr><tr><td>Mooshroom</td><td>8 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+      </div>
+      <h3>Advanced Exploration &amp; Movement</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Open a generated loot container <span class="action-name">open_loot_chest</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player opens a naturally generated loot container. A vanilla loot table only generates once, so the reward cannot be farmed.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per container</p>
+            <p class="example-flat">Every time: <strong>50 to 80 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Start gliding with an elytra <span class="action-name">glide_elytra</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player starts gliding with an elytra. Rate-limited per player to prevent rapid toggle farming.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per launch</p>
+            <p class="example-flat">Every time: <strong>10 to 15 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Survive fall damage <span class="action-name">survive_fall</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player takes fall damage but survives it.</p>
+            <p>Takes one amount for every case, or different amounts for different ranges of the survived damage amount, such as 1 to 10 and 11 to 50. Anything outside every range earns nothing.</p>
+            <p class="example-label">Same EXP for any fall</p>
+            <p class="example-flat">Every time: <strong>20 EXP</strong></p>
+            <p class="example-label">Longer falls pay more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Survived damage amount</th><th>EXP</th></tr></thead><tbody><tr><td>1 to 5</td><td>5 EXP</td></tr><tr><td>6 to 15</td><td>20 EXP</td></tr><tr><td>16 to 100</td><td>40 to 70 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+      </div>
+      <h3>Team &amp; Support</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Buff another player <span class="action-name">apply_buff</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player lands a beneficial (non-healing) potion on another player. Kept distinct from “heal another entity”, which covers instant healing.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per buff</p>
+            <p class="example-flat">Every time: <strong>15 to 25 EXP</strong></p>
+          </div>
+        </details>
+      </div>
+      <h3>Farming &amp; Ranching</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Plant a crop seed <span class="action-name">plant_crop</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player plants a crop seed.</p>
+            <p>Takes one amount for every case, or a different amount for each planted crop material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every seed</p>
+            <p class="example-flat">Every time: <strong>1 to 2 EXP</strong></p>
+            <p class="example-label">Per crop</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Planted crop material</th><th>EXP</th></tr></thead><tbody><tr><td>Wheat</td><td>1 EXP</td></tr><tr><td>Carrots</td><td>1 EXP</td></tr><tr><td>Potatoes</td><td>1 EXP</td></tr><tr><td>Nether wart</td><td>3 EXP</td></tr><tr><td>Torchflower crop</td><td>8 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Strip a log with an axe <span class="action-name">strip_log</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player strips a log with an axe. A location is rewarded only once, preventing the place / strip / break / replace farm.</p>
+            <p>Takes one amount for every case, or a different amount for each log material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every log</p>
+            <p class="example-flat">Every time: <strong>2 to 3 EXP</strong></p>
+            <p class="example-label">Per wood type</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Log material</th><th>EXP</th></tr></thead><tbody><tr><td>Oak log</td><td>2 EXP</td></tr><tr><td>Spruce log</td><td>2 EXP</td></tr><tr><td>Crimson stem</td><td>4 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Milk an entity with a bucket <span class="action-name">milk_entity</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player milks a cow, mushroom cow or goat with a bucket.</p>
+            <p>Takes one amount for every case, or a different amount for each entity type. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every bucket</p>
+            <p class="example-flat">Every time: <strong>3 to 5 EXP</strong></p>
+            <p class="example-label">Per animal</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Entity type</th><th>EXP</th></tr></thead><tbody><tr><td>Cow</td><td>3 EXP</td></tr><tr><td>Mooshroom</td><td>5 EXP</td></tr><tr><td>Goat</td><td>8 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Capture an entity in a bucket <span class="action-name">catch_entity_bucket</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player captures an entity in a bucket, such as a fish or an axolotl.</p>
+            <p>Takes one amount for every case, or a different amount for each entity type. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every capture</p>
+            <p class="example-flat">Every time: <strong>5 EXP</strong></p>
+            <p class="example-label">Rarer catches pay more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Entity type</th><th>EXP</th></tr></thead><tbody><tr><td>Cod</td><td>5 EXP</td></tr><tr><td>Salmon</td><td>5 EXP</td></tr><tr><td>Pufferfish</td><td>8 EXP</td></tr><tr><td>Tadpole</td><td>8 EXP</td></tr><tr><td>Tropical fish</td><td>12 EXP</td></tr><tr><td>Axolotl</td><td>25 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+      </div>
+      <h3>Exploration &amp; Travel</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Discover a major structure <span class="action-name">discover_structure</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player discovers a major structure, detected through the vanilla advancement granted on entry (stronghold, nether fortress, bastion remnant).</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per discovery</p>
+            <p class="example-flat">Every time: <strong>80 to 150 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Start riding a vehicle <span class="action-name">ride_vehicle</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player starts riding a vehicle such as a boat or a minecart. Rate-limited per player.</p>
+            <p>Takes one amount for every case, or a different amount for each vehicle entity type. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every vehicle</p>
+            <p class="example-flat">Every time: <strong>3 to 5 EXP</strong></p>
+            <p class="example-label">Per vehicle</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Vehicle entity type</th><th>EXP</th></tr></thead><tbody><tr><td>Boat</td><td>3 EXP</td></tr><tr><td>Minecart</td><td>4 EXP</td></tr><tr><td>Chest boat</td><td>6 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Leash an entity <span class="action-name">leash_entity</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player leashes an entity. Rate-limited per player.</p>
+            <p>Takes one amount for every case, or a different amount for each entity type. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every leash</p>
+            <p class="example-flat">Every time: <strong>5 to 8 EXP</strong></p>
+            <p class="example-label">Per animal</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Entity type</th><th>EXP</th></tr></thead><tbody><tr><td>Cow</td><td>4 EXP</td></tr><tr><td>Sheep</td><td>4 EXP</td></tr><tr><td>Llama</td><td>8 EXP</td></tr><tr><td>Allay</td><td>15 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+      </div>
+      <h3>Interaction &amp; Art</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Play a music disc <span class="action-name">play_music_disc</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player inserts a music disc into an empty jukebox. Ejecting a disc is not rewarded.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per disc</p>
+            <p class="example-flat">Every time: <strong>10 to 15 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Dye a sheep <span class="action-name">dye_item</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player dyes a sheep. Rate-limited per player.</p>
+            <p>Takes one amount for every case, or a different amount for each dye material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every dye</p>
+            <p class="example-flat">Every time: <strong>2 to 4 EXP</strong></p>
+            <p class="example-label">Per dye</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Dye material</th><th>EXP</th></tr></thead><tbody><tr><td>Black dye</td><td>2 EXP</td></tr><tr><td>Cyan dye</td><td>4 EXP</td></tr><tr><td>Pink dye</td><td>4 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Carve a pumpkin <span class="action-name">carve_pumpkin</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player carves a pumpkin with shears. A location is rewarded only once.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per pumpkin</p>
+            <p class="example-flat">Every time: <strong>5 to 8 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Ring a bell <span class="action-name">ring_bell</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player rings a bell. Rate-limited per player.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per ring</p>
+            <p class="example-flat">Every time: <strong>3 to 5 EXP</strong></p>
+          </div>
+        </details>
+      </div>
+      <h3>Magic, Utility &amp; Combat</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Ignite a fire <span class="action-name">ignite_fire</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player ignites a fire with flint and steel. Rate-limited per player.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per fire</p>
+            <p class="example-flat">Every time: <strong>2 to 4 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Drink a potion <span class="action-name">consume_potion</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player drinks a potion.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per potion</p>
+            <p class="example-flat">Every time: <strong>5 to 10 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Debuff another entity <span class="action-name">apply_debuff</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player lands a harmful potion on another entity.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per debuff</p>
+            <p class="example-flat">Every time: <strong>10 to 18 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Cure a zombie villager <span class="action-name">cure_zombie_villager</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player feeds a golden apple to a weakened zombie villager, starting the cure.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per cure</p>
+            <p class="example-flat">Every time: <strong>100 to 150 EXP</strong></p>
+          </div>
+        </details>
+      </div>
+      <h3>Engineering &amp; Mechanics</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Place a redstone component <span class="action-name">place_redstone</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player places a redstone component such as dust, a repeater, a piston, an observer, a button or a pressure plate. A location is rewarded only once, preventing the place / break / replace farm.</p>
+            <p>Takes one amount for every case, or a different amount for each block material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every component</p>
+            <p class="example-flat">Every time: <strong>1 to 3 EXP</strong></p>
+            <p class="example-label">Per component</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Block material</th><th>EXP</th></tr></thead><tbody><tr><td>Redstone wire</td><td>1 EXP</td></tr><tr><td>Repeater</td><td>3 EXP</td></tr><tr><td>Observer</td><td>5 EXP</td></tr><tr><td>Piston</td><td>6 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Build a utility golem <span class="action-name">create_golem</span></summary>
+          <div class="acc__body">
+            <p>Triggered when a player builds a utility golem. The Bukkit API does not attribute the build to a player, so the reward is credited to the nearest player around the spawn.</p>
+            <p>Takes one amount for every case, or a different amount for each entity type. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every golem</p>
+            <p class="example-flat">Every time: <strong>30 EXP</strong></p>
+            <p class="example-label">Per golem</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Entity type</th><th>EXP</th></tr></thead><tbody><tr><td>Snow golem</td><td>15 to 25 EXP</td></tr><tr><td>Iron golem</td><td>40 to 60 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Activate a conduit <span class="action-name">activate_conduit</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player places (activates) a conduit. A location is rewarded only once.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per conduit</p>
+            <p class="example-flat">Every time: <strong>30 to 50 EXP</strong></p>
+          </div>
+        </details>
+      </div>
+      <h3>Dimensions &amp; Aquatic</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Swim 10 blocks <span class="action-name">swim_distance</span></summary>
+          <div class="acc__body">
+            <p>Triggered for every 10 blocks the player swims (sprint-swimming in water). Distance is accumulated per player so the reward scales with genuine travel rather than firing on every move.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per 10 blocks</p>
+            <p class="example-flat">Every time: <strong>2 to 4 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Travel through a portal <span class="action-name">enter_portal</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player travels through a nether or end portal. Rate-limited per player to stop back-and-forth farming.</p>
+            <p>Takes one amount for every case, or a different amount for each destination environment. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every portal</p>
+            <p class="example-flat">Every time: <strong>20 EXP</strong></p>
+            <p class="example-label">Per destination</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Destination environment</th><th>EXP</th></tr></thead><tbody><tr><td>Nether</td><td>15 to 25 EXP</td></tr><tr><td>The end</td><td>40 to 60 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Be saved by a totem of undying <span class="action-name">use_totem</span></summary>
+          <div class="acc__body">
+            <p>Triggered when a totem of undying saves the player from death.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per totem</p>
+            <p class="example-flat">Every time: <strong>50 to 100 EXP</strong></p>
+          </div>
+        </details>
+      </div>
+      <h3>Survival &amp; Resilience</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Sleep in a bed <span class="action-name">sleep_in_bed</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player successfully lies down to sleep in a bed. Rate-limited per player.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per night</p>
+            <p class="example-flat">Every time: <strong>5 to 10 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Extinguish a fire block <span class="action-name">extinguish_fire</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player extinguishes a fire block. Rate-limited per player to defeat the ignite / extinguish farm.</p>
+            <p>Takes one amount for every case, or a different amount for each fire material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every fire</p>
+            <p class="example-flat">Every time: <strong>3 to 6 EXP</strong></p>
+            <p class="example-label">Per fire type</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Fire material</th><th>EXP</th></tr></thead><tbody><tr><td>Fire</td><td>3 EXP</td></tr><tr><td>Soul fire</td><td>6 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Survive an explosion <span class="action-name">survive_explosion</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player takes block or entity explosion damage but survives it.</p>
+            <p>Takes one amount for every case, or different amounts for different ranges of the survived damage amount, such as 1 to 10 and 11 to 50. Anything outside every range earns nothing.</p>
+            <p class="example-label">Same EXP for any explosion</p>
+            <p class="example-flat">Every time: <strong>30 EXP</strong></p>
+            <p class="example-label">Bigger blasts pay more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Survived damage amount</th><th>EXP</th></tr></thead><tbody><tr><td>1 to 5</td><td>10 EXP</td></tr><tr><td>6 to 15</td><td>30 EXP</td></tr><tr><td>16 to 100</td><td>60 to 100 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+      </div>
+      <h3>Special Events &amp; Bosses</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Trigger a village raid <span class="action-name">trigger_raid</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player triggers a village raid, for example by entering a village while carrying Bad Omen.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per raid</p>
+            <p class="example-flat">Every time: <strong>20 to 40 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Win a village raid <span class="action-name">win_raid</span></summary>
+          <div class="acc__body">
+            <p>Triggered for every player credited with winning a village raid.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per victory</p>
+            <p class="example-flat">Every time: <strong>150 to 300 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Summon a boss <span class="action-name">summon_boss</span></summary>
+          <div class="acc__body">
+            <p>Triggered when a player summons a boss such as the Wither. The reward is credited to the nearest player around the spawn.</p>
+            <p>Takes one amount for every case, or a different amount for each entity type. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every boss</p>
+            <p class="example-flat">Every time: <strong>200 to 400 EXP</strong></p>
+            <p class="example-label">Per boss</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Entity type</th><th>EXP</th></tr></thead><tbody><tr><td>Wither</td><td>200 to 400 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+      </div>
+      <h3>Specialty Farming &amp; Pets</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Feed one of your own pets <span class="action-name">feed_pet</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player feeds one of their own tamed pets an actual food item. Rate-limited per player.</p>
+            <p>Takes one amount for every case, or a different amount for each entity type. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every pet</p>
+            <p class="example-flat">Every time: <strong>2 to 4 EXP</strong></p>
+            <p class="example-label">Per pet</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Entity type</th><th>EXP</th></tr></thead><tbody><tr><td>Wolf</td><td>2 EXP</td></tr><tr><td>Cat</td><td>3 EXP</td></tr><tr><td>Parrot</td><td>4 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Hatch a chick from a thrown egg <span class="action-name">hatch_egg</span></summary>
+          <div class="acc__body">
+            <p>Triggered when a thrown egg hatches into a chick.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per chick</p>
+            <p class="example-flat">Every time: <strong>5 to 10 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Bottle honey from a full hive <span class="action-name">collect_honey</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player bottles honey from a full beehive or bee nest with a glass bottle. Only a full hive yields honey, which the bees take real time to refill.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per bottle</p>
+            <p class="example-flat">Every time: <strong>5 to 10 EXP</strong></p>
+          </div>
+        </details>
+      </div>
+      <h3>Ranching &amp; Wildlife</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Shear a sheep of a given color <span class="action-name">shear_sheep_color</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player shears a sheep. Fires alongside “shear an entity”, so configs can reward rare colors specifically. Re-shearing is gated by vanilla wool regrowth.</p>
+            <p>Takes one amount for every case, or a different amount for each sheep's wool color. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every color</p>
+            <p class="example-flat">Every time: <strong>10 EXP</strong></p>
+            <p class="example-label">Rare colors pay more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Sheep's wool color</th><th>EXP</th></tr></thead><tbody><tr><td>White</td><td>5 EXP</td></tr><tr><td>Brown</td><td>15 EXP</td></tr><tr><td>Light blue</td><td>18 EXP</td></tr><tr><td>Pink</td><td>25 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Shear a mooshroom <span class="action-name">shear_mushroom_cow</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player shears a mooshroom. A mooshroom is sheared only once before it reverts to a cow, so it cannot be farmed.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per mooshroom</p>
+            <p class="example-flat">Every time: <strong>20 to 30 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Release an axolotl from a bucket <span class="action-name">spawn_axolotl_bucket</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player releases an axolotl from a bucket into the world. The companion action to “capture an entity in a bucket”.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per release</p>
+            <p class="example-flat">Every time: <strong>15 to 25 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>A sniffer unearths an ancient seed <span class="action-name">sniff_sniffer_egg</span></summary>
+          <div class="acc__body">
+            <p>Triggered when a sniffer unearths an ancient seed. The dig is not attributed by the Bukkit API, so the reward is credited to the nearest player around the sniffer.</p>
+            <p>Takes one amount for every case, or a different amount for each unearthed seed item. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every seed</p>
+            <p class="example-flat">Every time: <strong>80 EXP</strong></p>
+            <p class="example-label">Per seed</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Unearthed seed item</th><th>EXP</th></tr></thead><tbody><tr><td>Torchflower seeds</td><td>80 EXP</td></tr><tr><td>Pitcher pod</td><td>90 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+      </div>
+      <h3>Workstations &amp; Economy</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Cut a chiseled block on a stonecutter <span class="action-name">sculpt_chiseled_block</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player cuts a chiseled block variant on a stonecutter.</p>
+            <p>Takes one amount for every case, or a different amount for each result material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every cut</p>
+            <p class="example-flat">Every time: <strong>4 to 6 EXP</strong></p>
+            <p class="example-label">Per variant</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Result material</th><th>EXP</th></tr></thead><tbody><tr><td>Chiseled stone bricks</td><td>4 EXP</td></tr><tr><td>Chiseled deepslate</td><td>5 EXP</td></tr><tr><td>Chiseled quartz block</td><td>6 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Take a result out of a smithing table <span class="action-name">use_smithing_template</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player takes a result out of a smithing table, which always consumes a smithing template.</p>
+            <p>Takes one amount for every case, or a different amount for each result material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every upgrade</p>
+            <p class="example-flat">Every time: <strong>10 to 15 EXP</strong></p>
+            <p class="example-label">Per result</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Result material</th><th>EXP</th></tr></thead><tbody><tr><td>Diamond helmet</td><td>10 EXP</td></tr><tr><td>Netherite sword</td><td>25 EXP</td></tr><tr><td>Netherite chestplate</td><td>30 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Repair a trident on an anvil <span class="action-name">repair_trident</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player takes a repaired trident out of an anvil. Kept separate from the general “repair or combine an item on an anvil” so tridents can be rewarded specifically.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per repair</p>
+            <p class="example-flat">Every time: <strong>12 to 20 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Lock a map at a cartography table <span class="action-name">complete_map_fill</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player finalizes a map by locking it at a cartography table. Locking captures a permanent snapshot of the explored map, and the glass-pane cost is the natural gate.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per locked map</p>
+            <p class="example-flat">Every time: <strong>25 to 40 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Trade with a wandering trader <span class="action-name">trade_special_wandering</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player completes a trade with a wandering trader specifically. Fires alongside “complete a villager trade”.</p>
+            <p>Takes one amount for every case, or a different amount for each result material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every trade</p>
+            <p class="example-flat">Every time: <strong>10 EXP</strong></p>
+            <p class="example-label">Per traded result</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Result material</th><th>EXP</th></tr></thead><tbody><tr><td>Emerald</td><td>8 EXP</td></tr><tr><td>Experience bottle</td><td>20 EXP</td></tr><tr><td>Enchanted book</td><td>40 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+      </div>
+      <h3>World Interaction</h3>
+      <div class="accordion">
+        <details class="acc"><summary>Light an unlit campfire <span class="action-name">ignite_campfire</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player lights an unlit campfire with flint and steel or a fire charge. Rate-limited per player to defeat the light / extinguish farm.</p>
+            <p>Takes one amount for every case, or a different amount for each campfire material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every campfire</p>
+            <p class="example-flat">Every time: <strong>5 EXP</strong></p>
+            <p class="example-label">Per campfire type</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Campfire material</th><th>EXP</th></tr></thead><tbody><tr><td>Campfire</td><td>5 EXP</td></tr><tr><td>Soul campfire</td><td>8 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Gather sweet berries <span class="action-name">harvest_sweet_berries</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player gathers berries from a ripe sweet berry bush. Gated by the vanilla bush growth stage, so it cannot be farmed by re-clicking an empty bush.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per bush</p>
+            <p class="example-flat">Every time: <strong>3 to 5 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Brush a suspicious block <span class="action-name">brush_archaeology</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player brushes a suspicious block. A suspicious block holds a single loot and is rewarded only once.</p>
+            <p>Takes one amount for every case, or a different amount for each brushed block material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every brush</p>
+            <p class="example-flat">Every time: <strong>40 to 60 EXP</strong></p>
+            <p class="example-label">Per block</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Brushed block material</th><th>EXP</th></tr></thead><tbody><tr><td>Suspicious sand</td><td>40 to 60 EXP</td></tr><tr><td>Suspicious gravel</td><td>50 to 70 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Place an eye of ender in a portal frame <span class="action-name">use_ender_eye_portal</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player places an eye of ender into an empty end portal frame. A frame is rewarded only once.</p>
+            <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
+            <p class="example-label">Random reward per frame</p>
+            <p class="example-flat">Every time: <strong>30 to 50 EXP</strong></p>
+          </div>
+        </details>
+        <details class="acc"><summary>Plant a flower <span class="action-name">plant_flower</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player plants a flower on the ground or into a flower pot. A location is rewarded only once, preventing the place / break / replace farm.</p>
+            <p>Takes one amount for every case, or a different amount for each flower material. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every flower</p>
+            <p class="example-flat">Every time: <strong>2 to 4 EXP</strong></p>
+            <p class="example-label">Rare flowers pay more</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Flower material</th><th>EXP</th></tr></thead><tbody><tr><td>Dandelion</td><td>2 EXP</td></tr><tr><td>Poppy</td><td>2 EXP</td></tr><tr><td>Lily of the valley</td><td>5 EXP</td></tr><tr><td>Wither rose</td><td>12 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+        <details class="acc"><summary>Wash a trimmed armor piece <span class="action-name">clean_armor_trim</span></summary>
+          <div class="acc__body">
+            <p>Triggered when the player washes a trimmed armor piece in a cauldron. Rate-limited per player.</p>
+            <p>Takes one amount for every case, or a different amount for each trim pattern. Anything you leave out earns nothing.</p>
+            <p class="example-label">Same EXP for every trim</p>
+            <p class="example-flat">Every time: <strong>8 to 12 EXP</strong></p>
+            <p class="example-label">Per pattern</p>
+            <div class="table-wrap"><table class="example-table"><thead><tr><th>Trim pattern</th><th>EXP</th></tr></thead><tbody><tr><td>Dune</td><td>8 EXP</td></tr><tr><td>Sentry</td><td>8 EXP</td></tr><tr><td>Eye</td><td>15 EXP</td></tr><tr><td>Silence</td><td>20 EXP</td></tr></tbody></table></div>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="section">
+      <h2>All bundled professions</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Profession</th><th>Theme</th><th>Max level</th><th>EXP / level</th><th>Highlighted actions</th></tr></thead>
+        <tbody>
+            <tr><td><a href="acrobat/index.html">Acrobat</a></td><td>Agility &amp; acrobatics</td><td>100</td><td>120</td><td>Survive fall damage, Start gliding with an elytra, Evade incoming damage</td></tr>
+            <tr><td><a href="archaeologist/index.html">Archaeologist</a></td><td>Discovery &amp; excavation</td><td>100</td><td>130</td><td>Discover a major structure, Open a generated loot container, Enter a new biome</td></tr>
+            <tr><td><a href="archer/index.html">Archer</a></td><td>Ranged combat</td><td>100</td><td>150</td><td>Deal projectile damage</td></tr>
+            <tr><td><a href="builder/index.html">Builder</a></td><td>Building &amp; art</td><td>100</td><td>120</td><td>Place a block, Shear an entity, Eat a food item</td></tr>
+            <tr><td><a href="chef/index.html">Chef</a></td><td>Cooking &amp; provisions</td><td>100</td><td>110</td><td>Take a smelted item from a furnace, Eat a food item, Milk an entity with a bucket</td></tr>
+            <tr><td><a href="crafter/index.html">Crafter</a></td><td>Crafting &amp; processing</td><td>100</td><td>120</td><td>Craft an item, Take a smelted item from a furnace, Collect a brewed potion</td></tr>
+            <tr><td><a href="enchanter/index.html">Enchanter</a></td><td>Magic, alchemy &amp; repair</td><td>100</td><td>130</td><td>Enchant an item, Repair or combine an item on an anvil, Collect a brewed potion</td></tr>
+            <tr><td><a href="engineer/index.html">Engineer</a></td><td>Engineering &amp; mechanics</td><td>100</td><td>130</td><td>Place a redstone component, Activate a conduit, Build a utility golem</td></tr>
+            <tr><td><a href="explorer/index.html">Explorer</a></td><td>Exploration &amp; travel</td><td>100</td><td>130</td><td>Open a generated loot container, Enter a new biome, Start riding a vehicle</td></tr>
+            <tr><td><a href="farmer/index.html">Farmer</a></td><td>Agriculture &amp; ranching</td><td>100</td><td>110</td><td>Break a fully grown crop, Plant a crop seed, Milk an entity with a bucket</td></tr>
+            <tr><td><a href="fighter/index.html">Fighter</a></td><td>Melee combat &amp; bosses</td><td>100</td><td>150</td><td>Deal melee damage, Kill an entity, Land a critical melee hit</td></tr>
+            <tr><td><a href="fisher/index.html">Fisher</a></td><td>Fishing</td><td>100</td><td>100</td><td>Reel in a fish, Capture an entity in a bucket, Release an axolotl from a bucket</td></tr>
+            <tr><td><a href="gatherer/index.html">Gatherer</a></td><td>Foraging</td><td>100</td><td>130</td><td>Strip a log with an axe, Bottle honey from a full hive, Gather sweet berries</td></tr>
+            <tr><td><a href="guard/index.html">Guard</a></td><td>Raid defense &amp; protection</td><td>100</td><td>120</td><td>Trigger a village raid, Win a village raid, Be saved by a totem of undying</td></tr>
+            <tr><td><a href="lumberjack/index.html">Lumberjack</a></td><td>Woodcutting</td><td>100</td><td>120</td><td>Break a log block, Strip a log with an axe</td></tr>
+            <tr><td><a href="mariner/index.html">Mariner</a></td><td>Seafaring &amp; aquatic</td><td>100</td><td>120</td><td>Swim 10 blocks, Start riding a vehicle, Capture an entity in a bucket</td></tr>
+            <tr><td><a href="merchant/index.html">Merchant</a></td><td>Trade &amp; economy</td><td>100</td><td>130</td><td>Complete a villager trade, Cure a zombie villager, Trade with a wandering trader</td></tr>
+            <tr><td><a href="miner/index.html">Miner</a></td><td>Mining &amp; cave hazards</td><td>100</td><td>130</td><td>Break an ore block, Survive an explosion</td></tr>
+            <tr><td><a href="supporter/index.html">Supporter</a></td><td>Team &amp; community aid</td><td>100</td><td>120</td><td>Buff another player, Heal another entity, Ring a bell</td></tr>
+            <tr><td><a href="tamer/index.html">Tamer</a></td><td>Animal handling</td><td>100</td><td>100</td><td>Tame an animal, Breed two animals, Leash an entity</td></tr>
+            <tr><td><a href="tanker/index.html">Tanker</a></td><td>Defense &amp; mitigation</td><td>100</td><td>100</td><td>Take damage, Block damage with a shield, Evade incoming damage</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js" defer></script>
+</body>
+</html>

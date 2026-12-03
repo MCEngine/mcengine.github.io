@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 4.5.1 — MCIdentity</title>
+  <meta name="description" content="Release notes for MCIdentity version 4.5.1 — an identity item is re-titled the moment its alias is claimed, and whenever the identity is equipped.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../index.html">Home</a><span class="sep">/</span>
+      <a href="../../../index.html">Change Logs</a><span class="sep">/</span><span>4.5.1</span>
+    </nav>
+
+    <span class="eyebrow">Release notes</span>
+    <h1>Change Log — 4.5.1</h1>
+    <p class="lead">Permalink for version 4.5.1.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">4.5.1</span>
+          <span class="log-entry__date">2026-08-02 &middot; The item keeps up</span>
+        </div>
+        <p class="lead">A follow-up to 4.5.0. The alias naming introduced there reached the item only on a level up, so claiming a name left your identity item titled with its old one until you next levelled. It is now re-titled the moment the alias is.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Fixed</span> Claiming an alias re-titles the item</h3>
+          <ul>
+            <li>/identity alias &lt;name&gt; renamed you in chat and in the tab list straight away, but left the identity item itself on its previous title until the next level up. The item is now rebuilt as soon as the name is claimed.</li>
+            <li>The Main Identity GUI shows the same stored item in its identity slot, so it picks up the new title at the same moment.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Fixed</span> Older items catch up when equipped</h3>
+          <ul>
+            <li>An identity item created before 4.5.0 kept its old title of profession and level indefinitely, because nothing rebuilt it apart from a level up.</li>
+            <li>An identity item is now rebuilt whenever the identity is equipped, so every item in circulation is brought up to date simply by being worn.</li>
+            <li>This is what 4.5.0's release note described but did not actually do; that note has been corrected.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Unchanged</h3>
+          <ul>
+            <li>The presentation itself is exactly as 4.5.0 defined it: the alias as the title, the profession and level in the lore, and the profession name standing in until an alias is claimed. See <a href="../../../../gui/index.html">GUI System</a> and <a href="../../../../features/index.html">Key Features</a>.</li>
+            <li>Identities are still recognised by their persistent data alone. Renaming an identity item or clearing its lore breaks nothing &mdash; the text is simply rewritten the next time the identity is rendered, which now happens rather sooner.</li>
+            <li>Alternative identity heads in the Player Identity GUI were never affected: they are built from stored data every time the menu opens.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Server owners</h3>
+          <ul>
+            <li>Drop the new jar in and restart. No schema change, no configuration change, and nothing to migrate on any backend, the central server included.</li>
+            <li>Behaviour is identical on SpigotMC, PaperMC, and Folia.</li>
+            <li>Equipping an identity now performs one additional background write to keep the stored item and the session in step. It happens once per equip.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>

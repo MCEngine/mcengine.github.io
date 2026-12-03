@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer API — MCIdentity</title>
+  <meta name="description" content="How other plugins build on MCIdentity: getting the library, what it lets you do, the events to react to, and the one identity, one account rule.">
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/api/api.css">
+  <script>window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "api";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="sep">/</span><span>Developer API</span>
+    </nav>
+
+    <span class="eyebrow">For plugin developers</span>
+    <h1>Developer API Usage</h1>
+    <p class="lead">MCIdentity lets other plugins build on its identities: an economy, a bank, a guild or membership system, a region guard. This page explains what a plugin author can do with it and the one rule every integration must follow. It describes the library in plain language; it is not a coding tutorial.</p>
+
+    <div class="callout callout--info">
+      <span class="callout__icon" aria-hidden="true">📡</span>
+      <div class="callout__body"><p>Looking for the events your plugin can react to? See <a href="../listeners/index.html">Events &amp; Listeners</a>.</p></div>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#import">1 · Getting the library</a>
+      <a href="#usage">2 · What you can do</a>
+      <a href="#integration">3 · Reacting to identity changes</a>
+      <a href="#warning">4 · One identity, one account</a>
+    </nav>
+
+    <!-- 1. Getting the library -->
+    <section class="section panel" id="import">
+      <h2>1 · Getting the library</h2>
+      <p>The core plugin publishes its developer library to <strong>GitHub Packages</strong>, under the MCOriax mcidentity repository. Every release is published automatically when it reaches the main branch, so the library always matches the plugin. The current version is <strong>4.7.0</strong>.</p>
+      <ul>
+        <li><strong>Three modules.</strong> The api module holds the data types, the common module holds the provider and the shared data layer, and the bukkit module holds the events and server-side helpers.</li>
+        <li><strong>Compile against it, do not bundle it.</strong> MCIdentity is already installed on the server, so your plugin only needs the library while it is being built. Packing a second copy into your own jar causes conflicts.</li>
+        <li><strong>A token is required.</strong> GitHub Packages asks for a login even for public packages, so your build needs a GitHub account and a personal access token allowed to read packages. Keep that token outside your project, never in a file you commit.</li>
+        <li><strong>Load after MCIdentity.</strong> Declare MCIdentity as a dependency of your plugin so the server starts it first. Use a soft dependency instead if your plugin should also run without it.</li>
+      </ul>
+      <p>The add-ons in this project consume the library exactly this way, which is how they share the core plugin's central server connection and its Folia-aware scheduling instead of carrying copies of their own.</p>
+    </section>
+
+    <!-- 2. What you can do -->
+    <section class="section panel" id="usage">
+      <h2>2 · What you can do</h2>
+      <p>Everything goes through one entry point, the <strong>MCIdentity provider</strong>. It becomes available once MCIdentity has connected to its storage, and a plugin should check that it is ready before using it.</p>
+      <div class="callout callout--warn">
+        <span class="callout__icon" aria-hidden="true">🧵</span>
+        <div class="callout__body"><p><strong>Everything that touches storage runs in the background.</strong> Such calls hand back their answer later rather than immediately, so the game never waits on a database. When the answer arrives, switch back to the server's own thread (or the right region thread on Folia) before changing inventories, entities, or anything else the server only allows on that thread.</p></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Area</th><th>What a plugin can do</th></tr></thead>
+          <tbody>
+            <tr><td>Professions</td><td>List every profession, and register new ones.</td></tr>
+            <tr><td>Identities</td><td>Create an identity, look one up by its ID, and read or update its level, experience, stat points, and head texture.</td></tr>
+            <tr><td>Aliases</td><td>Find an identity by its alias, and set, correct, or release an alias. The one-time rule players follow applies to the command only, so administrative tools can still fix a name.</td></tr>
+            <tr><td>Stats</td><td>Read all nine stats or a single one, replace them, or add to one stat safely even while other changes happen at the same time.</td></tr>
+            <tr><td>Active identity</td><td>Find which identity a player is wearing, read their session, equip or clear an identity for them, and write entries to the audit log.</td></tr>
+            <tr><td>Active profession</td><td>Ask which profession a player is playing right now. This answer comes straight from memory, so it is cheap enough for frequent checks such as letting only Guards into a region or keeping Merchants out.</td></tr>
+            <tr><td>Base identity slots</td><td>Read how many extra base identities a player owns, and grant more, either of random professions or of a chosen one.</td></tr>
+            <tr><td>Inventories</td><td>Read and save each identity's own inventory and ender chest.</td></tr>
+            <tr><td>Swap cooldowns</td><td>Check, start, or clear the cooldown between identity swaps, and show how long is left in a readable form.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Profession names are stored in lower case, so compare them without regard to capital letters.</p>
+    </section>
+
+    <!-- 3. Reacting to identity changes -->
+    <section class="section panel" id="integration">
+      <h2>3 · Reacting to identity changes</h2>
+      <p>MCIdentity announces what happens to identities through server events, on SpigotMC, PaperMC, and Folia alike. For most integrations two of them matter most:</p>
+      <ul>
+        <li><strong>Equip</strong> is the moment to load whatever your plugin keeps for that identity, such as its bank account.</li>
+        <li><strong>Unequip</strong> is the moment to save it and let it go.</li>
+      </ul>
+      <p>Both can be cancelled. A membership plugin, for example, can refuse to let a player wear an identity until its membership is active.</p>
+      <p>On Folia these events can arrive on a region thread rather than the main thread, so a listening plugin must be safe to run there and should hand any main-thread-only work back to the right scheduler.</p>
+      <p>The full list, including creation, death, stat changes, and the check that runs before an equip, is on the <a href="../listeners/index.html">Events &amp; Listeners</a> page.</p>
+    </section>
+
+    <!-- 4. Architecture warning -->
+    <section class="section panel" id="warning">
+      <h2>4 · Architecture warning — one identity is one account</h2>
+      <div class="callout callout--danger">
+        <span class="callout__icon" aria-hidden="true">⚠️</span>
+        <div class="callout__body"><p><strong>Each identity is an entirely separate character. Store your data against the identity's ID, never against the player's own Minecraft ID.</strong></p></div>
+      </div>
+      <p>One player owns many identities, and each has its own ID. Only one is active at a time, and switching is a full change of character, as if the player logged into a different account.</p>
+      <p>If a plugin stores data against the player instead:</p>
+      <ul>
+        <li>Bank balances, memberships, ranks, and cooldowns leak between characters that are meant to be independent.</li>
+        <li>Money or perks earned on one identity show up on all of the player's other identities.</li>
+        <li>Per-character progression and economy balancing become impossible.</li>
+      </ul>
+      <p><strong>Rules for other plugins:</strong></p>
+      <ol>
+        <li>Find the player's current identity, from the provider or from the equip and unequip events, and use its ID as the key for all of your data.</li>
+        <li>Load a character's data when it is equipped, and save it when it is unequipped.</li>
+        <li>Even the default Player identity has its own ID, so there is never a reason to fall back to the player's Minecraft ID. If no identity is active, wait until one is.</li>
+      </ol>
+      <p>Every MCOriax add-on follows these rules, which is why runes and cosmetics, and the upcoming perks, all change when a player switches identity.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js" defer></script>
+</body>
+</html>

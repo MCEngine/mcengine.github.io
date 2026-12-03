@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 4.0.0 — MCIdentity</title>
+  <meta name="description" content="Release notes for MCIdentity version 4.0.0 — runes and cosmetics move into the standalone MCIdentityRune and MCIdentityCosmetic add-ons and their tables are dropped.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../index.html">Home</a><span class="sep">/</span>
+      <a href="../../../index.html">Change Logs</a><span class="sep">/</span><span>4.0.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes</span>
+    <h1>Change Log — 4.0.0</h1>
+    <p class="lead">Permalink for version 4.0.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">4.0.0</span>
+          <span class="log-entry__date">2026-07-31 · Rune and cosmetic decoupling</span>
+        </div>
+        <p class="lead">Runes and cosmetics leave the core plugin, completing the split that started with skills in 3.0.0. MCIdentity now owns identity, stats, and session management and nothing else; runes ship as <a href="../../../../../extension/mcidentity-rune/index.html">MCIdentityRune</a> and skins and auras as <a href="../../../../../extension/mcidentity-cosmetic/index.html">MCIdentityCosmetic</a>, each with its own storage.</p>
+
+        <div class="callout callout--warn">
+          <span class="callout__icon" aria-hidden="true">⚠️</span>
+          <div class="callout__body">
+            <p><strong>Back your database up before upgrading.</strong> The first start after this update <strong>drops</strong> the rune and cosmetic tables. The add-ons start with empty tables rather than migrating them, so existing rune assignments, skins, and auras are <strong>not recoverable</strong>.</p>
+          </div>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Runes and cosmetics moved to standalone add-ons</h3>
+          <ul>
+            <li>Runes now live in <a href="../../../../../extension/mcidentity-rune/index.html">MCIdentityRune</a> and skins and auras in <a href="../../../../../extension/mcidentity-cosmetic/index.html">MCIdentityCosmetic</a> — separate jars installed alongside this one, each on its own version line.</li>
+            <li>Each add-on creates and owns its own data, stored against the identity, with <strong>no link</strong> to anything this plugin stores. Either side can be upgraded, or backed by a different database, without waiting for the other.</li>
+            <li>Each add-on decides its own profession rules: MCIdentityRune blocks the base player profession from equipping runes, while MCIdentityCosmetic allows every profession, base included.</li>
+            <li>Nothing about identities, professions, stats, or sessions changed. Those still live in your chosen storage backend exactly as before.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Removed</span> Database tables</h3>
+          <ul>
+            <li>The rune and cosmetic data is no longer created, and is <strong>deleted on the first start</strong> after upgrading, on every backend including MongoDB.</li>
+            <li>The central server drops the same tables on startup; its /v1/runes, /v1/identities/:uuid/runes, and /v1/identities/:uuid/cosmetics endpoints now answer 404.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Removed</span> Commands, GUI, and resources</h3>
+          <ul>
+            <li>/identity rune get is gone, along with its tab completion and its line in the admin help. Use /rune from the add-on instead.</li>
+            <li>The <strong>Rune GUI</strong> and <strong>Cosmetic GUI</strong> and their buttons in slots 6 and 8 of the main identity menu were removed. The add-ons open their own menus with /rune and /cosmetic.</li>
+            <li>The rune and cosmetic button textures in the menu texture file are no longer read and can be deleted.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Removed</span> Developer API surface</h3>
+          <ul>
+            <li>The provider no longer offers any way to list or set runes, or to read or save skins and auras.</li>
+            <li>The rune data type is gone, and an identity's properties no longer include a skin or an aura.</li>
+            <li>The rune, skin, and aura set events are gone. The add-ons fire their own rune set and cosmetic set events.</li>
+            <li>Integrating plugins that used any of these must depend on the relevant add-on and move to its API. Everything else in the provider is source-compatible with 3.0.0.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Server owners</h3>
+          <ul>
+            <li>Install <a href="../../../../../extension/mcidentity-rune/index.html">MCIdentityRune</a> and <a href="../../../../../extension/mcidentity-cosmetic/index.html">MCIdentityCosmetic</a> alongside this plugin if you use either feature. Both require MCIdentity 4.0.0 or newer.</li>
+            <li>Each add-on has its own configuration file with its own storage settings, and each defaults to a local SQLite file. They do not have to share a backend with this plugin, or with each other.</li>
+            <li>Both add-ons ship switched off, so the first start writes the configuration file and stops there. Switch the add-on on and restart.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>

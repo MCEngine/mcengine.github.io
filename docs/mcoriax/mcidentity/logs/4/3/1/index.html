@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 4.3.1 — MCIdentity</title>
+  <meta name="description" content="Release notes for MCIdentity version 4.3.1 — the profession prefix is back in chat for players with an alias.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../index.html">Home</a><span class="sep">/</span>
+      <a href="../../../index.html">Change Logs</a><span class="sep">/</span><span>4.3.1</span>
+    </nav>
+
+    <span class="eyebrow">Release notes</span>
+    <h1>Change Log — 4.3.1</h1>
+    <p class="lead">Permalink for version 4.3.1.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">4.3.1</span>
+          <span class="log-entry__date">2026-08-02 &middot; Profession prefix in chat</span>
+        </div>
+        <p class="lead">A fix for 4.3.0: claiming an alias no longer costs you your profession prefix in chat.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Fixed</span> The profession is shown in chat again</h3>
+          <ul>
+            <li>In 4.3.0, a player who had claimed an alias spoke as &lt;Rockbiter&gt; instead of &lt;[Miner] Rockbiter&gt;. The alias replaced the whole name tag rather than only the name inside it, so the profession went missing from every line they sent.</li>
+            <li>Chat now shows the profession and the alias together, exactly as the tab list already did.</li>
+            <li>Players without an alias were never affected, which is why this only appeared once someone claimed one.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Fixed</span> Profession names containing a percent sign</h3>
+          <ul>
+            <li>A profession whose display name in its profession file contains a % no longer risks breaking the chat line it appears in.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Upgrading</h3>
+          <ul>
+            <li>Drop the new jar in and restart. No schema change, no configuration change, and nothing to migrate.</li>
+            <li>A prefix another plugin adds to the chat format is still preserved, as before.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>

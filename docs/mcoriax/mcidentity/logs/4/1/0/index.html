@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 4.1.0 — MCIdentity</title>
+  <meta name="description" content="Release notes for MCIdentity version 4.1.0 — every identity can claim a unique alphanumeric alias with /identity alias.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../index.html">Home</a><span class="sep">/</span>
+      <a href="../../../index.html">Change Logs</a><span class="sep">/</span><span>4.1.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes</span>
+    <h1>Change Log — 4.1.0</h1>
+    <p class="lead">Permalink for version 4.1.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">4.1.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-08-02 &middot; Identity aliases</span>
+        </div>
+        <p class="lead">Every identity can now carry a name of its own. /identity alias &lt;name&gt; claims one for the identity you are wearing: alphanumeric only, unique across the whole server, and matched without regard to capitalisation, while the name is stored exactly as you typed it.</p>
+
+        <div class="callout callout--info">
+          <span class="callout__icon" aria-hidden="true">&#8505;&#65039;</span>
+          <div class="callout__body">
+            <p><strong>Nothing is deleted by this update.</strong> Identities gain an alias field on the first start after upgrading, and every existing identity simply starts without an alias. No backup dance is required this time.</p>
+          </div>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> The /identity alias command</h3>
+          <ul>
+            <li>/identity alias shows the alias of the identity you are currently wearing, or tells you how to claim one when it has none.</li>
+            <li>/identity alias &lt;name&gt; claims that name. Running it again renames the identity, and a name you give up becomes available to everyone else.</li>
+            <li>A name may contain <strong>letters and digits only</strong> (a-z, A-Z, 0-9) and at most <strong>32</strong> of them. Spaces, underscores, hyphens, and symbols are rejected with a message explaining the rule.</li>
+            <li>An alias is <strong>unique across every identity on the server</strong>, and the check <strong>ignores case</strong>: once someone holds Alex, both alex and ALEX are refused for everyone else. Your own capitalisation is preserved, so Alex is shown as Alex.</li>
+            <li>Available to all players by default, under the new mcoriax.mcidentity.command.alias permission. Tab completion lists the sub-command and hints at the argument.</li>
+            <li>See <a href="../../../../commands/index.html">Commands &amp; Permissions</a> for the full reference.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> The alias column</h3>
+          <ul>
+            <li>Every identity gains an optional alias field.</li>
+            <li>Every backend enforces the same rule its own way: a unique index over the folded value on SQLite and PostgreSQL, a case-insensitive collation on MySQL and MariaDB, a sparse unique index on MongoDB, and the server's own check &mdash; answering 409 Conflict &mdash; on the central server.</li>
+            <li>A database created before this release gains the field automatically on the next start.</li>
+            <li>See <a href="../../../../storage/index.html">Data Storage</a> for the column reference and the per-backend details.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> Developer API</h3>
+          <ul>
+            <li>The provider can now find the identity holding an alias, in any capitalisation, and can claim or release an alias. A claim is refused when the name is malformed or already taken.</li>
+            <li>An identity's alias now comes back with every read of its properties.</li>
+            <li>See <a href="../../../../api/index.html">Developer API</a> for the usage reference.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Property writes</h3>
+          <ul>
+            <li>An alias is claimed through its own operation rather than through a general property update, so the uniqueness check and the write always happen together and two identities can never end up sharing a name.</li>
+            <li>Because of that, updateProperties deliberately leaves the alias alone: it can neither bypass the check nor clear someone's name by leaving the field out.</li>
+            <li>Plugins that build identity properties themselves now supply an alias as well; supplying none keeps the previous behaviour.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Server owners</h3>
+          <ul>
+            <li>If you store data on the central server, update the MCIdentity central server to 3.3.0 or newer as well &mdash; that is the release where it learned the alias endpoints. On any other backend nothing outside the plugin has to change.</li>
+            <li>Aliases are purely a naming feature: they do not affect professions, stats, sessions, or any add-on.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>

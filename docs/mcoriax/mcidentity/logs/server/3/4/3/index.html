@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 3.4.3 — MCIdentity Central Server</title>
+  <meta name="description" content="Release notes for MCIdentity Central Server version 3.4.3 — stat statements prepared in advance, no API change.">
+  <link rel="stylesheet" href="../../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../index.html">Home</a><span class="sep">/</span>
+      <a href="../../../../index.html">Change Logs</a><span class="sep">/</span>
+      <a href="../../../index.html">MCIdentity Central Server</a><span class="sep">/</span><span>3.4.3</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentity Central Server</span>
+    <h1>Change Log — MCIdentity Central Server 3.4.3</h1>
+    <p class="lead">Permalink for MCIdentity Central Server version 3.4.3.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">3.4.3</span>
+          <span class="log-entry__date">2026-08-28 &middot; Fixed stat statements</span>
+        </div>
+        <p class="lead">Reading or changing a single stat now uses statements prepared in advance for each of the nine stats, instead of building one when the request arrives. The same nine stats are accepted and everything else is still refused.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Security</span> Stat statements</h3>
+          <ul>
+            <li>No part of a request can become part of a database statement for stats any more, on either database.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Operators</h3>
+          <ul>
+            <li>No change to the API, the storage, or the settings.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../../js/site.js" defer></script>
+</body>
+</html>
