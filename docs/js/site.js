@@ -3,13 +3,14 @@
 
    Each page sets these globals in <head> before this script runs:
      window.SITE_ROOT     relative path back to docs/ ("", "../", ...)
-     window.PAGE_ORG      the org folder the page lives in ("mcoriax", ...);
+     window.PAGE_SCOPE    the folder whose partials the page uses: an org
+                          ("mcoriax") or an org plugin ("mcoriax/mcidentity");
                           empty for site wide pages such as the hub
      window.PAGE_SECTION  section id used to highlight the active nav link
 
-   It loads partials/{org}/header.html, footer.html and, on log pages,
-   logs-nav.html (partials/header.html and footer.html when there is no org).
-   In a partial, {{ROOT}} becomes the path to the org folder and {{SITE}} the
+   It loads partials/{scope}/header.html, footer.html and, on log pages,
+   logs-nav.html (partials/header.html and footer.html when there is no scope).
+   In a partial, {{ROOT}} becomes the path to the scope folder and {{SITE}} the
    path to docs/. It then wires the mobile menu, the active section, the log
    version navigation, the favicon and the footer year. Because it uses
    fetch(), serve the site over HTTP when testing. No external dependencies.
@@ -18,11 +19,11 @@
   "use strict";
 
   var SITE = typeof window.SITE_ROOT === "string" ? window.SITE_ROOT : "";
-  var ORG = window.PAGE_ORG || "";
-  // Relative path from the current page to its org folder.
-  var ROOT = ORG ? SITE + ORG + "/" : SITE;
+  var SCOPE = window.PAGE_SCOPE || "";
+  // Relative path from the current page to its scope folder.
+  var ROOT = SCOPE ? SITE + SCOPE + "/" : SITE;
   var SECTION = window.PAGE_SECTION || "";
-  var PARTIALS = SITE + "partials/" + (ORG ? ORG + "/" : "");
+  var PARTIALS = SITE + "partials/" + (SCOPE ? SCOPE + "/" : "");
 
   function injectPartial(targetId, file, after) {
     var mount = document.getElementById(targetId);
@@ -84,11 +85,16 @@
   }
 
   /**
-   * This page's path relative to logs/, or null when it is not a log page.
+   * The group whose log folder holds this page, or -1 when none does. The
+   * deepest folder wins, so a product nested under another's logs/ is found.
    */
-  function logsRelative(here) {
-    var root = pagePath(ROOT + "logs/");
-    return here.indexOf(root) === 0 ? here.slice(root.length) : null;
+  function groupOf(groups, here) {
+    var best = -1;
+    for (var i = 0; i < groups.length; i++) {
+      if (here.indexOf(groups[i].base) === 0
+          && (best === -1 || groups[i].base.length > groups[best].base.length)) best = i;
+    }
+    return best;
   }
 
   /**
@@ -107,8 +113,9 @@
       groups.push({
         heading: heading,
         list: lists[i],
-        // The core plugin's list has no data-product: it lives at logs/ itself.
-        product: lists[i].getAttribute("data-product") || ""
+        // data-logs names the product's log folder. The main plugin's list has
+        // none: it lives at the scope's own logs/.
+        base: pagePath(lists[i].getAttribute("data-logs") || ROOT + "logs/")
       });
     }
     return groups;
@@ -219,12 +226,7 @@
     nav.insertBefore(picker, nav.firstChild);
 
     // Open on the product being read rather than on the first in the list.
-    var relative = logsRelative(here);
-    var product = relative ? relative.split("/")[0] : "";
-    var start = 0;
-    for (var k = 0; k < groups.length; k++) {
-      if (groups[k].product && groups[k].product === product) start = k;
-    }
+    var start = Math.max(groupOf(groups, here), 0);
     show(start);
   }
 
@@ -302,28 +304,20 @@
     var groups = readGroups(nav);
     if (groups.length > 1) buildProductPicker(nav, groups, here);
 
-    // Where "back" goes depends on where this page sits under logs/. The
-    // product folders come from the partial's own data-product attributes, so
-    // adding a product needs no change here.
-    var rest = logsRelative(here);
-    if (rest === null) return;
-    if (rest === "") return; // The logs index is already the top of this tree.
-
-    var product = rest.split("/")[0];
-    var known = false;
-    for (var j = 0; j < groups.length; j++) {
-      if (groups[j].product && groups[j].product === product) known = true;
-    }
+    // Where "back" goes depends on which product's log folder holds this page.
+    var at = groupOf(groups, here);
+    if (at === -1) return;
+    if (at === 0 && here === groups[0].base) return; // Already the top of the tree.
 
     var back = document.createElement("p");
     back.className = "logs-nav__back";
     var link = document.createElement("a");
-    if (known && rest === product + "/") {
-      // A product's own index: the only way out is up to the core logs.
-      link.href = ROOT + "logs/index.html";
+    if (here === groups[at].base) {
+      // A product's own index: the only way out is up to the main plugin's logs.
+      link.href = groups[0].base;
       link.textContent = "← " + groups[0].heading.textContent.trim() + " logs";
     } else {
-      link.href = known ? ROOT + "logs/" + product + "/index.html" : ROOT + "logs/index.html";
+      link.href = groups[at].base;
       link.textContent = "← Back to latest";
     }
     back.appendChild(link);
