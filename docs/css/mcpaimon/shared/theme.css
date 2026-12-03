@@ -1,0 +1,159 @@
+/* mcpaimon specific styles: what the mcpaimon pages use beyond the shared theme in
+   css/shared/. Moved from mcpaimon.github.io; keep shared rules in css/shared/. */
+
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f6f7f9;
+  --color-border: #e3e6eb;
+  --color-silver: #aeb4bf;
+  --color-silver-deep: #868d99;
+  --color-text: #1c1f26;
+  --color-muted: #5b6472;
+  --color-accent: #3f4956;
+  --gradient-silver: linear-gradient(135deg, #eef0f3 0%, #d7dbe1 55%, #c3c8d0 100%);
+  --gradient-steel: linear-gradient(135deg, #565f6d 0%, #7d8694 60%, #a6adb8 100%);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(28, 31, 38, 0.04), 0 8px 24px rgba(28, 31, 38, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(28, 31, 38, 0.06), 0 14px 34px rgba(28, 31, 38, 0.10);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --page-max: 68rem;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.hero h1 .metallic {
+  background: var(--gradient-steel);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-intro {
+  color: var(--color-muted);
+  max-width: 46rem;
+  margin: 0 0 var(--space-4);
+}
+
+.card .tool-name {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+a.card .more {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--color-accent);
+}
+
+.steps {
+  counter-reset: step;
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: var(--space-3) var(--space-4) var(--space-3) 4.4rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 1.15rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.15rem;
+  height: 2.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--gradient-silver);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.steps h3 {
+  margin: 0;
+}
+
+.steps p {
+  margin: 0.2rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.97rem;
+}
+
+.badge.everyone {
+  color: #234a32;
+  background: #e7f3ec;
+  border: 1px solid #cbe4d4;
+}
+
+.platforms {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
+.platforms span {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-pill);
+}
+
+.notice {
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-silver);
+  background: var(--color-surface);
+  border-radius: 10px;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-muted);
+  font-size: 0.97rem;
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 3.1.0 — MCAgents | MCPaimon</title>
+  <meta name="description" content="Release notes for MCAgents version 3.1.0 — One jar for every server.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23767f8d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCAgents</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>3.1.0</span>
+    </nav>
+
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change Log — 3.1.0</h1>
+      <p class="section-intro">Permalink for version 3.1.0.</p>
+    </section>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">3.1.0</span>
+          <span class="log-entry__date">2026-08-03 &middot; One jar for every server</span>
+        </div>
+        <p class="lead">Installing the plugin used to mean picking the download that matched your server software, and picking wrong failed at startup. There is now a single build that works on all three.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> A universal build</h3>
+          <ul>
+            <li>The new <code>MCAgents</code> jar detects whether it is running on SpigotMC, PaperMC, or FoliaMC when the server starts, then installs the scheduling and extension behaviour that server needs.</li>
+            <li>The same file works on every supported server, so there is nothing to match up and nothing to get wrong.</li>
+            <li>Folia is detected before Paper, because a Folia server also answers to the Paper check. Anything that identifies as neither is treated as Spigot, which is the safe default for a fork.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> The single-server builds remain</h3>
+          <ul>
+            <li><code>MCAgentsSpigotMC</code>, <code>MCAgentsPaperMC</code>, and <code>MCAgentsFoliaMC</code> are still produced for anyone who prefers a smaller artifact aimed at one server.</li>
+            <li>Nothing about them changes, and there is no need to switch.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Supporting a new server got cheaper</h3>
+          <ul>
+            <li>What differs between servers is now a single small piece rather than a whole startup sequence, so adding a platform means writing that piece instead of another copy of the plugin.</li>
+          </ul>
+        </div>
+      </article>
+
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>

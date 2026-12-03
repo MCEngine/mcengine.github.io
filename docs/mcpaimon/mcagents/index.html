@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCAgents — The AI Core for Minecraft Servers | MCPaimon</title>
+  <meta name="description" content="MCAgents is the MCPaimon core plugin that gives a Minecraft server one way to reach an AI provider, one registry of permission-aware tools, and one place its API keys live. MCAgentsChat and MCAgentsNPC are built on it.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23767f8d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "mcagents";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/mcpaimon/shared/theme.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <div class="hero">
+      <span class="eyebrow">Core Plugin</span>
+      <h1>The <span class="metallic">AI core</span> your<br>Minecraft server builds on</h1>
+      <p class="lead">
+        MCAgents is the MCPaimon core plugin. It gives a server one way to reach an AI
+        provider, one registry of safe, permission-aware tools, and one place API keys
+        live — then hands all of that to the plugins built on top of it.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="https://github.com/MCPaimon/mcagents" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn" href="../extension/mcagents-chat/">Meet MCAgentsChat</a>
+      </div>
+      <div class="platforms" aria-label="Supported platforms">
+        <span>PaperMC</span>
+        <span>SpigotMC</span>
+        <span>FoliaMC</span>
+      </div>
+    </div>
+
+    <section>
+      <h2>A core, and the plugins on it</h2>
+      <p class="section-intro">
+        MCAgents does not talk to players. It is the layer everything else asks,
+        so a server runs one AI setup no matter how many plugins use it.
+      </p>
+      <div class="card-grid">
+        <a class="card" href="../extension/mcagents-chat/">
+          <h3>MCAgentsChat</h3>
+          <p>The chatting interface. One command opens a conversation with an agent, and every tool registered here is available while you talk.</p>
+          <span class="more">How MCAgentsChat works &rarr;</span>
+        </a>
+        <a class="card" href="../extension/mcagents-npc/">
+          <h3>MCAgentsNPC</h3>
+          <p>AI driven NPCs that gather, farm, fight, keep watch, and follow you, and take their instructions in plain language.</p>
+          <span class="more">How MCAgentsNPC works &rarr;</span>
+        </a>
+        <div class="card">
+          <h3>Your own plugin</h3>
+          <p>Anything that registers a tool, or sends a prompt of its own, is built the same way — on this plugin's public interface, with no route of its own on the central server.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What the core does</h2>
+      <p class="section-intro">
+        Four jobs, shared by every plugin built on it, so none of them has to
+        solve any of it again.
+      </p>
+      <ol class="steps">
+        <li>
+          <h3>One connection to the AI provider</h3>
+          <p>MCAgents talks to OpenRouter, and its endpoint is built in. A server picks which models it offers; a plugin asking for an answer never chooses a provider or holds a connection.</p>
+        </li>
+        <li>
+          <h3>One rule for whose key is spent</h3>
+          <p>Every request says what kind of caller it is for, and that decides which key pays: a player's own, a guild's, or the server's. A new kind of owner plugs into the same rule without changing it.</p>
+        </li>
+        <li>
+          <h3>One registry of tools</h3>
+          <p>Built-in tools, external scripts, and tools contributed by other plugins all live in one place, so an agent reached through any plugin can call all of them — inside the permission rules of each tool.</p>
+        </li>
+        <li>
+          <h3>One staged workflow, with caching</h3>
+          <p>A prompt is resolved through a funnel rather than by sending every tool definition on every call, and reused context is cached where the model supports it. Every plugin gets that economy for free.</p>
+        </li>
+        <li>
+          <h3>One store</h3>
+          <p>Models, accounts, sessions, saved prompts, and conversation logs can live on the central API server, so a whole network of Minecraft servers shares one consistent store.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The central API server</h2>
+      <p class="section-intro">
+        MCAgents can keep its data in a local database, or delegate storage to the
+        central Express.js server that powers the wider MCEngine/MCPaimon ecosystem.
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>One route for the plugin</h3>
+          <p>The plugin speaks to the central server through the <code>/api/mcagents</code> route, which stores models, accounts, active sessions, player prompts, and logs.</p>
+        </div>
+        <div class="card">
+          <h3>Token-protected</h3>
+          <p>Every request carries a Bearer token, and the server enforces rate limits, so only trusted game servers can read or write agent data.</p>
+        </div>
+        <div class="card">
+          <h3>Shared across servers</h3>
+          <p>Because storage is centralized, players keep their sessions and history when they hop between the Minecraft servers of a network.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Talking to an agent: MCAgentsChat</h2>
+      <p class="section-intro">
+        Conversation used to live inside this plugin. It is now its own one,
+        MCAgentsChat, which asks MCAgents to answer every message. The split is
+        why a server that never wants in-game chat does not have to install it,
+        and why the core stays a provider.
+      </p>
+      <div class="card-grid">
+        <a class="card" href="../extension/mcagents-chat/">
+          <h3>What it does</h3>
+          <p>One command opens a conversation, two modes decide whether the agent remembers it, and saved prompts run by id.</p>
+          <span class="more">How MCAgentsChat works &rarr;</span>
+        </a>
+        <div class="card">
+          <h3>It uses your key, through MCAgents</h3>
+          <p>MCAgentsChat holds no key of its own. Every message is answered by MCAgents on the caller's own account, and the console's conversations run on the server's key.</p>
+        </div>
+        <div class="card">
+          <h3>Required, and it says so</h3>
+          <p>Chatting needs the core, so MCAgentsChat disables itself when MCAgents is missing rather than leaving a command that cannot answer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Extending the agent</h2>
+      <p class="section-intro">
+        The core ships the tools that manage the core itself: keys, models, and
+        saved prompts. Everything beyond that is added from outside — by your own
+        scripts, or by another plugin that registers tools of its own.
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Your own scripts as tools</h3>
+          <p>Point the plugin at a script and describe it in Markdown, and the agent can call it like any built-in tool — no Java, no rebuild.</p>
+        </div>
+        <div class="card">
+          <h3>Tools from another plugin</h3>
+          <p>Any server plugin can register its own tools, categories, and saved prompts with MCAgents at startup, and they join the same permission-aware workflow.</p>
+        </div>
+        <div class="card">
+          <h3>Nothing extra on the server</h3>
+          <p>Added tools store their data through MCAgents itself, so they never need a route of their own on the central API server.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Everyday commands</h2>
+      <p class="section-intro">
+        The core's own command is two settings wide. Everything a player does
+        with an agent is a command in the plugin that owns that feature.
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Your key</h3>
+          <p>Register the OpenRouter key your requests spend. It is encrypted before it is stored, and it is yours alone &mdash; no plugin built on the core ever sees it.</p>
+        </div>
+        <div class="card">
+          <h3>Your model</h3>
+          <p>Choose which of the server's models answers you. Skip it and your requests run on the server default.</p>
+        </div>
+        <div class="card">
+          <h3>The server's key</h3>
+          <p>Set once in the configuration, and spent by anything acting for the server &mdash; the console, an administrative action, an automated test run. A player is never charged to it.</p>
+        </div>
+        <div class="card">
+          <h3>Everything else lives elsewhere</h3>
+          <p>Conversations are <a href="../extension/mcagents-chat/">MCAgentsChat</a>, NPCs are <a href="../extension/mcagents-npc/">MCAgentsNPC</a>, and your own features are your own plugin. The core keeps no command for talking to an agent.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Testing the agents</h2>
+      <p class="section-intro">
+        Operators can exercise the whole agent workflow without playing through it
+        by hand. The test runner lives in <a href="../extension/mcagents-chat/">MCAgentsChat</a> and
+        replays saved prompts against the tools registered here, so workflow logic
+        and tools stay reliable as the ecosystem grows.
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Run a suite, or one test</h3>
+          <p>Run every saved test for a plugin, or a single one by id. It is reserved for operators and the console because it spends a key and writes files.</p>
+        </div>
+        <div class="card">
+          <h3>A shared test registry</h3>
+          <p>Tests live in one file, grouped by plugin, so the core and every plugin built on it keep their regression prompts in one place. Each test can pin the agent to a fixed set of tools or let it run the full workflow.</p>
+        </div>
+        <div class="card">
+          <h3>Always the server's key</h3>
+          <p>A test run is the server's own work, so it spends the server's key whoever starts it. An operator never pays for a test suite out of their own account.</p>
+        </div>
+        <div class="card">
+          <h3>Markdown reports</h3>
+          <p>Each run writes a timestamped report recording the prompt, the agent's result, and an AI-written evaluation summary, so outcomes can be reviewed and compared over time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Who may do what</h2>
+      <p class="section-intro">
+        Every subcommand carries its own permission node, in the core and in each
+        plugin built on it, so access is set per command rather than by operator
+        status alone.
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Open to players by default</h3>
+          <p>Storing a key, choosing a model, and talking to an agent are allowed out of the box, because a request spends the player's own OpenRouter key.</p>
+        </div>
+        <div class="card">
+          <h3>Operators by default</h3>
+          <p>Reloading shared registries and running the test suite are restricted, because they touch shared state and spend the server's own key.</p>
+        </div>
+        <div class="card">
+          <h3>Tune it per role</h3>
+          <p>Any node can be granted or withheld with your usual permission manager — hand the test suite to a moderator, or keep prompt saving out of a guest world.</p>
+        </div>
+        <div class="card">
+          <h3>Hidden, not just blocked</h3>
+          <p>The help menu and tab completion show only the subcommands you actually hold, so a withheld command never appears as a dead end.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="notice">
+        This site explains how the ecosystem works. Setup guides, configuration
+        references, and source code live in the repositories on
+        <a href="https://github.com/MCPaimon" target="_blank" rel="noopener">GitHub</a>.
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>
