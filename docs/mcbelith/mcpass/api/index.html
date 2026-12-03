@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCPass api module — MCEngine docs</title>
+  <meta name="description" content="MCPass api module: what it holds and how to depend on it.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcbelith";
+    window.PAGE_SECTION = "api";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/repo/repo.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">MCPass</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">API</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">MCPass module</span>
+      <h1>MCPass <code>api</code></h1>
+      <p class="lead">Pure Java contracts and models for passes, points and levels.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.10.0</span>
+        <span class="badge badge--ok">Published</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="../index.html">MCPass overview</a>
+        <a class="btn" href="https://github.com/MCBelith/mcpass/tree/master/api" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="section-title">Coordinates</h2>
+      <div class="deflist">
+        <div class="deflist__row"><div class="deflist__term">groupId</div><div>io.github.mcbelith</div></div>
+        <div class="deflist__row"><div class="deflist__term">artifactId</div><div>mcpass-api</div></div>
+        <div class="deflist__row"><div class="deflist__term">version</div><div>0.10.0</div></div>
+        <div class="deflist__row"><div class="deflist__term">registry</div><div>https://maven.pkg.github.com/MCBelith/mcpass</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Add the dependency</h2>
+      <p>The module is published to the plugin's GitHub Packages registry. Reading it needs a
+        token with the <code>read:packages</code> scope. MCPass is installed on the server, so
+        compile against it without shading it (Gradle, Groovy DSL):</p>
+      <span class="code-label">build.gradle</span>
+<pre><code>repositories {
+    maven {
+        url = uri("https://maven.pkg.github.com/MCBelith/mcpass")
+        credentials {
+            username = System.getenv("GITHUB_ACTOR")
+            password = System.getenv("GITHUB_TOKEN")
+        }
+    }
+}
+
+dependencies {
+    compileOnly "io.github.mcbelith:mcpass-api:0.10.0"
+}</code></pre>
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">&#9432;</span>
+        <div class="callout__body">
+          <p>Name <code>MCPass</code> in your <code>plugin.yml</code> as <code>depend</code> (or
+            <code>softdepend</code> when your plugin also runs without it), so the server loads it first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Where to start</h2>
+      <p>Other plugins reach MCPass through <code>MCPassProvider</code>. The <a href="../index.html">MCPass</a> overview describes what it
+        offers; its method signatures are in the source on GitHub.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Other modules</h2>
+      <ul>
+        <li><a href="../common/index.html">Common</a></li>
+        <li><a href="../bukkit/index.html">Bukkit</a></li>
+        <li><a href="../tools/index.html">Tools</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
