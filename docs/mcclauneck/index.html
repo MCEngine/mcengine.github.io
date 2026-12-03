@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCClauneck — Minecraft economy plugins</title>
+  <meta name="description" content="Documentation for MCEconomy and its plugins — MCMarket and MCSlayerRewards — for SpigotMC, PaperMC, and FoliaMC.">
+  <script>
+    window.SITE_ROOT = "../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "home";
+  </script>
+  <link rel="stylesheet" href="../css/shared/main.css">
+  <link rel="stylesheet" href="../css/shared/layout.css">
+  <link rel="stylesheet" href="../css/shared/components.css">
+  <link rel="stylesheet" href="../css/mcclauneck/shared/theme.css">
+  <link rel="stylesheet" href="../css/mcclauneck/home/home.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="container stack">
+
+      <section class="hero">
+        <span class="eyebrow">MCClauneck ecosystem</span>
+        <h1>A per-identity economy for Minecraft servers</h1>
+        <p class="lead">
+          MCEconomy gives your server as many currencies as you like and keeps a separate
+          wallet for every MCIdentity character a player owns. MCMarket adds a chest-menu shop,
+          and MCSlayerRewards pays players for killing mobs.
+        </p>
+        <div class="btn-row" style="margin-top:1.4rem">
+          <a class="btn btn--primary" href="mceconomy/index.html">Explore MCEconomy</a>
+          <a class="btn" href="https://github.com/MCClauneck">View on GitHub ↗</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat__num">3</div>
+            <div class="stat__label">Server platforms — SpigotMC, PaperMC, FoliaMC</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num">5</div>
+            <div class="stat__label">Storage options — a local file, MySQL, PostgreSQL, MongoDB, or a central server</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num">1</div>
+            <div class="stat__label">Plugin file per project, which works out the server type by itself</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section stack">
+        <div class="section__head">
+          <span class="eyebrow">Documentation</span>
+          <h2>Pick a project</h2>
+          <p class="lead">Each project has its own reference and change log. Click a block to dive in.</p>
+        </div>
+
+        <div class="repo-grid">
+          <a class="repo-card" href="mceconomy/index.html">
+            <div class="repo-card__icon" aria-hidden="true">🪙</div>
+            <p class="repo-card__name">MCEconomy</p>
+            <p class="repo-card__pkg">Version 1.1.0</p>
+            <p class="repo-card__desc">The core economy: any number of currencies, one wallet per character, a balance menu, and player payments.</p>
+            <div class="repo-card__foot">
+              <span class="repo-card__cta">Open docs →</span>
+              <span class="badge badge--accent">Core</span>
+            </div>
+          </a>
+
+          <a class="repo-card" href="extension/mcmarket/index.html">
+            <div class="repo-card__icon" aria-hidden="true">🛒</div>
+            <p class="repo-card__name">MCMarket</p>
+            <p class="repo-card__pkg">Version 1.3.0</p>
+            <p class="repo-card__desc">A chest-menu shop: unlimited markets, click to buy or sell, and a drag-and-drop editor for admins.</p>
+            <div class="repo-card__foot">
+              <span class="repo-card__cta">Open docs →</span>
+              <span class="badge">Plugin</span>
+            </div>
+          </a>
+
+          <a class="repo-card" href="extension/mcslayer-rewards/index.html">
+            <div class="repo-card__icon" aria-hidden="true">⚔️</div>
+            <p class="repo-card__name">MCSlayerRewards</p>
+            <p class="repo-card__pkg">Version 1.3.0</p>
+            <p class="repo-card__desc">Mob-kill rewards: money per mob, custom drops with chances, and floating reward text.</p>
+            <div class="repo-card__foot">
+              <span class="repo-card__cta">Open docs →</span>
+              <span class="badge">Plugin</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section stack">
+        <div class="section__head">
+          <span class="eyebrow">How it fits together</span>
+          <h2>One identity, one account</h2>
+        </div>
+        <div class="callout callout--info">
+          <span class="ic" aria-hidden="true">💡</span>
+          <div>
+            <p>MCIdentity lets one player own several characters. MCEconomy gives each
+            <strong>character</strong> its own wallets, so money follows whichever character the
+            player is using. MCMarket and MCSlayerRewards are separate plugins that run next to
+            MCEconomy and MCIdentity, and every purchase, sale, and reward moves money through
+            MCEconomy, so all currencies stay consistent across the server.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

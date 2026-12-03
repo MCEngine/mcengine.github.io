@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCEconomy change log — MCClauneck</title>
+  <meta name="description" content="Release history for MCEconomy. The latest version is always mirrored here.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "mceconomy";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/mcclauneck/shared/theme.css">
+  <link rel="stylesheet" href="../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../css/mcclauneck/logs/logs.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="container stack">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../index.html">MCEconomy</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">Change log</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">MCEconomy</span>
+        <h1>Change log</h1>
+        <p class="lead">This page always mirrors the latest MCEconomy release. Every version also has
+          a permanent link in the version index.</p>
+      </section>
+
+      <div class="logs-layout">
+        <div class="logs-main">
+          <article class="log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">1.1.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2026-08-01</span>
+            </div>
+
+            <div class="log-section">
+              <div class="log-section__title"><span class="log-tag log-tag--new">Added</span></div>
+              <ul>
+                <li>Support for running on <strong>Folia</strong> alongside SpigotMC and PaperMC from the same universal jar. The engine detects the server at start-up and installs the matching scheduler.</li>
+              </ul>
+            </div>
+
+            <div class="log-section">
+              <div class="log-section__title"><span class="log-tag log-tag--improve">Changed</span></div>
+              <ul>
+                <li>MCEconomy no longer needs the MCIdentity developer artifacts to build. The identity integration is now resolved at runtime through the MCIdentity plugin itself, so the two plugins can be updated independently.</li>
+                <li>Plugins that build against MCEconomy's published developer libraries no longer inherit an MCIdentity dependency.</li>
+              </ul>
+            </div>
+
+            <div class="log-section">
+              <div class="log-section__title"><span class="log-tag log-tag--fix">Fixed</span></div>
+              <ul>
+                <li>The build failed outright because it referenced MCIdentity 2.0.0, which is no longer published. MCEconomy now targets MCIdentity <strong>4.0.1</strong> at runtime and pins no version at build time.</li>
+              </ul>
+            </div>
+
+            <div class="log-section">
+              <div class="log-section__title"><span class="log-tag log-tag--note">Notes</span></div>
+              <ul>
+                <li>Upgrading from 1.0.0: install MCIdentity 4.0.1 or newer. No config, command, currency, or wallet behaviour changed, and no data migration is required.</li>
+                <li>If MCIdentity is missing or too old, MCEconomy now logs the problem once and leaves identity wallets unavailable instead of failing to start.</li>
+              </ul>
+            </div>
+
+          </article>
+        </div>
+
+        <aside class="logs-nav" aria-label="Versions">
+          <h2>Versions</h2>
+          <ul>
+            <li class="is-current"><a href="1/1/0/index.html">1.1.0 <span class="pill">Latest</span></a></li>
+            <li><a href="1/0/0/index.html">1.0.0</a></li>
+          </ul>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
