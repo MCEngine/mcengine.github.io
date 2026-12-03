@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 5.0.0 — MCAgents | MCPaimon</title>
+  <meta name="description" content="Release notes for MCAgents version 5.0.0 — OpenRouter only, declared permissions, and configuration-driven console credentials.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23767f8d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCAgents</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>5.0.0</span>
+    </nav>
+
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change Log — 5.0.0</h1>
+      <p class="section-intro">Permalink for version 5.0.0.</p>
+    </section>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">5.0.0</span>
+          <span class="log-entry__date">2026-08-04 &middot; One provider, real permissions</span>
+        </div>
+        <p class="lead">MCAgents now talks to OpenRouter and nothing else, ships a permission node for every command, and reads the console's credential from the configuration file instead of copying it into the database.</p>
+
+        <div class="notice">
+          <strong>This release changes your configuration and breaks add-ons built for 4.0.0.</strong> The <code>platforms</code> list is replaced by <code>openrouter.models</code>, <code>console.platform</code> and <code>tester.platform</code> are gone, the two commands that took a platform name no longer do, and add-ons must be rebuilt against the renamed package. Read the notes below before upgrading, and check for updated PlayerTools and ServerTools releases.
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> OpenRouter is the only AI platform</h3>
+          <ul>
+            <li>Every other AI platform integration was removed. OpenRouter's endpoint is built into the plugin, so there is nothing to register and no platform to pick.</li>
+            <li>Models stay yours to choose: OpenRouter serves many of them behind that one endpoint. List the ones your server offers under <code>openrouter.models</code>, and the first entry becomes the server default.</li>
+            <li>A player who has never chosen a model now gets that default instead of an error, so a fresh account works as soon as it has a token.</li>
+            <li><code>/ai active set</code> takes a model alone, and <code>/ai token set</code> takes a token alone &mdash; neither asks for a platform name any more.</li>
+            <li>The agent tool that registered new platforms is gone. The tool that registers a model stays, and now registers it under OpenRouter.</li>
+            <li>Everyone still authenticates with their own OpenRouter key; nothing about the plugin shares one token between players.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> A permission node for every command</h3>
+          <ul>
+            <li>Each subcommand now has its own node under the <code>mcpaimon.mcagents.</code> prefix, declared in the plugin so permission managers can see and grant them.</li>
+            <li>Everyday player commands &mdash; asking, chatting, saved prompts, choosing a model, storing a token &mdash; default to allowed, because a prompt spends the player's own key.</li>
+            <li>The two commands that touch shared state, reloading prompts and running the test suite, default to operators only.</li>
+            <li>Access is no longer decided by operator status alone, so a moderator can be given the test suite, or a guest world can have prompt saving withheld, without touching operator status.</li>
+            <li>The help menu and tab completion list only the subcommands you actually hold a node for, so a withheld command is hidden as well as blocked.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Console and tester credentials come from the config file</h3>
+          <ul>
+            <li>The console used to be handed a stored account at startup, seeded from the configuration under a fixed placeholder identity. Its key was copied into the database, and later edits to the file changed nothing until that stored copy was overwritten.</li>
+            <li>The console's model and token are now read from the configuration on every prompt, so editing the file and reloading is all it takes and no console key is written to storage.</li>
+            <li>The automated tester works the same way and no longer provisions an account before a run.</li>
+            <li>Player accounts are untouched: the configured credential is never used as a fallback for a player.</li>
+            <li>Because both accounts moved to a derived identity, console and tester history recorded before this release is no longer shown alongside new entries.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Add-ons need a rebuild</h3>
+          <ul>
+            <li>The plugin's classes moved to a base package that names the project rather than only the organization. Add-ons that register tools must update their imports and rebuild.</li>
+            <li>The published artifact coordinates are unchanged, so dependency declarations stay as they were.</li>
+            <li>The plugin's own calls no longer carry a platform identifier, so an add-on that sends prompts or manages tokens through the plugin drops that argument.</li>
+            <li>Everything else &mdash; agents, the tool workflow, saved prompts, testing, and every storage backend including the central API server &mdash; behaves as it did in 4.0.0.</li>
+          </ul>
+        </div>
+      </article>
+
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>
