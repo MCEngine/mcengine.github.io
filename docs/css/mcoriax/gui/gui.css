@@ -1,10 +1,11 @@
 /* GUI page specifics */
-.slotmap { display: grid; grid-template-columns: repeat(9, 1fr); gap: 0.4rem; margin: 1.2rem 0; max-width: 480px; }
+.slotmap { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(0.15rem, 1vw, 0.4rem); margin: 1.2rem 0; max-width: 480px; }
 .slot {
   aspect-ratio: 1;
+  min-width: 0;
   display: grid; place-items: center;
   border-radius: 9px;
-  font-size: 1.1rem;
+  font-size: clamp(0.75rem, 3vw, 1.1rem);
   background: var(--glass-strong);
   border: 1px solid var(--hairline);
   box-shadow: var(--shadow-sm);

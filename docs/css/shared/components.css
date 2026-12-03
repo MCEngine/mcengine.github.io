@@ -80,7 +80,7 @@
 /* ---- Card grid ---- */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(248px, 100%), 1fr));
   gap: 1.1rem;
 }
 
@@ -253,6 +253,7 @@ pre code {
 }
 
 .code-label {
+  overflow-wrap: anywhere;
   display: block;
   font-size: .78rem;
   font-weight: 600;
@@ -357,6 +358,11 @@ pre code {
   display: flex;
   flex-wrap: wrap;
   gap: .7rem;
+}
+
+/* A button row always sits clear of the text above it. */
+* + .btn-row {
+  margin-top: 1.4rem;
 }
 
 .btn {

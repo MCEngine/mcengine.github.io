@@ -176,3 +176,9 @@ code {
     scroll-behavior: auto !important;
   }
 }
+
+/* Long names (MCIdentityCosmetic, URLs, package paths) wrap on narrow screens
+   instead of pushing their box wider than the phone. */
+h1, h2, h3, h4, p, li, dd, summary, td, th, blockquote {
+  overflow-wrap: anywhere;
+}

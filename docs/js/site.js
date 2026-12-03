@@ -64,6 +64,17 @@
           toggle.setAttribute("aria-expanded", "false");
         }
       });
+      // Collapse into the menu whenever the links do not fit on one row.
+      var nav = links.closest(".nav");
+      if (nav) {
+        var fit = function () {
+          nav.classList.remove("is-compact");
+          if (nav.scrollWidth > nav.clientWidth + 1) nav.classList.add("is-compact");
+        };
+        fit();
+        window.addEventListener("resize", fit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      }
     }
   }
 
