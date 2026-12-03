@@ -1,125 +1,104 @@
 # Website structure — mcengine.github.io
 
-This repository's own site structure and how-to guides.
+This repository's own site structure and how-to guides. It is the one docs site for
+every MCEngine family org; the old per-org sites only redirect here.
 
-## Website repository structure
+## URL layout
 
-Use this layout when creating pages so future tasks can replicate it. `{module}`
-is a repository name such as `github` or `gitlab`.
+`docs/` is served by GitHub Pages, so `docs/x/index.html` is `/x/`. Every folder has
+its own `index.html`.
+
+| Path | Page |
+|---|---|
+| `/` | Hub: one card per org |
+| `/important/` | Site wide notices |
+| `/{org}/` | Org page: its main plugins and extensions |
+| `/{org}/{plugin}/**` | A main plugin, such as `/mcoriax/mcidentity/` or `/mcengine/gradle-plugin/` |
+| `/{org}/{plugin}/{module}/` | One page per module the plugin has: `api`, `common`, `bukkit`, `tools` |
+| `/{org}/{plugin}/logs/` and `logs/{major}/{minor}/{patch}/` | Change log: latest, and one permalink per version |
+| `/{org}/extension/` | The extensions of the org's main plugin |
+| `/{org}/extension/{plugin}/**` | An extension (a plugin that needs a main plugin), such as `/mcoriax/extension/mcidentity-skill/`; same subpages as a main plugin |
+
+A plugin name is its repository name (`mcidentity-skill`, `mcmarket`). Old paths
+(`/github/`, `/gitlab/`) keep redirect stubs.
+
+## Files
 
 ```
-mcengine.github.io/
-├── AGENTS.md                     # this file
-├── DESIGN.md                     # Silver Glass design system (source of truth)
-├── INDEX.md                      # repository structure index
-├── LICENSE
-├── wiki/                         # repository documentation
-│   ├── requirements.md
-│   ├── api.md
-│   ├── environment.md
-│   └── system.md
-└── docs/                         # served by GitHub Pages
-    ├── index.html                # homepage: cards to each module + ecosystem
-    ├── css/
-    │   ├── main.css              # :root tokens + base element styles
-    │   ├── shared/
-    │   │   ├── layout.css        # header, nav, footer, breadcrumbs, container
-    │   │   └── components.css    # cards, accordions, tables, badges, buttons…
-    │   ├── home/home.css         # per-section layout only
-    │   ├── repo/repo.css
-    │   └── logs/logs.css
-    ├── js/site.js                # runtime include loader
-    ├── partials/
-    │   ├── header.html           # shared nav (uses {{ROOT}} + data-section)
-    │   └── footer.html
-    ├── {module}/
-    │   ├── index.html            # module usage page
-    │   └── logs/
-    │       ├── index.html        # central log — mirrors the latest version
-    │       └── {major}/{minor}/{patch}/index.html   # per-version permalink
-    ├── important/index.html      # notices page
-    ├── styles/                   # legacy single-file theme (reference copy)
-    └── scripts/                  # legacy single-file theme script (reference copy)
+docs/
+├── index.html                    hub
+├── important/index.html
+├── css/
+│   ├── shared/                   the one theme: main.css (tokens), layout.css, components.css
+│   ├── home/ logs/ repo/         shared section styles any org may use
+│   └── {org}/{folder}/*.css      styles only one org's pages use (mcoriax/skill/skill.css,
+│                                 mcpaimon/shared/theme.css, ...)
+├── js/site.js                    runtime include loader
+├── partials/
+│   ├── header.html footer.html   hub and site wide pages
+│   └── {scope}/                  header.html, footer.html, and logs-nav.html where a family
+│                                 shares one version list; scope is an org or org/plugin
+├── {org}/...                     pages, as in the URL layout
+├── styles/ scripts/              legacy single-file theme, still imported by mcvalac,
+│                                 mcshot and mchaagenti; do not move
+scripts/{org}/                    page generators, such as scripts/mcoriax/generate_professions.py
 ```
 
----
+## Page head
 
-## How to add or update content
+```html
+<script>
+  window.SITE_ROOT = "../../";            // back to docs/
+  window.PAGE_SCOPE = "mcoriax/mcidentity"; // partials/{scope}/ to load; omit on hub pages
+  window.PAGE_SECTION = "commands";        // data-section to highlight
+</script>
+<link rel="stylesheet" href="../../css/shared/main.css">
+<link rel="stylesheet" href="../../css/shared/layout.css">
+<link rel="stylesheet" href="../../css/shared/components.css">
+<link rel="stylesheet" href="../../css/{section or org}/....css">
+<script src="../../js/site.js" defer></script>
+```
 
-### Add a new page
+`<div id="site-header"></div>` opens `<body>` and `<div id="site-footer"></div>` closes
+it. In a partial, `{{ROOT}}` is the scope folder and `{{SITE}}` is `docs/`. An extension
+uses its main plugin's scope, so it shares that plugin's header.
 
-1. Create `docs/{section}/index.html`.
-2. Set the correct relative root in `<head>`:
-   `window.SITE_ROOT = "<relative-path-back-to-docs>/"` (e.g. `"../"` one level
-   deep, `"../../"` two levels deep) and `window.PAGE_SECTION = "<section>"`.
-3. Link `css/main.css`, `css/shared/layout.css`, `css/shared/components.css`,
-   and a per-section stylesheet `css/{section}/{section}.css`, all prefixed with
-   the same relative root.
-4. Add `<div id="site-header"></div>` at the top of `<body>` and
-   `<div id="site-footer"></div>` before the `site.js` script.
-5. If it is a top-level section, add a nav link in
-   `docs/partials/header.html` using the `{{ROOT}}` token and a matching
-   `data-section` value, and a footer link if appropriate.
-6. Update [`INDEX.md`](INDEX.md).
+## How to add content
 
-### Add a new module
+### A plugin
 
-1. Create `docs/{module}/index.html` (one level deep, `SITE_ROOT = "../"`,
-   `PAGE_SECTION = "{module}"`) and link `css/repo/repo.css`.
-2. Document only consumer-facing usage (Iron Rule 1): coordinates, the
-   `build.gradle` dependency block, construction, the three methods, and the
-   returned interface.
-3. Add a nav link for the module in `docs/partials/header.html` and a footer
-   link. Add a homepage card in `docs/index.html`.
-4. Create its change log (below) starting at version `0.0.0`.
-5. Update [`INDEX.md`](INDEX.md).
+1. Main plugin: `docs/{org}/{plugin}/index.html`. Extension:
+   `docs/{org}/extension/{plugin}/index.html`, and a card on `docs/{org}/extension/`.
+2. Add a card on `docs/{org}/index.html`; a new org also gets a card on `docs/index.html`,
+   a link in `partials/header.html`, and `partials/{org}/header.html` and `footer.html`.
+3. One page per module the plugin has, at `{plugin}/{module}/`: what it holds, and for a
+   published module its coordinates and Gradle `compileOnly` block. List them in a
+   Modules section on the plugin page.
+4. Update [`INDEX.md`](../../INDEX.md).
 
----
+Pages document usage only (see [`../rules/repository.md`](../rules/repository.md)).
 
-## How to create a change log
+### A change log entry for version X.Y.Z
 
-Logs use a **versioned directory structure** so every published build gets a
-permanent URL: `docs/{module}/logs/{major}/{minor}/{patch}/index.html` (for
-example `docs/github/logs/0/0/0/`, `.../0/0/1/`, `.../0/1/0/`, `.../1/0/0/`).
+1. Create `{plugin}/logs/X/Y/Z/index.html`, copying the newest version page.
+2. Make `{plugin}/logs/index.html` mirror it.
+3. Update the version list: inline on the page for a single plugin, or the one
+   `partials/{scope}/logs-nav.html` for a family that shares a picker (MCIdentity,
+   MCAgents). In that partial the newest entry links the log index and names its own
+   page in `data-permalink`; an extension's list names its log folder in `data-logs`.
+4. Describe what changed for users and integrators only.
 
-`docs/{module}/logs/index.html` always mirrors the **latest** release; each
-versioned page is the permalink for that specific version. To publish a new log
-for version `X.Y.Z`:
+### When a plugin changes
 
-1. **Create the versioned page** `docs/{module}/logs/X/Y/Z/index.html`.
-   * Copy the layout of the most recent versioned page as a starting point.
-   * A version page is **five levels deep**, so it sets
-     `window.SITE_ROOT = "../../../../../"` and links the stylesheets
-     (`main.css`, `shared/layout.css`, `shared/components.css`, `logs/logs.css`)
-     with that same prefix. Use `window.PAGE_SECTION = "{module}"`.
-   * Fill in the version, date, and change sections. Use the
-     `log-tag--new` / `log-tag--improve` / `log-tag--note` labels for
-     Added / Changed / Notes.
-2. **Update the version navigation** (`.logs-nav`) so it lists every version,
-   newest first. Give the newest entry `class="is-current"` on its own page and
-   the `Latest` pill; remove the `Latest` pill from the previous newest.
-3. **Refresh `docs/{module}/logs/index.html`** to show the new version's content
-   as the latest entry, mark it with the `badge--ok` "Latest" badge, and update
-   its version list to include the new version (pointing at `X/Y/Z/index.html`).
-4. **Content rule:** describe *what changed for users and integrators* —
-   features, fixes, config, and public-API changes only. Never paste internal
-   implementation details (see Iron Rule 1).
-5. Update [`INDEX.md`](INDEX.md) with the new log path.
-
-> Semantic Versioning: `Major.Minor.Patch`. Keep the directory numbers in sync
-> with the module's released version.
-
----
+Update its pages here in the same piece of work: version chips and coordinates, the
+module pages, and a change log entry.
 
 ## Verifying changes
-
-Serve the site locally and click through the affected pages — header/footer must
-load, links must resolve, and there should be no console errors:
 
 ```bash
 python3 -m http.server 8000 --directory docs
 # then open http://localhost:8000/
 ```
 
-Because the header/footer are fetched at runtime, always test over HTTP (the
-command above), not by opening files directly.
+Click through the affected pages: the header and footer load, links resolve, and the
+console shows no errors. Always test over HTTP, never `file://`.

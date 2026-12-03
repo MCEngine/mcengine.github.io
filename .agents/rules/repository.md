@@ -1,20 +1,12 @@
 # Repository-specific rules — mcengine.github.io
 
-This repository is the **static documentation website** for the MCEngine
-organization, published with GitHub Pages from the [`docs/`](docs/) folder. It
-documents the MCEngine API modules (`github`, `gitlab`) and is the canonical home
-of the shared theme assets. Read [`INDEX.md`](INDEX.md) for the file structure and
-[`DESIGN.md`](DESIGN.md) for the design system before making changes.
-
-This repository is the **canonical reference for the MCEngine ecosystem's visual
-language**. [`DESIGN.md`](DESIGN.md) and the stylesheets under
-[`docs/css/`](docs/css/) are the reference copy of the shared "Silver Glass"
-design system. Sibling sites (`mcoriax.github.io`, `mcpaimon.github.io`,
-`mcshot.github.io`, `mchaagenti.github.io`, `mcclauneck.github.io`) each keep
-their **own vendored copy** of the theme and their own `DESIGN.md` in sync with
-this one, rather than importing anything at runtime. When you change tokens or
-selectors here, treat it as a design-system change and propagate it to the
-vendored copies.
+This repository is the **static documentation website** for every MCEngine family
+org, published with GitHub Pages from the [`docs/`](docs/) folder. Each org has a section
+under `/{org}/`: main plugins at `/{org}/{plugin}/`, extensions at
+`/{org}/extension/{plugin}/`. The old org sites (mcoriax, mcbelith, mcpaimon, mcclauneck,
+mcrealm and mcmultiverse `.github.io`) only redirect here. Read [`INDEX.md`](INDEX.md) for
+the file structure, [`DESIGN.md`](DESIGN.md) for the design system and
+[`architecture/website.md`](../architecture/website.md) for the layout.
 
 ---
 
@@ -28,11 +20,10 @@ a module, never how it is built inside.
 * **Do not** copy a module's implementation (Java classes, method bodies,
   internal fields, private helpers, package-internal utilities such as the HTTP
   client, JSON reader, or resolver) onto any page.
-* For each module, show **only the usage of its single source-of-truth class**
-  and the public contract: how a consumer constructs and calls
-  `GitHubPlatform` / `GitLabPlatform`, the public method signatures, parameters,
-  and return types, and the public interface a call returns (`GitHubTag` /
-  `GitLabTag`). Nothing about how those are implemented.
+* For each library or plugin, show **only its public contract**: how a consumer
+  depends on it and calls it (for example `GitHubPlatform`, `MCIdentityProvider`),
+  the public method signatures, parameters and return types, commands,
+  configuration and build settings. Nothing about how those are implemented.
 * Code blocks are allowed only when they are **consumer-facing**:
   * calling the public API (`platform.getLatestTag()`, `platform.CompareVersion("1.0.0")`, …),
   * build configuration (`build.gradle`, dependency + repository declarations),
@@ -56,20 +47,17 @@ one.
 
 * Every page injects the shared header/footer via the client-side loader
   (`docs/js/site.js` + `docs/partials/`). Do not hard-code the nav into a page.
-* CSS lives under `docs/css/` — root tokens in `main.css`, cross-page styles in
-  `docs/css/shared/`, and one folder per section (`docs/css/{section}/`).
+* CSS lives under `docs/css/`. The one theme is `docs/css/shared/` (`main.css`
+  tokens, `layout.css`, `components.css`). Styles any org may use go in
+  `docs/css/{folder}/`; styles only one org's pages use go in
+  `docs/css/{org}/{folder}/`.
 * Use the design tokens and components from [`DESIGN.md`](DESIGN.md); do not
   invent new colors or one-off styles.
 * Keep files focused (one page = one folder). Prefer editing shared partials
   over duplicating markup.
-* The modular theme under `docs/css/` (`main.css`, `shared/layout.css`,
-  `shared/components.css`) is the ecosystem's **canonical shared stylesheet**.
-  Sibling sites vendor their own copy of it; when you change tokens or selectors
-  here, propagate the change to those copies rather than expecting them to import
-  it at runtime.
-* The legacy single-file theme under `docs/styles/` and `docs/scripts/` is kept
-  for reference. Ecosystem sites now vendor their own copy of the theme, so these
-  files are no longer imported over the network; leave them in place unless the
-  whole ecosystem is migrated.
+* The legacy single-file theme under `docs/styles/` and `docs/scripts/` is still
+  imported by URL by mcvalac, mcshot and mchaagenti `.github.io`. Leave it in place
+  until those sites move here.
+* When a plugin is updated, update its pages here in the same piece of work.
 
 ---

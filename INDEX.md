@@ -5,10 +5,11 @@ first, then [`AGENTS.md`](AGENTS.md) and [`DESIGN.md`](DESIGN.md), before making
 changes. Keep it accurate whenever files or directories are added, removed, or
 restructured.
 
-`mcengine.github.io` is the MCEngine organization's static documentation website,
-served by GitHub Pages from `docs/`. It documents the MCEngine API modules and
-hosts legacy shared theme assets that other ecosystem sites import through
-`https://mcengine.github.io/...` URLs.
+`mcengine.github.io` is the one static documentation website for every MCEngine family
+org, served by GitHub Pages from `docs/`. Each org has a section under `/{org}/`, with
+main plugins at `/{org}/{plugin}/` and extensions at `/{org}/extension/{plugin}/`. The
+layout and how to add pages are in
+[`.agents/architecture/website.md`](.agents/architecture/website.md).
 
 ## Root Files
 
@@ -33,35 +34,43 @@ hosts legacy shared theme assets that other ecosystem sites import through
 
 | Path | Purpose |
 |---|---|
-| `docs/css/main.css` | `:root` design tokens + base element styles. |
+| `docs/css/shared/main.css` | `:root` design tokens + base element styles. |
 | `docs/css/shared/layout.css` | Header, nav, footer, breadcrumbs, container. |
 | `docs/css/shared/components.css` | Cards, accordions, tables, badges, buttons, callouts, deflist. |
-| `docs/css/home/home.css` | Homepage-specific layout. |
-| `docs/css/repo/repo.css` | Module-page-specific layout. |
-| `docs/css/logs/logs.css` | Change-log layout (version nav, change tags). |
-| `docs/js/site.js` | Runtime include loader (header/footer, active nav, mobile menu, favicon, year). |
-| `docs/partials/header.html` | Shared nav markup (uses `{{ROOT}}` + `data-section`). |
-| `docs/partials/footer.html` | Shared footer markup. |
+| `docs/css/home/home.css` | Hub, org and card grid pages. |
+| `docs/css/repo/repo.css` | Library, plugin and module pages. |
+| `docs/css/logs/logs.css` | Change-log layout, version list and product picker. |
+| `docs/css/{org}/` | Styles only that org's pages use: `mcoriax/`, `mcbelith/`, `mcclauneck/`, `mcpaimon/`. |
+| `docs/js/site.js` | Runtime include loader (partials per scope, active nav, mobile menu, log picker, favicon, year). |
+| `docs/partials/header.html`, `footer.html` | Hub and site wide pages. |
+| `docs/partials/{scope}/` | Header, footer and shared log list per org or org plugin. |
 
 ## Site Pages (`docs/`, served by GitHub Pages)
 
 | Path | Purpose |
 |---|---|
-| `docs/index.html` | `/` — homepage: module cards, ecosystem links, notices. |
-| `docs/github/index.html` | `/github/` — `github` module usage page. |
-| `docs/github/logs/index.html` | `/github/logs/` — central log (mirrors latest). |
-| `docs/github/logs/0/1/0/index.html` | Permalink for github v0.1.0. |
-| `docs/github/logs/0/0/0/index.html` | Permalink for github v0.0.0. |
-| `docs/gitlab/index.html` | `/gitlab/` — `gitlab` module usage page. |
-| `docs/gitlab/logs/index.html` | `/gitlab/logs/` — central log (mirrors latest). |
-| `docs/gitlab/logs/0/1/0/index.html` | Permalink for gitlab v0.1.0. |
-| `docs/gitlab/logs/0/0/0/index.html` | Permalink for gitlab v0.0.0. |
-| `docs/important/index.html` | `/important/` — contributing, open-core policy, support, AI-usage notice. |
+| `docs/index.html` | `/`: hub, one card per org. |
+| `docs/important/index.html` | `/important/`: contributing, open-core policy, support, AI-usage notice. |
+| `docs/mcengine/` | MCEngine: org page, `github/` and `gitlab/` libraries with logs. |
+| `docs/mcoriax/` | MCOriax: `mcidentity/` (features, professions, commands, modules, logs, ...) and `extension/mcidentity-{skill,rune,cosmetic,perks}/`. |
+| `docs/mcclauneck/` | MCClauneck: `mceconomy/` and `extension/{mcmarket,mcslayer-rewards}/`, each with modules and logs. |
+| `docs/mcpaimon/` | MCPaimon: `mcagents/` with modules and logs, and `extension/{mcagents-chat,mcagents-npc}/`. |
+| `docs/mcbelith/` | MCBelith: `mcpass/` with modules and logs. |
+| `docs/mcrealm/` | MCRealm: `mcrealm/` with `api/`, `common/`, `bukkit/`. |
+| `docs/mcmultiverse/` | MCMultiverse: `mcmultiverse/` with `api/`, `common/`, `bukkit/`. |
+| `docs/github/`, `docs/gitlab/` | Redirect stubs to `/mcengine/github/` and `/mcengine/gitlab/`. |
+
+## Scripts
+
+| Path | Purpose |
+|---|---|
+| `scripts/mcoriax/generate_professions.py` | Regenerates `docs/mcoriax/mcidentity/profession/` from the bundled profession data. |
+| `scripts/mcoriax/exp_actions.py` | The EXP action catalog the generator reads. |
 
 ## Legacy Shared Assets (imported by external sites)
 
-These predate the Silver Glass system and remain at stable URLs because other
-ecosystem sites import them directly. Do not move or break them.
+These predate the Silver Glass system and remain at stable URLs because the sites
+that have not moved here import them directly. Do not move or break them.
 
 | Path | Imported as |
 |---|---|
@@ -75,6 +84,5 @@ When a legacy shared asset path changes, update every consumer below in the same
 change set:
 
 * `MCValac/mcvalac.github.io` — https://mcvalac.github.io/
-* `MCPaimon/mcpaimon.github.io` — https://mcpaimon.github.io/
 * `MCShot/mcshot.github.io` — https://mcshot.github.io/
 * `MCHaagenti/mchaagenti.github.io` — https://mchaagenti.github.io/
