@@ -1,0 +1,26 @@
+---
+name: Public Contract Only
+description: The rule that site pages document how to use a module and never expose its internal source code.
+tags:
+  - agents/domain
+  - area/content
+related:
+  - "[[site-conventions]]"
+  - "[[0004-consumer-facing-code-only]]"
+source-paths:
+  - docs/
+updated: 2026-12-05
+---
+
+# Public Contract Only
+
+This is a public, user-facing documentation site. It documents how to use a module, never how it is built inside.
+
+## Rules and Invariants
+
+- Never copy a module's implementation onto a page: no Java classes, method bodies, internal fields, private helpers or package-internal utilities such as an HTTP client, JSON reader or resolver. ^no-internals-rule
+- For each library or plugin show only its public contract: how a consumer depends on it and calls it, public method signatures, parameters and return types, commands, configuration and build settings.
+- Code blocks are allowed only when consumer-facing: calls to the public API, build configuration (`build.gradle` dependency and repository declarations), and the coordinates of the artifact.
+- If an example seems to need internal source, describe the behaviour in prose instead.
+- Test for a line: it must not appear in the module's own source tree.
+- Change log entries describe what changed for users and integrators only: [[add-changelog-entry]].
