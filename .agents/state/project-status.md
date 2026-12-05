@@ -1,0 +1,33 @@
+---
+name: Project Status
+description: Current state of the documentation site repository, including documented orgs, build and test health, and hosting, as last verified.
+tags:
+  - agents/state
+updated: 2026-12-05
+---
+
+# Project Status
+
+> [!abstract] Snapshot
+> The site documents seven org sections from one `docs/` tree with a shared theme. It has no build step, no tests, no CI workflow and no git tags.
+
+## Implemented Capabilities
+
+- Hub, important notices and seven org sections: complete, see [[org-sections]]
+- Shared Silver Glass theme, runtime header and footer, versioned change logs: complete, see [[site-layout]]
+- MCIdentity profession page generator: complete, see [[profession-generator]]
+- Redirect stubs for `/github/` and `/gitlab/`: complete, see [[org-sections]]
+
+## Build and Test Health
+
+| Check | Command | Last Result | Verified |
+|-------|---------|-------------|----------|
+| Local preview | `python3 -m http.server 8000 --directory docs` | not run | 2026-12-05 |
+
+## Versions and Environment
+
+- Served by GitHub Pages from `docs/`; no environment variables: see `wiki/environment.md`.
+
+## Last Change
+
+- [[2026-12-05-update-agent-docs|Update Agent Docs]]
