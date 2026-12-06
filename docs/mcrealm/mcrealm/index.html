@@ -30,7 +30,7 @@
       <h1>MCRealm</h1>
       <p class="lead">MCRealm splits a network into isolated realms. A realm holds one or more worlds, and a player's inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.1.1</span>
+        <span class="badge">v0.2.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -53,11 +53,38 @@
           <code>personal</code> or <code>cyberpunk</code>. Types are seeded from
           <code>realm_types</code> in <code>config.yml</code>.</li>
         <li>Every world sits in exactly one realm. New worlds join the <code>global</code> realm,
-          which always exists and cannot be deleted.</li>
+          which always exists and never closes.</li>
         <li>A player's realm is the realm of the world they stand in. Changing realm saves
           everything under the old realm and loads the new one.</li>
-        <li><code>/realm personal</code> gives each player a personal realm of their own.</li>
+        <li><code>/mcrealm personal</code> gives each player a personal realm of their own.</li>
       </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Open, closed and who may enter</h2>
+      <p>Realms and worlds are never deleted. An admin closes one instead: nobody may enter, the
+        players inside are sent back to the global realm, and its worlds, pages and chests are kept
+        so it can open again later.</p>
+      <p>Each realm and world can carry access rules: let in holders of a membership type, such as
+        premium, always let one player in, or never let one in. The central server decides every
+        entry from these rules and the player's membership, so no membership plugin is needed and
+        every server in the network gives the same answer.</p>
+      <p>Every action also has a permission node, from <code>mcrealm.mcrealm.realm.create</code> to
+        <code>mcrealm.mcrealm.world.access</code>. A node can be granted for one realm or world by its
+        name, and <code>mcrealm.mcrealm.*</code> grants everything. Opening, closing, creating and
+        rule changes are for operators by default; joining is for everyone.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Many servers, one network</h2>
+      <p>MCRealm can run on many servers, on one machine or several, sharing one central server.
+        Each server loads only some worlds and holds a lease on each, so a world is never loaded twice.
+        When a player joins a world held by another server, they are moved there with the transfer
+        packet of Minecraft 1.21 and arrive straight in that world, with no proxy in between.</p>
+      <p>Servers on different machines do not share world folders, so the central server keeps the
+        latest copy of each world. A server downloads it before loading the world and uploads it again
+        when it lets the world go. Servers that receive players must accept transfers in their server
+        properties.</p>
     </section>
 
     <section class="panel">
@@ -65,25 +92,31 @@
       <table>
         <thead><tr><th>Command</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td><code>/realm list</code></td><td>Lists every realm with its type and worlds.</td></tr>
-          <tr><td><code>/realm info [realm]</code></td><td>Shows a realm's type, owner and worlds.</td></tr>
-          <tr><td><code>/realm create &lt;name&gt; &lt;type&gt;</code></td><td>Creates a realm of a configured type.</td></tr>
-          <tr><td><code>/realm world add &lt;realm&gt; &lt;world&gt;</code></td><td>Moves a loaded world into a realm.</td></tr>
-          <tr><td><code>/realm join &lt;realm&gt;</code></td><td>Teleports to a realm's spawn.</td></tr>
-          <tr><td><code>/realm personal</code></td><td>Creates your personal realm on first use and takes you there.</td></tr>
+          <tr><td><code>/mcrealm list</code></td><td>Lists every realm with its type, status and worlds.</td></tr>
+          <tr><td><code>/mcrealm create &lt;name&gt; &lt;type&gt;</code></td><td>Creates a realm of a configured type.</td></tr>
+          <tr><td><code>/mcrealm open|close &lt;realm&gt;</code></td><td>Opens or closes a realm.</td></tr>
+          <tr><td><code>/mcrealm rule &lt;realm&gt; ...</code></td><td>Reads or changes who may enter a realm.</td></tr>
+          <tr><td><code>/mcrealm membership ...</code></td><td>Sets, clears or shows a player's membership type.</td></tr>
+          <tr><td><code>/mcrealm world ...</code></td><td>Adds, creates, opens, closes and rules worlds, and takes you to one.</td></tr>
+          <tr><td><code>/mcrealm join &lt;realm&gt;</code></td><td>Takes you to a realm, on whichever server holds it.</td></tr>
+          <tr><td><code>/mcrealm personal</code></td><td>Creates your personal realm on first use and takes you there.</td></tr>
+          <tr><td><code>/mcrealm instance list</code></td><td>Lists the servers in the network.</td></tr>
           <tr><td><code>/enderchest [page]</code></td><td>Opens your ender chest pages in your current realm.</td></tr>
         </tbody>
       </table>
-      <p>Every command and permission node is listed in the
+      <p><code>/realm</code> is an alias of <code>/mcrealm</code>. Every command and permission node is listed in the
         <a href="https://github.com/MCRealm/mcrealm/blob/master/wiki/commands.md" target="_blank" rel="noopener">commands reference</a>.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCRealm-0.1.1.jar</code> from the
+      <p>Download <code>MCRealm-0.2.0.jar</code> from the
         <a href="https://github.com/MCRealm/mcrealm/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC, PaperMC and Folia and needs no other plugin.
-        Storage is SQLite by default; MySQL, PostgreSQL and a central server are also supported.</p>
+        All data lives on the MCEngine central server (server-expressjs 0.8.0 or later). Set its address
+        and API key in the central block of the config, or leave them blank and set the
+        MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables. Issued keys sign every
+        request with ML-DSA-65, a post-quantum signature, so the key itself never travels.</p>
       <div class="callout callout--warn">
         <span class="callout__icon" aria-hidden="true">&#9888;</span>
         <div class="callout__body">
@@ -94,10 +127,8 @@
 
     <section class="panel">
       <h2 class="section-title">Developer API</h2>
-      <p>Other plugins reach MCRealm through <code>MCRealmApi</code>, registered with the Bukkit
-        <code>ServicesManager</code> on enable:</p>
-      <span class="code-label">Java</span>
-<pre><code>MCRealmApi api = Bukkit.getServicesManager().load(MCRealmApi.class);</code></pre>
+      <p>Other plugins reach MCRealm through <code>MCRealmApi</code>, which MCRealm registers with
+        the Bukkit services manager when it enables. Look it up there once your plugin enables.</p>
       <p>The dependency coordinates are on the <a href="api/index.html">API module</a> page.</p>
     </section>
 
@@ -107,7 +138,7 @@
         published one, how to depend on it.</p>
       <ul>
           <li><a href="api/index.html">API</a> &mdash; The pure Java storage contract and immutable models, with no platform or database dependency. <code>MCRealmApi</code> lives here.</li>
-          <li><a href="common/index.html">Common</a> &mdash; The canonical table definitions per backend, the SQLite, MySQL and PostgreSQL backends, and the central server client.</li>
+          <li><a href="common/index.html">Common</a> &mdash; The central server client, its post-quantum request signing, and the realm directory.</li>
           <li><a href="bukkit/index.html">Bukkit</a> &mdash; The shared Bukkit layer: bootstrap, scheduling, configuration, realms, listeners, menus and commands.</li>
       </ul>
     </section>
