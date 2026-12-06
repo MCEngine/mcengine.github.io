@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central server — MCEngine docs</title>
+  <meta name="description" content="server-expressjs is the MCEngine central server: one place where every MCEngine plugin on every server stores its data, protected by post-quantum signed API keys.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "server-expressjs";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Central server</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Central server · server-expressjs</span>
+      <h1>Central server</h1>
+      <p class="lead">server-expressjs is the MCEngine central server. Plugins on any number of Minecraft
+        servers store their data here instead of in their own database, so every server sees the same
+        accounts, worlds and rules.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.8.0</span>
+        <span class="badge badge--ok">MySQL</span>
+        <span class="badge badge--ok">PostgreSQL</span>
+        <span class="badge badge--accent">ML-DSA-65 keys</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="https://github.com/MCEngine/server-expressjs" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">API keys</h2>
+      <p>Every request from a plugin must carry a valid key, so nobody can send the server a forged
+        payload. The operator issues one key per Minecraft server and can revoke it at any time.</p>
+      <ul>
+        <li>An issued key is a post-quantum ML-DSA-65 key pair. The plugin keeps the private half and
+          signs each request: the method, the path, the time, a one use nonce and a hash of the body.
+          The key itself never crosses the network, and a captured request cannot be replayed or
+          changed.</li>
+        <li>Each key is limited to the plugins it was issued for, such as MCRealm or MCMultiverse.</li>
+        <li>The master key exists for setup and administration only, and is the only key ever sent as is.</li>
+      </ul>
+      <p>Plugins read the server address and key from the central block of their config, or from the
+        MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables when the config leaves
+        them blank.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Realms and worlds</h2>
+      <p>For <a href="../../mcrealm/mcrealm/index.html">MCRealm</a> and
+        <a href="../../mcmultiverse/mcmultiverse/index.html">MCMultiverse</a> the central server is the
+        judge of who may enter. It keeps each realm's and world's status, open or closed, its access
+        rules, and each player's membership type with its expiry, and answers every entry with allowed
+        or refused and the reason.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Many MCRealm servers</h2>
+      <p>MCRealm servers register with the central server and send a heartbeat. Each takes a lease on
+        the worlds it loads, so no world is loaded twice; a server that stops loses its leases after a
+        short time. The central server tells a plugin where a world is loaded, or which live server has the
+        fewest worlds and should load it, and issues one use transfer tickets that let a player arrive on another
+        server. It also stores each world's latest folder, so a server on another machine can load it.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

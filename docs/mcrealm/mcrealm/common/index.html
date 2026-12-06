@@ -28,9 +28,9 @@
     <section class="hero">
       <span class="eyebrow">MCRealm module</span>
       <h1>MCRealm <code>common</code></h1>
-      <p class="lead">The canonical table definitions per backend, the SQLite, MySQL and PostgreSQL backends, and the central server client.</p>
+      <p class="lead">The central server client, its post-quantum request signing, and the realm directory.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.1.1</span>
+        <span class="badge">v0.2.0</span>
         <span class="badge badge--ok">Published</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
@@ -43,30 +43,17 @@
       <div class="deflist">
         <div class="deflist__row"><div class="deflist__term">groupId</div><div>io.github.mcrealm</div></div>
         <div class="deflist__row"><div class="deflist__term">artifactId</div><div>mcrealm-common</div></div>
-        <div class="deflist__row"><div class="deflist__term">version</div><div>0.1.1</div></div>
+        <div class="deflist__row"><div class="deflist__term">version</div><div>0.2.0</div></div>
         <div class="deflist__row"><div class="deflist__term">registry</div><div>https://maven.pkg.github.com/MCRealm/mcrealm</div></div>
       </div>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Add the dependency</h2>
-      <p>The module is published to the plugin's GitHub Packages registry. Reading it needs a
-        token with the <code>read:packages</code> scope. MCRealm is installed on the server, so
-        compile against it without shading it (Gradle, Groovy DSL):</p>
-      <span class="code-label">build.gradle</span>
-<pre><code>repositories {
-    maven {
-        url = uri("https://maven.pkg.github.com/MCRealm/mcrealm")
-        credentials {
-            username = System.getenv("GITHUB_ACTOR")
-            password = System.getenv("GITHUB_TOKEN")
-        }
-    }
-}
-
-dependencies {
-    compileOnly "io.github.mcrealm:mcrealm-common:0.1.1"
-}</code></pre>
+      <p>The module is published to the plugin's GitHub Packages registry, listed under
+        Coordinates. Reading it needs a token with the <code>read:packages</code> scope. The plugin is
+        installed on the server, so add the registry to your build and declare the module as a
+        compile only dependency, without shading it into your jar.</p>
       <div class="callout callout--info">
         <span class="callout__icon" aria-hidden="true">&#9432;</span>
         <div class="callout__body">
