@@ -9,7 +9,7 @@ related:
   - "[[0004-consumer-facing-code-only]]"
 source-paths:
   - docs/
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Public Contract Only
@@ -20,7 +20,7 @@ This is a public, user-facing documentation site. It documents how to use a modu
 
 - Never copy a module's implementation onto a page: no Java classes, method bodies, internal fields, private helpers or package-internal utilities such as an HTTP client, JSON reader or resolver. ^no-internals-rule
 - For each library or plugin show only its public contract: how a consumer depends on it and calls it, public method signatures, parameters and return types, commands, configuration and build settings.
-- Code blocks are allowed only when consumer-facing: calls to the public API, build configuration (`build.gradle` dependency and repository declarations), and the coordinates of the artifact.
+- No code blocks at all (owen, 2026-12-06): pages explain in prose. Describe how to depend on a module (registry, coordinates, compile only) and how to reach its API in words; names of commands, nodes and config keys may appear inline.
 - If an example seems to need internal source, describe the behaviour in prose instead.
 - Test for a line: it must not appear in the module's own source tree.
 - Change log entries describe what changed for users and integrators only: [[add-changelog-entry]].
