@@ -23,7 +23,7 @@ Outcome: `AGENTS.md` and `.agents/**` stay accurate after every change to this r
 | `content/` | Content and convention rules |
 | `legacy/` | Legacy shared assets |
 | `scripts/` | Page generators |
-| `skills/` | Procedures: `site/`, `logs/`, `scripts/`, `agent-docs/` |
+| `skills/{skill-name}/SKILL.md` | Procedures, one folder per skill. |
 | `state/` | `project-status.md`, `open-work.md`, `known-issues.md` |
 | `history/` | `history-index.md` and `{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md`, append-only |
 | `decisions/` | `decisions-index.md` and `{NNNN}-{slug}.md` |
