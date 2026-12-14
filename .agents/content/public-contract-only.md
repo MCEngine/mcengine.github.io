@@ -23,4 +23,4 @@ This is a public, user-facing documentation site. It documents how to use a modu
 - No code blocks at all (owen, 2026-12-06): pages explain in prose. Describe how to depend on a module (registry, coordinates, compile only) and how to reach its API in words; names of commands, nodes and config keys may appear inline.
 - If an example seems to need internal source, describe the behaviour in prose instead.
 - Test for a line: it must not appear in the module's own source tree.
-- Change log entries describe what changed for users and integrators only: [[add-changelog-entry]].
+- Change log entries describe what changed for users and integrators only: [Add a Change Log Entry](../skills/add-changelog-entry/SKILL.md).

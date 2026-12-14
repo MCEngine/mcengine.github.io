@@ -1,14 +1,10 @@
 ---
-name: Add a Change Log Entry
+name: add-changelog-entry
 description: Adds the change log page for a new plugin version X.Y.Z and updates the version list. Use when a documented plugin releases a version.
-tags:
-  - agents/skill
-  - area/site
-related:
-  - "[[site-layout]]"
-  - "[[page-template]]"
-  - "[[public-contract-only]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/site
+  related: "site-layout page-template public-contract-only"
+  updated: "2026-12-14"
 ---
 
 # Add a Change Log Entry
@@ -29,8 +25,8 @@ Outcome: `/{plugin}/logs/{X}/{Y}/{Z}/` exists and the version list and latest lo
 
 ## Verification
 
-- Preview the site and open the new log, the latest log and the version picker: [[preview-the-site]].
+- Preview the site and open the new log, the latest log and the version picker: [Preview the Site](../preview-the-site/SKILL.md).
 
 ## Related
 
-- [[add-plugin-pages|Add Plugin Pages]]
+- [Add Plugin Pages](../add-plugin-pages/SKILL.md)

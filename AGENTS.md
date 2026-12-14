@@ -53,11 +53,11 @@ updated: 2026-12-05
 
 ## Skills
 
-- [Add Plugin Pages](.agents/skills/site/add-plugin-pages.md): document a plugin, extension or org
-- [Add a Change Log Entry](.agents/skills/logs/add-changelog-entry.md): new version log
-- [Preview the Site](.agents/skills/site/preview-the-site.md): serve and check pages
-- [Regenerate Profession Pages](.agents/skills/scripts/regenerate-profession-pages.md): run the generator
-- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): keep these docs current
+- [Add Plugin Pages](.agents/skills/add-plugin-pages/SKILL.md): document a plugin, extension or org
+- [Add a Change Log Entry](.agents/skills/add-changelog-entry/SKILL.md): new version log
+- [Preview the Site](.agents/skills/preview-the-site/SKILL.md): serve and check pages
+- [Regenerate Profession Pages](.agents/skills/regenerate-profession-pages/SKILL.md): run the generator
+- [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current
 
 ## State and History
 
@@ -70,5 +70,5 @@ updated: 2026-12-05
 ## Working Rules
 
 - Before starting a task, read Project Status and Open Work.
-- When a documented plugin changes, update its pages in the same piece of work: [Add a Change Log Entry](.agents/skills/logs/add-changelog-entry.md).
-- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
+- When a documented plugin changes, update its pages in the same piece of work: [Add a Change Log Entry](.agents/skills/add-changelog-entry/SKILL.md).
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).

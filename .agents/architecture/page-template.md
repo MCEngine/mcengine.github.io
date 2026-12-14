@@ -41,4 +41,4 @@ Every page loads its header and footer at runtime through `docs/js/site.js`: [[0
 - In a partial, `{{ROOT}}` is the scope folder and `{{SITE}}` is `docs/`.
 - An extension uses its main plugin's scope, so it shares that plugin's header.
 - Never hard-code the nav into a page. Use the tokens and components of `DESIGN.md`; do not add colors or one-off styles.
-- Where a family shares one version list (MCIdentity, MCAgents), the list is `partials/{scope}/logs-nav.html`: [[add-changelog-entry]].
+- Where a family shares one version list (MCIdentity, MCAgents), the list is `partials/{scope}/logs-nav.html`: [Add a Change Log Entry](../skills/add-changelog-entry/SKILL.md).
