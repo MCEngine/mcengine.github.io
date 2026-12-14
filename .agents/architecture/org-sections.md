@@ -6,7 +6,7 @@ tags:
   - area/architecture
 related:
   - "[[site-layout]]"
-  - "[[add-plugin-pages]]"
+  - "[Add Plugin Pages](../skills/add-plugin-pages/SKILL.md)"
 source-paths:
   - docs/mcengine/
   - docs/mcoriax/
@@ -36,4 +36,4 @@ updated: 2026-12-05
 ## Rules and Invariants
 
 - Each org also has styles in `docs/css/{org}/` and partials in `docs/partials/{org}/` where it needs them: [[site-layout]].
-- Add a plugin or org with [[add-plugin-pages]].
+- Add a plugin or org with [Add Plugin Pages](../skills/add-plugin-pages/SKILL.md).

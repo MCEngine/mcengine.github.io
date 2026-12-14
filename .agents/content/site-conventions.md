@@ -24,4 +24,4 @@ updated: 2026-12-05
 - Every page injects the shared header and footer through `docs/js/site.js` and `docs/partials/`: [[page-template]].
 - Use the design tokens and components of `DESIGN.md`; do not invent colors or one-off styles.
 - Keep files focused: one page is one folder.
-- When a plugin is updated, update its pages here in the same piece of work: [[add-changelog-entry]].
+- When a plugin is updated, update its pages here in the same piece of work: [Add a Change Log Entry](../skills/add-changelog-entry/SKILL.md).

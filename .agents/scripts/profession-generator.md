@@ -5,7 +5,7 @@ tags:
   - agents/domain
   - area/scripts
 related:
-  - "[[regenerate-profession-pages]]"
+  - "[Regenerate Profession Pages](../skills/regenerate-profession-pages/SKILL.md)"
   - "[[public-contract-only]]"
 source-paths:
   - scripts/mcoriax/
@@ -24,6 +24,6 @@ updated: 2026-12-05
 
 ## Rules and Invariants
 
-- The profession data inside the generator is a normalised copy of the plugin's default `professions/*.yml` resources. Re-run it when the bundled professions or the action catalog change: [[regenerate-profession-pages]].
+- The profession data inside the generator is a normalised copy of the plugin's default `professions/*.yml` resources. Re-run it when the bundled professions or the action catalog change: [Regenerate Profession Pages](../skills/regenerate-profession-pages/SKILL.md).
 - Generated pages contain no code; profession file examples are plain tables: [[public-contract-only]].
 - Edit the scripts, not the generated pages.
