@@ -1,12 +1,10 @@
 ---
-name: Preview the Site
+name: preview-the-site
 description: Serves docs/ locally over HTTP and checks the affected pages. Use before committing any change under docs/.
-tags:
-  - agents/skill
-  - area/site
-related:
-  - "[[page-template]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/site
+  related: "page-template"
+  updated: "2026-12-14"
 ---
 
 # Preview the Site

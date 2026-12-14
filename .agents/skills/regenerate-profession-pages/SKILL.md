@@ -1,12 +1,10 @@
 ---
-name: Regenerate Profession Pages
+name: regenerate-profession-pages
 description: Re-runs the MCIdentity profession page generator after the bundled professions or the EXP action catalog change.
-tags:
-  - agents/skill
-  - area/scripts
-related:
-  - "[[profession-generator]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/scripts
+  related: "profession-generator"
+  updated: "2026-12-14"
 ---
 
 # Regenerate Profession Pages
@@ -31,7 +29,7 @@ Outcome: `docs/mcoriax/mcidentity/profession/` matches the generator data.
 
 ## Verification
 
-- Preview the generated pages: [[preview-the-site]].
+- Preview the generated pages: [Preview the Site](../preview-the-site/SKILL.md).
 
 ## Related
 
