@@ -26,28 +26,25 @@
 
     <section class="section panel">
       <h2>How events work</h2>
-      <p>Whenever something happens to an identity, MCIdentity announces it as a server event that any other plugin can listen for. The events work the same on <strong>SpigotMC</strong>, <strong>PaperMC</strong>, and <strong>Folia</strong>. On Folia an event may arrive on a region thread instead of the main thread, so a listening plugin must be safe to run there and should hand main-thread-only work back to the right scheduler.</p>
-      <p>Some events can be cancelled. Cancelling one stops the action it announces, which is how another plugin can add its own rules, such as "this identity needs an active membership".</p>
+      <p>Before a player changes profession or spends stat points, MCIdentity announces it as a server event that any other plugin can listen for. The events work the same on <strong>SpigotMC</strong>, <strong>PaperMC</strong>, and <strong>Folia</strong>. On Folia an event may arrive on a region thread instead of the main thread, so a listening plugin must be safe to run there and should hand main-thread-only work back to the right scheduler.</p>
+      <p>Every event fires before anything has changed, and can be cancelled. Cancelling one stops the change, which is how another plugin can add its own rules, such as "this profession needs an active membership".</p>
     </section>
 
     <section class="section">
-      <h2>Identity events</h2>
+      <h2>Events</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Event</th><th>When it fires</th><th>What it tells you</th><th>Cancellable</th></tr></thead>
           <tbody>
-            <tr><td><strong>Identity created</strong></td><td>A new identity is created, for example the first time an unbound identity key is used.</td><td>The new identity, its profession, and its starting properties and stats.</td><td>No</td></tr>
-            <tr><td><strong>Before equip</strong></td><td>A player tries to equip an identity, before anything changes.</td><td>The player, the identity key, and whether they used the item directly or the menu. A plugin that cancels it can give the player a reason.</td><td>Yes</td></tr>
-            <tr><td><strong>Equip</strong></td><td>A player puts an identity on.</td><td>The player, the identity, and its key item. This is the moment to load data kept for that identity.</td><td>Yes</td></tr>
-            <tr><td><strong>Unequip</strong></td><td>A player takes an identity off.</td><td>The player and the identity. This is the moment to save that identity's data.</td><td>Yes</td></tr>
-            <tr><td><strong>Death</strong></td><td>A player wearing an identity dies.</td><td>The player, the identity, the key item, and whether it drops. A plugin can change whether it drops.</td><td>No</td></tr>
-            <tr><td><strong>Stat added</strong></td><td>One of an identity's stats is raised or lowered.</td><td>The identity, which stat, and by how much. The player is missing when the change came from the system rather than a player.</td><td>Yes</td></tr>
+            <tr><td><strong>Wear</strong></td><td>A player is about to put on a profession, by command or in the menu.</td><td>The player, the profession they wear now, and the new one.</td><td>Yes</td></tr>
+            <tr><td><strong>Take off</strong></td><td>A player is about to take off their profession.</td><td>The player and the profession.</td><td>Yes</td></tr>
+            <tr><td><strong>Stat added</strong></td><td>A player is about to spend stat points with the command.</td><td>The player, which stat, and how many points.</td><td>Yes</td></tr>
           </tbody>
         </table>
       </div>
       <div class="callout callout--info">
         <span class="callout__icon" aria-hidden="true">🧩</span>
-        <div class="callout__body"><p>For how equip and unequip fit into a full integration, see the <a href="../api/index.html#integration">Developer API</a> page.</p></div>
+        <div class="callout__body"><p>A change made by another plugin through the developer library fires no event. For how the events fit into an integration, see the <a href="../api/index.html#integration">Developer API</a> page.</p></div>
       </div>
     </section>
 
@@ -56,8 +53,8 @@
       <p>Alongside the public events, MCIdentity runs a set of modular gameplay listeners that award profession experience for what players do. They are grouped by category so each stays focused on one kind of action, and every reward respects anti-farm safeguards (location-once rewards, rate limiting, and vanilla gating). The exact EXP values are set per profession in each profession's file — see <a href="../profession/index.html">Professions &amp; EXP</a>.</p>
       <div class="listener-cat">
         <div class="listener-cat__item"><h3>EXP-gain listeners</h3><p>Modular listeners grouped by category (combat, defense, gathering, crafting, exploration, farming, and more) translate player actions into profession EXP according to each profession's configuration.</p></div>
-        <div class="listener-cat__item"><h3>Identity, inventory &amp; stats listeners</h3><p>Handle equipping and unequipping identities, isolating each identity's inventory and ender chest, and applying stat-driven behaviour.</p></div>
-        <div class="listener-cat__item"><h3>Respawn stat restoration</h3><p>Restores an identity's stats after respawn, keeping health, energy, and food consistent with the active identity.</p></div>
+        <div class="listener-cat__item"><h3>Stats and menu listeners</h3><p>Handle the menus, load a player's data when they join, and apply the effects of stats, such as extra damage from strength and dodging from agility.</p></div>
+        <div class="listener-cat__item"><h3>Respawn stat restoration</h3><p>Refills health, energy and food after respawn, up to the player's stats.</p></div>
         <div class="listener-cat__item"><h3>Cold-boot login protection</h3><p>While a player is logging in, and only when the central server is the backend, checks that the central server is reachable and politely turns players away while a cold-started server is still waking up or storage is still initializing.</p></div>
       </div>
     </section>

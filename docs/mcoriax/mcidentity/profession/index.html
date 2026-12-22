@@ -20,7 +20,7 @@
     </nav>
     <span class="eyebrow">Classes &amp; leveling</span>
     <h1>Professions &amp; EXP</h1>
-    <p class="lead">Each identity is characterised by its profession. MCIdentity ships with <strong>21 bundled professions</strong>, each with its own starting stats, max level, and action-based EXP rules. Pick one to see exactly how it levels up.</p>
+    <p class="lead">A player wears one profession at a time. MCIdentity ships with <strong>21 bundled professions</strong>, each with its own starting stats, max level, and action-based EXP rules. Pick one to see exactly how it levels up.</p>
     <div class="prof-grid">
       <a class="prof-card" href="acrobat/index.html">
         <span class="prof-card__emoji" aria-hidden="true">🤸</span>
@@ -111,7 +111,7 @@
       <h2>How profession EXP works</h2>
       <p>Every profession is described by its own file in the plugin's professions folder. Server owners can change how any profession levels by editing its file, or create a new profession by adding one. New professions are registered automatically the next time the server starts.</p>
       <h3>What a profession file sets</h3>
-      <ul><li><strong>A unique name</strong>, written in lower case, that identifies the profession.</li><li><strong>A display name</strong> that players see.</li><li><strong>The maximum level</strong> and <strong>the EXP needed per level</strong>.</li><li><strong>Starting stats</strong> for all nine attributes: energy, health, food, strength, defense, wisdom, luck, agility, and resilience.</li><li><strong>Bonus points</strong>, optionally spread at random across the six primary attributes when an identity is created.</li><li><strong>Skins</strong>, one of which is chosen at random for each new identity.</li><li><strong>EXP rules</strong>: which of the actions below earn experience, and how much.</li></ul>
+      <ul><li><strong>A unique name</strong>, written in lower case, that identifies the profession.</li><li><strong>A display name</strong> that players see.</li><li><strong>The maximum level</strong> and <strong>the EXP needed per level</strong>.</li><li><strong>Starting stats</strong> for all nine attributes. Stats belong to the player, not to the profession, so MCIdentity does not apply these when the profession is worn. Other plugins can read them.</li><li><strong>Bonus points</strong>, which other plugins can read in the same way.</li><li><strong>Skins</strong>, the first of which is the head shown in the profession list.</li><li><strong>EXP rules</strong>: which of the actions below earn experience, and how much.</li></ul>
       <div class="callout"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><p>Editing or deleting a default file does not bring it back automatically; defaults are only written when the file is missing.</p></div></div>
     </section>
     <section class="section" id="actions">
@@ -184,7 +184,7 @@
         </details>
         <details class="acc"><summary>Evade incoming damage <span class="action-name">dodge_action</span></summary>
           <div class="acc__body">
-            <p>Triggered when the player evades incoming damage. The dodge chance scales with the identity's agility stat, and a successful dodge fully negates the damage.</p>
+            <p>Triggered when the player evades incoming damage. The dodge chance scales with the player's agility stat, and a successful dodge fully negates the damage.</p>
             <p>Takes a single amount. There is nothing to vary it by, so every time earns the same.</p>
             <p class="example-label">Fixed reward per dodge</p>
             <p class="example-flat">Every time: <strong>20 EXP</strong></p>
