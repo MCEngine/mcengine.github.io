@@ -15,7 +15,7 @@ source-paths:
   - docs/mcbelith/
   - docs/mcrealm/
   - docs/mcmultiverse/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Org Sections
@@ -24,13 +24,13 @@ updated: 2026-12-05
 
 | Path | Holds |
 |------|-------|
-| `docs/mcengine/` | Org page, `github/` and `gitlab/` libraries with logs, and `gradle-plugin/` (`getting-started`, `conventions`, `configuration`, `publishing`, `migrating`, `logs`) |
+| `docs/mcengine/` | Org page, `github/` and `gitlab/` libraries with logs, `mclibs/` with modules and logs, and `gradle-plugin/` (`getting-started`, `conventions`, `configuration`, `publishing`, `migrating`, `logs`) |
 | `docs/mcoriax/` | `mcidentity/` (`features`, `profession`, `commands`, `gui`, `storage`, `installation`, modules, logs and more) and `extension/mcidentity-{skill,rune,cosmetic,perks}/` |
 | `docs/mcclauneck/` | `mceconomy/` and `extension/{mcmarket,mcslayer-rewards}/`, each with modules and logs |
 | `docs/mcpaimon/` | `mcagents/` with modules and logs, and `extension/{mcagents-chat,mcagents-npc}/` |
 | `docs/mcbelith/` | `mcpass/` with modules and logs |
-| `docs/mcrealm/` | `mcrealm/` with `api/`, `common/`, `bukkit/` |
-| `docs/mcmultiverse/` | `mcmultiverse/` with `api/`, `common/`, `bukkit/` |
+| `docs/mcrealm/` | `mcrealm/` with `api/`, `common/`, `bukkit/`, `logs/` |
+| `docs/mcmultiverse/` | `mcmultiverse/` with `api/`, `common/`, `bukkit/`, `logs/` |
 | `docs/github/`, `docs/gitlab/` | Redirect stubs to `/mcengine/github/` and `/mcengine/gitlab/` |
 
 ## Rules and Invariants

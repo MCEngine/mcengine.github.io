@@ -3,13 +3,14 @@ name: History Index
 description: Reverse-chronological index of all change records for this repository.
 tags:
   - agents/history
-updated: 2026-12-14
+updated: 2026-12-22
 ---
 
 # History Index
 
 ## 2026
 
+- 2026-12-22: [[2026-12-22-plugin-optimization-pages|Plugin Optimization Pages]]
 - 2026-12-14: [[2026-12-14-convert-skills-to-skill-md|Convert Skills To SKILL.md]]
 - 2026-12-06: [[2026-12-06-realm-multiverse-access|Realm Multiverse Access]]
 - 2026-12-05: [[2026-12-05-update-agent-docs|Update Agent Docs]]
