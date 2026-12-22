@@ -27,7 +27,8 @@
       <p class="lead">
         MCAgents is the MCPaimon core plugin. It gives a server one way to reach an AI
         provider, one registry of safe, permission-aware tools, and one place API keys
-        live — then hands all of that to the plugins built on top of it.
+        live — then hands all of that to the plugins built on top of it. It needs
+        <a href="../../mcengine/mclibs/index.html">MCLibs</a> 0.1.0 or newer on the same server.
       </p>
       <div class="btn-row">
         <a class="btn btn--primary" href="https://github.com/MCPaimon/mcagents" target="_blank" rel="noopener">View on GitHub</a>
@@ -59,7 +60,7 @@
         </a>
         <div class="card">
           <h3>Your own plugin</h3>
-          <p>Anything that registers a tool, or sends a prompt of its own, is built the same way — on this plugin's public interface, with no route of its own on the central server.</p>
+          <p>Anything that registers a tool, or sends a prompt of its own, is built the same way — on the agent service MCLibs defines and MCAgents provides, with no route of its own on the central server.</p>
         </div>
       </div>
     </section>
@@ -155,7 +156,7 @@
         </div>
         <div class="card">
           <h3>Tools from another plugin</h3>
-          <p>Any server plugin can register its own tools, categories, and saved prompts with MCAgents at startup, and they join the same permission-aware workflow.</p>
+          <p>Any server plugin can register its own tools, categories, and saved prompts through the agent service at startup, and they join the same permission-aware workflow.</p>
         </div>
         <div class="card">
           <h3>Nothing extra on the server</h3>
@@ -173,7 +174,7 @@
       <div class="card-grid">
         <div class="card">
           <h3>Your key</h3>
-          <p>Register the OpenRouter key your requests spend. It is encrypted before it is stored, and it is yours alone &mdash; no plugin built on the core ever sees it.</p>
+          <p>Register the OpenRouter key your requests spend. It is encrypted before it is stored, with a secret only this server knows, and it is yours alone &mdash; no plugin built on the core ever sees it.</p>
         </div>
         <div class="card">
           <h3>Your model</h3>
@@ -258,10 +259,10 @@
       <p>MCAgents is built from these modules. Each page says what the module holds and, for a
         published one, how to depend on it.</p>
       <ul>
-          <li><a href="api/index.html">API</a> &mdash; Pure Java contracts: the provider, tool and prompt types other plugins call.</li>
-          <li><a href="common/index.html">Common</a> &mdash; The storage and the AI workflow behind <code>MCAgentsProvider</code>.</li>
-          <li><a href="bukkit/index.html">Bukkit</a> &mdash; The shared Bukkit core every platform builds on.</li>
-          <li><a href="tools/index.html">Tools</a> &mdash; The built in AI tools and the contract a tool implements.</li>
+          <li><a href="api/index.html">API</a> &mdash; The pure Java storage contract every database backend implements.</li>
+          <li><a href="common/index.html">Common</a> &mdash; The storage backends, the encrypted keys and the AI workflow.</li>
+          <li><a href="bukkit/index.html">Bukkit</a> &mdash; The plugin on every server, its command, its events and the service other plugins call.</li>
+          <li><a href="tools/index.html">Tools</a> &mdash; The permission rule every tool call passes, and the list of agents.</li>
       </ul>
     </section>
   </main>

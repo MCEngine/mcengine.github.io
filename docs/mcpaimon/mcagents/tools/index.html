@@ -28,10 +28,10 @@
     <section class="hero">
       <span class="eyebrow">MCAgents module</span>
       <h1>MCAgents <code>tools</code></h1>
-      <p class="lead">The built in AI tools and the contract a tool implements.</p>
+      <p class="lead">The permission rule every tool call passes, and the list of agents.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v6.10.0</span>
-        <span class="badge badge--ok">Published</span>
+        <span class="badge">v7.0.0</span>
+        <span class="badge">Bundled in the plugin jar</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="../index.html">MCAgents overview</a>
@@ -39,41 +39,12 @@
       </div>
     </section>
     <section class="panel">
-      <h2 class="section-title">Coordinates</h2>
-      <div class="deflist">
-        <div class="deflist__row"><div class="deflist__term">groupId</div><div>io.github.mcpaimon</div></div>
-        <div class="deflist__row"><div class="deflist__term">artifactId</div><div>mcagents-tools</div></div>
-        <div class="deflist__row"><div class="deflist__term">version</div><div>6.10.0</div></div>
-        <div class="deflist__row"><div class="deflist__term">registry</div><div>https://maven.pkg.github.com/MCPaimon/mcagents</div></div>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2 class="section-title">Add the dependency</h2>
-      <p>The module is published to the plugin's GitHub Packages registry. Reading it needs a
-        token with the <code>read:packages</code> scope. MCAgents is installed on the server, so
-        compile against it without shading it (Gradle, Groovy DSL):</p>
-      <span class="code-label">build.gradle</span>
-<pre><code>repositories {
-    maven {
-        url = uri("https://maven.pkg.github.com/MCPaimon/mcagents")
-        credentials {
-            username = System.getenv("GITHUB_ACTOR")
-            password = System.getenv("GITHUB_TOKEN")
-        }
-    }
-}
-
-dependencies {
-    compileOnly "io.github.mcpaimon:mcagents-tools:6.10.0"
-}</code></pre>
-      <div class="callout callout--info">
-        <span class="callout__icon" aria-hidden="true">&#9432;</span>
-        <div class="callout__body">
-          <p>Name <code>MCAgents</code> in your <code>plugin.yml</code> as <code>depend</code> (or
-            <code>softdepend</code> when your plugin also runs without it), so the server loads it first.</p>
-        </div>
-      </div>
+      <h2 class="section-title">Not published</h2>
+      <p>This module is built into the MCAgents jar and is not published to a package registry, so
+        other plugins do not compile against it. It is documented here so you know what the jar
+        contains. The source is on <a href="https://github.com/MCPaimon/mcagents" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p>A tool of your own implements <code>AgentTool</code> of the MCLibs
+        <a href="../../../mcengine/mclibs/api/index.html">API module</a>.</p>
     </section>
 
     <section class="panel">

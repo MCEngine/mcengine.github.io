@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 7.0.0 — MCAgents | MCPaimon</title>
+  <meta name="description" content="Release notes for MCAgents version 7.0.0: one typed service, safer keys.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23767f8d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCAgents</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>7.0.0</span>
+    </nav>
+
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change Log — 7.0.0</h1>
+      <p class="section-intro">Permalink for version 7.0.0.</p>
+    </section>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">7.0.0</span>
+          <span class="badge everyone">Latest</span>
+          <span class="log-entry__date">2026-12-22 &middot; One typed service, safer keys</span>
+        </div>
+        <p class="lead">Other plugins now reach MCAgents through a service that the MCLibs plugin defines, and stored API keys are protected better.</p>
+
+        <div class="notice">
+          <strong>Breaking.</strong> MCAgents needs <a href="../../../../../../mcengine/mclibs/index.html">MCLibs</a> 0.1.0 or newer, and plugins built for MCAgents 6 do not find it any more. Keys stored under the old default secret have to be set again; read <em>Upgrading</em> first.
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Upgrading</h3>
+          <ul>
+            <li>Install <a href="../../../../../../mcengine/mclibs/index.html">MCLibs</a> 0.1.0 or newer, and update every plugin that uses MCAgents to a version made for 7.0.0.</li>
+            <li>Check <code>token.secret</code> in the configuration. A secret of your own keeps working and every stored key stays readable.</li>
+            <li>Blank or <code>secretkey</code> on one server: MCAgents writes a random secret to <code>secret.key</code> in its folder on the first start. Back that file up. Every player sets their key once more with <code>/agents token set</code>.</li>
+            <li>Blank or <code>secretkey</code> on several servers that share a database or the central server: set the same long random <code>token.secret</code> on every one before the first start. Players then set their keys once more.</li>
+            <li>Keys stored under the old default could be read by anyone with a copy of the database. Replace a key at OpenRouter if a copy may have left your hands.</li>
+            <li>Move old settings: <code>agents.model</code> to <code>agents.text</code>, <code>server_openrouter_api_key</code> to <code>agents.token</code>, and the database type <code>api</code> to <code>central</code> with the <code>central_server</code> section.</li>
+            <li>Tables, commands and permission nodes are unchanged.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> A service other plugins can compile against</h3>
+          <ul>
+            <li>MCAgents registers the <code>AgentService</code> and <code>PromptLibrary</code> of MCLibs with the server while it is enabled, so a plugin no longer reaches it by reflection.</li>
+            <li>A random secret, kept in <code>secret.key</code>, when none is configured.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Clear failures and stricter tools</h3>
+          <ul>
+            <li>A request that cannot be answered fails with the reason, instead of returning the error text as the answer.</li>
+            <li>A tool implements <code>AgentTool</code> of MCLibs. Registering a tool again replaces the earlier one, and a tool whose permission check fails with an error is refused.</li>
+            <li>An unknown database type or an invalid address stops MCAgents with one clear error.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Fixed</span> Storage and registries</h3>
+          <ul>
+            <li>PostgreSQL no longer runs out of connections after many keys were read, and SQLite checks its table links on every connection.</li>
+            <li>Conversations of the server, and of an account without a key, can be logged.</li>
+            <li>Removing a key works with the central server.</li>
+            <li>The prompt and category files are no longer overwritten when they contain a typo.</li>
+            <li>Stopping the server right after it started no longer closes the database while its tables are being created.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Security</span> Keys and tools</h3>
+          <ul>
+            <li>The public default secret is no longer used, and a key that cannot be encrypted is not saved.</li>
+            <li>The tool that checks a key only reports whether one is set. It used to send the key to the AI service.</li>
+            <li>A request limited to certain tools can no longer run another one.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Removed</span> For developers</h3>
+          <ul>
+            <li>The old library surface around <code>MCAgentsProvider</code>, and the <code>mcagents-tools</code> package. The repository's extension guide names every replacement.</li>
+          </ul>
+        </div>
+      </article>
+
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>

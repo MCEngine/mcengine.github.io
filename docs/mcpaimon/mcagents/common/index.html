@@ -28,9 +28,9 @@
     <section class="hero">
       <span class="eyebrow">MCAgents module</span>
       <h1>MCAgents <code>common</code></h1>
-      <p class="lead">The storage and the AI workflow behind <code>MCAgentsProvider</code>.</p>
+      <p class="lead">The storage backends, the encrypted keys and the AI workflow.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v6.10.0</span>
+        <span class="badge">v7.0.0</span>
         <span class="badge badge--ok">Published</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
@@ -43,30 +43,17 @@
       <div class="deflist">
         <div class="deflist__row"><div class="deflist__term">groupId</div><div>io.github.mcpaimon</div></div>
         <div class="deflist__row"><div class="deflist__term">artifactId</div><div>mcagents-common</div></div>
-        <div class="deflist__row"><div class="deflist__term">version</div><div>6.10.0</div></div>
+        <div class="deflist__row"><div class="deflist__term">version</div><div>7.0.0</div></div>
         <div class="deflist__row"><div class="deflist__term">registry</div><div>https://maven.pkg.github.com/MCPaimon/mcagents</div></div>
       </div>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Add the dependency</h2>
-      <p>The module is published to the plugin's GitHub Packages registry. Reading it needs a
-        token with the <code>read:packages</code> scope. MCAgents is installed on the server, so
-        compile against it without shading it (Gradle, Groovy DSL):</p>
-      <span class="code-label">build.gradle</span>
-<pre><code>repositories {
-    maven {
-        url = uri("https://maven.pkg.github.com/MCPaimon/mcagents")
-        credentials {
-            username = System.getenv("GITHUB_ACTOR")
-            password = System.getenv("GITHUB_TOKEN")
-        }
-    }
-}
-
-dependencies {
-    compileOnly "io.github.mcpaimon:mcagents-common:6.10.0"
-}</code></pre>
+      <p>The module is published to the plugin's GitHub Packages registry, listed under
+        Coordinates. Reading it needs a token with the <code>read:packages</code> scope. The plugin is
+        installed on the server, so add the registry to your build and declare the module as a
+        compile only dependency, without shading it into your jar.</p>
       <div class="callout callout--info">
         <span class="callout__icon" aria-hidden="true">&#9432;</span>
         <div class="callout__body">
@@ -78,8 +65,9 @@ dependencies {
 
     <section class="panel">
       <h2 class="section-title">Where to start</h2>
-      <p>Other plugins reach MCAgents through <code>MCAgentsProvider</code>. The <a href="../index.html">MCAgents</a> overview describes what it
-        offers; its method signatures are in the source on GitHub.</p>
+      <p>Other plugins do not compile against this module. They reach MCAgents through the
+        <code>AgentService</code> of the MCLibs <a href="../../../mcengine/mclibs/api/index.html">API module</a>, which MCAgents
+        registers with the server.</p>
     </section>
 
     <section class="panel">

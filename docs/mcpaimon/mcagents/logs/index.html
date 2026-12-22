@@ -36,65 +36,70 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">6.0.0</span>
+          <span class="log-entry__version">7.0.0</span>
           <span class="badge everyone">Latest</span>
-          <span class="log-entry__date">2026-08-05 &middot; MCAgents becomes the core</span>
+          <span class="log-entry__date">2026-12-22 &middot; One typed service, safer keys</span>
         </div>
-        <p class="lead">MCAgents stops being the plugin you talk to and becomes the one everything else is built on. Chatting moves to a plugin of its own, and what stays here is the AI connection, the tools, and the keys.</p>
+        <p class="lead">Other plugins now reach MCAgents through a service that the MCLibs plugin defines, and stored API keys are protected better.</p>
 
         <div class="notice">
-          <strong>Breaking.</strong> The <code>/ai</code> command no longer exists, and neither does any way to talk to the AI from MCAgents itself. Install <a href="../../extension/mcagents-chat/">MCAgentsChat</a> to keep chatting. The <code>console</code> and <code>tester</code> configuration sections are replaced by a single server key.
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Changed</span> Chatting moved out</h3>
-          <ul>
-            <li>Ask mode, chat mode, conversation memory, running a saved prompt, and the automated test runner are no longer part of this plugin. They live in MCAgentsChat, which reaches this one from outside exactly as any other plugin does.</li>
-            <li>Nothing was dropped in the move. Every feature is still there, behind <code>/chat</code> instead of <code>/ai</code>, and it still uses the tools, the prompts, and the keys kept here.</li>
-            <li>The practical gain is that a server can now run the AI core without in-game chat at all &mdash; for NPCs alone, or for a plugin of your own &mdash; and a change to how conversation works no longer touches the plugin every other feature depends on.</li>
-            <li>MCAgentsNPC is unaffected and needs no update. It was already built against this plugin's public interface rather than its commands.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Changed</span> The command is now two settings</h3>
-          <ul>
-            <li><code>/agents token set &lt;openrouter api key&gt;</code> stores the key your requests spend, replacing <code>/ai token set</code>.</li>
-            <li><code>/agents model set &lt;openrouter model&gt;</code> chooses the model that answers you, replacing <code>/ai active set</code>. Run it without a model to see what the server offers.</li>
-            <li>Running <code>/agents</code> on its own lists the subcommands you actually hold a permission for.</li>
-            <li>The permission nodes shrink to match: one for the command, one for each setting, both open to players by default.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--new">Added</span> One rule for whose key is spent</h3>
-          <ul>
-            <li>Every request now says what kind of caller it is for, and that &mdash; not who is logged in &mdash; decides which API key pays for it.</li>
-            <li>A player spends the key they registered. A guild spends the key stored for the guild. Anything acting for the server spends the new <code>server_openrouter_api_key</code>: the console, an administrative action, and any automated or scheduled work.</li>
-            <li>An operator is still a player. Holding a permission node does not start spending the server's key, so nobody is ever surprised by who paid for a question.</li>
-            <li>A kind of owner the plugin has never heard of works without a change to the rule: store its key the ordinary way and requests made for it resolve to that key. A plugin whose keys live somewhere else entirely can register where to find them instead.</li>
-            <li>A caller with no key is reported as having none, rather than failing somewhere deeper with a provider error.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Changed</span> The configuration follows</h3>
-          <ul>
-            <li><code>server_openrouter_api_key</code> replaces the old <code>console</code> and <code>tester</code> sections. It is read from the file on every start, never written to the database, and documented in place with the whole resolution rule.</li>
-            <li>Leaving it unset is allowed. Only requests that actually run as the server fail, and players keep working on their own keys; the plugin warns once at startup.</li>
-            <li><code>ai_response_timeout</code> moves to MCAgentsChat, which owns the conversation it was guarding.</li>
-            <li>Everything else is unchanged: the models list, the key encryption secret, the tool workflow limit, and every storage backend behave exactly as they did in 5.1.0.</li>
-          </ul>
+          <strong>Breaking.</strong> MCAgents needs <a href="../../../mcengine/mclibs/index.html">MCLibs</a> 0.1.0 or newer, and plugins built for MCAgents 6 do not find it any more. Keys stored under the old default secret have to be set again; read <em>Upgrading</em> first.
         </div>
 
         <div class="log-section">
           <h3><span class="log-tag log-tag--note">Note</span> Upgrading</h3>
           <ul>
-            <li>Install MCAgentsChat if anyone on your server talks to an agent in game. Without it, MCAgents runs perfectly well &mdash; there is simply no chat command.</li>
-            <li>Copy your old <code>console.token</code> into <code>server_openrouter_api_key</code>, then delete the <code>console</code> and <code>tester</code> sections. Player keys and models are untouched and need no migration.</li>
-            <li>Tell your players the two renamed commands. Their stored keys still work.</li>
-            <li>A plugin built on MCAgents that passed the <code>console</code> account type must pass the server caller type instead; everything else it calls is unchanged.</li>
-            <li>The downloads are unchanged: the universal <code>MCAgents</code> jar still detects your server at startup, and the three per-server builds are still published alongside it.</li>
+            <li>Install <a href="../../../mcengine/mclibs/index.html">MCLibs</a> 0.1.0 or newer, and update every plugin that uses MCAgents to a version made for 7.0.0.</li>
+            <li>Check <code>token.secret</code> in the configuration. A secret of your own keeps working and every stored key stays readable.</li>
+            <li>Blank or <code>secretkey</code> on one server: MCAgents writes a random secret to <code>secret.key</code> in its folder on the first start. Back that file up. Every player sets their key once more with <code>/agents token set</code>.</li>
+            <li>Blank or <code>secretkey</code> on several servers that share a database or the central server: set the same long random <code>token.secret</code> on every one before the first start. Players then set their keys once more.</li>
+            <li>Keys stored under the old default could be read by anyone with a copy of the database. Replace a key at OpenRouter if a copy may have left your hands.</li>
+            <li>Move old settings: <code>agents.model</code> to <code>agents.text</code>, <code>server_openrouter_api_key</code> to <code>agents.token</code>, and the database type <code>api</code> to <code>central</code> with the <code>central_server</code> section.</li>
+            <li>Tables, commands and permission nodes are unchanged.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> A service other plugins can compile against</h3>
+          <ul>
+            <li>MCAgents registers the <code>AgentService</code> and <code>PromptLibrary</code> of MCLibs with the server while it is enabled, so a plugin no longer reaches it by reflection.</li>
+            <li>A random secret, kept in <code>secret.key</code>, when none is configured.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Clear failures and stricter tools</h3>
+          <ul>
+            <li>A request that cannot be answered fails with the reason, instead of returning the error text as the answer.</li>
+            <li>A tool implements <code>AgentTool</code> of MCLibs. Registering a tool again replaces the earlier one, and a tool whose permission check fails with an error is refused.</li>
+            <li>An unknown database type or an invalid address stops MCAgents with one clear error.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Fixed</span> Storage and registries</h3>
+          <ul>
+            <li>PostgreSQL no longer runs out of connections after many keys were read, and SQLite checks its table links on every connection.</li>
+            <li>Conversations of the server, and of an account without a key, can be logged.</li>
+            <li>Removing a key works with the central server.</li>
+            <li>The prompt and category files are no longer overwritten when they contain a typo.</li>
+            <li>Stopping the server right after it started no longer closes the database while its tables are being created.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Security</span> Keys and tools</h3>
+          <ul>
+            <li>The public default secret is no longer used, and a key that cannot be encrypted is not saved.</li>
+            <li>The tool that checks a key only reports whether one is set. It used to send the key to the AI service.</li>
+            <li>A request limited to certain tools can no longer run another one.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Removed</span> For developers</h3>
+          <ul>
+            <li>The old library surface around <code>MCAgentsProvider</code>, and the <code>mcagents-tools</code> package. The repository's extension guide names every replacement.</li>
           </ul>
         </div>
       </article>
