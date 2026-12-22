@@ -19,6 +19,7 @@ Every plugin moved its shared code into the MCLibs server plugin and now require
 - Updated: `docs/mcengine/gradle-plugin/` for 0.3.0, with its code blocks rewritten as prose: [[public-contract-only]].
 - Updated: the MCRealm and MCMultiverse pages for 0.3.0, each with its first change log page.
 - Updated: the MCAgents pages for 7.0.0 and the MCAgentsChat pages for 0.8.0, with their change logs and without code blocks.
+- Updated: the MCEconomy pages for 3.0.0. The overview still described wallets per MCIdentity character; wallets belong to the player.
 - Removed: `docs/mcpaimon/extension/mcagents-chat/api/`, because MCAgentsChat no longer has that module.
 
 ## Verification

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MCEconomy — MCClauneck</title>
-  <meta name="description" content="MCEconomy: a per-identity, multi-currency economy plugin for SpigotMC, PaperMC, and FoliaMC.">
+  <meta name="description" content="MCEconomy: a multi-currency economy plugin for SpigotMC, PaperMC, and FoliaMC.">
   <script>
     window.SITE_ROOT = "../../";
     window.PAGE_SCOPE = "mcclauneck";
@@ -32,11 +32,10 @@
         <span class="eyebrow">Core plugin</span>
         <h1>MCEconomy</h1>
         <p class="lead">MCEconomy is the money system for your Minecraft server. It holds as many
-          currencies as you like, and it keeps a separate wallet for every MCIdentity character
-          a player owns, so each character earns and spends on its own.</p>
+          currencies as you like, and every player has one wallet for each of them.</p>
         <div class="chip-row" style="margin-top:1.2rem">
-          <span class="chip">Version 1.1.0</span>
-          <span class="chip">Requires MCIdentity 4.0.1 or newer</span>
+          <span class="chip">Version 3.0.0</span>
+          <span class="chip">Requires MCLibs 0.1.0 or newer</span>
           <span class="chip">Minecraft 1.20 or newer</span>
           <span class="chip">SpigotMC, PaperMC, FoliaMC</span>
         </div>
@@ -49,10 +48,10 @@
       <section class="section stack">
         <div class="section__head"><h2>Highlights</h2></div>
         <div class="feature-list">
-          <div class="feature-list__row"><span class="ic" aria-hidden="true">🧍</span><div><b>One wallet per character.</b> Money belongs to the character a player is currently playing as, never to the player's Minecraft account as a whole.</div></div>
+          <div class="feature-list__row"><span class="ic" aria-hidden="true">🧍</span><div><b>One wallet per player.</b> Money belongs to the player's Minecraft account, whatever profession they wear and whatever name they use.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">🪙</span><div><b>Any number of currencies.</b> Seven come ready to use, and you can add, rename, or remove them freely. Each one is either tradeable between players or locked to whoever earned it.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">💳</span><div><b>Balance window and payments.</b> Players see every balance in a menu of currency heads, and can pay each other in tradeable currencies.</div></div>
-          <div class="feature-list__row"><span class="ic" aria-hidden="true">🧾</span><div><b>Full audit trail.</b> Every change to a balance is recorded with what caused it, so any transaction can be traced later.</div></div>
+          <div class="feature-list__row"><span class="ic" aria-hidden="true">🧾</span><div><b>Full audit trail.</b> A balance change and its record are written together or not at all, so any transaction can be traced later.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">🗄️</span><div><b>Five places to keep data.</b> A local file out of the box, or MySQL, PostgreSQL, MongoDB, or one central server shared by your whole network.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">🧩</span><div><b>One download for every server type.</b> The same plugin file runs on SpigotMC, PaperMC, and FoliaMC and works out which one it is on by itself.</div></div>
         </div>
@@ -61,24 +60,24 @@
       <section class="section stack">
         <div class="section__head">
           <h2>How it works</h2>
-          <p class="lead">MCEconomy is built on top of MCIdentity, the plugin that lets one player
-            own several characters. Each character is treated as a completely separate person.</p>
+          <p class="lead">Every change to a balance follows the same path, whether a command, a shop or
+            another plugin asked for it.</p>
         </div>
         <div class="card-grid">
           <div class="card">
             <div class="card__icon" aria-hidden="true">1</div>
-            <p class="card__title">A player picks a character</p>
-            <p class="card__desc">When a player switches to one of their MCIdentity characters, MCEconomy makes sure that character has its own economy account.</p>
+            <p class="card__title">A player joins</p>
+            <p class="card__desc">MCEconomy makes sure the player has an economy account.</p>
           </div>
           <div class="card">
             <div class="card__icon" aria-hidden="true">2</div>
             <p class="card__title">Wallets open as needed</p>
-            <p class="card__desc">The account holds one wallet per currency. A wallet is created the first time the character receives or checks that currency.</p>
+            <p class="card__desc">The account holds one wallet per currency. A wallet is created the first time the player receives or checks that currency.</p>
           </div>
           <div class="card">
             <div class="card__icon" aria-hidden="true">3</div>
             <p class="card__title">Every change is checked</p>
-            <p class="card__desc">Amounts can never be negative and a wallet can never go below zero. Anything that would overdraw a wallet is refused.</p>
+            <p class="card__desc">Amounts can never be negative and a wallet can never go below zero. Anything that would overdraw a wallet is refused, also when two servers spend at the same moment.</p>
           </div>
           <div class="card">
             <div class="card__icon" aria-hidden="true">4</div>
@@ -89,8 +88,9 @@
         <div class="callout callout--info">
           <span class="ic" aria-hidden="true">💡</span>
           <div>
-            <p>Because money follows the character, switching characters also switches wallets. A
-            player's warrior and their merchant never share a balance.</p>
+            <p>With a central server the last check is not possible across servers: two game servers
+            that change the same wallet at the same moment can lose one of the changes. Use MySQL,
+            PostgreSQL or MongoDB when players move money on several servers.</p>
           </div>
         </div>
       </section>
@@ -128,7 +128,7 @@
             <summary>Check balances</summary>
             <div class="acc__body">
               <p>The balance command opens a menu with one head for each currency, showing how much
-                of it the current character holds. The menu grows by one row for every nine
+                of it the player holds. The menu grows by one row for every nine
                 currencies, and when there are more currencies than fit, arrows at the bottom move
                 between pages. Empty spaces are filled with plain black glass. Items in the menu
                 cannot be taken.</p>
@@ -137,14 +137,12 @@
           <details class="acc">
             <summary>Pay another player</summary>
             <div class="acc__body">
-              <p>The pay command sends money from your current character to the character another
-                player is currently using. You name the player, the currency, and the amount.
+              <p>The pay command sends money from your wallet to another player's. You name the player, the currency, and the amount.
                 The payment goes through only when:</p>
               <ul>
                 <li>the other player is online and is not you,</li>
                 <li>the currency exists and is tradeable,</li>
-                <li>the amount is a whole number above zero,</li>
-                <li>both of you have an active character, and</li>
+                <li>the amount is a whole number above zero, and</li>
                 <li>you have enough of that currency.</li>
               </ul>
               <p>The money leaves one wallet and arrives in the other in a single step, so it can
@@ -154,8 +152,8 @@
             </div>
           </details>
         </div>
-        <p>Both commands are open to every player with no permission needed, and both always act
-          on the character the player is currently using.</p>
+        <p>Both commands are open to every player by default. Each has its own permission node, so you
+          can take it away.</p>
       </section>
 
       <section class="section stack">
@@ -175,7 +173,7 @@
           </details>
           <details class="acc">
             <summary>MongoDB</summary>
-            <div class="acc__body"><p>A document database, reached with its connection address and database name.</p></div>
+            <div class="acc__body"><p>A document database, reached with its connection address and database name. It must run as a replica set, because balance changes use transactions. One member is enough. MCEconomy does not start on a standalone MongoDB server.</p></div>
           </details>
           <details class="acc">
             <summary>Central server</summary>
@@ -187,15 +185,14 @@
       <section class="section stack">
         <div class="section__head"><h2>Getting started</h2></div>
         <ol>
-          <li>Install MCIdentity 4.0.1 or newer. MCEconomy will not load without it, and the server always starts MCIdentity first.</li>
+          <li>Install <a href="../../mcengine/mclibs/index.html">MCLibs</a> 0.1.0 or newer. The server does not start MCEconomy without it. MCAgents 7.0.0 or newer is optional and adds the AI tools.</li>
           <li>Add the MCEconomy plugin file to your server and start it once. This creates the settings file.</li>
           <li>Open the settings file and turn on the master switch. A fresh install ships switched off, and MCEconomy shuts itself down until you turn it on.</li>
           <li>Pick a storage option and adjust the currency list if you want to.</li>
           <li>Restart the server.</li>
         </ol>
         <p>The server needs Java 25. Database drivers are downloaded by the server automatically.
-          If MCIdentity is missing or too old, MCEconomy reports it once and leaves character
-          wallets unavailable rather than stopping the server from starting.</p>
+          If the storage cannot be opened, MCEconomy logs the reason and switches itself off.</p>
       </section>
 
       <section class="section stack">
@@ -205,7 +202,7 @@
             money system.</p>
         </div>
         <div class="feature-list">
-          <div class="feature-list__row"><span class="ic" aria-hidden="true">🔌</span><div><b>One shared provider.</b> MCEconomy exposes a single provider that can look up currencies, read balances, check whether a wallet holds enough, give, take, set, and transfer money. All of it runs in the background so the server never waits on the database.</div></div>
+          <div class="feature-list__row"><span class="ic" aria-hidden="true">🔌</span><div><b>One shared provider.</b> MCEconomy registers a single provider with the server that can look up currencies, read balances, give, take, set, and transfer money. Taking more than a wallet holds fails, so there is no need to check first. All of it runs in the background so the server never waits on the database.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">🛑</span><div><b>A chance to say no.</b> Before a balance changes, an event is announced that any plugin can cancel, for example to stop payouts during a minigame.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">📣</span><div><b>A notice afterwards.</b> After a balance changes, a second event announces the new balance so other plugins can react.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">🏰</span><div><b>Accounts beyond players.</b> An account is identified by a type and an ID, so a clan or guild plugin can keep its own treasury that never collides with player wallets.</div></div>
@@ -213,8 +210,8 @@
         <div class="callout callout--info">
           <span class="ic" aria-hidden="true">🧭</span>
           <div>
-            <p>The one rule for developers: store money against the character, never against the
-            player's Minecraft account. MCMarket and MCSlayerRewards both follow this rule. The full
+            <p>The one rule for developers: never read a balance and write back a new one. Ask the provider
+            to add or remove the amount, so two changes at the same moment both count. The full
             developer guide lives in the repository.</p>
           </div>
         </div>
@@ -227,7 +224,7 @@
       <ul>
           <li><a href="api/index.html">API</a> &mdash; Pure Java contracts and models for currencies and wallets.</li>
           <li><a href="common/index.html">Common</a> &mdash; <code>MCEconomyProvider</code>, currencies, the ledger and the storage backends.</li>
-          <li><a href="bukkit/index.html">Bukkit</a> &mdash; Commands, the balance menu, events, configuration and bridges.</li>
+          <li><a href="bukkit/index.html">Bukkit</a> &mdash; The plugin on every server: commands, the balance menu, events and configuration.</li>
           <li><a href="tools/index.html">Tools</a> &mdash; Pure Java MCAgents AI tools.</li>
       </ul>
     </section>
