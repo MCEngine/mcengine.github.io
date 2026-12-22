@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCLibs bukkit module — MCEngine docs</title>
+  <meta name="description" content="MCLibs bukkit module: what it holds and how to depend on it.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "mclibs";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/repo/repo.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../index.html">MCLibs</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Bukkit</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">MCLibs module</span>
+      <h1>MCLibs <code>bukkit</code></h1>
+      <p class="lead">One scheduler for Spigot, Paper and Folia, AI tool registration, player head textures and chat messages.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.1.0</span>
+        <span class="badge badge--ok">Published</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="../index.html">MCLibs overview</a>
+        <a class="btn" href="https://github.com/MCEngine/plugin-libs/tree/master/bukkit" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Coordinates</h2>
+      <div class="deflist">
+        <div class="deflist__row"><div class="deflist__term">groupId</div><div>io.github.mcengine</div></div>
+        <div class="deflist__row"><div class="deflist__term">artifactId</div><div>plugin-libs-bukkit</div></div>
+        <div class="deflist__row"><div class="deflist__term">version</div><div>0.1.0</div></div>
+        <div class="deflist__row"><div class="deflist__term">registry</div><div>https://maven.pkg.github.com/MCEngine/plugin-libs</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Add the dependency</h2>
+      <p>Declare the module as a compile only dependency and list <code>MCLibs</code> under <code>depend</code> in your <code>plugin.yml</code>. It brings the <code>common</code> and <code>api</code> modules with it. With the <a href="../../gradle-plugin/index.html">Gradle plugin</a>, name <code>MCEngine/plugin-libs</code> in <code>packageRepositories</code>. Reading the registry needs a token with the <code>read:packages</code> scope.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What it offers</h2>
+      <ul>
+        <li><strong>Scheduling.</strong> <code>PlatformSchedulers</code> gives the scheduler for the running server. Its run methods always queue the task. Its execute methods run the task at once when the current thread already owns the player, the location or the global state.</li>
+        <li><strong>AI.</strong> <code>AgentServices</code> finds the running AI provider and registers a plugin's tools. <code>AgentsConfig</code> reads the <code>agents</code> block of a configuration file.</li>
+        <li><strong>Players.</strong> <code>SkullTextures</code> puts textures on player heads and reads them back. <code>Messages</code> sends chat messages behind a plugin's name.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Other modules</h2>
+      <ul>
+        <li><a href="../api/index.html">API</a></li>
+        <li><a href="../common/index.html">Common</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
