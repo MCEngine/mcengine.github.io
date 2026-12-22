@@ -50,7 +50,7 @@
 
     <section class="panel">
       <h2 class="section-title">Every subproject with a build file</h2>
-      <p>A subproject without a <code>build.gradle</code>, such as an intermediate <code>platforms</code> folder, is left bare. The others get:</p>
+      <p>A subproject without a <code>build.gradle</code>, such as an intermediate <code>platforms</code> folder, is left bare, unless <code>pluginName</code> is set and it has a <code>src</code> folder. The others get:</p>
       <ul>
         <li>the <code>java</code> plugin;</li>
         <li>the Java toolchain, 25 unless <a href="../configuration/index.html"><code>javaVersion</code></a> says otherwise;</li>
@@ -65,13 +65,29 @@
 
     <section class="panel">
       <h2 class="section-title">Shaded modules</h2>
-      <p>A subproject whose name or path is in <code>shadowModules</code> (default <code>engine</code>) gets <code>com.gradleup.shadow</code> applied. Shadow 9.4.1 is a dependency of the plugin, so it is on the build classpath for every module, and any module can apply <code>id 'com.gradleup.shadow'</code> with no version.</p>
-      <div class="callout callout--info">
-        <span class="callout__icon" aria-hidden="true">&#9432;</span>
-        <div class="callout__body">
-          <p>To build with a newer Shadow, declare it in the root build beside this plugin: <code>id 'com.gradleup.shadow' version '9.6.1' apply false</code>. The root declaration wins the classpath.</p>
-        </div>
+      <p>A subproject whose name or path is in <code>shadowModules</code> (default <code>engine</code>) gets <code>com.gradleup.shadow</code> applied. Shadow 9.6.1 is a dependency of the plugin, so it is on the build classpath for every module, and any module can apply <code>id 'com.gradleup.shadow'</code> with no version.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Server plugins</h2>
+      <p>Setting <a href="../configuration/index.html"><code>pluginName</code></a> says that the build is one server plugin and adds what every module of one needs. Without it, nothing in this section applies.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Module</th><th>Gets</th></tr></thead>
+          <tbody>
+            <tr><td>Every module</td><td><code>java-library</code>, the SpigotMC and PaperMC repositories, JUnit Jupiter, its compile only dependencies in tests, and a jar named after the project and the module</td></tr>
+            <tr><td><code>bukkit</code></td><td>The server API in <code>bukkitApi</code>, and the <code>api</code>, <code>common</code> and <code>tools</code> modules</td></tr>
+            <tr><td>Shaded modules (<code>engine</code>)</td><td>The server API in <code>engineApi</code>, the <code>api</code>, <code>common</code>, <code>tools</code> and <code>bukkit</code> modules bundled into one jar, and the jar name made of <code>pluginName</code> and the version</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p>A module that does not exist is skipped. In the <code>plugin.yml</code> of <code>engine</code>, the placeholders <code>${name}</code>, <code>${version}</code> and <code>${group}</code> are filled in, so any other dollar sign in that file has to be escaped with a backslash.</p>
+      <p>How <code>common</code> and <code>tools</code> depend on other modules differs between plugins, so they declare it themselves.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Libraries from other repositories</h2>
+      <p>Each <code>owner/repository</code> in <code>packageRepositories</code> adds the GitHub Packages registry of that repository to every module. It is asked only for the group of that owner, and reading it needs <code>GITHUB_ACTOR</code> and <code>GITHUB_TOKEN</code>.</p>
     </section>
 
     <section class="panel">

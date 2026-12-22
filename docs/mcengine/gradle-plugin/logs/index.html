@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Change log — MCEngine build logic</title>
-  <meta name="description" content="Change log for the io.github.mcengine.build-logic Gradle plugin.">
+  <meta name="description" content="Change log for Gradle plugin.">
   <script>
     window.SITE_ROOT = "../../../";
     window.PAGE_SCOPE = "mcengine";
@@ -37,21 +37,29 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.2.0</span>
+            <span class="log-entry__version">0.3.0</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-03 &middot; Ready for the Gradle Plugin Portal</span>
+            <span class="log-entry__date">2026-12-22 &middot; Server plugin conventions</span>
           </div>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Changed</span> No personal POM defaults</h3>
+            <h3><span class="log-tag log-tag--new">Added</span> One setting for a server plugin</h3>
             <ul>
-              <li><code>developerId</code>, <code>developerName</code> and <code>developerUrl</code> have no default any more, so a published POM has no <code>&lt;developers&gt;</code> block unless the build sets one. Set the three properties to keep it.</li>
+              <li><code>pluginName</code> supplies the server APIs, JUnit, the dependencies between the modules, the expanded <code>plugin.yml</code> and the server jar. A module with only source code needs no <code>build.gradle</code>.</li>
+              <li><code>bukkitApi</code>, <code>engineApi</code> and <code>junitVersion</code> change the versions it uses.</li>
+              <li><code>packageRepositories</code> adds the GitHub Packages registries of other repositories, each asked only for its owner's group.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Changed</span> Clearer Plugin Portal listing</h3>
+            <h3><span class="log-tag log-tag--improve">Changed</span> Newer Shadow</h3>
             <ul>
-              <li>The display name, description and tags now say what the plugin does for any multi-module Bukkit, Spigot, Paper or Folia build.</li>
-              <li>The website is this documentation, <code>https://mcengine.github.io/mcengine/gradle-plugin/</code>.</li>
+              <li>Shadow is 9.6.1, up from 9.4.1. A build that named 9.6.1 itself beside this plugin can drop that line.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span> From 0.2.0</h3>
+            <ul>
+              <li>Change the version. A build that sets no <code>pluginName</code> needs nothing else.</li>
+              <li>To use the server plugin conventions, follow <a href="../migrating/index.html">Migrating a build</a>.</li>
             </ul>
           </section>
         </article>
@@ -59,7 +67,8 @@
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="index.html">0.2.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="index.html">0.3.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/2/0/index.html">0.2.0</a></li>
           <li><a href="0/1/2/index.html">0.1.2</a></li>
           <li><a href="0/1/1/index.html">0.1.1</a></li>
           <li><a href="0/1/0/index.html">0.1.0</a></li>
