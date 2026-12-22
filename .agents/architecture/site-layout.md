@@ -30,7 +30,7 @@ updated: 2026-12-05
 | `/{org}/extension/` | The extensions of the org's main plugin |
 | `/{org}/extension/{plugin}/**` | An extension (a plugin that needs a main plugin), with the same subpages as a main plugin |
 
-A plugin name is its repository name (`mcidentity-skill`, `mcmarket`). The old paths `/github/` and `/gitlab/` keep redirect stubs.
+A plugin name is its repository name (`mcidentity-skill`, `mceconomy-market`). The old paths `/github/`, `/gitlab/`, `/mcclauneck/extension/mcmarket/` and `/mcclauneck/extension/mcslayer-rewards/` keep redirect stubs.
 
 ## Structure
 

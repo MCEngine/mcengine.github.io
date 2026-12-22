@@ -21,6 +21,8 @@ Every plugin moved its shared code into the MCLibs server plugin and now require
 - Updated: the MCAgents pages for 7.0.0 and the MCAgentsChat pages for 0.8.0, with their change logs and without code blocks.
 - Updated: the MCEconomy pages for 3.0.0. The overview still described wallets per MCIdentity character; wallets belong to the player.
 - Rewritten: the MCIdentity pages for 6.0.0. They still described version 4.7 with identities, identity items, aliases and stored inventories; a player has one character and wears one profession. The profession pages now say that a profession's stat values are not applied when it is worn.
+- Moved: `docs/mcclauneck/extension/mcmarket/` to `mceconomy-market/` and `docs/mcclauneck/extension/mcslayer-rewards/` to `mceconomy-slayer-rewards/`, with redirect stubs at every old path, because the plugins are now MCEconomyMarket and MCEconomySlayerRewards. Entries of releases made under the old names keep those names.
+- Updated: the MCClauneck page. It still described wallets per MCIdentity character.
 - Fixed: the release tag "Fixed" uses the existing `log-tag--improve` style; the class it named does not exist.
 - Removed: `docs/mcpaimon/extension/mcagents-chat/api/`, because MCAgentsChat no longer has that module.
 
