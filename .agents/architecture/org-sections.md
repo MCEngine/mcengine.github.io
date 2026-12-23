@@ -24,14 +24,14 @@ updated: 2026-12-23
 
 | Path | Holds |
 |------|-------|
-| `docs/mcengine/` | Org page, `github/` and `gitlab/` libraries with logs, `mclibs/` with modules and logs, and `gradle-plugin/` (`getting-started`, `conventions`, `configuration`, `publishing`, `migrating`, `logs`) |
-| `docs/mcoriax/` | `mcidentity/` (`features`, `profession`, `commands`, `gui`, `storage`, `installation`, modules, logs and more) and `extension/{skills,rune,cosmetic,perks}/` |
+| `docs/mcengine/` | Org page, `mclibs/` with modules and logs, and `gradle-plugin/` (`getting-started`, `conventions`, `configuration`, `publishing`, `migrating`, `logs`), `server-expressjs/` |
+| `docs/mcoriax/` | `mcidentity/` (`features`, `profession`, `commands`, `gui`, `storage`, `installation`, modules, logs and more) and `extension/{profession-examples,skills,rune,cosmetic,perks}/` |
 | `docs/mcclauneck/` | `mceconomy/` and `extension/{market,slayer-rewards}/`, each with modules and logs |
 | `docs/mcpaimon/` | `mcagents/` with modules and logs, and `extension/{chat,npc}/` |
 | `docs/mcbelith/` | `mcpass/` with modules and logs |
 | `docs/mcrealm/` | `mcrealm/` with `api/`, `common/`, `bukkit/`, `logs/` |
 | `docs/mcmultiverse/` | `mcmultiverse/` with `api/`, `common/`, `bukkit/`, `logs/` |
-| `docs/github/`, `docs/gitlab/` | Redirect stubs to `/mcengine/github/` and `/mcengine/gitlab/` |
+| `docs/github/`, `docs/gitlab/`, `docs/mcengine/{github,gitlab}/` | Redirect stubs to `/mcengine/mclibs/common/` and the MCLibs change log, because the libraries joined MCLibs 0.2.0 |
 
 ## Rules and Invariants
 

@@ -24,6 +24,7 @@ updated: 2026-12-23
 |------|------|
 | `/` | Hub: one card per org |
 | `/important/` | Site wide notices |
+| `/license/` | The open core and the commercial license, explained, with both texts |
 | `/{org}/` | Org page: its main plugins and extensions |
 | `/{org}/{plugin}/**` | A main plugin, such as `/mcoriax/mcidentity/` or `/mcengine/gradle-plugin/` |
 | `/{org}/{plugin}/{module}/` | One page per module the plugin has: `api`, `common`, `bukkit`, `tools` |
@@ -33,7 +34,7 @@ updated: 2026-12-23
 
 A main plugin's folder is its repository name (`mcidentity`). An extension's folder is its plugin name without the main plugin's name (`MCIdentitySkills` is `skills`, `MCEconomyMarket` is `market`, `MCAgentsChat` is `chat`): [[0006-short-extension-addresses]].
 
-Redirect stubs stay at every address that was published before: `/github/`, `/gitlab/`, and under `extension/` the folders `mcmarket`, `mcslayer-rewards`, `mcidentity-{skill,rune,cosmetic,perks}` and `mcagents-{chat,npc}`.
+Redirect stubs stay at every address that was published before: `/github/`, `/gitlab/`, `/mcengine/{github,gitlab}/`, `/mcoriax/mcidentity/profession/{code}/`, and under `extension/` the folders `mcmarket`, `mcslayer-rewards`, `mcidentity-{skill,rune,cosmetic,perks}` and `mcagents-{chat,npc}`.
 
 ## Structure
 
@@ -41,6 +42,7 @@ Redirect stubs stay at every address that was published before: `/github/`, `/gi
 |------|------|
 | `docs/index.html` | Hub |
 | `docs/important/index.html` | Site wide notices |
+| `docs/license/index.html` | License page. Its texts copy the `LICENSE` files of the plugin repositories, so it changes with them |
 | `docs/css/shared/` | The one theme: `main.css` (tokens), `layout.css`, `components.css` |
 | `docs/css/{home,logs,repo}/` | Shared section styles any org may use |
 | `docs/css/{org}/{folder}/` | Styles only one org's pages use |
