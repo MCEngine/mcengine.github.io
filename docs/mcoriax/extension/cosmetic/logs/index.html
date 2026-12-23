@@ -29,49 +29,48 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.0.0</span>
+          <span class="log-entry__version">0.7.0</span>
           <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2026-07-31 · Initial release</span>
+          <span class="log-entry__date">2026-12-23 &middot; Shared code from MCLibs</span>
         </div>
-        <p class="lead">The first release of <a href="../">MCIdentityCosmetic</a>, the standalone cosmetic add-on for MCIdentity. Every identity wears its own skin and aura, stored in the add-on's own database and opened with /cosmetic.</p>
+        <p class="lead">A smaller MCIdentityCosmetic with the same commands, permissions, settings and stored data. The code it shared with other plugins now comes from the MCLibs plugin and from MCIdentity 6.0.0, which are both required.</p>
 
         <div class="log-section">
-          <h3><span class="log-tag log-tag--new">Added</span> A skin and an aura per identity</h3>
+          <h3><span class="log-tag log-tag--note">Upgrading</span> What to do</h3>
           <ul>
-            <li>Two independent fields: a skin (a Base64 texture blob) and an aura (a system code). Either may be absent, and a blank value means the same thing as an absent one.</li>
-            <li>Each field is written by its own statement, so <strong>changing one never clears the other</strong> — even when two changes race.</li>
-            <li>The skin is deliberately not length-capped: a full profile-property texture is a large value, and truncating it would produce a broken skin rather than a rejected one. The aura is trimmed and capped at 255 characters.</li>
-            <li>Every read and write is tied to the <strong>identity</strong> MCIdentity says the player is wearing, never to the player, so two identities owned by one player can look completely different.</li>
+            <li>Install <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.1.0 and <a href="../../../../mcoriax/mcidentity/">MCIdentity</a> 6.0.0 or newer. On an older MCIdentity the plugin logs one message and switches itself off.</li>
+            <li>The AI tool and <code>global</code> agent settings need <a href="../../../../mcpaimon/mcagents/">MCAgents</a> 7.0.0 or newer.</li>
+            <li>If the settings file still has <code>agents.model</code>, move its value to <code>agents.text</code>.</li>
+            <li>Replace the jar and restart. Stored cosmetics are unchanged.</li>
           </ul>
         </div>
 
         <div class="log-section">
-          <h3><span class="log-tag log-tag--new">Added</span> Its own storage</h3>
+          <h3><span class="log-tag log-tag--improve">Changed</span> Clearer failures</h3>
           <ul>
-            <li>The cosmetic data is created and owned by this add-on, with no link to anything MCIdentity stores.</li>
-            <li>Backends: <strong>SQLite</strong> (default, zero configuration), MySQL, PostgreSQL, MongoDB, or the shared central server, chosen in the add-on's configuration file.</li>
-            <li>The column a write targets comes from a frozen two-entry allow-list; anything else is rejected before a statement is built.</li>
-            <li>All database work runs off the game thread on the add-on's own worker pool, and a failed read yields an empty result rather than another identity's cosmetics.</li>
+            <li>A central server address that does not start with http:// or https:// switches the plugin off with a message.</li>
+            <li>A failed request to the central server logs one line.</li>
           </ul>
         </div>
 
         <div class="log-section">
-          <h3><span class="log-tag log-tag--new">Added</span> Menu, commands, and developer API</h3>
+          <h3><span class="log-tag log-tag--improve">Fixed</span> Saving at shutdown</h3>
           <ul>
-            <li>/cosmetic opens the one-row cosmetic menu for the identity you are wearing. /cosmetic info reads back what it currently wears.</li>
-            <li>/cosmetic skin &lt;texture|clear&gt; and /cosmetic aura &lt;code|clear&gt; require mcidentitycosmetic.admin.</li>
-            <li>A cancellable cosmetic set event, telling listeners the player, the identity, which field is changing, and the new value (none when clearing).</li>
-            <li>A published developer library in three modules, matching the core plugin's shape.</li>
+            <li>Stopping the server waits for skin and aura changes that are still being saved. Before, the last changes could be lost.</li>
           </ul>
         </div>
 
         <div class="log-section">
-          <h3><span class="log-tag log-tag--note">Note</span> Requirements</h3>
+          <h3><span class="log-tag log-tag--note">Removed</span> For developers</h3>
           <ul>
-            <li>One universal jar for <strong>SpigotMC</strong>, <strong>PaperMC</strong>, and <strong>Folia</strong>; the server type is detected at startup.</li>
-            <li><strong>MCIdentity 4.0.0</strong> or newer is a hard dependency — that is the release where the core stopped shipping a cosmetic system of its own. An older core logs a warning at startup.</li>
-            <li><strong>Every</strong> profession may wear cosmetics, the base player profession included. The profession restriction that applies to <a href="../../rune/">runes</a> was never a cosmetic rule.</li>
-            <li>Skins and auras from MCIdentity 3.x are <strong>not</strong> migrated. The core drops its own table on upgrade and this add-on starts empty.</li>
+            <li>Library classes that nothing used, and those that moved to MCLibs. The release notes in the repository name every one.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Since 0.0.0</h3>
+          <ul>
+            <li>The versions between 0.0.0 and 0.7.0 have no page here. In them, a skin and an aura came to belong to the player instead of an identity.</li>
           </ul>
         </div>
       </article>
