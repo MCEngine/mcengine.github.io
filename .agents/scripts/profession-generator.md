@@ -1,6 +1,6 @@
 ---
 name: Profession Generator
-description: The Python scripts under scripts/mcoriax that generate the MCIdentity profession pages.
+description: The Python scripts under scripts/mcoriax that generate the profession pages of MCIdentity and its profession add-on.
 tags:
   - agents/domain
   - area/scripts
@@ -10,7 +10,8 @@ related:
 source-paths:
   - scripts/mcoriax/
   - docs/mcoriax/mcidentity/profession/
-updated: 2026-12-05
+  - docs/mcoriax/extension/profession-examples/
+updated: 2026-12-23
 ---
 
 # Profession Generator
@@ -19,11 +20,11 @@ updated: 2026-12-05
 
 | Path | Role |
 |------|------|
-| `scripts/mcoriax/generate_professions.py` | Renders the profession listing page and one detail page per bundled profession into `docs/mcoriax/mcidentity/profession/` |
+| `scripts/mcoriax/generate_professions.py` | Renders `docs/mcoriax/mcidentity/profession/` (how professions work, with the action reference), `docs/mcoriax/extension/profession-examples/` (the add-on page and one page per profession), and a redirect at each former profession address |
 | `scripts/mcoriax/exp_actions.py` | The EXP action catalog the generator reads and renders on the listing page |
 
 ## Rules and Invariants
 
-- The profession data inside the generator is a normalised copy of the plugin's default `professions/*.yml` resources. Re-run it when the bundled professions or the action catalog change: [Regenerate Profession Pages](../skills/regenerate-profession-pages/SKILL.md).
+- The profession data inside the generator is a normalised copy of the `professions/*.yml` files in `MCOriax/mcidentity-profession-examples`. Its `VERSION` is the add-on version on the page. Re-run it when those professions or the action catalog change: [Regenerate Profession Pages](../skills/regenerate-profession-pages/SKILL.md).
 - Generated pages contain no code; profession file examples are plain tables: [[public-contract-only]].
 - Edit the scripts, not the generated pages.

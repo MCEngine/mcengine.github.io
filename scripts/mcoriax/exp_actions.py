@@ -153,7 +153,7 @@ ACTIONS = [
         "group": "Defense",
         "title": "Evade incoming damage",
         "desc": "Triggered when the player evades incoming damage. The dodge chance scales with "
-                "the identity's <code>agility</code> stat, and a successful dodge fully negates "
+                "the player's <code>agility</code> stat, and a successful dodge fully negates "
                 "the damage.",
         "mode": "flat",
         "examples": [

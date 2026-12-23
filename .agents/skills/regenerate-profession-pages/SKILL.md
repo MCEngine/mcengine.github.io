@@ -4,16 +4,16 @@ description: Re-runs the MCIdentity profession page generator after the bundled 
 metadata:
   tags: agents/skill area/scripts
   related: "profession-generator"
-  updated: "2026-12-14"
+  updated: "2026-12-23"
 ---
 
 # Regenerate Profession Pages
 
-Outcome: `docs/mcoriax/mcidentity/profession/` matches the generator data.
+Outcome: `docs/mcoriax/mcidentity/profession/` and `docs/mcoriax/extension/profession-examples/` match the generator data.
 
 ## When to Use
 
-- The bundled professions or `scripts/mcoriax/exp_actions.py` changed.
+- MCIdentityProfessionExamples released a version, or its professions or `scripts/mcoriax/exp_actions.py` changed.
 
 ## Prerequisites
 

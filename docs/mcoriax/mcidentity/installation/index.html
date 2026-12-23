@@ -34,6 +34,7 @@
           <p>MySQL, PostgreSQL, and MongoDB each have their own connection section in the configuration: fill in the host, database name, and login for the one you pick. To share data across a whole network through the <a href="../server/">central server</a> instead, switch the storage type to the central server and give the plugin two things: the address of your deployment and the API token that deployment was started with. An optional timeout controls how long the plugin waits for an answer.</p>
         </li>
         <li><p>Restart the server. The plugin connects to the selected storage on startup and logs a clear error if it cannot reach it. A mistake in the storage settings, such as an unknown storage type, switches the plugin off with a message.</p></li>
+        <li><p>Add professions. A new server has only the base Player profession. Install <a href="../../extension/profession-examples/">MCIdentityProfessionExamples</a> for 21 ready-made ones, or <a href="../profession/#custom">write your own files</a>.</p></li>
       </ol>
     </section>
 

@@ -46,7 +46,7 @@
 
     <!-- Quick stats -->
     <section class="stat-row" aria-label="At a glance">
-      <div class="stat"><div class="stat__num">21</div><div class="stat__label">Bundled professions</div></div>
+      <div class="stat"><div class="stat__num">21</div><div class="stat__label">Example professions</div></div>
       <div class="stat"><div class="stat__num">3</div><div class="stat__label">Supported platforms</div></div>
       <div class="stat"><div class="stat__num">5</div><div class="stat__label">Storage backends</div></div>
       <div class="stat"><div class="stat__num">70+</div><div class="stat__label">EXP-gain actions</div></div>
@@ -73,7 +73,13 @@
         <a class="card" href="profession/">
           <div class="card__icon" aria-hidden="true">🎭</div>
           <div class="card__title">Professions &amp; EXP</div>
-          <p class="card__desc">The 21 bundled classes, plus a worked example for every EXP gain action.</p>
+          <p class="card__desc">How professions work and where they come from, plus a worked example for every EXP gain action.</p>
+          <span class="card__more">Read more →</span>
+        </a>
+        <a class="card" href="../extension/profession-examples/">
+          <div class="card__icon" aria-hidden="true">⛏️</div>
+          <div class="card__title">Profession Examples</div>
+          <p class="card__desc">MCIdentityProfessionExamples: 21 ready-made professions, such as miner, farmer and archer.</p>
           <span class="card__more">Read more →</span>
         </a>
         <a class="card" href="../extension/skills/">
@@ -171,7 +177,7 @@
         default, which needs no setup), MySQL, PostgreSQL or MongoDB, or on the central server. It
         is kept in memory while in use and saved in the background, so the game does not wait.
       </p>
-      <p>The current version is <strong>6.0.0</strong>. It needs <a href="../../mcengine/mclibs/">MCLibs</a> 0.1.0 or newer.</p>
+      <p>The current version is <strong>6.1.0</strong>. It needs <a href="../../mcengine/mclibs/">MCLibs</a> 0.1.0 or newer.</p>
     </section>
 
     <!-- The projects -->
@@ -183,6 +189,7 @@
           <thead><tr><th>Project</th><th>What it is</th></tr></thead>
           <tbody>
             <tr><td><strong>MCIdentity</strong></td><td>The core plugin. It owns professions, levels and stats, and gives other plugins a supported way to build on them.</td></tr>
+            <tr><td><a href="../extension/profession-examples/"><strong>MCIdentityProfessionExamples</strong></a></td><td>An add-on with 21 ready-made professions. MCIdentity itself brings only the base Player profession.</td></tr>
             <tr><td><a href="../extension/skills/"><strong>MCIdentitySkills</strong></a></td><td>An add-on for skill items that only certain professions can use. Each skill lives on the item itself and is cast through MythicMobs.</td></tr>
             <tr><td><a href="../extension/rune/"><strong>MCIdentityRune</strong></a></td><td>An add-on that gives every player ten rune slots, with its own menu and storage.</td></tr>
             <tr><td><a href="../extension/cosmetic/"><strong>MCIdentityCosmetic</strong></a></td><td>An add-on that lets every player wear a skin and an aura.</td></tr>
@@ -191,7 +198,7 @@
           </tbody>
         </table>
       </div>
-      <p>Every add-on stores its data for the player, so changing profession never moves it.</p>
+      <p>An add-on that stores data stores it for the player, so changing profession never moves it.</p>
     </section>
 
     <section class="panel" id="modules">

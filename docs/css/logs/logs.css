@@ -190,6 +190,7 @@
 .logs-picker { position: relative; margin-bottom: 0.8rem; }
 
 .logs-picker__toggle {
+  overflow-wrap: anywhere; /* long product names wrap instead of leaving the box */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -232,6 +233,7 @@
 }
 
 .logs-picker__option {
+  overflow-wrap: anywhere;
   /* Overrides the global li margin in main.css, which would otherwise space
      the options apart like list items. */
   margin: 0;
