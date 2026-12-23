@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.10.0 — MCIdentitySkills</title>
+  <meta name="description" content="Release notes for MCIdentitySkills version 0.10.0: new name and safer equips.">
+  <link rel="stylesheet" href="../../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../../mcidentity/">Home</a><span class="sep">/</span>
+      <a href="../../../../../../mcidentity/logs/">Change Logs</a><span class="sep">/</span>
+      <a href="../../../">MCIdentitySkills</a><span class="sep">/</span><span>0.10.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentitySkills</span>
+    <h1>Change Log — MCIdentitySkills 0.10.0</h1>
+    <p class="lead">Permalink for MCIdentitySkills version 0.10.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.10.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-23 &middot; New name and safer equips</span>
+        </div>
+        <p class="lead">MCIdentitySkill is now called MCIdentitySkills, and equipping no longer loses, copies or replaces skills. Commands, permissions, settings and stored data are unchanged, but the data folder has a new name.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Upgrading</span> What to do</h3>
+          <ul>
+            <li>Install <a href="../../../../../../../mcengine/mclibs/">MCLibs</a> 0.1.0 and <a href="../../../../../../../mcoriax/mcidentity/">MCIdentity</a> 6.0.0 or newer. The AI tools need <a href="../../../../../../../mcpaimon/mcagents/">MCAgents</a> 7.0.0 or newer.</li>
+            <li>Stop the server, remove the old jar and rename the folder <code>plugins/MCIdentitySkill</code> to <code>plugins/MCIdentitySkills</code>. Without this the plugin starts with a new, disabled configuration and does not see the stored skills.</li>
+            <li>With PostgreSQL, put the connection details under <code>database.postgresql</code>. Before, the plugin read the MySQL settings.</li>
+            <li>If the settings file still has <code>agents.model</code>, move its value to <code>agents.text</code>.</li>
+            <li>Skill items keep working.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Clearer failures</h3>
+          <ul>
+            <li>An unknown database type, or a central server address that does not start with http:// or https://, switches the plugin off with a message.</li>
+            <li>When the database cannot be reached at startup, the plugin tries again until it can.</li>
+            <li>The menu does not open when the equipped skills cannot be read. Before, it showed empty slots.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Fixed</span> Equipping</h3>
+          <ul>
+            <li>Two equips at the same moment could put one skill into two slots or replace a skill.</li>
+            <li>A failed save used up the skill item. The player now gets it back.</li>
+            <li>Moving the item while it was being stored could copy it.</li>
+            <li>An item of another profession could be equipped while it was already in the hand.</li>
+            <li><code>/skill give</code> lost an item that did not fit into the inventory. It is now dropped.</li>
+            <li>Stopping the server waits for skills that are still being stored.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Removed</span> For developers</h3>
+          <ul>
+            <li>The skill type registry, which nothing used, and library classes that moved to MCLibs and MCIdentity. The release notes in the repository name every one.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Known limit</h3>
+          <ul>
+            <li>The central server does not accept items as long as skill items yet, so equipping with it fails and the player keeps the item. Use a shared MySQL, PostgreSQL or MongoDB database instead.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Since 0.3.1</h3>
+          <ul>
+            <li>The versions between 0.3.1 and 0.10.0 have no page here. In them, equipped skills came to belong to the player instead of an identity.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../../js/site.js" defer></script>
+</body>
+</html>
