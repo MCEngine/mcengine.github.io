@@ -12,7 +12,9 @@ MCClauneck, MCPaimon, MCBelith, MCRealm and MCMultiverse.
 * A hub (`docs/index.html`) with a card per org.
 * Per org: `docs/{org}/index.html`, main plugins under `docs/{org}/{plugin}/`, and
   extensions under `docs/{org}/extension/{plugin}/` with an index at
-  `docs/{org}/extension/`.
+  `docs/{org}/extension/`. An extension's folder is its plugin name without the main
+  plugin's name, such as `skills` for MCIdentitySkills.
+* Links end in a slash and never name `index.html`.
 * Per plugin: a page per module it has (`api`, `common`, `bukkit`, `tools`).
 * A change log per plugin:
   * `{plugin}/logs/index.html` — always mirrors the latest release.

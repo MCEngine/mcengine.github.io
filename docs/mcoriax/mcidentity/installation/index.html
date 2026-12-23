@@ -17,7 +17,7 @@
 
   <main class="container narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a><span class="sep">/</span><span>Installation</span>
+      <a href="../">Home</a><span class="sep">/</span><span>Installation</span>
     </nav>
 
     <span class="eyebrow">Getting started</span>
@@ -27,11 +27,11 @@
     <section class="section">
       <h2>Steps</h2>
       <ol class="steps">
-        <li><p>Place the plugin jar and the <a href="../../../mcengine/mclibs/index.html">MCLibs</a> jar, version 0.1.0 or newer, in your server's plugins folder. MCIdentity does not start without MCLibs.</p></li>
+        <li><p>Place the plugin jar and the <a href="../../../mcengine/mclibs/">MCLibs</a> jar, version 0.1.0 or newer, in your server's plugins folder. MCIdentity does not start without MCLibs.</p></li>
         <li><p>Start the server once. The plugin writes its default configuration file, config.yml, into its own folder, and then waits: it ships switched off. Set the enable option in that file to true.</p></li>
         <li>
-          <p>Choose where the data is stored (see <a href="../storage/index.html">Data Storage</a>). The default is <strong>SQLite</strong>, a local file that needs no setup at all, so most servers can skip this step.</p>
-          <p>MySQL, PostgreSQL, and MongoDB each have their own connection section in the configuration: fill in the host, database name, and login for the one you pick. To share data across a whole network through the <a href="../server/index.html">central server</a> instead, switch the storage type to the central server and give the plugin two things: the address of your deployment and the API token that deployment was started with. An optional timeout controls how long the plugin waits for an answer.</p>
+          <p>Choose where the data is stored (see <a href="../storage/">Data Storage</a>). The default is <strong>SQLite</strong>, a local file that needs no setup at all, so most servers can skip this step.</p>
+          <p>MySQL, PostgreSQL, and MongoDB each have their own connection section in the configuration: fill in the host, database name, and login for the one you pick. To share data across a whole network through the <a href="../server/">central server</a> instead, switch the storage type to the central server and give the plugin two things: the address of your deployment and the API token that deployment was started with. An optional timeout controls how long the plugin waits for an answer.</p>
         </li>
         <li><p>Restart the server. The plugin connects to the selected storage on startup and logs a clear error if it cannot reach it. A mistake in the storage settings, such as an unknown storage type, switches the plugin off with a message.</p></li>
       </ol>
@@ -53,7 +53,7 @@
       <ul>
         <li><strong>Java 25</strong> or newer on the server.</li>
         <li>A <strong>SpigotMC</strong>, <strong>PaperMC</strong>, or <strong>Folia</strong> server on the 26.3 API line.</li>
-        <li><a href="../../../mcengine/mclibs/index.html">MCLibs</a> 0.1.0 or newer. <a href="../../../mcpaimon/mcagents/index.html">MCAgents</a> 7.0.0 or newer is optional and adds the AI tools.</li>
+        <li><a href="../../../mcengine/mclibs/">MCLibs</a> 0.1.0 or newer. <a href="../../../mcpaimon/mcagents/">MCAgents</a> 7.0.0 or newer is optional and adds the AI tools.</li>
         <li>No external database by default. MySQL, PostgreSQL, MongoDB, or a reachable central server are needed only when you choose them as the backend. The server downloads the PostgreSQL and MongoDB drivers by itself on the first start.</li>
       </ul>
     </section>

@@ -15,7 +15,7 @@ source-paths:
   - docs/mcbelith/
   - docs/mcrealm/
   - docs/mcmultiverse/
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Org Sections
@@ -25,9 +25,9 @@ updated: 2026-12-22
 | Path | Holds |
 |------|-------|
 | `docs/mcengine/` | Org page, `github/` and `gitlab/` libraries with logs, `mclibs/` with modules and logs, and `gradle-plugin/` (`getting-started`, `conventions`, `configuration`, `publishing`, `migrating`, `logs`) |
-| `docs/mcoriax/` | `mcidentity/` (`features`, `profession`, `commands`, `gui`, `storage`, `installation`, modules, logs and more) and `extension/mcidentity-{skill,rune,cosmetic,perks}/` |
-| `docs/mcclauneck/` | `mceconomy/` and `extension/{mceconomy-market,mceconomy-slayer-rewards}/`, each with modules and logs |
-| `docs/mcpaimon/` | `mcagents/` with modules and logs, and `extension/{mcagents-chat,mcagents-npc}/` |
+| `docs/mcoriax/` | `mcidentity/` (`features`, `profession`, `commands`, `gui`, `storage`, `installation`, modules, logs and more) and `extension/{skills,rune,cosmetic,perks}/` |
+| `docs/mcclauneck/` | `mceconomy/` and `extension/{market,slayer-rewards}/`, each with modules and logs |
+| `docs/mcpaimon/` | `mcagents/` with modules and logs, and `extension/{chat,npc}/` |
 | `docs/mcbelith/` | `mcpass/` with modules and logs |
 | `docs/mcrealm/` | `mcrealm/` with `api/`, `common/`, `bukkit/`, `logs/` |
 | `docs/mcmultiverse/` | `mcmultiverse/` with `api/`, `common/`, `bukkit/`, `logs/` |

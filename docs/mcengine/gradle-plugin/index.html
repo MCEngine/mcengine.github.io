@@ -22,7 +22,7 @@
 
   <main class="container narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../index.html">MCEngine</a>
+      <a href="../">MCEngine</a>
       <span class="sep" aria-hidden="true">/</span>
       <span aria-current="page">Gradle plugin</span>
     </nav>
@@ -37,7 +37,7 @@
         <span class="badge badge--ok">Shadow 9.6.1 included</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
-        <a class="btn btn--primary" href="getting-started/index.html">Get started</a>
+        <a class="btn btn--primary" href="getting-started/">Get started</a>
         <a class="btn" href="https://github.com/MCEngine/gradle-plugin" target="_blank" rel="noopener">Source on GitHub</a>
       </div>
     </section>
@@ -51,7 +51,7 @@
 
     <section class="panel">
       <h2 class="section-title">A whole root build</h2>
-      <p>With the plugin, a root <code>build.gradle</code> applies <code>io.github.mcengine.build-logic</code> and sets one value, <code>pluginName</code>, in the <a href="configuration/index.html"><code>mcengineBuild</code></a> block. The project itself is named by four properties in <code>gradle.properties</code>: group, version, GitHub owner and GitHub repository.</p>
+      <p>With the plugin, a root <code>build.gradle</code> applies <code>io.github.mcengine.build-logic</code> and sets one value, <code>pluginName</code>, in the <a href="configuration/"><code>mcengineBuild</code></a> block. The project itself is named by four properties in <code>gradle.properties</code>: group, version, GitHub owner and GitHub repository.</p>
       <p>Every module then compiles with the Java 25 toolchain. The <code>api</code>, <code>common</code> and <code>bukkit</code> modules publish to the repository's GitHub Packages registry, named after the project, and <code>engine</code> builds the server jar. A module that only holds source code needs no build file of its own.</p>
       <p>Each of those choices can be changed in the same block.</p>
     </section>
@@ -70,7 +70,7 @@
           </tbody>
         </table>
       </div>
-      <p>The details, and when each step runs, are in <a href="conventions/index.html">What it configures</a>.</p>
+      <p>The details, and when each step runs, are in <a href="conventions/">What it configures</a>.</p>
     </section>
 
     <section class="home-section">
@@ -78,32 +78,32 @@
         <h2 class="section-title">Documentation</h2>
       </div>
       <div class="card-grid">
-        <a class="card" href="getting-started/index.html">
+        <a class="card" href="getting-started/">
           <h3 class="card__title">Getting started</h3>
           <p class="card__desc">Apply the plugin to a new or existing multi-module plugin build in three files.</p>
           <span class="card__more">Open &rarr;</span>
         </a>
-        <a class="card" href="conventions/index.html">
+        <a class="card" href="conventions/">
           <h3 class="card__title">What it configures</h3>
           <p class="card__desc">Group and version, the Java toolchain, repositories, publishing and Shadow, project by project.</p>
           <span class="card__more">Open &rarr;</span>
         </a>
-        <a class="card" href="configuration/index.html">
+        <a class="card" href="configuration/">
           <h3 class="card__title">Configuration</h3>
           <p class="card__desc">The <code>mcengineBuild { }</code> block: every property, its default, and the errors it raises.</p>
           <span class="card__more">Open &rarr;</span>
         </a>
-        <a class="card" href="publishing/index.html">
+        <a class="card" href="publishing/">
           <h3 class="card__title">Publishing</h3>
           <p class="card__desc">How the listed modules publish to GitHub Packages with collision free artifactIds.</p>
           <span class="card__more">Open &rarr;</span>
         </a>
-        <a class="card" href="migrating/index.html">
+        <a class="card" href="migrating/">
           <h3 class="card__title">Migrating a build</h3>
           <p class="card__desc">Replace a copied <code>allprojects</code> and <code>subprojects</code> root build without changing its output.</p>
           <span class="card__more">Open &rarr;</span>
         </a>
-        <a class="card" href="logs/index.html">
+        <a class="card" href="logs/">
           <h3 class="card__title">Change log</h3>
           <p class="card__desc">What changed in each release.</p>
           <span class="card__more">Open &rarr;</span>

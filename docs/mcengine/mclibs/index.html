@@ -21,7 +21,7 @@
 
   <main class="container narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../index.html">MCEngine</a>
+      <a href="../">MCEngine</a>
       <span class="sep" aria-hidden="true">/</span>
       <span aria-current="page">MCLibs</span>
     </nav>
@@ -39,7 +39,7 @@
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="https://github.com/MCEngine/plugin-libs" target="_blank" rel="noopener">Source on GitHub</a>
         <a class="btn" href="#modules">Modules</a>
-        <a class="btn" href="logs/index.html">Change log</a>
+        <a class="btn" href="logs/">Change log</a>
       </div>
     </section>
 
@@ -64,7 +64,7 @@
       <p>Compile against the module you need and list <code>MCLibs</code> under <code>depend</code> in your <code>plugin.yml</code>. Never shade it: two copies of its classes do not recognise each other, so tools and services would not reach the other plugins.</p>
       <ul>
         <li><strong>Scheduling.</strong> Create the platform scheduler once when your plugin enables and keep it. The same calls run on the right thread of Spigot, Paper and Folia.</li>
-        <li><strong>AI tools.</strong> Hand your tools to <code>AgentServices</code>. Without <a href="../../mcpaimon/mcagents/index.html">MCAgents</a> this logs one line and does nothing.</li>
+        <li><strong>AI tools.</strong> Hand your tools to <code>AgentServices</code>. Without <a href="../../mcpaimon/mcagents/">MCAgents</a> this logs one line and does nothing.</li>
         <li><strong>Asking an agent.</strong> Look the agent service up each time you use it. It is missing while MCAgents is not installed, switched off or reloading.</li>
       </ul>
     </section>
@@ -77,9 +77,9 @@
     <section class="panel" id="modules">
       <h2 class="section-title">Modules</h2>
       <ul>
-        <li><a href="api/index.html">API</a> &mdash; The account key, and the contract between plugins and the AI provider. Pure Java.</li>
-        <li><a href="common/index.html">Common</a> &mdash; The shared <code>accounts</code> table, the central server client and text helpers. Pure Java.</li>
-        <li><a href="bukkit/index.html">Bukkit</a> &mdash; One scheduler for Spigot, Paper and Folia, AI tool registration, player head textures and chat messages.</li>
+        <li><a href="api/">API</a> &mdash; The account key, and the contract between plugins and the AI provider. Pure Java.</li>
+        <li><a href="common/">Common</a> &mdash; The shared <code>accounts</code> table, the central server client and text helpers. Pure Java.</li>
+        <li><a href="bukkit/">Bukkit</a> &mdash; One scheduler for Spigot, Paper and Folia, AI tool registration, player head textures and chat messages.</li>
       </ul>
     </section>
   </main>

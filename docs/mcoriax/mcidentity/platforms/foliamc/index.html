@@ -17,7 +17,7 @@
 
   <main class="container narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../../index.html">Home</a><span class="sep">/</span><span>Platforms</span><span class="sep">/</span><span>FoliaMC</span>
+      <a href="../../">Home</a><span class="sep">/</span><span>Platforms</span><span class="sep">/</span><span>FoliaMC</span>
     </nav>
 
     <div class="hero platform-hero">
@@ -30,9 +30,9 @@
     </div>
 
     <nav class="platform-switch" aria-label="Choose platform">
-      <a href="../spigotmc/index.html">SpigotMC</a>
-      <a href="../papermc/index.html">PaperMC</a>
-      <a class="is-current" href="index.html">FoliaMC</a>
+      <a href="../spigotmc/">SpigotMC</a>
+      <a href="../papermc/">PaperMC</a>
+      <a class="is-current" href="./">FoliaMC</a>
     </nav>
 
     <section class="section">
@@ -47,12 +47,12 @@
 
     <section class="section">
       <h2>Async safety for integrations</h2>
-      <p>Because events can fire on region threads, any plugin listening to MCIdentity events on Folia should treat handlers as potentially asynchronous. When you must call thread-confined Bukkit API (inventories, entities), schedule back onto the appropriate region or global scheduler rather than calling it directly. The <a href="../../api/index.html#integration">Developer API</a> covers this in detail.</p>
+      <p>Because events can fire on region threads, any plugin listening to MCIdentity events on Folia should treat handlers as potentially asynchronous. When you must call thread-confined Bukkit API (inventories, entities), schedule back onto the appropriate region or global scheduler rather than calling it directly. The <a href="../../api/#integration">Developer API</a> covers this in detail.</p>
     </section>
 
     <section class="section">
       <h2>Cold-boot login protection</h2>
-      <p>When paired with the central server backend, the check that the server is reachable runs while the player is still logging in, so a cold-started central server delays joins gracefully rather than blocking any region thread. See <a href="../../features/index.html">Key Features</a>.</p>
+      <p>When paired with the central server backend, the check that the server is reachable runs while the player is still logging in, so a cold-started central server delays joins gracefully rather than blocking any region thread. See <a href="../../features/">Key Features</a>.</p>
     </section>
 
     <section class="section">
@@ -61,11 +61,11 @@
         <li><strong>Java 25</strong> or newer.</li>
         <li>A Folia server on the 26.3 API line.
         </li>
-        <li><a href="../../../../mcengine/mclibs/index.html">MCLibs</a> 0.1.0 or newer.</li>
+        <li><a href="../../../../mcengine/mclibs/">MCLibs</a> 0.1.0 or newer.</li>
       </ul>
       <div class="callout callout--info">
         <span class="callout__icon" aria-hidden="true">➡️</span>
-        <div class="callout__body"><p>Ready to deploy? See <a href="../../installation/index.html">Installation &amp; Setup</a> and pick a <a href="../../storage/index.html">storage backend</a>.</p></div>
+        <div class="callout__body"><p>Ready to deploy? See <a href="../../installation/">Installation &amp; Setup</a> and pick a <a href="../../storage/">storage backend</a>.</p></div>
       </div>
     </section>
   </main>

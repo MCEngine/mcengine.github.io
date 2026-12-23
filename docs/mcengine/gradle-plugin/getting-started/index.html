@@ -21,9 +21,9 @@
 
   <main class="container narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../../index.html">MCEngine</a>
+      <a href="../../">MCEngine</a>
       <span class="sep" aria-hidden="true">/</span>
-      <a href="../index.html">Gradle plugin</a>
+      <a href="../">Gradle plugin</a>
       <span class="sep" aria-hidden="true">/</span>
       <span aria-current="page">Getting started</span>
     </nav>
@@ -36,7 +36,7 @@
     <section class="panel">
       <h2 class="section-title">1. Apply the plugin</h2>
       <p>Apply <code>io.github.mcengine.build-logic</code>, version <code>0.3.0</code>, in the <code>plugins</code> block of the root <code>build.gradle</code>. It resolves from the Gradle Plugin Portal, which every build searches by default, so <code>settings.gradle</code> needs no <code>pluginManagement</code> block and no login.</p>
-      <p>For a server plugin, also set <code>pluginName</code> in the <a href="../configuration/index.html"><code>mcengineBuild</code></a> block. It names the jar and turns on the <a href="../conventions/index.html">server plugin conventions</a>.</p>
+      <p>For a server plugin, also set <code>pluginName</code> in the <a href="../configuration/"><code>mcengineBuild</code></a> block. It names the jar and turns on the <a href="../conventions/">server plugin conventions</a>.</p>
     </section>
 
     <section class="panel">
@@ -65,11 +65,11 @@
     <section class="panel">
       <h2 class="section-title">4. Build</h2>
       <p>Run the Gradle wrapper with <code>build</code> to compile and test every module. The server jar, named after <code>pluginName</code> and the version, is in <code>platforms/engine/build/libs/</code>. The <code>publish</code> task publishes the library modules when <code>GITHUB_ACTOR</code> and <code>GITHUB_TOKEN</code> are set.</p>
-      <p>Anything that differs from the defaults goes in the <a href="../configuration/index.html"><code>mcengineBuild</code></a> block.</p>
+      <p>Anything that differs from the defaults goes in the <a href="../configuration/"><code>mcengineBuild</code></a> block.</p>
     </section>
 
     <div class="btn-row">
-      <a class="btn" href="../conventions/index.html">What it configures &rarr;</a>
+      <a class="btn" href="../conventions/">What it configures &rarr;</a>
     </div>
   </main>
 

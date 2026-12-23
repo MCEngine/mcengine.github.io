@@ -18,8 +18,8 @@
 
   <main class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../../../../index.html">Home</a><span class="sep">/</span>
-      <a href="../../../index.html">Change Logs</a><span class="sep">/</span><span>4.0.0</span>
+      <a href="../../../../">Home</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>4.0.0</span>
     </nav>
 
     <span class="eyebrow">Release notes</span>
@@ -32,7 +32,7 @@
           <span class="log-entry__version">4.0.0</span>
           <span class="log-entry__date">2026-07-31 · Rune and cosmetic decoupling</span>
         </div>
-        <p class="lead">Runes and cosmetics leave the core plugin, completing the split that started with skills in 3.0.0. MCIdentity now owns identity, stats, and session management and nothing else; runes ship as <a href="../../../../../extension/mcidentity-rune/index.html">MCIdentityRune</a> and skins and auras as <a href="../../../../../extension/mcidentity-cosmetic/index.html">MCIdentityCosmetic</a>, each with its own storage.</p>
+        <p class="lead">Runes and cosmetics leave the core plugin, completing the split that started with skills in 3.0.0. MCIdentity now owns identity, stats, and session management and nothing else; runes ship as <a href="../../../../../extension/rune/">MCIdentityRune</a> and skins and auras as <a href="../../../../../extension/cosmetic/">MCIdentityCosmetic</a>, each with its own storage.</p>
 
         <div class="callout callout--warn">
           <span class="callout__icon" aria-hidden="true">⚠️</span>
@@ -44,7 +44,7 @@
         <div class="log-section">
           <h3><span class="log-tag log-tag--improve">Changed</span> Runes and cosmetics moved to standalone add-ons</h3>
           <ul>
-            <li>Runes now live in <a href="../../../../../extension/mcidentity-rune/index.html">MCIdentityRune</a> and skins and auras in <a href="../../../../../extension/mcidentity-cosmetic/index.html">MCIdentityCosmetic</a> — separate jars installed alongside this one, each on its own version line.</li>
+            <li>Runes now live in <a href="../../../../../extension/rune/">MCIdentityRune</a> and skins and auras in <a href="../../../../../extension/cosmetic/">MCIdentityCosmetic</a> — separate jars installed alongside this one, each on its own version line.</li>
             <li>Each add-on creates and owns its own data, stored against the identity, with <strong>no link</strong> to anything this plugin stores. Either side can be upgraded, or backed by a different database, without waiting for the other.</li>
             <li>Each add-on decides its own profession rules: MCIdentityRune blocks the base player profession from equipping runes, while MCIdentityCosmetic allows every profession, base included.</li>
             <li>Nothing about identities, professions, stats, or sessions changed. Those still live in your chosen storage backend exactly as before.</li>
@@ -81,7 +81,7 @@
         <div class="log-section">
           <h3><span class="log-tag log-tag--note">Note</span> Server owners</h3>
           <ul>
-            <li>Install <a href="../../../../../extension/mcidentity-rune/index.html">MCIdentityRune</a> and <a href="../../../../../extension/mcidentity-cosmetic/index.html">MCIdentityCosmetic</a> alongside this plugin if you use either feature. Both require MCIdentity 4.0.0 or newer.</li>
+            <li>Install <a href="../../../../../extension/rune/">MCIdentityRune</a> and <a href="../../../../../extension/cosmetic/">MCIdentityCosmetic</a> alongside this plugin if you use either feature. Both require MCIdentity 4.0.0 or newer.</li>
             <li>Each add-on has its own configuration file with its own storage settings, and each defaults to a local SQLite file. They do not have to share a backend with this plugin, or with each other.</li>
             <li>Both add-ons ship switched off, so the first start writes the configuration file and stops there. Switch the add-on on and restart.</li>
           </ul>

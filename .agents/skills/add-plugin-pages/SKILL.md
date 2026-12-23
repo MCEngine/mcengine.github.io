@@ -17,7 +17,7 @@ Outcome: the plugin is reachable from its org page, with one page per module and
 
 ## Steps
 
-1. Create the plugin page: `docs/{org}/{plugin}/index.html` for a main plugin, or `docs/{org}/extension/{plugin}/index.html` for an extension, plus a card on `docs/{org}/extension/index.html`.
+1. Create the plugin page: `docs/{org}/{plugin}/index.html` for a main plugin, or `docs/{org}/extension/{short-name}/index.html` for an extension (the plugin name without the main plugin's name), plus a card on `docs/{org}/extension/index.html`.
 2. Add a card on `docs/{org}/index.html`. A new org also gets a card on `docs/index.html`, a link in `docs/partials/header.html`, and `docs/partials/{org}/header.html` and `footer.html`.
 3. Add one page per module the plugin has, at `{plugin}/{module}/`: what it holds, and for a published module its coordinates and Gradle `compileOnly` block. List them in a Modules section on the plugin page.
 4. Build every page from [[page-template]] and keep to [[public-contract-only]].

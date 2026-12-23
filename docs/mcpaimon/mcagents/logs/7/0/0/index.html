@@ -44,13 +44,13 @@
         <p class="lead">Other plugins now reach MCAgents through a service that the MCLibs plugin defines, and stored API keys are protected better.</p>
 
         <div class="notice">
-          <strong>Breaking.</strong> MCAgents needs <a href="../../../../../../mcengine/mclibs/index.html">MCLibs</a> 0.1.0 or newer, and plugins built for MCAgents 6 do not find it any more. Keys stored under the old default secret have to be set again; read <em>Upgrading</em> first.
+          <strong>Breaking.</strong> MCAgents needs <a href="../../../../../../mcengine/mclibs/">MCLibs</a> 0.1.0 or newer, and plugins built for MCAgents 6 do not find it any more. Keys stored under the old default secret have to be set again; read <em>Upgrading</em> first.
         </div>
 
         <div class="log-section">
           <h3><span class="log-tag log-tag--note">Note</span> Upgrading</h3>
           <ul>
-            <li>Install <a href="../../../../../../mcengine/mclibs/index.html">MCLibs</a> 0.1.0 or newer, and update every plugin that uses MCAgents to a version made for 7.0.0.</li>
+            <li>Install <a href="../../../../../../mcengine/mclibs/">MCLibs</a> 0.1.0 or newer, and update every plugin that uses MCAgents to a version made for 7.0.0.</li>
             <li>Check <code>token.secret</code> in the configuration. A secret of your own keeps working and every stored key stays readable.</li>
             <li>Blank or <code>secretkey</code> on one server: MCAgents writes a random secret to <code>secret.key</code> in its folder on the first start. Back that file up. Every player sets their key once more with <code>/agents token set</code>.</li>
             <li>Blank or <code>secretkey</code> on several servers that share a database or the central server: set the same long random <code>token.secret</code> on every one before the first start. Players then set their keys once more.</li>
