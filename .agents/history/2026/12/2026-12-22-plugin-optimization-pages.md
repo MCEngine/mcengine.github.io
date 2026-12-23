@@ -22,6 +22,7 @@ Every plugin moved its shared code into the MCLibs server plugin and now require
 - Updated: the MCEconomy pages for 3.0.0. The overview still described wallets per MCIdentity character; wallets belong to the player.
 - Rewritten: the MCIdentity pages for 6.0.0. They still described version 4.7 with identities, identity items, aliases and stored inventories; a player has one character and wears one profession. The profession pages now say that a profession's stat values are not applied when it is worn.
 - Rewritten: the overviews of MCIdentitySkills, MCIdentityRune and MCIdentityCosmetic. They still described data per identity; slots and cosmetics belong to the player, and MythicMobs is optional.
+- Updated: the MCEconomyMarket and MCEconomySlayerRewards overviews and module pages for 3.0.0. They still required MCIdentity and paid a character; money belongs to the player.
 - Rewritten: the MCPass overview for 0.11.0. It described 0.4.0 with passes per identity, table columns and Java code; passes belong to the player and can sell levels.
 - Moved: every extension folder to a short name, `mcclauneck/extension/{market,slayer-rewards}`, `mcoriax/extension/{skills,rune,cosmetic,perks}` and `mcpaimon/extension/{chat,npc}`, with redirect stubs at every address published before: [[0006-short-extension-addresses]].
 - Renamed: MCMarket is MCEconomyMarket, MCSlayerRewards is MCEconomySlayerRewards and MCIdentitySkill is MCIdentitySkills. Entries of releases made under the old names keep those names.

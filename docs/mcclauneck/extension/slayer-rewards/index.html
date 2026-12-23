@@ -35,14 +35,14 @@
           much money a kill is worth, which currency it pays in, and which extra items drop. The
           reward floats above the kill so the player sees it straight away.</p>
         <div class="chip-row" style="margin-top:1.2rem">
-          <span class="chip">Version 1.3.0</span>
-          <span class="chip">Requires MCIdentity and MCEconomy</span>
+          <span class="chip">Version 3.0.0</span>
+          <span class="chip">Requires MCLibs and MCEconomy</span>
           <span class="chip">Minecraft 1.21 or newer</span>
           <span class="chip">SpigotMC, PaperMC, FoliaMC</span>
         </div>
         <div class="btn-row" style="margin-top:1.3rem">
           <a class="btn btn--primary" href="logs/">Change log</a>
-          <a class="btn" href="https://github.com/MCClauneck/slayer-rewards">Repository ↗</a>
+          <a class="btn" href="https://github.com/MCClauneck/mceconomy-slayer-rewards">Repository ↗</a>
         </div>
       </section>
 
@@ -54,7 +54,7 @@
           <div class="feature-list__row"><span class="ic" aria-hidden="true">🚫</span><div><b>Control vanilla drops.</b> Keep a mob's normal drops, or switch them off so only your custom loot appears.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">✨</span><div><b>Floating reward text.</b> A green line showing the amount and currency pops up where the mob died.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">🖱️</span><div><b>Set up in game.</b> A chest-menu editor handles loot, chances, money, and currency without opening a file.</div></div>
-          <div class="feature-list__row"><span class="ic" aria-hidden="true">🗄️</span><div><b>Five places to keep data.</b> A local file by default, or MySQL, PostgreSQL, MongoDB, or the MCEconomy central server.</div></div>
+          <div class="feature-list__row"><span class="ic" aria-hidden="true">🗄️</span><div><b>Five places to keep data.</b> A local file by default, or MySQL, PostgreSQL, MongoDB, or the MCEngine central server.</div></div>
         </div>
       </section>
 
@@ -77,8 +77,8 @@
           </div>
           <div class="card">
             <div class="card__icon" aria-hidden="true">3</div>
-            <p class="card__title">The character is paid</p>
-            <p class="card__desc">The money goes to the MCIdentity character the killer is using, in the mob's currency. Players with no active character get the drops but no money.</p>
+            <p class="card__title">The player is paid</p>
+            <p class="card__desc">The money goes into the killer's MCEconomy wallet, in the mob's currency.</p>
           </div>
           <div class="card">
             <div class="card__icon" aria-hidden="true">4</div>
@@ -127,11 +127,11 @@
       <section class="section stack">
         <div class="section__head">
           <h2>Setup and storage</h2>
-          <p class="lead">MCEconomySlayerRewards is a normal plugin that runs next to MCEconomy and
-            MCIdentity. The server loads both of them before it.</p>
+          <p class="lead">MCEconomySlayerRewards is a normal plugin that runs next to MCLibs and
+            MCEconomy. The server loads both of them before it.</p>
         </div>
         <ol>
-          <li>Install MCIdentity and MCEconomy first.</li>
+          <li>Install <a href="../../../mcengine/mclibs/">MCLibs</a> and <a href="../../mceconomy/">MCEconomy</a> 3.0.0 first.</li>
           <li>Add the MCEconomySlayerRewards plugin file and start the server once to create its settings file.</li>
           <li>Turn on the master switch in the settings file. A fresh install ships switched off and creates no data until you turn it on.</li>
           <li>Choose where the kill and reward history is stored, then restart.</li>
@@ -147,11 +147,11 @@
           </details>
           <details class="acc">
             <summary>Central server</summary>
-            <div class="acc__body"><p>Every mob a player kills and every payout is recorded on the MCEconomy central server, giving your network one history. If its address is left empty, MCEconomySlayerRewards warns you and keeps the history on this server only.</p></div>
+            <div class="acc__body"><p>Every mob a player kills and every payout is recorded on the MCEngine central server, giving your network one history. If its address is left empty, MCEconomySlayerRewards warns you and keeps the history on this server only.</p></div>
           </details>
         </div>
-        <p>If MCEconomy or MCIdentity is missing or not ready, MCEconomySlayerRewards says so once and
-          stops paying money instead of breaking the server. The server needs Java 25.</p>
+        <p>The server does not start MCEconomySlayerRewards when MCLibs or MCEconomy is missing. The
+          server needs Java 25.</p>
       </section>
 
     <section class="panel" id="modules">
@@ -159,9 +159,9 @@
       <p>MCEconomySlayerRewards is built from these modules. Each page says what the module holds and, for a
         published one, how to depend on it.</p>
       <ul>
-          <li><a href="api/">API</a> &mdash; Pure Java contracts, including the host contracts.</li>
+          <li><a href="api/">API</a> &mdash; The storage contract, in pure Java.</li>
           <li><a href="common/">Common</a> &mdash; The storage backends (SQLite, MySQL, PostgreSQL, MongoDB) and the central REST client.</li>
-          <li><a href="bukkit/">Bukkit</a> &mdash; The shared plugin core: rewards, the drop editor, commands and host bridges.</li>
+          <li><a href="bukkit/">Bukkit</a> &mdash; The plugin on every server: rewards, the drop editor and commands.</li>
           <li><a href="tools/">Tools</a> &mdash; Pure Java MCAgents AI tools.</li>
       </ul>
     </section>
