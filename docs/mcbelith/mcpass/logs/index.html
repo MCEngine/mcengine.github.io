@@ -42,53 +42,30 @@
         <div class="logs-main">
           <article class="panel log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">0.11.0</span>
+              <span class="log-entry__version">0.11.1</span>
               <span class="badge badge--ok">Latest</span>
               <span class="log-entry__date">2026-12-23</span>
             </div>
-            <p class="log-entry__summary">A smaller MCPass on the shared MCLibs plugin. Failed
-              storage calls are reported instead of hidden, and buying levels is safe against
-              double clicks and failed payments.</p>
+            <p class="log-entry__summary">A documentation release. MCPass behaves the same as 0.11.0.</p>
+
+            <div class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--new">Added</span></div>
+              <ul class="log-list">
+                <li>A description of every source package in the published libraries.</li>
+              </ul>
+            </div>
 
             <div class="log-group">
               <div class="log-group__title"><span class="log-tag log-tag--improve">Changed</span></div>
               <ul class="log-list">
-                <li><strong>MCLibs is required.</strong> MCPass needs the MCLibs plugin, 0.1.0 or newer.</li>
-                <li><strong>Newer partners.</strong> MCAgents and MCEconomy stay optional. The AI tools need MCAgents 7.0.0 or newer, and pass levels need MCEconomy 3.0.0 or newer.</li>
-                <li><strong>Storage problems are shown.</strong> When storage cannot be read, commands and menus say so. Before, the player saw an empty list.</li>
-                <li><strong>Central server address.</strong> An address that is not an HTTP address stops the plugin at startup.</li>
-                <li><strong>For plugin developers.</strong> Every storage call that did not work now fails its future, reads included. The account classes come from MCLibs.</li>
-              </ul>
-            </div>
-
-            <div class="log-group">
-              <div class="log-group__title"><span class="log-tag log-tag--note">Removed</span></div>
-              <ul class="log-list">
-                <li>The upgrade of SQL tables written before 0.8.0.</li>
-                <li>The cached active pass lookup, the account resolver classes and the copies of shared classes that MCLibs now holds.</li>
-              </ul>
-            </div>
-
-            <div class="log-group">
-              <div class="log-group__title"><span class="log-tag log-tag--improve">Fixed</span></div>
-              <ul class="log-list">
-                <li>On MongoDB and the central server, an item page that could not be saved was reported as saved.</li>
-                <li>When a stored item page could not be read, the editor showed it as empty, and saving replaced the stored items.</li>
-                <li>Right-clicking a pass head in the air did nothing.</li>
-                <li>A pass head given to a player with a full inventory was lost. It now drops at their feet.</li>
-                <li>Unlocking a level twice in quick succession could leave two levels for one price.</li>
-                <li>A purchase that failed because storage or MCEconomy did not work asked for more money. It now says that the level could not be bought.</li>
-                <li>Stopping the server could lose writes that were still running.</li>
-                <li>On a server running in Turkish, pass ids and subcommands with the letter I were not recognized.</li>
+                <li>MCPass is open core now. The license is the MCBelith Open Core License: the MIT License, with the condition to say where the original comes from. <a href="../../../license/">Read what this means</a>.</li>
               </ul>
             </div>
 
             <div class="log-group">
               <div class="log-group__title"><span class="log-tag log-tag--note">Upgrading</span></div>
               <ul class="log-list">
-                <li>Install MCLibs 0.1.0 first. MCPass does not load without it.</li>
-                <li>If your SQL database was last used by a version before 0.8.0, start MCPass 0.10.0 once first.</li>
-                <li>Tables, commands, permission nodes and the settings file are unchanged.</li>
+                <li>This release behaves the same as 0.11.0. Updating is optional.</li>
               </ul>
             </div>
           </article>
@@ -97,7 +74,8 @@
         <nav class="logs-nav" aria-label="Versions">
           <p class="logs-nav__title">Versions</p>
           <ul>
-            <li><a href="0/11/0/"><span>0.11.0</span><span class="pill">Latest</span></a></li>
+            <li><a href="0/11/1/"><span>0.11.1</span><span class="pill">Latest</span></a></li>
+            <li><a href="0/11/0/"><span>0.11.0</span></a></li>
             <li><a href="0/4/0/"><span>0.4.0</span></a></li>
             <li><a href="0/3/0/"><span>0.3.0</span></a></li>
             <li><a href="0/2/0/"><span>0.2.0</span></a></li>

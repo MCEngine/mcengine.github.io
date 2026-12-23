@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 6.1.0 — MCIdentity</title>
+  <meta name="description" content="Release notes for MCIdentity version 6.1.0: the professions come from add-ons.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">Home</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>6.1.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes</span>
+    <h1>Change Log — 6.1.0</h1>
+    <p class="lead">Permalink for version 6.1.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">6.1.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-23 &middot; Professions come from add-ons</span>
+        </div>
+        <p class="lead">MCIdentity holds the profession system, and add-ons bring the professions. The 21 example professions moved to <a href="../../../../../../mcoriax/extension/profession-examples/">MCIdentityProfessionExamples</a>.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Upgrading</span> What to do</h3>
+          <ul>
+            <li>Replace the jar and restart. A server that already has profession files keeps them, and they win over the files of an add-on.</li>
+            <li>On a new server, install MCIdentityProfessionExamples or write your own profession files. Without them there is only the base Player profession.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--new">Added</span> Room for profession add-ons</h3>
+          <ul>
+            <li>An add-on can hand MCIdentity a folder of profession files.</li>
+            <li>The console says so when no profession is set up.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Player and license</h3>
+          <ul>
+            <li>A profession file named player is skipped with a console line. It never had an effect.</li>
+            <li>MCIdentity is open core now. The license is the MCOriax Open Core License: the MIT License, with the condition to say where the original comes from. <a href="../../../../../../license/">Read what this means</a>.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Removed</span> Bundled professions</h3>
+          <ul>
+            <li>The 21 profession files in the jar.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>
