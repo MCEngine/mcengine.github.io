@@ -25,9 +25,9 @@
     <div class="container stack">
 
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="../../index.html">Home</a>
+        <a href="../../">Home</a>
         <span class="sep" aria-hidden="true">/</span>
-        <a href="../index.html">MCEconomy</a>
+        <a href="../">MCEconomy</a>
         <span class="sep" aria-hidden="true">/</span>
         <span aria-current="page">Change log</span>
       </nav>
@@ -43,38 +43,59 @@
         <div class="logs-main">
           <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">1.1.0</span>
+              <span class="log-entry__version">3.0.0</span>
               <span class="badge badge--ok">Latest</span>
-              <span class="log-entry__date">2026-08-01</span>
+              <span class="log-entry__date">2026-12-22</span>
+            </div>
+
+            <div class="log-section">
+              <div class="log-section__title"><span class="log-tag log-tag--note">Upgrading</span></div>
+              <ul>
+                <li>Install <a href="../../../mcengine/mclibs/">MCLibs</a> 0.1.0 or newer. The AI tools and <code>global</code> agent settings need <a href="../../../mcpaimon/mcagents/">MCAgents</a> 7.0.0 or newer.</li>
+                <li>If you use MongoDB, turn it into a replica set first. MCEconomy refuses to start on a standalone server.</li>
+                <li>If <code>currencies</code> in the settings file is a list, rewrite it as a section. A list is ignored, and the built in currencies are used.</li>
+                <li>If the settings file still has <code>agents.model</code>, move its value to <code>agents.text</code>.</li>
+                <li>Replace the jar on every server that shares the database, then restart. An older version still overwrites balances. Tables, commands and permission nodes are unchanged.</li>
+              </ul>
             </div>
 
             <div class="log-section">
               <div class="log-section__title"><span class="log-tag log-tag--new">Added</span></div>
               <ul>
-                <li>Support for running on <strong>Folia</strong> alongside SpigotMC and PaperMC from the same universal jar. The engine detects the server at start-up and installs the matching scheduler.</li>
+                <li>The provider is registered with the server's services manager, so other plugins find it without reflection.</li>
               </ul>
             </div>
 
             <div class="log-section">
               <div class="log-section__title"><span class="log-tag log-tag--improve">Changed</span></div>
               <ul>
-                <li>MCEconomy no longer needs the MCIdentity developer artifacts to build. The identity integration is now resolved at runtime through the MCIdentity plugin itself, so the two plugins can be updated independently.</li>
-                <li>Plugins that build against MCEconomy's published developer libraries no longer inherit an MCIdentity dependency.</li>
+                <li>Storage that cannot be opened is logged and switches the plugin off.</li>
+                <li>Setting a balance applies the difference, so a change made by someone else at the same moment is kept.</li>
               </ul>
             </div>
 
             <div class="log-section">
-              <div class="log-section__title"><span class="log-tag log-tag--fix">Fixed</span></div>
+              <div class="log-section__title"><span class="log-tag log-tag--improve">Fixed</span></div>
               <ul>
-                <li>The build failed outright because it referenced MCIdentity 2.0.0, which is no longer published. MCEconomy now targets MCIdentity <strong>4.0.1</strong> at runtime and pins no version at build time.</li>
+                <li>Two changes of one balance at the same moment could overwrite each other or spend the same money twice.</li>
+                <li>A transfer that failed after the sender was charged kept the money. Both sides are now written together or not at all.</li>
+                <li>A balance could change without its record, or wrap around to a negative number when it grew too large.</li>
+                <li>PostgreSQL did not start on servers that do not ship its driver.</li>
+                <li>On SQLite, times were off by the server's time zone.</li>
               </ul>
             </div>
 
             <div class="log-section">
-              <div class="log-section__title"><span class="log-tag log-tag--note">Notes</span></div>
+              <div class="log-section__title"><span class="log-tag log-tag--note">Removed</span></div>
               <ul>
-                <li>Upgrading from 1.0.0: install MCIdentity 4.0.1 or newer. No config, command, currency, or wallet behaviour changed, and no data migration is required.</li>
-                <li>If MCIdentity is missing or too old, MCEconomy now logs the problem once and leaves identity wallets unavailable instead of failing to start.</li>
+                <li>For developers: the classes that moved to MCLibs, the balance check and the absolute balance write. The release notes in the repository name every replacement.</li>
+              </ul>
+            </div>
+
+            <div class="log-section">
+              <div class="log-section__title"><span class="log-tag log-tag--note">Known limits</span></div>
+              <ul>
+                <li>With a central server, two game servers that change the same wallet at the same moment can still lose one of the changes. Use MySQL, PostgreSQL or MongoDB when players move money on several servers.</li>
               </ul>
             </div>
 
@@ -84,8 +105,9 @@
         <aside class="logs-nav" aria-label="Versions">
           <h2>Versions</h2>
           <ul>
-            <li class="is-current"><a href="1/1/0/index.html">1.1.0 <span class="pill">Latest</span></a></li>
-            <li><a href="1/0/0/index.html">1.0.0</a></li>
+            <li class="is-current"><a href="3/0/0/">3.0.0 <span class="pill">Latest</span></a></li>
+            <li><a href="1/1/0/">1.1.0</a></li>
+            <li><a href="1/0/0/">1.0.0</a></li>
           </ul>
         </aside>
       </div>

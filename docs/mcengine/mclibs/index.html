@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCLibs — MCEngine docs</title>
+  <meta name="description" content="MCLibs holds the code that MCEngine family plugins share, as one server plugin for SpigotMC, PaperMC and Folia.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "mclibs";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">MCLibs</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Shared library plugin</span>
+      <h1>MCLibs</h1>
+      <p class="lead">MCLibs holds the code that MCEngine family plugins share, as one server plugin for SpigotMC, PaperMC and Folia. Install it once and every plugin that needs it uses the same copy.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.1.0</span>
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge">Java 25</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="https://github.com/MCEngine/plugin-libs" target="_blank" rel="noopener">Source on GitHub</a>
+        <a class="btn" href="#modules">Modules</a>
+        <a class="btn" href="logs/">Change log</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What it is</h2>
+      <p>MCLibs is a normal server plugin with no commands, no configuration and no storage. The scheduler, the player heads, the chat messages, the account key and the link to the AI provider used to be copied into every plugin jar. They now live here once, so a fix reaches every plugin with one file.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Install</h2>
+      <ol>
+        <li>Download <code>MCLibs-0.1.0.jar</code> from the
+          <a href="https://github.com/MCEngine/plugin-libs/releases" target="_blank" rel="noopener">GitHub releases</a>.</li>
+        <li>Put it in <code>plugins/</code>, beside the plugins that ask for it.</li>
+        <li>Restart the server.</li>
+      </ol>
+      <p>A plugin that depends on MCLibs does not load without it. Its release notes name the oldest version it needs, and the newest MCLibs that your plugins support is the one to install.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Use it in your plugin</h2>
+      <p>Compile against the module you need and list <code>MCLibs</code> under <code>depend</code> in your <code>plugin.yml</code>. Never shade it: two copies of its classes do not recognise each other, so tools and services would not reach the other plugins.</p>
+      <ul>
+        <li><strong>Scheduling.</strong> Create the platform scheduler once when your plugin enables and keep it. The same calls run on the right thread of Spigot, Paper and Folia.</li>
+        <li><strong>AI tools.</strong> Hand your tools to <code>AgentServices</code>. Without <a href="../../mcpaimon/mcagents/">MCAgents</a> this logs one line and does nothing.</li>
+        <li><strong>Asking an agent.</strong> Look the agent service up each time you use it. It is missing while MCAgents is not installed, switched off or reloading.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Compatibility</h2>
+      <p>Many plugins share one MCLibs jar, so a public type or method is removed or changed only in a new major version. While the version starts with 0, a new minor version counts as major.</p>
+    </section>
+
+    <section class="panel" id="modules">
+      <h2 class="section-title">Modules</h2>
+      <ul>
+        <li><a href="api/">API</a> &mdash; The account key, and the contract between plugins and the AI provider. Pure Java.</li>
+        <li><a href="common/">Common</a> &mdash; The shared <code>accounts</code> table, the central server client and text helpers. Pure Java.</li>
+        <li><a href="bukkit/">Bukkit</a> &mdash; One scheduler for Spigot, Paper and Folia, AI tool registration, player head textures and chat messages.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

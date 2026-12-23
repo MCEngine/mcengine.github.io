@@ -18,7 +18,7 @@
 
   <main class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a><span class="sep">/</span><span>Change Logs</span>
+      <a href="../">Home</a><span class="sep">/</span><span>Change Logs</span>
     </nav>
 
     <span class="eyebrow">Release notes</span>
@@ -28,32 +28,50 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">4.7.0</span>
+          <span class="log-entry__version">6.0.0</span>
           <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2026-10-11 &middot; One shared central server connection</span>
+          <span class="log-entry__date">2026-12-22 &middot; Shared code from MCLibs</span>
         </div>
-        <p class="lead">The connection MCIdentity uses to talk to the central server is now part of its published developer library, so the add-ons can share it instead of each carrying a copy. Nothing changes in game.</p>
+        <p class="lead">A smaller MCIdentity with the same commands, permissions and data. The code it shared with other MCEngine plugins now comes from the MCLibs plugin, which is required.</p>
 
         <div class="log-section">
-          <h3><span class="log-tag log-tag--new">Added</span> A shared central server connection</h3>
+          <h3><span class="log-tag log-tag--note">Upgrading</span> What to do</h3>
           <ul>
-            <li>The developer library now includes the central server connection itself: authentication, reading, writing, and the health check that wakes a sleeping server.</li>
-            <li>The add-ons use it when they store their data on the central server, which is why that setup needs MCIdentity 4.7.0 or newer.</li>
+            <li>Install <a href="../../../mcengine/mclibs/">MCLibs</a> 0.1.0 or newer. The AI tools and <code>global</code> agent settings need <a href="../../../mcpaimon/mcagents/">MCAgents</a> 7.0.0 or newer.</li>
+            <li>Update MCIdentitySkill, MCIdentityRune and MCIdentityCosmetic at the same time. Releases made for 5.x do not run on 6.0.0.</li>
+            <li>If the settings file still has <code>agents.model</code>, move its value to <code>agents.text</code>.</li>
+            <li>Replace the jar and restart. Data saved by 5.x, commands and permission nodes are unchanged. Data from 4.x and older is not read.</li>
           </ul>
         </div>
 
         <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Changed</span> A new name in the log</h3>
+          <h3><span class="log-tag log-tag--improve">Changed</span> Clearer failures</h3>
           <ul>
-            <li>Problems talking to the central server are now logged under the connection's own name. A server that filters its log by the old name needs to update that filter.</li>
+            <li>A central server address that does not start with http:// or https://, or an unknown storage type, switches the plugin off with a message.</li>
+            <li>A failed request to the central server logs one line.</li>
           </ul>
         </div>
 
         <div class="log-section">
-          <h3><span class="log-tag log-tag--note">Note</span> Releases</h3>
+          <h3><span class="log-tag log-tag--improve">Fixed</span> Stats and saving</h3>
           <ul>
-            <li>This is the first release published to GitHub Packages and tagged automatically the moment it reached the main branch, so the library on GitHub Packages always matches the plugin.</li>
-            <li>Nothing to do on upgrade: drop the new jar in and restart.</li>
+            <li>Other plugins are now told before a player spends stat points and can refuse it. Before, that event never fired.</li>
+            <li>The strength bonus is added before other plugins look at the damage of a hit. Before, protection plugins and the health of the player hit ignored it.</li>
+            <li>Stopping the server waits up to ten seconds for changes that are still being saved. Before, the last ones could be lost.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Removed</span> For developers</h3>
+          <ul>
+            <li>The classes that moved to MCLibs. The release notes in the repository name every replacement.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Since 4.7</span> What version 5 changed</h3>
+          <ul>
+            <li>Version 5 has no page of its own here. It replaced identities, identity items and aliases with one character per player and professions to wear, and it stopped storing inventories and ender chests.</li>
           </ul>
         </div>
       </article>

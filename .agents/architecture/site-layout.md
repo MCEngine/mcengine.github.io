@@ -8,9 +8,10 @@ related:
   - "[[page-template]]"
   - "[[org-sections]]"
   - "[[0001-one-site-for-every-org]]"
+  - "[[0006-short-extension-addresses]]"
 source-paths:
   - docs/
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 # Site Layout
@@ -30,7 +31,9 @@ updated: 2026-12-05
 | `/{org}/extension/` | The extensions of the org's main plugin |
 | `/{org}/extension/{plugin}/**` | An extension (a plugin that needs a main plugin), with the same subpages as a main plugin |
 
-A plugin name is its repository name (`mcidentity-skill`, `mcmarket`). The old paths `/github/` and `/gitlab/` keep redirect stubs.
+A main plugin's folder is its repository name (`mcidentity`). An extension's folder is its plugin name without the main plugin's name (`MCIdentitySkills` is `skills`, `MCEconomyMarket` is `market`, `MCAgentsChat` is `chat`): [[0006-short-extension-addresses]].
+
+Redirect stubs stay at every address that was published before: `/github/`, `/gitlab/`, and under `extension/` the folders `mcmarket`, `mcslayer-rewards`, `mcidentity-{skill,rune,cosmetic,perks}` and `mcagents-{chat,npc}`.
 
 ## Structure
 
@@ -53,5 +56,6 @@ A plugin name is its repository name (`mcidentity-skill`, `mcmarket`). The old p
 ## Rules and Invariants
 
 - One page is one folder with an `index.html`.
+- A link to a page ends in `/`, or in `/#anchor`, and never names `index.html`. `site.js` also drops the file name from the address bar.
 - Prefer editing shared partials over duplicating markup.
 - Page markup and head: [[page-template]]. Content limits: [[public-contract-only]] and [[site-conventions]].

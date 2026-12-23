@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCRealm change log 0.3.0 — MCEngine docs</title>
+  <meta name="description" content="Change log of MCRealm.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "mcrealm";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.3.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.3.0</h1>
+      <p class="lead">Permanent page for version 0.3.0. Older releases are in the
+        <a href="https://github.com/MCRealm/mcrealm/tree/master/wiki/logs" target="_blank" rel="noopener">repository</a>.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.3.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-22 &middot; Safer items, with MCLibs</span>
+          </div>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span> From 0.2.0</h3>
+            <ul>
+              <li>Install <a href="https://github.com/MCEngine/plugin-libs/releases" target="_blank" rel="noopener">MCLibs</a> 0.1.0 or newer next to MCRealm. MCRealm does not start without it.</li>
+              <li>Replace the MCRealm jar. Commands, permission nodes, settings and stored data are unchanged.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span> Lost and duplicated items</h3>
+            <ul>
+              <li>An online player's session lock no longer goes stale between two autosaves, so another server cannot take over the account.</li>
+              <li>An ender chest page or chest reopened right after it closed shows its current items.</li>
+              <li>A chest broken while it was loading no longer opens after its items dropped.</li>
+              <li>Items moved out of a chest block drop at the block when the chest cannot be read from the central server.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span> Quits and page buttons</h3>
+            <ul>
+              <li>The session lock is released only after the ender chest pages the player closed are saved.</li>
+              <li>A button texture that cannot be used shows a plain player head. Before, it stopped the plugin from starting.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Removed</span> For developers</h3>
+            <ul>
+              <li><code>AccountKey</code> and <code>AccountTypes</code>: use <code>Account</code> and <code>AccountTypes</code> of MCLibs. <code>MCRealmApi</code> and the models take it.</li>
+              <li>Storage methods nothing used, and the getters of the plugin class. Reach MCRealm through <code>MCRealmApi</code>.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">0.3.0 <span class="logs-nav__pill">Latest</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

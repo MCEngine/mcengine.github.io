@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Logs — MCIdentityCosmetic</title>
+  <meta name="description" content="Release notes for MCIdentityCosmetic, showing the latest version with a navigation bar for earlier logs.">
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../mcidentity/">Home</a><span class="sep">/</span>
+      <a href="../../../mcidentity/logs/">Change Logs</a><span class="sep">/</span><span>MCIdentityCosmetic</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentityCosmetic</span>
+    <h1>MCIdentityCosmetic Change Logs</h1>
+    <p class="lead">The latest release of the cosmetic add-on is shown below. Use the version list on the right to view a specific log. The core plugin's own logs live on the <a href="../../../mcidentity/logs/">main change log page</a>.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.7.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-23 &middot; Shared code from MCLibs</span>
+        </div>
+        <p class="lead">A smaller MCIdentityCosmetic with the same commands, permissions, settings and stored data. The code it shared with other plugins now comes from the MCLibs plugin and from MCIdentity 6.0.0, which are both required.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Upgrading</span> What to do</h3>
+          <ul>
+            <li>Install <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.1.0 and <a href="../../../../mcoriax/mcidentity/">MCIdentity</a> 6.0.0 or newer. On an older MCIdentity the plugin logs one message and switches itself off.</li>
+            <li>The AI tool and <code>global</code> agent settings need <a href="../../../../mcpaimon/mcagents/">MCAgents</a> 7.0.0 or newer.</li>
+            <li>If the settings file still has <code>agents.model</code>, move its value to <code>agents.text</code>.</li>
+            <li>Replace the jar and restart. Stored cosmetics are unchanged.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Clearer failures</h3>
+          <ul>
+            <li>A central server address that does not start with http:// or https:// switches the plugin off with a message.</li>
+            <li>A failed request to the central server logs one line.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Fixed</span> Saving at shutdown</h3>
+          <ul>
+            <li>Stopping the server waits for skin and aura changes that are still being saved. Before, the last changes could be lost.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Removed</span> For developers</h3>
+          <ul>
+            <li>Library classes that nothing used, and those that moved to MCLibs. The release notes in the repository name every one.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Since 0.0.0</h3>
+          <ul>
+            <li>The versions between 0.0.0 and 0.7.0 have no page here. In them, a skin and an aura came to belong to the player instead of an identity.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../js/site.js" defer></script>
+</body>
+</html>

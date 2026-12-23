@@ -18,8 +18,8 @@
 
   <main class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../../../../index.html">Home</a><span class="sep">/</span>
-      <a href="../../../index.html">Change Logs</a><span class="sep">/</span><span>4.2.0</span>
+      <a href="../../../../">Home</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>4.2.0</span>
     </nav>
 
     <span class="eyebrow">Release notes</span>
@@ -47,7 +47,7 @@
             <li>The provider keeps its storage backend to itself. There is no supported way to obtain the raw persistence contract, or one of the concrete backends behind it, and call it directly.</li>
             <li>Everything the backend can do is reachable on the provider instead &mdash; reads, writes, and the storage lifecycle. If something you need is missing from it, treat that as a gap worth reporting rather than a reason to reach around it.</li>
             <li>Storage is started through the provider, which builds the backend and becomes the one active provider.</li>
-            <li>See <a href="../../../../api/index.html">Developer API</a> for the full provider reference.</li>
+            <li>See <a href="../../../../api/">Developer API</a> for the full provider reference.</li>
           </ul>
         </div>
 
@@ -73,7 +73,7 @@
           <ul>
             <li>No gameplay, command, permission, GUI, or configuration behaviour changes in this release.</li>
             <li>The MCIdentitySkill, MCIdentityRune, and MCIdentityCosmetic add-ons are unaffected: each owns its own storage and reads the equipped identity through the session cache, which is unchanged.</li>
-            <li>Every supported backend &mdash; SQLite, MySQL, MariaDB, PostgreSQL, MongoDB, and the central server &mdash; keeps working exactly as before. See <a href="../../../../storage/index.html">Data Storage</a>.</li>
+            <li>Every supported backend &mdash; SQLite, MySQL, MariaDB, PostgreSQL, MongoDB, and the central server &mdash; keeps working exactly as before. See <a href="../../../../storage/">Data Storage</a>.</li>
           </ul>
         </div>
       </article>

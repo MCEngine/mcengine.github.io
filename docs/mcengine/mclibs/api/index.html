@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCLibs api module — MCEngine docs</title>
+  <meta name="description" content="MCLibs api module: what it holds and how to depend on it.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "mclibs";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/repo/repo.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../">MCLibs</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">API</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">MCLibs module</span>
+      <h1>MCLibs <code>api</code></h1>
+      <p class="lead">The account key, and the contract between plugins and the AI provider. Pure Java.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.1.0</span>
+        <span class="badge badge--ok">Published</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="../">MCLibs overview</a>
+        <a class="btn" href="https://github.com/MCEngine/plugin-libs/tree/master/api" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Coordinates</h2>
+      <div class="deflist">
+        <div class="deflist__row"><div class="deflist__term">groupId</div><div>io.github.mcengine</div></div>
+        <div class="deflist__row"><div class="deflist__term">artifactId</div><div>plugin-libs-api</div></div>
+        <div class="deflist__row"><div class="deflist__term">version</div><div>0.1.0</div></div>
+        <div class="deflist__row"><div class="deflist__term">registry</div><div>https://maven.pkg.github.com/MCEngine/plugin-libs</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Add the dependency</h2>
+      <p>Declare the module as a compile only dependency and list <code>MCLibs</code> under <code>depend</code> in your <code>plugin.yml</code>. It brings no other module. With the <a href="../../gradle-plugin/">Gradle plugin</a>, name <code>MCEngine/plugin-libs</code> in <code>packageRepositories</code>. Reading the registry needs a token with the <code>read:packages</code> scope.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What it offers</h2>
+      <ul>
+        <li><strong>Account key.</strong> <code>Account</code> is a type, such as <code>player</code>, and a UUID. Every plugin that stores data per account uses it.</li>
+        <li><strong>AI provider.</strong> <code>AgentService</code> is what MCAgents offers other plugins: send a request to an agent, register tools, and read which model a caller runs on.</li>
+        <li><strong>AI tools.</strong> <code>AgentTool</code> is a tool an AI can call, and <code>ToolCaller</code> is the account it is called for.</li>
+        <li><strong>Settings.</strong> <code>AgentsSettings</code> and <code>Modality</code> are a plugin's own <code>agents</code> settings, where <code>global</code> means what MCAgents uses.</li>
+        <li><strong>Prompts.</strong> <code>PromptLibrary</code> reads the saved prompts of the server and of each account.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Other modules</h2>
+      <ul>
+        <li><a href="../common/">Common</a></li>
+        <li><a href="../bukkit/">Bukkit</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

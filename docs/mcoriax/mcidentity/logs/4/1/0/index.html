@@ -18,8 +18,8 @@
 
   <main class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../../../../index.html">Home</a><span class="sep">/</span>
-      <a href="../../../index.html">Change Logs</a><span class="sep">/</span><span>4.1.0</span>
+      <a href="../../../../">Home</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>4.1.0</span>
     </nav>
 
     <span class="eyebrow">Release notes</span>
@@ -50,7 +50,7 @@
             <li>A name may contain <strong>letters and digits only</strong> (a-z, A-Z, 0-9) and at most <strong>32</strong> of them. Spaces, underscores, hyphens, and symbols are rejected with a message explaining the rule.</li>
             <li>An alias is <strong>unique across every identity on the server</strong>, and the check <strong>ignores case</strong>: once someone holds Alex, both alex and ALEX are refused for everyone else. Your own capitalisation is preserved, so Alex is shown as Alex.</li>
             <li>Available to all players by default, under the new mcoriax.mcidentity.command.alias permission. Tab completion lists the sub-command and hints at the argument.</li>
-            <li>See <a href="../../../../commands/index.html">Commands &amp; Permissions</a> for the full reference.</li>
+            <li>See <a href="../../../../commands/">Commands &amp; Permissions</a> for the full reference.</li>
           </ul>
         </div>
 
@@ -60,7 +60,7 @@
             <li>Every identity gains an optional alias field.</li>
             <li>Every backend enforces the same rule its own way: a unique index over the folded value on SQLite and PostgreSQL, a case-insensitive collation on MySQL and MariaDB, a sparse unique index on MongoDB, and the server's own check &mdash; answering 409 Conflict &mdash; on the central server.</li>
             <li>A database created before this release gains the field automatically on the next start.</li>
-            <li>See <a href="../../../../storage/index.html">Data Storage</a> for the column reference and the per-backend details.</li>
+            <li>See <a href="../../../../storage/">Data Storage</a> for the column reference and the per-backend details.</li>
           </ul>
         </div>
 
@@ -69,7 +69,7 @@
           <ul>
             <li>The provider can now find the identity holding an alias, in any capitalisation, and can claim or release an alias. A claim is refused when the name is malformed or already taken.</li>
             <li>An identity's alias now comes back with every read of its properties.</li>
-            <li>See <a href="../../../../api/index.html">Developer API</a> for the usage reference.</li>
+            <li>See <a href="../../../../api/">Developer API</a> for the usage reference.</li>
           </ul>
         </div>
 

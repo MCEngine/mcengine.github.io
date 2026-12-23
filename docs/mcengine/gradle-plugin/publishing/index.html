@@ -21,9 +21,9 @@
 
   <main class="container narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../../index.html">MCEngine</a>
+      <a href="../../">MCEngine</a>
       <span class="sep" aria-hidden="true">/</span>
-      <a href="../index.html">Gradle plugin</a>
+      <a href="../">Gradle plugin</a>
       <span class="sep" aria-hidden="true">/</span>
       <span aria-current="page">Publishing</span>
     </nav>
@@ -56,40 +56,12 @@
 
     <section class="panel">
       <h2 class="section-title">In CI</h2>
-      <p>In GitHub Actions the workflow token can publish to the repository's own packages:</p>
-      <span class="code-label">.github/workflows/publish.yml</span>
-<pre><code>permissions:
-  contents: read
-  packages: write
-steps:
-  - uses: actions/checkout@v4
-  - uses: actions/setup-java@v4
-    with:
-      distribution: temurin
-      java-version: 25
-  - run: ./gradlew publish
-    env:
-      GITHUB_ACTOR: ${{ github.actor }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}</code></pre>
+      <p>In GitHub Actions the workflow token can publish to the repository's own packages. Give the job read access to contents and write access to packages, set up Java 25, and run the <code>publish</code> task with <code>GITHUB_ACTOR</code> and <code>GITHUB_TOKEN</code> set from the workflow.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Consuming a published module</h2>
-      <p>Another plugin compiles against a published module without shading it, because the plugin that owns it is installed on the server:</p>
-      <span class="code-label">build.gradle</span>
-<pre><code>repositories {
-    maven {
-        url = uri('https://maven.pkg.github.com/Example/example-plugin')
-        credentials {
-            username = System.getenv('GITHUB_ACTOR')
-            password = System.getenv('GITHUB_TOKEN')
-        }
-    }
-}
-
-dependencies {
-    compileOnly 'io.github.example:example-plugin-api:1.0.0'
-}</code></pre>
+      <p>Another plugin compiles against a published module without shading it, because the plugin that owns it is installed on the server. With this build plugin, name the repository in <code>packageRepositories</code> and declare the module as a compile only dependency. Reading GitHub Packages needs <code>GITHUB_ACTOR</code> and a <code>GITHUB_TOKEN</code> with the <code>read:packages</code> scope, even for public packages.</p>
     </section>
 
     <section class="panel">
@@ -98,18 +70,18 @@ dependencies {
         <table>
           <thead><tr><th>Where</th><th>Coordinates</th></tr></thead>
           <tbody>
-            <tr><td>Gradle Plugin Portal</td><td><code>plugins { id 'io.github.mcengine.build-logic' version '0.2.0' }</code></td></tr>
-            <tr><td>GitHub Packages, the jar</td><td><code>io.github.mcengine:gradle-plugin:0.2.0</code> at <code>https://maven.pkg.github.com/MCEngine/gradle-plugin</code></td></tr>
-            <tr><td>GitHub Packages, the plugin marker</td><td><code>io.github.mcengine.build-logic:io.github.mcengine.build-logic.gradle.plugin:0.2.0</code></td></tr>
+            <tr><td>Gradle Plugin Portal</td><td><code>io.github.mcengine.build-logic</code>, version <code>0.3.0</code></td></tr>
+            <tr><td>GitHub Packages, the jar</td><td><code>io.github.mcengine:gradle-plugin:0.3.0</code> at <code>https://maven.pkg.github.com/MCEngine/gradle-plugin</code></td></tr>
+            <tr><td>GitHub Packages, the plugin marker</td><td><code>io.github.mcengine.build-logic:io.github.mcengine.build-logic.gradle.plugin:0.3.0</code></td></tr>
           </tbody>
         </table>
       </div>
-      <p>The jar depends on <code>com.gradleup.shadow:shadow-gradle-plugin:9.4.1</code>, which is how Shadow reaches your build classpath.</p>
+      <p>The jar depends on <code>com.gradleup.shadow:shadow-gradle-plugin:9.6.1</code>, which is how Shadow reaches your build classpath.</p>
     </section>
 
     <div class="btn-row">
-      <a class="btn" href="../configuration/index.html">&larr; Configuration</a>
-      <a class="btn" href="../migrating/index.html">Migrating a build &rarr;</a>
+      <a class="btn" href="../configuration/">&larr; Configuration</a>
+      <a class="btn" href="../migrating/">Migrating a build &rarr;</a>
     </div>
   </main>
 

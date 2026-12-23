@@ -21,9 +21,9 @@
 
   <main class="container narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../../index.html">MCEngine</a>
+      <a href="../../">MCEngine</a>
       <span class="sep" aria-hidden="true">/</span>
-      <a href="../index.html">Gradle plugin</a>
+      <a href="../">Gradle plugin</a>
       <span class="sep" aria-hidden="true">/</span>
       <span aria-current="page">Configuration</span>
     </nav>
@@ -49,35 +49,25 @@
             <tr><td><code>developerId</code></td><td><code>String</code></td><td>none; when empty the POM has no <code>&lt;developers&gt;</code> block</td></tr>
             <tr><td><code>developerName</code></td><td><code>String</code></td><td>none</td></tr>
             <tr><td><code>developerUrl</code></td><td><code>String</code></td><td>none</td></tr>
+            <tr><td><code>packageRepositories</code></td><td><code>List&lt;String&gt;</code></td><td>empty; each entry is <code>owner/repository</code></td></tr>
+            <tr><td><code>pluginName</code></td><td><code>String</code></td><td>none; setting it turns on the <a href="../conventions/">server plugin conventions</a></td></tr>
+            <tr><td><code>bukkitApi</code></td><td><code>String</code></td><td><code>org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT</code></td></tr>
+            <tr><td><code>engineApi</code></td><td><code>String</code></td><td><code>dev.folia:folia-api:26.3.build.5-alpha</code></td></tr>
+            <tr><td><code>junitVersion</code></td><td><code>String</code></td><td><code>6.1.2</code></td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section class="panel">
-      <h2 class="section-title">Examples</h2>
-      <p>The two lists start with a value, so you can extend or replace them:</p>
-      <span class="code-label">build.gradle</span>
-<pre><code>mcengineBuild {
-    publishedModules.add('tools')                              // extend the default
-    publishedModules = ['api', 'common', 'bukkit', 'tools']    // or replace it
-}</code></pre>
-      <p>A plugin that publishes only its API, builds on Java 21 and names its author in the POM:</p>
-      <span class="code-label">build.gradle</span>
-<pre><code>mcengineBuild {
-    publishedModules = ['api']
-    javaVersion = 21
-    pomUrl = 'https://example.github.io/example-plugin/'
-    developerId = 'example'
-    developerName = 'Example'
-    developerUrl = 'https://github.com/example'
-}</code></pre>
-      <p>A plugin that publishes nothing and shades nothing automatically:</p>
-      <span class="code-label">build.gradle</span>
-<pre><code>mcengineBuild {
-    publishedModules = []
-    shadowModules = []
-}</code></pre>
+      <h2 class="section-title">Common choices</h2>
+      <p>The last three settings are read only when <code>pluginName</code> is set.</p>
+      <ul>
+        <li><strong>A server plugin that uses another repository's library</strong> sets <code>pluginName</code> and lists that repository in <code>packageRepositories</code>.</li>
+        <li><strong>A plugin that also publishes its tools module</strong> adds <code>tools</code> to <code>publishedModules</code>. The list starts with its default, so it can be extended or replaced.</li>
+        <li><strong>A plugin that publishes nothing</strong> sets <code>publishedModules</code> to an empty list.</li>
+        <li><strong>A plugin with its own website</strong> sets <code>pomUrl</code>, and the three developer settings when the POM should name an author.</li>
+      </ul>
     </section>
 
     <section class="panel">
@@ -87,6 +77,7 @@
           <thead><tr><th>Message</th><th>Cause</th></tr></thead>
           <tbody>
             <tr><td><code>publishes to GitHub Packages but has no git-org-name</code> (or <code>git-repository</code>)</td><td>A published module exists and neither <code>gradle.properties</code> nor the block names the repository.</td></tr>
+            <tr><td><code>mcengineBuild.packageRepositories needs 'owner/repository'</code></td><td>An entry has no owner, or more than one slash.</td></tr>
             <tr><td><code>configures a whole build: apply it to the root project, not :api</code></td><td>The plugin was applied in a module build.</td></tr>
           </tbody>
         </table>
@@ -94,8 +85,8 @@
     </section>
 
     <div class="btn-row">
-      <a class="btn" href="../conventions/index.html">&larr; What it configures</a>
-      <a class="btn" href="../publishing/index.html">Publishing &rarr;</a>
+      <a class="btn" href="../conventions/">&larr; What it configures</a>
+      <a class="btn" href="../publishing/">Publishing &rarr;</a>
     </div>
   </main>
 

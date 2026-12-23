@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.0.1 — MCAgentsNPC | MCPaimon</title>
+  <meta name="description" content="Release notes for MCAgentsNPC version 0.0.1 — server-side NPC instructions work again against MCAgents 6.0.0, which renamed the account they were billed to.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23767f8d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    window.SITE_ROOT = "../../../../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../../css/mcpaimon/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../../css/mcpaimon/logs/logs.css">
+  <script src="../../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCAgentsNPC</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>0.0.1</span>
+    </nav>
+
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change Log — 0.0.1</h1>
+      <p class="section-intro">Permalink for MCAgentsNPC version 0.0.1.</p>
+    </section>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.0.1</span>
+          <span class="badge everyone">Latest</span>
+          <span class="log-entry__date">2026-08-05 &middot; Keeping up with the new MCAgents</span>
+        </div>
+        <p class="lead">A compatibility release. MCAgents 6.0.0 changed how it decides whose key pays for a request, and instructions given by the server itself stopped working until now. Nothing you configure or command has changed.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Fixed</span> Server-side instructions work again</h3>
+          <ul>
+            <li>MCAgents 6.0.0 replaced the console account with a server one and now decides which API key a request spends from who the request is for. An instruction given by anything other than a player was still being billed to the old account, which no longer exists &mdash; so it came back as "no API token found" instead of being carried out.</li>
+            <li>That affected <code>/npc task</code> typed at the console, and anything a command block or a scheduled job set off. A player giving an NPC an instruction was never affected, and neither was any behaviour that needs no AI.</li>
+            <li>Those instructions are now billed to the server, which is exactly what the server's own key in MCAgents is for.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> The names are read, not remembered</h3>
+          <ul>
+            <li>MCAgentsNPC no longer keeps its own copy of what MCAgents calls a player or the server. It asks MCAgents for those names when it binds, so a rename there can no longer quietly bill the wrong account here.</li>
+            <li>An older MCAgents that does not offer them still binds, on the names this plugin assumed before &mdash; the integration degrades rather than refusing to start, exactly as it does for anything else it cannot find.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Note</span> Upgrading</h3>
+          <ul>
+            <li>Drop the new build in place of 0.0.0. There is no configuration change and nothing to migrate.</li>
+            <li>If you run MCAgents 6.0.0 and want console or command block instructions to work, make sure MCAgents has a server key set. A server whose NPCs are only ever commanded by players needs nothing.</li>
+            <li>Commands, permissions, behaviours, memory, and the two tools handed to MCAgents all behave exactly as they did in 0.0.0.</li>
+            <li>The downloads are unchanged: the universal <code>MCAgentsNPC</code> jar still detects your server at startup, and the three per-server builds are still published alongside it.</li>
+          </ul>
+        </div>
+      </article>
+
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>

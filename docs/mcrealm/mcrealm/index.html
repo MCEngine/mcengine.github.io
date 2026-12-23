@@ -21,7 +21,7 @@
 
   <main class="container narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../index.html">MCRealm</a>
+      <a href="../">MCRealm</a>
       <span class="sep" aria-hidden="true">/</span>
       <span aria-current="page">MCRealm</span>
     </nav>
@@ -30,15 +30,16 @@
       <h1>MCRealm</h1>
       <p class="lead">MCRealm splits a network into isolated realms. A realm holds one or more worlds, and a player's inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.2.0</span>
+        <span class="badge">v0.3.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">No plugin dependencies</span>
+        <span class="badge">Needs MCLibs</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="https://github.com/MCRealm/mcrealm" target="_blank" rel="noopener">Source on GitHub</a>
-        <a class="btn" href="api/index.html">Developer API</a>
+        <a class="btn" href="api/">Developer API</a>
+        <a class="btn" href="logs/">Change log</a>
       </div>
     </section>
 
@@ -110,9 +111,10 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCRealm-0.2.0.jar</code> from the
+      <p>Download <code>MCRealm-0.3.0.jar</code> from the
         <a href="https://github.com/MCRealm/mcrealm/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
-        <code>plugins/</code>. The one jar runs on SpigotMC, PaperMC and Folia and needs no other plugin.
+        <code>plugins/</code>. The one jar runs on SpigotMC, PaperMC and Folia. It needs
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.1.0 or newer beside it and does not start without it.
         All data lives on the MCEngine central server (server-expressjs 0.8.0 or later). Set its address
         and API key in the central block of the config, or leave them blank and set the
         MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables. Issued keys sign every
@@ -120,7 +122,7 @@
       <div class="callout callout--warn">
         <span class="callout__icon" aria-hidden="true">&#9888;</span>
         <div class="callout__body">
-          <p>MCRealm and <a href="../../mcmultiverse/mcmultiverse/index.html">MCMultiverse</a> share their tables by name, so a server runs one of the two, never both.</p>
+          <p>MCRealm and <a href="../../mcmultiverse/mcmultiverse/">MCMultiverse</a> share their tables by name, so a server runs one of the two, never both.</p>
         </div>
       </div>
     </section>
@@ -128,8 +130,10 @@
     <section class="panel">
       <h2 class="section-title">Developer API</h2>
       <p>Other plugins reach MCRealm through <code>MCRealmApi</code>, which MCRealm registers with
-        the Bukkit services manager when it enables. Look it up there once your plugin enables.</p>
-      <p>The dependency coordinates are on the <a href="api/index.html">API module</a> page.</p>
+        the Bukkit services manager when it enables. Look it up there once your plugin enables.
+        Accounts are the <code>Account</code> type of the MCLibs <a href="../../mcengine/mclibs/api/">API module</a>, so compile
+        against that too.</p>
+      <p>The dependency coordinates are on the <a href="api/">API module</a> page.</p>
     </section>
 
     <section class="panel" id="modules">
@@ -137,9 +141,9 @@
       <p>MCRealm is built from these modules. Each page says what the module holds and, for a
         published one, how to depend on it.</p>
       <ul>
-          <li><a href="api/index.html">API</a> &mdash; The pure Java storage contract and immutable models, with no platform or database dependency. <code>MCRealmApi</code> lives here.</li>
-          <li><a href="common/index.html">Common</a> &mdash; The central server client, its post-quantum request signing, and the realm directory.</li>
-          <li><a href="bukkit/index.html">Bukkit</a> &mdash; The shared Bukkit layer: bootstrap, scheduling, configuration, realms, listeners, menus and commands.</li>
+          <li><a href="api/">API</a> &mdash; The pure Java storage contract and immutable models, with no platform or database dependency. <code>MCRealmApi</code> lives here.</li>
+          <li><a href="common/">Common</a> &mdash; The central server client, its post-quantum request signing, and the realm directory.</li>
+          <li><a href="bukkit/">Bukkit</a> &mdash; The shared Bukkit layer: bootstrap, scheduling, configuration, realms, listeners, menus and commands.</li>
       </ul>
     </section>
   </main>

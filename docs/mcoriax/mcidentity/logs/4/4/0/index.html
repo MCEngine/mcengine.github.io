@@ -18,8 +18,8 @@
 
   <main class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../../../../index.html">Home</a><span class="sep">/</span>
-      <a href="../../../index.html">Change Logs</a><span class="sep">/</span><span>4.4.0</span>
+      <a href="../../../../">Home</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>4.4.0</span>
     </nav>
 
     <span class="eyebrow">Release notes</span>
@@ -48,7 +48,7 @@
             <li>Running /identity alias &lt;name&gt; on an identity that already carries an alias is refused with <em>"This identity alias is already set as ..."</em>, and the name already claimed is left untouched.</li>
             <li>Claiming a name on an identity that has none works exactly as before, including the alphanumeric rule, the 32 character limit, and the server-wide uniqueness check that ignores capitalisation.</li>
             <li>/identity alias with no arguments still reports the current alias.</li>
-            <li>Because a name is never released, one that is taken now stays taken. See <a href="../../../../commands/index.html">Commands &amp; Permissions</a> for the full reference.</li>
+            <li>Because a name is never released, one that is taken now stays taken. See <a href="../../../../commands/">Commands &amp; Permissions</a> for the full reference.</li>
           </ul>
         </div>
 
@@ -67,7 +67,7 @@
           <ul>
             <li>The provider's alias method is <strong>unchanged</strong> and still renames an identity or releases its name. Both new rules live in the /identity alias command, not in the provider or the database column.</li>
             <li>That leaves the door open for an administrative tool or an integrating plugin to correct a name a player cannot change themselves.</li>
-            <li>See <a href="../../../../api/index.html">Developer API</a> for the provider reference and <a href="../../../../storage/index.html">Data Storage</a> for the alias column.</li>
+            <li>See <a href="../../../../api/">Developer API</a> for the provider reference and <a href="../../../../storage/">Data Storage</a> for the alias column.</li>
           </ul>
         </div>
 

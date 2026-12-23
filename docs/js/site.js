@@ -31,8 +31,9 @@
     fetch(PARTIALS + file)
       .then(function (r) { return r.ok ? r.text() : ""; })
       .then(function (html) {
-        // Resolve org and site relative links inside the partial.
-        mount.innerHTML = html.replace(/\{\{ROOT\}\}/g, ROOT).replace(/\{\{SITE\}\}/g, SITE);
+        // Resolve org and site relative links inside the partial. On the hub both
+        // are empty, and an empty link would point at the current page's query and hash.
+        mount.innerHTML = html.replace(/\{\{ROOT\}\}/g, ROOT || "./").replace(/\{\{SITE\}\}/g, SITE || "./");
         if (after) after();
       })
       .catch(function () { if (after) after(); });
@@ -350,7 +351,14 @@
     document.head.appendChild(link);
   }
 
+  /** Shows /mcoriax/ in the address bar when the page was opened as /mcoriax/index.html. */
+  function hideIndexFile() {
+    if (!/\/index\.html$/.test(location.pathname)) return;
+    history.replaceState(null, "", pagePath(location.pathname) + location.search + location.hash);
+  }
+
   function start() {
+    hideIndexFile();
     ensureFavicon();
     injectPartial("site-header", "header.html", wireHeader);
     injectPartial("site-footer", "footer.html", stampYear);
