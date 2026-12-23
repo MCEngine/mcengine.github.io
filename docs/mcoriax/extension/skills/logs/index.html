@@ -29,62 +29,32 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.10.0</span>
+          <span class="log-entry__version">0.11.0</span>
           <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2026-12-23 &middot; New name and safer equips</span>
+          <span class="log-entry__date">2026-12-23 &middot; New repository name</span>
         </div>
-        <p class="lead">MCIdentitySkill is now called MCIdentitySkills, and equipping no longer loses, copies or replaces skills. Commands, permissions, settings and stored data are unchanged, but the data folder has a new name.</p>
+        <p class="lead">The repository and the developer libraries are now called mcidentity-skills, like the plugin. Nothing changes on a server.</p>
 
         <div class="log-section">
           <h3><span class="log-tag log-tag--note">Upgrading</span> What to do</h3>
           <ul>
-            <li>Install <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.1.0 and <a href="../../../../mcoriax/mcidentity/">MCIdentity</a> 6.0.0 or newer. The AI tools need <a href="../../../../mcpaimon/mcagents/">MCAgents</a> 7.0.0 or newer.</li>
-            <li>Stop the server, remove the old jar and rename the folder <code>plugins/MCIdentitySkill</code> to <code>plugins/MCIdentitySkills</code>. Without this the plugin starts with a new, disabled configuration and does not see the stored skills.</li>
-            <li>With PostgreSQL, put the connection details under <code>database.postgresql</code>. Before, the plugin read the MySQL settings.</li>
-            <li>If the settings file still has <code>agents.model</code>, move its value to <code>agents.text</code>.</li>
-            <li>Skill items keep working.</li>
+            <li>On a server, replace the jar. The data folder, commands, permissions, settings and skill items stay the same.</li>
+            <li>Coming from a version before 0.10.0, follow the steps on the <a href="0/10/0/">0.10.0 page</a> too.</li>
           </ul>
         </div>
 
         <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Changed</span> Clearer failures</h3>
+          <h3><span class="log-tag log-tag--note">Changed</span> For developers</h3>
           <ul>
-            <li>An unknown database type, or a central server address that does not start with http:// or https://, switches the plugin off with a message.</li>
-            <li>When the database cannot be reached at startup, the plugin tries again until it can.</li>
-            <li>The menu does not open when the equipped skills cannot be read. Before, it showed empty slots.</li>
+            <li>The libraries are <code>mcidentity-skills-api</code>, <code>mcidentity-skills-common</code> and <code>mcidentity-skills-bukkit</code>, in the package registry of the renamed repository. Versions up to 0.10.0 stay under the old names.</li>
+            <li>Java packages and classes did not change.</li>
           </ul>
         </div>
 
         <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Fixed</span> Equipping</h3>
+          <h3><span class="log-tag log-tag--improve">Changed</span> Central server</h3>
           <ul>
-            <li>Two equips at the same moment could put one skill into two slots or replace a skill.</li>
-            <li>A failed save used up the skill item. The player now gets it back.</li>
-            <li>Moving the item while it was being stored could copy it.</li>
-            <li>An item of another profession could be equipped while it was already in the hand.</li>
-            <li><code>/skill give</code> lost an item that did not fit into the inventory. It is now dropped.</li>
-            <li>Stopping the server waits for skills that are still being stored.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--note">Removed</span> For developers</h3>
-          <ul>
-            <li>The skill type registry, which nothing used, and library classes that moved to MCLibs and MCIdentity. The release notes in the repository name every one.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Changed</span> Known limit</h3>
-          <ul>
-            <li>The central server does not accept items as long as skill items yet, so equipping with it fails and the player keeps the item. Use a shared MySQL, PostgreSQL or MongoDB database instead.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Changed</span> Since 0.3.1</h3>
-          <ul>
-            <li>The versions between 0.3.1 and 0.10.0 have no page here. In them, equipped skills came to belong to the player instead of an identity.</li>
+            <li>Equipping skills through the central server works with central server 0.8.1 or newer. This was a known limit of 0.10.0.</li>
           </ul>
         </div>
       </article>
