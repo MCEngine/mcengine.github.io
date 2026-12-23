@@ -28,9 +28,9 @@
     <section class="hero">
       <span class="eyebrow">MCPass module</span>
       <h1>MCPass <code>bukkit</code></h1>
-      <p class="lead">The shared plugin core: commands, menus, the editor, schedulers and host bridges.</p>
+      <p class="lead">The plugin on every server: commands, menus, the pass editor and the MCEconomy payments.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.10.0</span>
+        <span class="badge">v0.11.0</span>
         <span class="badge badge--ok">Published</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
@@ -43,30 +43,17 @@
       <div class="deflist">
         <div class="deflist__row"><div class="deflist__term">groupId</div><div>io.github.mcbelith</div></div>
         <div class="deflist__row"><div class="deflist__term">artifactId</div><div>mcpass-bukkit</div></div>
-        <div class="deflist__row"><div class="deflist__term">version</div><div>0.10.0</div></div>
+        <div class="deflist__row"><div class="deflist__term">version</div><div>0.11.0</div></div>
         <div class="deflist__row"><div class="deflist__term">registry</div><div>https://maven.pkg.github.com/MCBelith/mcpass</div></div>
       </div>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Add the dependency</h2>
-      <p>The module is published to the plugin's GitHub Packages registry. Reading it needs a
-        token with the <code>read:packages</code> scope. MCPass is installed on the server, so
-        compile against it without shading it (Gradle, Groovy DSL):</p>
-      <span class="code-label">build.gradle</span>
-<pre><code>repositories {
-    maven {
-        url = uri("https://maven.pkg.github.com/MCBelith/mcpass")
-        credentials {
-            username = System.getenv("GITHUB_ACTOR")
-            password = System.getenv("GITHUB_TOKEN")
-        }
-    }
-}
-
-dependencies {
-    compileOnly "io.github.mcbelith:mcpass-bukkit:0.10.0"
-}</code></pre>
+      <p>The module is published to the plugin's GitHub Packages registry, listed under
+        Coordinates. Reading it needs a token with the <code>read:packages</code> scope. The plugin is
+        installed on the server, so add the registry to your build and declare the module as a
+        compile only dependency, without shading it into your jar.</p>
       <div class="callout callout--info">
         <span class="callout__icon" aria-hidden="true">&#9432;</span>
         <div class="callout__body">
