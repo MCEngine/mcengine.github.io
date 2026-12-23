@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change log 0.2.0 — MCLibs</title>
+  <meta name="description" content="Change log for MCLibs 0.2.0: the GitHub, GitLab and Discord clients join MCLibs.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "mclibs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../../">MCLibs</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.2.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.2.0</h1>
+      <p class="lead">Permanent page for version 0.2.0.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.2.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-23 &middot; GitHub, GitLab and Discord</span>
+          </div>
+          <p>MCLibs now includes the GitHub, GitLab and Discord clients, which were libraries of their own, and more code that plugins used to carry separately.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span> More shared code</h3>
+            <ul>
+              <li>GitHub and GitLab behind one interface: search, releases, tags, files, downloads and rate limits.</li>
+              <li>Discord: messages to a channel through a webhook or a bot, without blocking the server.</li>
+              <li>Helpers for web requests, JSON and version numbers.</li>
+              <li>Signing of central server requests, the central server settings, and access rules for worlds and realms.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span> First start and license</h3>
+            <ul>
+              <li>The server downloads BouncyCastle when MCLibs loads, so it needs internet access the first time.</li>
+              <li>MCLibs is open core now. The license is the MCEngine Open Core License: the MIT License, with the condition to say where the original comes from. <a href="../../../../../../license/">Read what this means</a>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span> Problems of the old libraries</h3>
+            <ul>
+              <li>The Discord client never sent a message, and did not report messages it dropped.</li>
+              <li>The GitHub and GitLab clients sent the access token to other sites that an answer linked to.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span> What to do</h3>
+            <ul>
+              <li>Replace the jar and restart. Plugins built for 0.1.0 keep working.</li>
+              <li>A plugin that used the separate GitHub, GitLab or Discord library moves to the classes in MCLibs, which have new names and packages.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">0.2.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../0/1/0/">0.1.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -32,7 +32,7 @@
       <h1>MCLibs <code>bukkit</code></h1>
       <p class="lead">One scheduler for Spigot, Paper and Folia, AI tool registration, player head textures and chat messages.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.1.0</span>
+        <span class="badge">v0.2.0</span>
         <span class="badge badge--ok">Published</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
@@ -46,7 +46,7 @@
       <div class="deflist">
         <div class="deflist__row"><div class="deflist__term">groupId</div><div>io.github.mcengine</div></div>
         <div class="deflist__row"><div class="deflist__term">artifactId</div><div>plugin-libs-bukkit</div></div>
-        <div class="deflist__row"><div class="deflist__term">version</div><div>0.1.0</div></div>
+        <div class="deflist__row"><div class="deflist__term">version</div><div>0.2.0</div></div>
         <div class="deflist__row"><div class="deflist__term">registry</div><div>https://maven.pkg.github.com/MCEngine/plugin-libs</div></div>
       </div>
     </section>
@@ -62,6 +62,7 @@
         <li><strong>Scheduling.</strong> <code>PlatformSchedulers</code> gives the scheduler for the running server. Its run methods always queue the task. Its execute methods run the task at once when the current thread already owns the player, the location or the global state.</li>
         <li><strong>AI.</strong> <code>AgentServices</code> finds the running AI provider and registers a plugin's tools. <code>AgentsConfig</code> reads the <code>agents</code> block of a configuration file.</li>
         <li><strong>Players.</strong> <code>SkullTextures</code> puts textures on player heads and reads them back. <code>Messages</code> sends chat messages behind a plugin's name.</li>
+        <li><strong>Central server.</strong> <code>CentralSettings</code> reads a plugin's central server settings, and the keys it signs requests with.</li>
       </ul>
     </section>
 

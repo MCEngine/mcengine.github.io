@@ -3,7 +3,7 @@ name: Agent Entry File
 description: Entry point for AI agents working in the mcengine.github.io repository. Summarizes the repository and links to detailed docs, skills, current state, and history.
 tags:
   - agents/entry
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 # Agent Entry File
@@ -23,7 +23,7 @@ updated: 2026-12-05
 
 | Path | Purpose |
 |------|---------|
-| `docs/` | The served site: hub, `important/`, org sections |
+| `docs/` | The served site: hub, `important/`, `license/`, org sections |
 | `docs/css/`, `docs/js/`, `docs/partials/` | Theme, loader and shared header and footer |
 | `docs/styles/`, `docs/scripts/` | Legacy assets imported by external sites |
 | `scripts/mcoriax/` | Profession page generator |

@@ -29,48 +29,23 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.7.0</span>
+          <span class="log-entry__version">0.7.1</span>
           <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2026-12-23 &middot; Shared code from MCLibs</span>
+          <span class="log-entry__date">2026-12-23 &middot; Documentation release</span>
         </div>
-        <p class="lead">A smaller MCIdentityCosmetic with the same commands, permissions, settings and stored data. The code it shared with other plugins now comes from the MCLibs plugin and from MCIdentity 6.0.0, which are both required.</p>
+        <p class="lead">A documentation release. MCIdentityCosmetic behaves the same as 0.7.0.</p>
 
         <div class="log-section">
-          <h3><span class="log-tag log-tag--note">Upgrading</span> What to do</h3>
+          <h3><span class="log-tag log-tag--new">Added</span> For developers</h3>
           <ul>
-            <li>Install <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.1.0 and <a href="../../../../mcoriax/mcidentity/">MCIdentity</a> 6.0.0 or newer. On an older MCIdentity the plugin logs one message and switches itself off.</li>
-            <li>The AI tool and <code>global</code> agent settings need <a href="../../../../mcpaimon/mcagents/">MCAgents</a> 7.0.0 or newer.</li>
-            <li>If the settings file still has <code>agents.model</code>, move its value to <code>agents.text</code>.</li>
-            <li>Replace the jar and restart. Stored cosmetics are unchanged.</li>
+            <li>A description of every source package in the published libraries.</li>
           </ul>
         </div>
 
         <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Changed</span> Clearer failures</h3>
+          <h3><span class="log-tag log-tag--note">Upgrading</span> Nothing to do</h3>
           <ul>
-            <li>A central server address that does not start with http:// or https:// switches the plugin off with a message.</li>
-            <li>A failed request to the central server logs one line.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Fixed</span> Saving at shutdown</h3>
-          <ul>
-            <li>Stopping the server waits for skin and aura changes that are still being saved. Before, the last changes could be lost.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--note">Removed</span> For developers</h3>
-          <ul>
-            <li>Library classes that nothing used, and those that moved to MCLibs. The release notes in the repository name every one.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Changed</span> Since 0.0.0</h3>
-          <ul>
-            <li>The versions between 0.0.0 and 0.7.0 have no page here. In them, a skin and an aura came to belong to the player instead of an identity.</li>
+            <li>This release behaves the same as 0.7.0. Updating is optional.</li>
           </ul>
         </div>
       </article>

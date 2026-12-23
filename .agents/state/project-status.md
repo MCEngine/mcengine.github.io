@@ -16,13 +16,14 @@ updated: 2026-12-23
 - Hub, important notices and seven org sections: complete, see [[org-sections]]
 - Shared Silver Glass theme, runtime header and footer, versioned change logs: complete, see [[site-layout]]
 - MCIdentity profession page generator: complete, see [[profession-generator]]
-- Redirect stubs for `/github/` and `/gitlab/`: complete, see [[org-sections]]
+- Redirect stubs at every former address: complete, see [[site-layout]]
+- License page at `/license/`: complete, see [[site-layout]]
 
 ## Build and Test Health
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Local preview | `python3 -m http.server 8000 --directory docs` | pages load, no console error | 2026-12-22 |
+| Local preview | `python3 -m http.server 8000 --directory docs` | pages load, no console error | 2026-12-23 |
 
 ## Versions and Environment
 
@@ -30,4 +31,4 @@ updated: 2026-12-23
 
 ## Last Change
 
-- [[2026-12-23-skills-repository-name|Skills Repository Name]]
+- [[2026-12-23-license-and-profession-pages|License and Profession Pages]]

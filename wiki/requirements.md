@@ -4,7 +4,7 @@
 
 `mcengine.github.io` is the one static documentation website for every MCEngine
 family org, served by GitHub Pages from `docs/`. It documents MCEngine's own tooling
-(the Gradle plugin, the `github` and `gitlab` libraries) and the plugins of MCOriax,
+(MCLibs, the Gradle plugin and the central server) and the plugins of MCOriax,
 MCClauneck, MCPaimon, MCBelith, MCRealm and MCMultiverse.
 
 ## Functional

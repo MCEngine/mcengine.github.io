@@ -36,40 +36,27 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.3.0</span>
+            <span class="log-entry__version">0.4.0</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-22 &middot; Safer items, with MCLibs</span>
+            <span class="log-entry__date">2026-12-23 &middot; Shared access rules</span>
           </div>
+          <p>MCMultiverse takes its access rules and central server signing from MCLibs, where MCRealm and MCMultiverse share one copy. Commands, permission nodes, settings and stored data are unchanged.</p>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Upgrading</span> From 0.2.0</h3>
+            <h3><span class="log-tag log-tag--note">Upgrading</span> From 0.3.0</h3>
             <ul>
-              <li>Install <a href="https://github.com/MCEngine/plugin-libs/releases" target="_blank" rel="noopener">MCLibs</a> 0.1.0 or newer next to MCMultiverse. MCMultiverse does not start without it.</li>
-              <li>Replace the MCMultiverse jar on every server that shares the database. Commands, permission nodes, settings, tables and stored data are unchanged.</li>
+              <li>Replace <a href="../../../mcengine/mclibs/">MCLibs</a> with 0.2.0 or newer first, then the MCMultiverse jar, and restart. With an older MCLibs, MCMultiverse does not start.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Fixed</span> Lost and duplicated items</h3>
+            <h3><span class="log-tag log-tag--improve">Changed</span> For developers</h3>
             <ul>
-              <li>A player who rejoins quickly gets their latest items and keeps the session lock.</li>
-              <li>An autosave or a late quit can no longer replace the newer items of the server that holds the account.</li>
-              <li>An inventory page that cannot be read no longer empties the page the player was on.</li>
-              <li>A chest that fails to save keeps its changes, and a chest that becomes a double chest while open no longer shows its items twice.</li>
-              <li>Items inside a chest block are kept when its stored contents cannot be read.</li>
+              <li>The access rule and membership types moved to the MCLibs <code>api</code> module. Compile against version 0.2.0 of it and change the imports.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Changed</span> Takeovers, chests and page buttons</h3>
+            <h3><span class="log-tag log-tag--improve">Changed</span> License</h3>
             <ul>
-              <li>A player whose account another server took over is kicked with a request to rejoin.</li>
-              <li>A chest whose row cannot be deleted from storage when it breaks drops nothing if nobody had it open. Its items stay stored.</li>
-              <li>A button texture that the server refuses shows a plain player head. Before, it stopped the plugin from starting.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Removed</span> For developers</h3>
-            <ul>
-              <li><code>AccountKey</code> and <code>AccountTypes</code>: use the MCLibs types. The record with the page limits is now <code>AccountLimits</code>.</li>
-              <li>Three unused methods of <code>MultiverseStorage</code> and the getters of the plugin class. Reach MCMultiverse through <code>MCMultiverseApi</code>.</li>
+              <li>MCMultiverse has a commercial license since 2026-12-23. <a href="../../../license/#commercial">Read what you may do</a>.</li>
             </ul>
           </section>
         </article>
@@ -77,7 +64,8 @@
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.3.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.4.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/3/0/">0.3.0</a></li>
         </ul>
       </aside>
     </div>
