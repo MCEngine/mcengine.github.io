@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.11.0 — MCIdentitySkills</title>
+  <meta name="description" content="Release notes for MCIdentitySkills version 0.11.0: new repository name.">
+  <link rel="stylesheet" href="../../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../../mcidentity/">Home</a><span class="sep">/</span>
+      <a href="../../../../../../mcidentity/logs/">Change Logs</a><span class="sep">/</span>
+      <a href="../../../">MCIdentitySkills</a><span class="sep">/</span><span>0.11.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentitySkills</span>
+    <h1>Change Log — MCIdentitySkills 0.11.0</h1>
+    <p class="lead">Permalink for MCIdentitySkills version 0.11.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.11.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-23 &middot; New repository name</span>
+        </div>
+        <p class="lead">The repository and the developer libraries are now called mcidentity-skills, like the plugin. Nothing changes on a server.</p>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Upgrading</span> What to do</h3>
+          <ul>
+            <li>On a server, replace the jar. The data folder, commands, permissions, settings and skill items stay the same.</li>
+            <li>Coming from a version before 0.10.0, follow the steps on the <a href="../../../0/10/0/">0.10.0 page</a> too.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--note">Changed</span> For developers</h3>
+          <ul>
+            <li>The libraries are <code>mcidentity-skills-api</code>, <code>mcidentity-skills-common</code> and <code>mcidentity-skills-bukkit</code>, in the package registry of the renamed repository. Versions up to 0.10.0 stay under the old names.</li>
+            <li>Java packages and classes did not change.</li>
+          </ul>
+        </div>
+
+        <div class="log-section">
+          <h3><span class="log-tag log-tag--improve">Changed</span> Central server</h3>
+          <ul>
+            <li>Equipping skills through the central server works with central server 0.8.1 or newer. This was a known limit of 0.10.0.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../../js/site.js" defer></script>
+</body>
+</html>

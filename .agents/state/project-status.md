@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the documentation site repository, including documented orgs, build and test health, and hosting, as last verified.
 tags:
   - agents/state
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Project Status
@@ -30,4 +30,4 @@ updated: 2026-12-22
 
 ## Last Change
 
-- [[2026-12-22-plugin-optimization-pages|Plugin Optimization Pages]]
+- [[2026-12-23-skills-repository-name|Skills Repository Name]]
