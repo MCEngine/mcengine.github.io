@@ -30,7 +30,7 @@
       <h1>MCLibs</h1>
       <p class="lead">MCLibs holds the code that MCEngine family plugins share, as one server plugin for SpigotMC, PaperMC and Folia. Install it once and every plugin that needs it uses the same copy.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.1.0</span>
+        <span class="badge">v0.2.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -46,15 +46,16 @@
     <section class="panel">
       <h2 class="section-title">What it is</h2>
       <p>MCLibs is a normal server plugin with no commands, no configuration and no storage. The scheduler, the player heads, the chat messages, the account key and the link to the AI provider used to be copied into every plugin jar. They now live here once, so a fix reaches every plugin with one file.</p>
+      <p>Since 0.2.0 it also holds the clients for GitHub, GitLab and Discord, which were libraries of their own.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
       <ol>
-        <li>Download <code>MCLibs-0.1.0.jar</code> from the
+        <li>Download <code>MCLibs-0.2.0.jar</code> from the
           <a href="https://github.com/MCEngine/plugin-libs/releases" target="_blank" rel="noopener">GitHub releases</a>.</li>
         <li>Put it in <code>plugins/</code>, beside the plugins that ask for it.</li>
-        <li>Restart the server.</li>
+        <li>Restart the server. The first start needs internet access, because the server downloads one library for MCLibs.</li>
       </ol>
       <p>A plugin that depends on MCLibs does not load without it. Its release notes name the oldest version it needs, and the newest MCLibs that your plugins support is the one to install.</p>
     </section>
@@ -77,9 +78,9 @@
     <section class="panel" id="modules">
       <h2 class="section-title">Modules</h2>
       <ul>
-        <li><a href="api/">API</a> &mdash; The account key, and the contract between plugins and the AI provider. Pure Java.</li>
-        <li><a href="common/">Common</a> &mdash; The shared <code>accounts</code> table, the central server client and text helpers. Pure Java.</li>
-        <li><a href="bukkit/">Bukkit</a> &mdash; One scheduler for Spigot, Paper and Folia, AI tool registration, player head textures and chat messages.</li>
+        <li><a href="api/">API</a> &mdash; The account key, the contract between plugins and the AI provider, and access rules for worlds and realms. Pure Java.</li>
+        <li><a href="common/">Common</a> &mdash; The shared <code>accounts</code> table, clients for the central server, GitHub, GitLab and Discord, and helpers for web requests, JSON, versions and text. Pure Java.</li>
+        <li><a href="bukkit/">Bukkit</a> &mdash; One scheduler for Spigot, Paper and Folia, AI tool registration, player head textures, chat messages and the central server settings.</li>
       </ul>
     </section>
   </main>

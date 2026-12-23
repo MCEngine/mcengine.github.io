@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MCEngine — API modules documentation</title>
-  <meta name="description" content="Documentation portal for the MCEngine API modules: dependency-free Java libraries that read tag and version data from GitHub and GitLab.">
+  <title>MCEngine — shared plugin, build tools and central server</title>
+  <meta name="description" content="Documentation of MCLibs, the MCEngine Gradle plugin and the central server.">
   <script>
     window.SITE_ROOT = "../";
     window.PAGE_SCOPE = "mcengine";
@@ -22,59 +22,22 @@
   <main class="container">
     <section class="hero">
       <span class="eyebrow">MCEngine ecosystem</span>
-      <h1>API modules, documented.</h1>
-      <p class="lead">Dependency-free Java libraries that read tag and version
-        information from source-hosting platforms through a single, asynchronous
-        source-of-truth class. Pick a module to see how to add it and how to use it.</p>
+      <h1>The tools behind every plugin.</h1>
+      <p class="lead">MCLibs holds the code every plugin shares, the Gradle plugin builds them, and the
+        central server stores their data for a whole network.</p>
       <div class="btn-row" style="margin-top:1.4rem">
-        <a class="btn btn--primary" href="github/">GitHub module</a>
-        <a class="btn" href="gitlab/">GitLab module</a>
+        <a class="btn btn--primary" href="mclibs/">MCLibs</a>
         <a class="btn" href="gradle-plugin/">Gradle plugin</a>
+        <a class="btn" href="server-expressjs/">Central server</a>
       </div>
     </section>
 
     <section class="home-section" aria-labelledby="modules-title">
       <div class="home-section__head">
         <h2 id="modules-title" class="section-title">Modules and tools</h2>
-        <p class="lead">Each module ships one class you import; everything else is internal.</p>
+        <p class="lead">The GitHub and GitLab modules are part of MCLibs since version 0.2.0.</p>
       </div>
       <div class="card-grid">
-        <a class="card" href="github/">
-          <span class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.59 13.41 12 22l-9-9V3h10l7.59 7.59a2 2 0 0 1 0 2.82Z"></path>
-              <circle cx="7.5" cy="7.5" r="1.5"></circle>
-            </svg>
-          </span>
-          <h3 class="card__title">github</h3>
-          <p class="card__desc">Read tags and compare versions from the GitHub REST API through
-            <code>GitHubPlatform</code>.</p>
-          <div class="module-meta">
-            <span class="chip">Java 21</span>
-            <span class="chip">v0.1.0</span>
-            <span class="chip">No dependencies</span>
-          </div>
-          <span class="card__more">Open module &rarr;</span>
-        </a>
-
-        <a class="card" href="gitlab/">
-          <span class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.59 13.41 12 22l-9-9V3h10l7.59 7.59a2 2 0 0 1 0 2.82Z"></path>
-              <circle cx="7.5" cy="7.5" r="1.5"></circle>
-            </svg>
-          </span>
-          <h3 class="card__title">gitlab</h3>
-          <p class="card__desc">Read tags and compare versions from the GitLab REST API through
-            <code>GitLabPlatform</code>.</p>
-          <div class="module-meta">
-            <span class="chip">Java 21</span>
-            <span class="chip">v0.1.0</span>
-            <span class="chip">No dependencies</span>
-          </div>
-          <span class="card__more">Open module &rarr;</span>
-        </a>
-
         <a class="card" href="mclibs/">
           <span class="card__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -85,10 +48,10 @@
           </span>
           <h3 class="card__title">MCLibs</h3>
           <p class="card__desc">The server plugin that holds the code MCEngine family plugins share: one scheduler
-            for every server, player heads, messages, accounts and the link to the AI provider.</p>
+            for every server, player heads, messages, accounts, clients for GitHub, GitLab and Discord, and the link to the AI provider.</p>
           <div class="module-meta">
             <span class="chip">Server plugin</span>
-            <span class="chip">v0.1.0</span>
+            <span class="chip">v0.2.0</span>
             <span class="chip">Java 25</span>
           </div>
           <span class="card__more">Open MCLibs &rarr;</span>
