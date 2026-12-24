@@ -80,14 +80,13 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-api:4.2.1'
-    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-common:4.2.1'
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-api:4.3.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-common:4.3.0'
 }
 ```
 
 - Never shade these libraries into your jar. The server already runs them.
-- The server needs MCEconomySlayerRewards with `enable: true` in `plugins/MCEconomySlayerRewards/config.yml`,
-  and MCLibs and MCEconomy, which it depends on.
+- The server needs MCEconomySlayerRewards, and MCLibs and MCEconomy, which it depends on.
 
 ## Steps
 
@@ -146,7 +145,7 @@ when MCEconomySlayerRewards is disabled. MCEconomySlayerRewards offers no functi
 
 ## Without the Plugin
 
-`names()` completes with an empty list. The provider is also missing while `enable` is `false` in `plugins/MCEconomySlayerRewards/config.yml`.
+`names()` completes with an empty list.
 
 ## Verification
 

@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.10.1'
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.10.1'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.11.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.11.0'
 }
 ```
 
@@ -139,8 +139,7 @@ if (getServer().getPluginManager().isPluginEnabled("MCIdentityCosmetic")) {
 
 ## Without MCIdentityCosmetic
 
-The class is never created, so your plugin runs as before. `load` gives `null` while MCIdentityCosmetic is not enabled. Its `config.yml` ships with `enable: false`, so
-that is the default.
+The class is never created, so your plugin runs as before. `load` gives `null` while MCIdentityCosmetic is not enabled.
 
 ## Verification
 

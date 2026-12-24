@@ -43,20 +43,21 @@
         <div class="logs-main">
           <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">4.2.1</span>
+              <span class="log-entry__version">4.3.0</span>
               <span class="badge badge--ok">Latest</span>
               <span class="log-entry__date">2026-12-24</span>
             </div>
-            <p>This release only changes how MCEconomyMarket is built. The jar has the same contents as 4.2.0.</p>
+            <p>MCEconomyMarket runs as soon as it is installed. Nothing has to be switched on.</p>
             <section class="log-group">
               <h3><span class="log-tag log-tag--improve">Changed</span></h3>
               <ul>
-                <li>The files <code>plugin.yml</code> and <code>config.yml</code> are in the <code>bukkit</code> module, which now builds the jar. The <code>platforms/engine</code> module is gone.</li>
+                <li>The <code>enable</code> key is gone from <code>config.yml</code>. The plugin always runs.</li>
+                <li>Data is kept in SQLite, a file in the folder of the plugin, unless <code>database.type</code> names another storage.</li>
               </ul>
             </section>
             <section class="log-group">
               <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-              <p>Replace the jar and restart. Data, configuration, commands and permissions did not change.</p>
+              <p>Replace the jar and restart. An <code>enable</code> key in an old <code>config.yml</code> is ignored. <strong>A server that had <code>enable: false</code> now runs the plugin.</strong> Remove the jar to keep it off.</p>
             </section>
           </article>
         </div>
@@ -64,7 +65,8 @@
         <aside class="logs-nav" aria-label="Versions">
           <h2>Versions</h2>
           <ul>
-            <li class="is-current"><a href="./">4.2.1 <span class="pill">Latest</span></a></li>
+            <li class="is-current"><a href="./">4.3.0 <span class="pill">Latest</span></a></li>
+            <li><a href="4/2/1/">4.2.1</a></li>
             <li><a href="4/2/0/">4.2.0</a></li>
             <li><a href="4/1/0/">4.1.0</a></li>
             <li><a href="4/0/0/">4.0.0</a></li>

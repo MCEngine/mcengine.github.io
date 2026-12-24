@@ -80,14 +80,13 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcclauneck:mceconomy-market-api:4.2.1'
-    compileOnly 'io.github.mcclauneck:mceconomy-market-common:4.2.1'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-api:4.3.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-common:4.3.0'
 }
 ```
 
 - Never shade these libraries into your jar. The server already runs them.
-- The server needs MCEconomyMarket with `enable: true` in `plugins/MCEconomyMarket/config.yml`, and
-  MCLibs and MCEconomy, which it depends on.
+- The server needs MCEconomyMarket, and MCLibs and MCEconomy, which it depends on.
 
 ## Steps
 
@@ -146,7 +145,7 @@ result changes nothing in the shop. MCEconomyMarket offers no function that buys
 
 ## Without the Plugin
 
-`buyPrice` returns empty. The provider is also missing while `enable` is `false` in `plugins/MCEconomyMarket/config.yml`.
+`buyPrice` returns empty.
 
 ## Verification
 

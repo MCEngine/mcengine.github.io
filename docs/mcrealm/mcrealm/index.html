@@ -30,7 +30,7 @@
       <h1>MCRealm</h1>
       <p class="lead">MCRealm splits a network into isolated realms. A realm holds one or more worlds, and a player's inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.7.1</span>
+        <span class="badge">v0.8.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -114,13 +114,15 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCRealm-0.7.1.jar</code> from the
+      <p>Download <code>MCRealm-0.8.0.jar</code> from the
         <a href="https://github.com/MCRealm/mcrealm/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. It needs
         <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer beside it and does not start without it.
-        <code>database.type</code> in its config chooses where the data lives, and every server of the network uses the same place.</p>
+        <code>database.type</code> in its config chooses where the data lives.</p>
       <ul>
-        <li><strong>The <a href="../../mcengine/server-axum/">MCEngine central server</a></strong> is the default. Set its address
+        <li><strong>SQLite</strong> is the default: a file in the folder of the plugin, with nothing to set up. It is for one
+          server. The servers of a network all use one of the others, the same one.</li>
+        <li><strong>The <a href="../../mcengine/server-axum/">MCEngine central server</a>.</strong> Set its address
           and API key in the central block of the config, or leave them blank and set the
           MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables. Issued keys sign every
           request with ML-DSA-65, a post-quantum signature, so the key itself never travels.</li>
@@ -128,11 +130,11 @@
           refuse a connection without TLS, which you should turn on for a database on the internet.</li>
         <li><strong>MongoDB.</strong> It must run as a replica set, and one member is enough.</li>
       </ul>
-      <p>SQLite is not offered, because the servers of a network must share the data.</p>
       <div class="callout callout--warn">
         <span class="callout__icon" aria-hidden="true">&#9888;</span>
         <div class="callout__body">
-          <p>MCRealm and <a href="../../mcmultiverse/mcmultiverse/">MCMultiverse</a> share their tables by name, so a server runs one of the two, never both.</p>
+          <p>MCRealm and <a href="../../mcmultiverse/mcmultiverse/">MCMultiverse</a> share their tables by name, so a server runs one of the two, never both. MCRealm disables itself when MCMultiverse is enabled.</p>
+          <p><strong>On a world that players already use:</strong> the first join after the install clears what a player carries, because MCRealm keeps the items itself and does not import the normal inventory. Let players put their items into chests first.</p>
         </div>
       </div>
     </section>
@@ -152,7 +154,7 @@
         published one, how to depend on it.</p>
       <ul>
           <li><a href="api/">API</a> &mdash; The pure Java storage contract and immutable models, with no platform or database dependency.</li>
-          <li><a href="common/">Common</a> &mdash; The storage: the central server client with its post-quantum request signing, PostgreSQL, MySQL and MongoDB. Also the realm directory.</li>
+          <li><a href="common/">Common</a> &mdash; The storage: the central server client with its post-quantum request signing, SQLite, PostgreSQL, MySQL and MongoDB. Also the realm directory.</li>
           <li><a href="bukkit/">Bukkit</a> &mdash; The shared Bukkit layer: bootstrap, scheduling, configuration, realms, listeners, menus and commands.</li>
       </ul>
     </section>

@@ -36,27 +36,36 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.7.1</span>
+            <span class="log-entry__version">0.8.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-24</span>
           </div>
-          <p>This release only changes how MCRealm is built. The jar has the same contents as 0.7.0.</p>
+          <p>MCRealm runs as soon as it is installed. It has a new storage, SQLite, which needs no setup.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>database.type: sqlite</code>, the new default. MCRealm keeps everything in the file <code>mcrealm.db</code> in its own folder. It is for one server: a network still needs <code>central</code>, <code>postgresql</code>, <code>mysql</code> or <code>mongodb</code>.</li>
+              <li>MCRealm disables itself when MCMultiverse is enabled on the same server. The two must not run together, because both keep the items of every player.</li>
+            </ul>
+          </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>The files <code>plugin.yml</code> and <code>config.yml</code> are in the <code>bukkit</code> module, which now builds the jar. The <code>platforms/engine</code> module is gone.</li>
+              <li>The <code>enable</code> key is gone from <code>config.yml</code>. The plugin always runs.</li>
+              <li>A <code>config.yml</code> without <code>database.type</code> now uses SQLite. Before, it used the central server.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Replace the jar and restart. Data, configuration, commands and permissions did not change.</p>
+            <p>Replace the jar and restart. An <code>enable</code> key in an old <code>config.yml</code> is ignored. <strong>A server that had <code>enable: false</code> now runs the plugin.</strong> Remove the jar to keep it off. On a world that players already use, the first join after the install clears what a player carries, because MCRealm keeps the items itself and does not import the normal inventory. Let players put their items into chests first. A server that uses the central server or a database keeps its <code>database.type</code>, and nothing changes there.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.7.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.8.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/7/1/">0.7.1</a></li>
           <li><a href="0/7/0/">0.7.0</a></li>
           <li><a href="0/6/0/">0.6.0</a></li>
           <li><a href="0/5/0/">0.5.0</a></li>

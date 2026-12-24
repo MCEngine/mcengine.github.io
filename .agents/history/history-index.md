@@ -10,6 +10,7 @@ updated: 2026-12-24
 
 ## 2026
 
+- 2026-12-24: [[2026-12-24-run-by-default-releases|Run by Default Releases]]
 - 2026-12-24: [[2026-12-24-server-jar-from-bukkit|Server Jar From bukkit]]
 - 2026-12-24: [[2026-12-24-version-check-releases|Version Check Releases]]
 - 2026-12-24: [[2026-12-24-minecraft-26-4-releases|Minecraft 26.4 Releases]]
