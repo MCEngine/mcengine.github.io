@@ -36,43 +36,31 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">4.0.0</span>
+            <span class="log-entry__version">4.1.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-24</span>
           </div>
-          <p>MCMembership has one API class now, and skills that show other plugins how to use it. This is a major version because the Java packages move and the plugin class loses its getters.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
-            <ul>
-              <li><code>accountType()</code>, <code>accountsReady()</code> and <code>accountUuid(UUID)</code> on <code>MCMembershipProvider</code>.</li>
-              <li><code>MCMembershipProvider</code> is registered with Bukkit's <code>ServicesManager</code>.</li>
-              <li>Skills for plugin developers in <code>skills/</code>: check, grant and revoke a membership.</li>
-            </ul>
-          </section>
+          <p>MCMembership supports Minecraft 26.4 and needs MCLibs 0.4.0.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>For plugin developers: the Java packages start with <code>io.github.mcnaberius.mcmembership</code>. The provider is <code>io.github.mcnaberius.mcmembership.common.MCMembershipProvider</code>.</li>
-              <li>The command, the player listener and the AI tools use the provider.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Removed</span></h3>
-            <ul>
-              <li><code>MCMembershipPlugin.getProvider()</code> and <code>getAccountSource()</code> (load the provider from the <code>ServicesManager</code>).</li>
-              <li><code>pruneExpired()</code> and <code>shutdown()</code> on the provider, and its constructor that takes a database.</li>
+              <li>MCMembership is built and tested against the Minecraft 26.4 API. The same jar still runs on 26.3. Folia has no 26.4 version yet.</li>
+              <li>Every library is at its newest release, which removes versions with known vulnerabilities.</li>
+              <li>MCLibs now downloads the database drivers for every plugin, so MCMembership no longer downloads its own.</li>
+              <li>The documentation calls the central server by its new name, <code>MCEngine/server-axum</code>, and names the setting that holds its key, <code>MCCENTRAL_SERVER_API_KEY</code>. The plugin works with it as before.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>1. Replace the MCMembership jar and restart. Commands, permissions, <code>config.yml</code>, tables and stored data are unchanged. 2. Plugins built against MCMembership: use the 4.0.0 libraries, change the imports, and load the provider with <code>Bukkit.getServicesManager().load(MCMembershipProvider.class)</code>. The <code>bukkit</code> library is no longer needed.</p>
+            <p>Update MCLibs to 0.4.0 or newer together with MCMembership, then restart. Data, commands, permissions and config did not change.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">4.0.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">4.1.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="4/0/0/">4.0.0</a></li>
         </ul>
       </aside>
     </div>

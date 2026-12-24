@@ -36,43 +36,39 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.7.0</span>
+            <span class="log-entry__version">0.8.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-24</span>
           </div>
-          <p>MCAchievement has one API class now, and skills that show other plugins how to use it. This release breaks plugins built against 0.6.x.</p>
+          <p>Servers of a network can share achievement progress through the MCEngine central server.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--new">Added</span></h3>
             <ul>
-              <li><code>unload(Account)</code> on <code>MCAchievementProvider</code>: writes an account's progress and drops it from memory.</li>
-              <li><code>definitions()</code> and <code>definitionsIn(category)</code> on <code>MCAchievementProvider</code>.</li>
-              <li>Skills for plugin developers in <code>skills/</code>: list achievements, read progress, award and unload.</li>
+              <li><code>database.type: central</code> and the <code>central_server</code> block (<code>url</code>, <code>token</code>, <code>timeout_seconds</code>) in <code>config.yml</code>. It needs <code>MCEngine/server-axum</code> 1.0.0 or newer.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>For plugin developers: <code>MCAchievementProvider</code> is a class in <code>io.github.mcbelial.mcachievement.common</code>, published as <code>mcachievement-common</code>.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Removed</span></h3>
-            <ul>
-              <li>The <code>io.github.mcbelial.mcachievement.api.MCAchievementProvider</code> interface and <code>AchievementService</code>.</li>
-              <li><code>registry()</code> and <code>AchievementRegistry</code> (use <code>definitions()</code>, <code>definition(id)</code> and <code>definitionsIn(category)</code>).</li>
-              <li><code>MCAchievementPlugin.provider()</code> (load the provider from the <code>ServicesManager</code>).</li>
+              <li>Built and tested against the Minecraft 26.4 API. The same jar still runs on 26.3. Folia has no 26.4 version yet.</li>
+              <li>Every library is at its newest release, which removes versions with known vulnerabilities. MCLibs now downloads the database drivers for every plugin.</li>
+              <li>A player who quits, and <code>unload(Account)</code>, write progress only when it is not stored yet, so leaving one server does not overwrite what another one saved since.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>1. Replace the MCAchievement jar and restart. Permission nodes, <code>config.yml</code>, tables and stored progress are unchanged. 2. Plugins built against MCAchievement: compile against <code>mcachievement-api</code> and <code>mcachievement-common</code> 0.7.0 and change the import of the provider.</p>
+            <ol>
+              <li>Replace the MCAchievement jar, update MCLibs to 0.4.0 or newer, and restart. Commands, permission nodes, tables and stored progress are unchanged, and SQLite stays the default.</li>
+              <li>To use the central server, add the <code>central_server</code> block from Accounts and storage to your <code>config.yml</code>, set <code>database.type</code> to <code>central</code> and restart. Progress in the SQLite file is not copied.</li>
+            </ol>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.7.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.8.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/7/0/">0.7.0</a></li>
         </ul>
       </aside>
     </div>
