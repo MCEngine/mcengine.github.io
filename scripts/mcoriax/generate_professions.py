@@ -23,7 +23,7 @@ ORG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
                    "docs", "mcoriax")
 CORE = os.path.join(ORG, "mcidentity", "profession")
 ADDON = os.path.join(ORG, "mcidentity", "extension", "mcidentity-profession-examples")
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 SCOPE = "mcoriax/mcidentity"
 STAT_ORDER = ["energy", "health", "food", "strength", "defense",
               "wisdom", "luck", "agility", "resilience"]
