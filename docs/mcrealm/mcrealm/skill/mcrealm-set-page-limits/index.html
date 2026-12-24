@@ -87,9 +87,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.5.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.5.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.6.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.6.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.4.0'
 }
 ```
 
@@ -143,8 +143,8 @@ public final class ExtraPages {
 
    `CompletableFuture&lt;Optional&lt;AccountProperty&gt;&gt; setPageLimits(Account key, Integer inventoryPageLimit, Integer enderchestPageLimit)`
 
-   - A limit is 1 to 1000. Below 1 the future fails with an `IllegalArgumentException`, and above 1000 the central
-     server refuses it.
+   - A limit is 1 to 1000. Below 1 the future fails with an `IllegalArgumentException`, and above 1000 the storage
+     refuses it.
    - The result is empty when the account does not exist. `createAccount(Account key)` creates it when it is missing.
    - A lower limit deletes nothing. The pages above it cannot be reached until the limit is raised again.
    - An ender chest uses the new limit at its next opening. A player who is online gets a new inventory limit when
@@ -159,13 +159,13 @@ The function may be called on any thread and never blocks. The future completes 
 do not touch a player, a world or an inventory there. Go back to the thread of the player first, on Folia with the
 scheduler of the entity. Never call `join()` or `get()` on a game thread.
 
-The future fails with an `IllegalStateException` when the central server refuses the request, and with an
-`IOException` when it cannot be reached. `whenComplete` gives you a `CompletionException` with that error as its cause.
+The future fails with an `IllegalStateException` when the storage of MCRealm refuses the request, and with the
+exception of the database or HTTP client, such as an `IOException`, when the storage cannot be reached. `whenComplete` gives you a `CompletionException` with that error as its cause.
 
 ## Without MCRealm
 
 `addEnderChestPage` gives 0. Do not sell pages then. The provider is also missing while `enable` is `false` in `plugins/MCRealm/config.yml`, which is the default, and
-when MCRealm could not reach its central server at start.
+when MCRealm could not reach its storage at start.
 
 ## Verification
 

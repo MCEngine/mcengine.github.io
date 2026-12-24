@@ -89,9 +89,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.5.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.5.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.6.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.6.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.4.0'
 }
 ```
 
@@ -211,13 +211,13 @@ These functions may be called on any thread and never block. Their futures compl
 do not touch a player, a world or an inventory there. Go back to the thread of the player first, on Folia with the
 scheduler of the entity. Never call `join()` or `get()` on a game thread.
 
-A future fails with an `IllegalStateException` when the central server refuses the request, and with an
-`IOException` when it cannot be reached. `whenComplete` gives you a `CompletionException` with that error as its cause.
+A future fails with an `IllegalStateException` when the storage of MCRealm refuses the request, and with the
+exception of the database or HTTP client, such as an `IOException`, when the storage cannot be reached. `whenComplete` gives you a `CompletionException` with that error as its cause.
 
 ## Without MCRealm
 
 `deliver` gives `false`. Keep the item and give it another way. The provider is also missing while `enable` is `false` in `plugins/MCRealm/config.yml`, which is the default, and
-when MCRealm could not reach its central server at start.
+when MCRealm could not reach its storage at start.
 
 ## Verification
 

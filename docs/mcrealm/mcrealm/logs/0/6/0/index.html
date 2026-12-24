@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCRealm change log 0.6.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in version 0.6.0 of MCRealm.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "mcrealm";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.6.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.6.0</h1>
+      <p class="lead">Permanent page for version 0.6.0. Older releases are in the
+        <a href="https://github.com/MCRealm/mcrealm/tree/master/wiki/logs" target="_blank" rel="noopener">repository</a>.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.6.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-24</span>
+          </div>
+          <p>MCRealm can now keep its data directly in PostgreSQL, MySQL, MariaDB or MongoDB. The MCEngine central server is still the default, and nothing changes for a server that uses it. MCRealm also supports Minecraft 26.4.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>database.type</code> in <code>config.yml</code>: <code>central</code> (default), <code>postgresql</code>, <code>mysql</code> (also for MariaDB) or <code>mongodb</code>. Every feature works on each of them: realms, worlds, pages, chests, access rules, memberships, the session lock, and many servers with leases, transfers and world bundles.</li>
+              <li><code>require_tls</code> for PostgreSQL and MySQL refuses a connection without TLS.</li>
+              <li><code>/mcrealm chest cleanup</code> works when MCRealm uses a database. It is still not available with the central server.</li>
+              <li>MCRealm and MCMultiverse can use one PostgreSQL or MySQL database, on different Minecraft servers.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>MCRealm is built and tested against the Minecraft 26.4 API. The same jar still runs on 26.3. Folia has no 26.4 version yet.</li>
+              <li>Every library is at its newest release, which removes versions with known vulnerabilities.</li>
+              <li>MCLibs 0.4.0 or newer is required. It brings the database drivers.</li>
+              <li>An unknown <code>database.type</code>, or <code>sqlite</code>, disables the plugin with a message that names the storages it has.</li>
+              <li>Developer API: a future that fails because a database cannot be reached has the <code>SQLException</code> or <code>MongoException</code> as its cause. A refused request is still an <code>IllegalStateException</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <ul>
+              <li>Replace the MCRealm jar, install MCLibs 0.4.0 or newer and restart. A <code>config.yml</code> without a <code>database</code> block keeps using the central server.</li>
+              <li>To use a database, add the <code>database</code> block from the configuration page and create the database first. MCRealm creates the tables. MongoDB must run as a replica set.</li>
+              <li>Changing the storage moves no data: a new storage starts empty. A database written by MCRealm 0.1 cannot be used again.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="./">0.6.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../0/5/0/">0.5.0</a></li>
+          <li><a href="../../../0/4/0/">0.4.0</a></li>
+          <li><a href="../../../0/3/0/">0.3.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
