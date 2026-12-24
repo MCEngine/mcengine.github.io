@@ -59,7 +59,7 @@ This tells whether a request of a caller can be sent, without sending one.
 ## Prerequisites
 
 - Java 25, and a plugin for SpigotMC, PaperMC or Folia.
-- A server with MCLibs, MCAgents and MCAgentsChat. MCAgentsChat is off until `enable: true` is set in `plugins/MCAgentsChat/config.yml`.
+- A server with MCLibs, MCAgents and MCAgentsChat.
 - `plugin.yml` of your plugin:
 
 ```yaml
@@ -89,7 +89,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.11.1'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.12.0'
     compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
 }
 ```
@@ -148,8 +148,7 @@ public final class AiReady {
 
 ## Without MCAgentsChat
 
-`canUseAi` answers `false`. Hide the AI button. The provider is also missing while `enable` is `false` in the config of MCAgentsChat, which is the default,
-and when MCAgents is not installed.
+`canUseAi` answers `false`. Hide the AI button. The provider is also missing when MCAgents is not installed.
 
 ## Verification
 

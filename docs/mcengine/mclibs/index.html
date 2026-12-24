@@ -65,7 +65,7 @@
     <section class="panel">
       <h2 class="section-title">Check for a newer version</h2>
       <p>Every plugin of the family tells you when a newer version of it exists. It looks at the tags of its own repository once after every server start and writes the result to the server log. A command ending in <code>version check</code>, such as <code>/mclibs version check</code>, makes the same check at any time.</p>
-      <p>Each command has its own permission node, for operators by default. The one of MCLibs is <code>mcengine.mclibs.command.version</code>. Nothing is downloaded or installed: you update the plugin yourself. A plugin that is switched off in its configuration checks nothing.</p>
+      <p>Each command has its own permission node, for operators by default. The one of MCLibs is <code>mcengine.mclibs.command.version</code>. Nothing is downloaded or installed: you update the plugin yourself.</p>
       <p>A public repository needs no token. A plugin whose repository is private has the setting <code>version_check.token</code> in its <code>config.yml</code>, and uses the environment variable <code>GITHUB_TOKEN</code> when that is blank.</p>
     </section>
 
@@ -75,7 +75,7 @@
       <ul>
         <li><strong>Scheduling.</strong> Create the platform scheduler once when your plugin enables and keep it. The same calls run on the right thread of Spigot, Paper and Folia.</li>
         <li><strong>AI tools.</strong> Hand your tools to <code>AgentServices</code>. Without <a href="../../mcpaimon/mcagents/">MCAgents</a> this logs one line and does nothing.</li>
-        <li><strong>Asking an agent.</strong> Look the agent service up each time you use it. It is missing while MCAgents is not installed, switched off or reloading.</li>
+        <li><strong>Asking an agent.</strong> Look the agent service up each time you use it. It is missing while MCAgents is not installed, not running or reloading.</li>
         <li><strong>Version check.</strong> One call to <code>PluginVersions</code> gives your plugin the check and the command, for a repository on GitHub or GitLab. A <a href="skill/mclibs-check-version/">skill</a> shows how.</li>
       </ul>
     </section>
