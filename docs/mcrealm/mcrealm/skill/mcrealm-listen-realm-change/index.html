@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listen to a Realm Change of MCRealm — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin react when a player goes from one realm of MCRealm to another, through PlayerRealmChangeEvent, and keep working without MCRealm. Use it when your plugin must load, save or show something for each realm.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Listen to a Realm Change of MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCRealm</span>
+      <h1>Listen to a Realm Change of MCRealm</h1>
+      <p class="lead">Lets another plugin react when a player goes from one realm of MCRealm to another, through PlayerRealmChangeEvent, and keep working without MCRealm. Use it when your plugin must load, save or show something for each realm.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcrealm-listen-realm-change/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcrealm-listen-realm-change/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcrealm-listen-realm-change
+description: Lets another plugin react when a player goes from one realm of MCRealm to another, through PlayerRealmChangeEvent, and keep working without MCRealm. Use it when your plugin must load, save or show something for each realm.
+metadata:
+  tags: agents/skill plugin/mcrealm
+  updated: "2026-12-24"
+---
+
+# Listen to a Realm Change of MCRealm
+
+A realm of MCRealm holds one or more worlds, and a player has other items in each realm. MCRealm fires one Bukkit event when the realm of a player changes.
+
+## When to Use
+
+- Your plugin shows or swaps something for each realm, such as a scoreboard.
+
+Not for refusing the change: the event cannot be cancelled, because the player is already there.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin. MCRealm needs MCLibs, and you use types of both:
+
+```yaml
+softdepend: [MCLibs, MCRealm]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. MCRealm is private, so the account needs access to it.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCRealm/mcrealm'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.5.0'
+    compileOnly 'io.github.mcrealm:mcrealm-bukkit:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add the listener:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcrealm.mcrealm.bukkit.event.PlayerRealmChangeEvent;
+
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+
+/** Tells players which realm they entered. Registered only when MCRealm runs. */
+public final class RealmChangeListener implements Listener {
+
+    @EventHandler
+    public void onRealmChange(PlayerRealmChangeEvent event) {
+        event.getPlayer().sendMessage(event.getFrom().displayName() + " -&gt; " + event.getTo().displayName());
+    }
+}
+```
+
+2. Register it in `onEnable`, only when MCRealm runs:
+
+```java
+if (getServer().getPluginManager().isPluginEnabled("MCRealm")) {
+    getServer().getPluginManager().registerEvents(new RealmChangeListener(), this);
+}
+```
+
+3. Know when it fires:
+
+   - After a world change, a respawn, or when the world itself moves to another realm.
+   - Only when the realm differs. Going to another world of the same realm fires nothing.
+   - Not when a player joins. Handle `PlayerJoinEvent` too when you need the first realm.
+   - Also for a player who may not enter. MCRealm checks access after the event and sends a refused player to the
+     global realm, which fires the event again.
+   - On the thread of the player, so you may use the player there, on Folia too. Do not block it.
+
+4. Do not read or change the inventory in the handler. MCRealm saves the old items and loads the new ones after the
+   event, and that takes some time.
+
+5. What the event gives you:
+
+   - `Player getPlayer()`
+   - `Realm getFrom()` and `Realm getTo()`
+
+- `io.github.mcrealm.mcrealm.api.models.Realm(UUID id, String realmType, String realmName, String displayName, Account owner, SubjectStatus status)`.
+  `owner` is `null` unless it is a personal realm. `isOpen()` is `false` for a closed realm.
+- `io.github.mcrealm.mcrealm.api.models.SubjectStatus`: `OPEN`, `CLOSED`.
+- `Account` is `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`.
+
+## Without MCRealm
+
+The listener is never registered and its class is never loaded, so your plugin runs as before. The provider is also missing while `enable` is `false` in `plugins/MCRealm/config.yml`, which is the default, and
+when MCRealm could not reach its central server at start.
+
+## Verification
+
+1. Go from a world of one realm to a world of another. The message appears once.
+2. Go to another world of the same realm. No message appears.
+3. Remove MCRealm and start again. Your plugin starts with no error.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCRealm</a>
+      <a class="btn" href="../../">About MCRealm</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

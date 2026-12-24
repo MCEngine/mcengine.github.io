@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared workflows — MCEngine docs</title>
+  <meta name="description" content="The GitHub Actions workflows that publish and release every MCEngine family plugin.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "actions";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Workflows</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">GitHub Actions &middot; actions</span>
+      <h1>Shared workflows</h1>
+      <p class="lead">Every plugin of the family publishes and releases in the same way. The two workflows that do it live here, and each repository only calls them.</p>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="skills/">Skills</a>
+        <a class="btn" href="https://github.com/MCEngine/actions" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What they do</h2>
+      <ul>
+        <li><strong>Publish</strong> runs when a release pull request merges. It tests the plugin, publishes its libraries to GitHub Packages and tags the version.</li>
+        <li><strong>Release</strong> runs after it. It builds the jar from the tag and attaches it to a GitHub release, with the change log of the version as the notes.</li>
+      </ul>
+      <p>Callers use the workflows from the master branch, so a change here reaches every plugin at once.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

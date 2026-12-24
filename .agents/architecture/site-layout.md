@@ -8,10 +8,10 @@ related:
   - "[[page-template]]"
   - "[[org-sections]]"
   - "[[0001-one-site-for-every-org]]"
-  - "[[0006-short-extension-addresses]]"
+  - "[[0007-every-plugin-below-its-org]]"
 source-paths:
   - docs/
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Site Layout
@@ -25,16 +25,18 @@ updated: 2026-12-23
 | `/` | Hub: one card per org |
 | `/important/` | Site wide notices |
 | `/license/` | The open core and the commercial license, explained, with both texts |
-| `/{org}/` | Org page: its main plugins and extensions |
-| `/{org}/{plugin}/**` | A main plugin, such as `/mcoriax/mcidentity/` or `/mcengine/gradle-plugin/` |
+| `/{org}/` | Org page: every plugin of the org |
+| `/{org}/{plugin}/**` | A plugin, such as `/mcoriax/mcidentity/` or `/mcengine/gradle-plugin/` |
 | `/{org}/{plugin}/{module}/` | One page per module the plugin has: `api`, `common`, `bukkit`, `tools` |
 | `/{org}/{plugin}/logs/` and `logs/{major}/{minor}/{patch}/` | Change log: latest, and one permalink per version |
-| `/{org}/extension/` | The extensions of the org's main plugin |
-| `/{org}/extension/{plugin}/**` | An extension (a plugin that needs a main plugin), with the same subpages as a main plugin |
+| `/{org}/{plugin}/skills/` | The list of the plugin's skills |
+| `/{org}/{plugin}/skill/{skill-id}/` | One skill, with each of its files in a block to copy |
+| `/{org}/{plugin}/extensions/` | The extensions of a plugin that has some, such as `/mcoriax/mcidentity/extensions/` |
+| `/{org}/{plugin}/extension/{extension-id}/**` | An extension: a jar that only adds content to that plugin. Same subpages as a plugin |
 
-A main plugin's folder is its repository name (`mcidentity`). An extension's folder is its plugin name without the main plugin's name (`MCIdentitySkills` is `skills`, `MCEconomyMarket` is `market`, `MCAgentsChat` is `chat`): [[0006-short-extension-addresses]].
+The folder of a plugin or an extension is its repository name (`mcidentity-skills`, `mceconomy-market`): [[0007-every-plugin-below-its-org]]. MCLibs is the exception: its repository is `plugin-libs` and its folder `mclibs`.
 
-Redirect stubs stay at every address that was published before: `/github/`, `/gitlab/`, `/mcengine/{github,gitlab}/`, `/mcoriax/mcidentity/profession/{code}/`, and under `extension/` the folders `mcmarket`, `mcslayer-rewards`, `mcidentity-{skill,rune,cosmetic,perks}` and `mcagents-{chat,npc}`.
+Redirect stubs stay at every address that was published before: `/github/`, `/gitlab/`, `/mcengine/{github,gitlab}/`, `/mcoriax/mcidentity/profession/{code}/`, and every address under `/{org}/extension/`.
 
 ## Structure
 
@@ -51,7 +53,10 @@ Redirect stubs stay at every address that was published before: `/github/`, `/gi
 | `docs/partials/{scope}/` | `header.html`, `footer.html` and `logs-nav.html` where a family shares one version list; scope is an org or org/plugin |
 | `docs/{org}/` | Org pages: [[org-sections]] |
 | `docs/styles/`, `docs/scripts/` | Legacy single-file theme: [[legacy-shared-assets]] |
+| `docs/css/skill/skill.css`, `docs/js/copy.js` | Style and copy buttons of the skill pages |
 | `scripts/{org}/` | Page generators: [[profession-generator]] |
+| `scripts/skills/copy_skills.py` | Writes the skill pages: [Copy the Skills](../skills/copy-the-skills/SKILL.md) |
+| `scripts/check_links.py` | Checks every link and page depth |
 | `DESIGN.md` | Silver Glass design system, the source of truth for tokens and components |
 | `wiki/` | Human docs: requirements, API, environment, system |
 

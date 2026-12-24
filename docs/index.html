@@ -22,7 +22,7 @@
     <section class="hero">
       <span class="eyebrow">MCEngine documentation</span>
       <h1>Every plugin, one site.</h1>
-      <p class="lead">Documentation for the MCEngine family of Minecraft plugins and the libraries and build tools behind them. Each organization has its own section: its main plugins under <code>/{org}/{plugin}/</code>, its extensions under <code>/{org}/extension/{plugin}/</code>.</p>
+      <p class="lead">Documentation for the MCEngine family of Minecraft plugins and the libraries and build tools behind them. Each organization has its own section: each plugin has a page at <code>/{org}/{plugin}/</code>, and its skills are at <code>/{org}/{plugin}/skills/</code>.</p>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="mcengine/">MCEngine tooling</a>
         <a class="btn" href="license/">License</a>
@@ -30,7 +30,7 @@
       </div>
     </section>
 
-    <section class="home-section">
+    <section class="home-section" id="organizations">
       <div class="home-section__head">
         <h2 class="section-title">Organizations</h2>
         <p class="lead">Pick an organization to see its plugins, their modules and their change logs.</p>
@@ -39,25 +39,25 @@
         <a class="card" href="mcengine/">
           <h3 class="card__title">MCEngine</h3>
           <p class="card__desc">MCLibs, the code every plugin shares, the Gradle convention plugin and the central server.</p>
-          <div class="module-meta"><span class="chip">MCLibs</span><span class="chip">gradle-plugin</span><span class="chip">server-expressjs</span></div>
+          <div class="module-meta"><span class="chip">MCLibs</span><span class="chip">gradle-plugin</span><span class="chip">server-expressjs</span><span class="chip">actions</span></div>
           <span class="card__more">Open &rarr;</span>
         </a>
         <a class="card" href="mcoriax/">
           <h3 class="card__title">MCOriax</h3>
-          <p class="card__desc">MCIdentity, the profession manager, and its profession, skill, rune, cosmetic and perk extensions.</p>
-          <div class="module-meta"><span class="chip">MCIdentity</span><span class="chip">5 extensions</span></div>
+          <p class="card__desc">MCIdentity, the profession manager, with plugins for skills, runes, cosmetics and perks.</p>
+          <div class="module-meta"><span class="chip">MCIdentity</span><span class="chip">MCIdentitySkills</span><span class="chip">MCIdentityRune</span><span class="chip">MCIdentityCosmetic</span></div>
           <span class="card__more">Open &rarr;</span>
         </a>
         <a class="card" href="mcclauneck/">
           <h3 class="card__title">MCClauneck</h3>
-          <p class="card__desc">MCEconomy, the multi-currency economy, and its MCEconomyMarket and MCEconomySlayerRewards extensions.</p>
-          <div class="module-meta"><span class="chip">MCEconomy</span><span class="chip">2 extensions</span></div>
+          <p class="card__desc">MCEconomy, the multi-currency economy, with a shop and rewards for killing mobs.</p>
+          <div class="module-meta"><span class="chip">MCEconomy</span><span class="chip">MCEconomyMarket</span><span class="chip">MCEconomySlayerRewards</span></div>
           <span class="card__more">Open &rarr;</span>
         </a>
         <a class="card" href="mcpaimon/">
           <h3 class="card__title">MCPaimon</h3>
-          <p class="card__desc">MCAgents, the AI core for Minecraft servers, and the MCAgentsChat and MCAgentsNPC extensions.</p>
-          <div class="module-meta"><span class="chip">MCAgents</span><span class="chip">2 extensions</span></div>
+          <p class="card__desc">MCAgents, the AI core for Minecraft servers, with a chat and AI driven NPCs.</p>
+          <div class="module-meta"><span class="chip">MCAgents</span><span class="chip">MCAgentsChat</span><span class="chip">MCAgentsNPC</span></div>
           <span class="card__more">Open &rarr;</span>
         </a>
         <a class="card" href="mcbelith/">
@@ -78,6 +78,42 @@
           <div class="module-meta"><span class="chip">MCMultiverse</span></div>
           <span class="card__more">Open &rarr;</span>
         </a>
+        <a class="card" href="mcseere/">
+          <h3 class="card__title">MCSeere</h3>
+          <p class="card__desc">MCPackage: finds, installs and updates server plugins.</p>
+          <div class="module-meta"><span class="chip">MCPackage</span></div>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+        <a class="card" href="mcvassago/">
+          <h3 class="card__title">MCVassago</h3>
+          <p class="card__desc">MCLog: background logging, written and searched by AI.</p>
+          <div class="module-meta"><span class="chip">MCLog</span></div>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+        <a class="card" href="mcipos/">
+          <h3 class="card__title">MCIpos</h3>
+          <p class="card__desc">MCStory: the historian of the server: stories and achievements.</p>
+          <div class="module-meta"><span class="chip">MCStory</span></div>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+        <a class="card" href="mcnaberius/">
+          <h3 class="card__title">MCNaberius</h3>
+          <p class="card__desc">MCMembership: memberships and titles for player accounts.</p>
+          <div class="module-meta"><span class="chip">MCMembership</span></div>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+        <a class="card" href="mcbelial/">
+          <h3 class="card__title">MCBelial</h3>
+          <p class="card__desc">MCAchievement: achievements for player accounts, awarded by other plugins and AI.</p>
+          <div class="module-meta"><span class="chip">MCAchievement</span></div>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+        <a class="card" href="mcvalac/">
+          <h3 class="card__title">MCValac</h3>
+          <p class="card__desc">MCBackpack: backpacks that keep their items and can have a password.</p>
+          <div class="module-meta"><span class="chip">MCBackpack</span></div>
+          <span class="card__more">Open &rarr;</span>
+        </a>
       </div>
     </section>
 
@@ -87,11 +123,6 @@
         <p class="lead">Sites that have not moved here yet.</p>
       </div>
       <div class="card-grid">
-        <a class="card" href="https://mcvalac.github.io/" target="_blank" rel="noopener">
-          <h3 class="card__title">MCValac</h3>
-          <p class="card__desc">The MCBackpack plugin framework and its Core extension.</p>
-          <span class="card__more">Visit site &rarr;</span>
-        </a>
         <a class="card" href="https://mcshot.github.io/" target="_blank" rel="noopener">
           <h3 class="card__title">MCShot</h3>
           <p class="card__desc">The MCShot project website.</p>

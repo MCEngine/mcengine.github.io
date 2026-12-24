@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills of MCLibs — MCEngine docs</title>
+  <meta name="description" content="Guides that let a developer and an AI work with MCLibs, one job each.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/skill/skill.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCLibs</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Skills</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skills · MCLibs</span>
+      <h1>Skills of MCLibs</h1>
+      <p class="lead">Each skill is one guide for one job with MCLibs. Choose one, copy it into your own project, and let your AI follow it. It needs no other page.</p>
+    </section>
+
+    <ul class="skills">
+      <li>
+        <h2><a href="../skill/mclibs-ask-agent-service/">Ask the AI Agent Service</a></h2>
+        <p>Lets another plugin send a prompt to the AI provider of the server through the AgentService contract of MCLibs, and keep working without one. Use it when your plugin needs an answer from an AI model.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-call-central-server/">Call the MCEngine Central Server</a></h2>
+        <p>Lets another plugin read and write JSON on a MCEngine central server with MCLibs, from the address and key in config.yml or the environment. Use it when your plugin stores data on the central server.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-call-github/">Call GitHub</a></h2>
+        <p>Lets another plugin read releases, tags, files and repositories from GitHub with MCLibs, without blocking the server. Use it when your plugin checks for updates or downloads something from GitHub.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-call-gitlab/">Call GitLab</a></h2>
+        <p>Lets another plugin read releases, tags, files and repositories from GitLab with MCLibs, without blocking the server. Use it when your plugin checks for updates or downloads something from GitLab.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-check-access/">Describe and Read Access to a Place</a></h2>
+        <p>Lets another plugin build access rules for a world or realm and read the answer whether an account may enter, with the types of MCLibs. Use it when your plugin exchanges access rules or decisions with other plugins or the central server.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-compare-versions/">Compare Version Names</a></h2>
+        <p>Lets another plugin order version names such as v1.10, 1.9 and 2.0-beta with MCLibs. Use it when your plugin decides whether a version is newer than the installed one.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-hash-file/">Hash Bytes or a File With SHA-256</a></h2>
+        <p>Lets another plugin compute the SHA-256 of bytes or of a file in lower-case hex with MCLibs. Use it when your plugin verifies a download or compares files.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-read-agent-settings/">Read the Agent Settings of a Plugin</a></h2>
+        <p>Lets another plugin read its own agents block in config.yml, with a key and a model per kind of AI work, the way MCEngine plugins do. Use it when your plugin lets the administrator choose the AI model or key.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-read-json/">Read and Write JSON</a></h2>
+        <p>Lets another plugin read JSON safely, where a missing part reads as empty, and write it, with MCLibs. Use it when your plugin parses or produces JSON text.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-read-rest-api/">Read a REST API</a></h2>
+        <p>Lets another plugin read JSON and files from a REST API with the HTTP client of MCLibs, which keeps the token on the API&#x27;s own address. Use it when your plugin calls a web API that is not GitHub, GitLab, Discord or the central server.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-read-saved-prompt/">Read a Saved Prompt</a></h2>
+        <p>Lets another plugin read the saved prompts of the server and of an account through the AI provider contract of MCLibs. Use it when your plugin runs prompts that administrators or players saved by name.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-register-ai-tool/">Register a Tool for the AI</a></h2>
+        <p>Lets another plugin offer one of its functions to the AI agents of the server as an AgentTool of MCLibs. Use it when the AI should be able to read or change something in your plugin.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-schedule-task/">Schedule a Task on Any Server</a></h2>
+        <p>Lets another plugin run its work on the right thread of SpigotMC, PaperMC and Folia with the scheduler of MCLibs. Use it when your plugin must run async work, touch a player or block from a callback, or repeat a task.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-send-discord-message/">Send a Discord Message</a></h2>
+        <p>Lets another plugin send messages to a Discord channel through a webhook or a bot with MCLibs, in the background. Use it when your plugin reports events to Discord.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-send-message/">Send a Chat Message</a></h2>
+        <p>Lets another plugin send chat messages behind its name with the colors MCEngine plugins use, and strip colors from player text, with MCLibs. Use it when your plugin answers commands or tells players something.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-show-player-head/">Show a Head With a Texture</a></h2>
+        <p>Lets another plugin make a player head item from a Base64 texture value, and read the texture of a head, with MCLibs. Use it when your plugin shows custom heads in menus or items.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-store-account/">Store Data for an Account</a></h2>
+        <p>Lets another plugin key its database rows by an account in the accounts table that MCEngine plugins share. Use it when your plugin stores per player or per server data in SQLite, MySQL or PostgreSQL.</p>
+      </li>
+    </ul>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set the Skin of a Player — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin set or clear the skin a player wears in MCIdentityCosmetic. Use it when your plugin grants or removes a skin, such as from a shop or a reward.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCIdentityCosmetic</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Set the Skin of a Player</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCIdentityCosmetic</span>
+      <h1>Set the Skin of a Player</h1>
+      <p class="lead">Lets another plugin set or clear the skin a player wears in MCIdentityCosmetic. Use it when your plugin grants or removes a skin, such as from a shop or a reward.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcidentitycosmetic-set-skin/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcidentitycosmetic-set-skin/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcidentitycosmetic-set-skin
+description: Lets another plugin set or clear the skin a player wears in MCIdentityCosmetic. Use it when your plugin grants or removes a skin, such as from a shop or a reward.
+metadata:
+  tags: agents/skill plugin/mcidentitycosmetic
+  updated: "2026-12-24"
+---
+
+# Set the Skin of a Player
+
+MCIdentityCosmetic stores the skin by player UUID, apart from the aura.
+
+## When to Use
+
+- Your plugin gives a player a skin, or takes it away.
+
+The write checks no permission and no profession, and fires no event. Check your own rules first.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
+- The server runs MCIdentityCosmetic 0.8.0 with MCLibs and MCIdentity 7.0.0 or newer.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCIdentityCosmetic]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. The account needs access to the repositories.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCOriax/mcidentity-cosmetic'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.8.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.8.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add the class. It uses `io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider`, from Bukkit's services manager:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
+
+import org.bukkit.Bukkit;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Sets a skin. Create it only when MCIdentityCosmetic runs. */
+public final class SkinSetter {
+
+    private final MCIdentityCosmeticProvider cosmetics =
+            Bukkit.getServicesManager().load(MCIdentityCosmeticProvider.class);
+
+    public CompletableFuture&lt;Void&gt; give(UUID playerUuid) {
+        if (cosmetics == null) {
+            return CompletableFuture.failedFuture(new IllegalStateException("MCIdentityCosmetic is not enabled"));
+        }
+        return cosmetics.saveSkin(playerUuid, "eyJ0ZXh0dXJlcyI6e319");
+    }
+
+    public CompletableFuture&lt;Void&gt; clear(UUID playerUuid) {
+        if (cosmetics == null) {
+            return CompletableFuture.completedFuture(null);
+        }
+        return cosmetics.saveSkin(playerUuid, null);
+    }
+}
+```
+
+2. Create it only when MCIdentityCosmetic runs:
+
+```java
+if (getServer().getPluginManager().isPluginEnabled("MCIdentityCosmetic")) {
+    new SkinSetter().give(java.util.UUID.randomUUID());
+}
+```
+
+3. Know the contract:
+
+   - `CompletableFuture&lt;Void&gt; saveSkin(UUID playerUuid, String skin)`. A null UUID throws `NullPointerException`.
+   - `null` clears the skin. A blank text reads back as no skin. The aura is not changed.
+   - The value is a Base64 head texture. MCIdentityCosmetic stores it as given and never parses it.
+   - A failed write is logged as a warning and the future still completes. Read it back with
+     `getCosmetics(playerUuid)` (a future with `Cosmetics(String skin, String aura)`) when you must be sure.
+   - Call it from any thread. The future completes on a storage thread.
+   - Two writes of the same field for one player within milliseconds can be stored in either order.
+
+## Without MCIdentityCosmetic
+
+The class is never created. `load` gives `null` while MCIdentityCosmetic is not enabled. Its `config.yml` ships with `enable: false`, so
+that is the default.
+
+## Verification
+
+1. Call `give` for your player, then run `/cosmetic info`. The skin is shown as equipped.
+2. Call `clear` and run it again. It shows `none`.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCIdentityCosmetic</a>
+      <a class="btn" href="../../">About MCIdentityCosmetic</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

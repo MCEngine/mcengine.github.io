@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCLog change log — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCLog.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcvassago";
+    window.PAGE_SECTION = "mclog";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/logs/logs.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCLog</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Change log</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log</h1>
+      <p class="lead">What changed in each release of MCLog, newest first. Older releases are in the
+        <a href="https://github.com/MCVassago/mclog/tree/master/wiki/logs" target="_blank" rel="noopener">repository</a>.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.8.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-24</span>
+          </div>
+          <p>MCLog has an API for other plugins, <code>MCLogProvider</code>, with self-contained skills.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>MCLogProvider</code>, registered with the services manager: write an entry, search by meaning, read the newest entries, count them, and name the database and embedding model.</li>
+              <li>Four skills under <code>skills/</code> for developers of other plugins.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>For plugin developers: the result of a write is <code>io.github.mcvassago.mclog.api.model.WriteResult</code>.</li>
+              <li>The database work runs on 2 plus <code>queue.workers</code> threads.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Removed</span></h3>
+            <ul>
+              <li><code>LogService.WriteResult</code> and <code>LogService.store()</code> from <code>mclog-common</code>. Use <code>WriteResult</code> and <code>MCLogProvider</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>1. Replace the MCLog jar and restart. The stored log, commands, permission nodes and settings are unchanged. 2. Plugins built against <code>mclog-common</code>: use the replacements above.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="./">0.8.0 <span class="logs-nav__pill">Latest</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

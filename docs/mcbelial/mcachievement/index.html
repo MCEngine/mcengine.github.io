@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCAchievement — MCEngine docs</title>
+  <meta name="description" content="MCAchievement keeps the achievements of your server. You define them in the config, and other plugins or an AI agent award them.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcbelial";
+    window.PAGE_SECTION = "mcachievement";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCBelial</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">MCAchievement</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Plugin · MCBelial</span>
+      <h1>MCAchievement</h1>
+      <p class="lead">MCAchievement keeps the achievements of your server. You define them in the config, and other plugins or an AI agent award them.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.7.0</span>
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge">Needs MCLibs</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="skills/">Skills</a>
+        <a class="btn" href="logs/">Change log</a>
+        <a class="btn" href="https://github.com/MCBelial/mcachievement" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What it does</h2>
+      <ul>
+        <li><strong>Define.</strong> Achievements are written in <code>config.yml</code>.</li>
+        <li><strong>Award.</strong> Another plugin awards one, or an agent of <a href="../../mcpaimon/mcagents/">MCAgents</a> does.</li>
+        <li><strong>Keep.</strong> Progress belongs to the player account and stays in SQLite.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Commands</h2>
+      <p>MCAchievement has no commands, and playing alone awards nothing yet: something has to award each achievement.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Install</h2>
+      <p>Download <code>MCAchievement-0.7.0.jar</code> from the
+        <a href="https://github.com/MCBelial/mcachievement/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a>. The one jar runs on SpigotMC, PaperMC and Folia. Start the server once,
+        set <code>enable</code> to <code>true</code> in <code>plugins/MCAchievement/config.yml</code>, and restart.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">For developers</h2>
+      <p>Other plugins use one class, <code>MCAchievementProvider</code>, which MCAchievement registers with the Bukkit services manager. With it
+        a plugin can award an achievement and read the ones a player has. The <a href="skills/">skills</a> show each of these jobs, step by step, for you or your AI.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

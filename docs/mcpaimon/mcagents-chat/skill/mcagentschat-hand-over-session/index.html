@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hand Over a Chat Session of MCAgentsChat — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin move an AI chat session of MCAgentsChat between servers that share the central server. Use it when your network plugin moves a player without them leaving or joining in the usual way.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCAgentsChat</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Hand Over a Chat Session of MCAgentsChat</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCAgentsChat</span>
+      <h1>Hand Over a Chat Session of MCAgentsChat</h1>
+      <p class="lead">Lets another plugin move an AI chat session of MCAgentsChat between servers that share the central server. Use it when your network plugin moves a player without them leaving or joining in the usual way.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcagentschat-hand-over-session/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcagentschat-hand-over-session/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcagentschat-hand-over-session
+description: Lets another plugin move an AI chat session of MCAgentsChat between servers that share the central server. Use it when your network plugin moves a player without them leaving or joining in the usual way.
+metadata:
+  tags: agents/skill plugin/mcagentschat
+  updated: "2026-12-24"
+---
+
+# Hand Over a Chat Session of MCAgentsChat
+
+With `database.type: central`, a session is kept on the central server and can be opened on another server.
+
+## When to Use
+
+- Your plugin moves a session itself.
+
+Not needed for a normal server switch: MCAgentsChat releases the session when a player quits and restores it when they join.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- A server with MCLibs, MCAgents and MCAgentsChat. MCAgentsChat is off until `enable: true` is set in `plugins/MCAgentsChat/config.yml`.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCLibs, MCAgents, MCAgentsChat]
+folia-supported: true
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCPaimon/mcagents-chat'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.9.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class. Call `leave` on the old server and `arrive` on the new one:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcpaimon.mcagentschat.common.MCAgentsChatProvider;
+
+import org.bukkit.Bukkit;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** The only class of this plugin that moves AI chats. */
+public final class AiHandOver {
+
+    /** Forgets the session here and keeps it on the central server. */
+    public void leave(UUID playerId) {
+        MCAgentsChatProvider chat = chat();
+        if (chat != null &amp;&amp; chat.isShared()) {
+            chat.releaseSession(playerId);
+        }
+    }
+
+    /** @return a future holding true when a session was opened on this server */
+    public CompletableFuture&lt;Boolean&gt; arrive(UUID playerId) {
+        MCAgentsChatProvider chat = chat();
+        if (chat == null) {
+            return CompletableFuture.completedFuture(false);
+        }
+        return chat.restoreSession(playerId).thenApply(mode -&gt; mode.isPresent());
+    }
+
+    /** The API of MCAgentsChat, or null on a server without it. Looked up at every call. */
+    private static MCAgentsChatProvider chat() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCAgentsChat")
+                ? Bukkit.getServicesManager().load(MCAgentsChatProvider.class) : null;
+    }
+}
+```
+
+   Keep every MCAgentsChat type inside this class. The rest of your plugin calls it with plain types, so it also loads on
+   a server without MCAgentsChat.
+
+2. The functions, all safe on any thread:
+   - `boolean isShared()`: true with `database.type: central`.
+   - `void releaseSession(UUID sessionId)`: drops the session from this server without ending it. Without the central
+     server the session is lost and no chat log is written, so check `isShared()` first.
+   - `CompletableFuture&lt;Optional&lt;ChatSessions.Mode&gt;&gt; restoreSession(UUID sessionId)`: opens here the stored session and
+     holds its mode, `CHAT` or `ASK`. Empty when nothing is stored or sessions are not shared. It does not fail: a
+     failing central server gives empty and MCAgentsChat logs it. It completes on a thread of the central client.
+3. A session is stored when it opens and after each remembered answer. The server's own session is never shared.
+4. If the player may have left while you waited, call `releaseSession` again when the future answers `true`.
+
+## Without MCAgentsChat
+
+`leave` does nothing and `arrive` answers `false`. The provider is also missing while `enable` is `false` in the config of MCAgentsChat, which is the default,
+and when MCAgents is not installed.
+
+## Verification
+
+1. With two servers on one central server, type `/chat` and send a line. Call `leave`, then `arrive` on the other server. The session is open there with its memory.
+2. Remove MCAgentsChat and start again. Your plugin starts with no error.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCAgentsChat</a>
+      <a class="btn" href="../../">About MCAgentsChat</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

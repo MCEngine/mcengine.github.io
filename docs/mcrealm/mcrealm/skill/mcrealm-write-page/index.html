@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Write a Page of MCRealm — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin replace a stored inventory page or ender chest page of MCRealm, for example to put a reward in the ender chest of an offline player. Use it when your plugin changes items that MCRealm keeps.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Write a Page of MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCRealm</span>
+      <h1>Write a Page of MCRealm</h1>
+      <p class="lead">Lets another plugin replace a stored inventory page or ender chest page of MCRealm, for example to put a reward in the ender chest of an offline player. Use it when your plugin changes items that MCRealm keeps.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcrealm-write-page/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcrealm-write-page/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcrealm-write-page
+description: Lets another plugin replace a stored inventory page or ender chest page of MCRealm, for example to put a reward in the ender chest of an offline player. Use it when your plugin changes items that MCRealm keeps.
+metadata:
+  tags: agents/skill plugin/mcrealm
+  updated: "2026-12-24"
+---
+
+# Write a Page of MCRealm
+
+MCRealm keeps the items of an account in numbered pages, separate for each realm. This skill replaces one page in storage.
+
+## When to Use
+
+- Your plugin delivers items to a player who is offline.
+- Your plugin fills the ender chest of a clan it just created.
+
+Not for a player who is online, or a page somebody has open: MCRealm overwrites what you write when it saves that page.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin. MCRealm needs MCLibs, and you use types of both:
+
+```yaml
+softdepend: [MCLibs, MCRealm]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. MCRealm is private, so the account needs access to it.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCRealm/mcrealm'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.5.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class. It puts an item in the first free slot of ender chest page 1:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcrealm.mcrealm.api.models.PageKind;
+import io.github.mcrealm.mcrealm.common.MCRealmProvider;
+
+import org.bukkit.Bukkit;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.io.BukkitObjectInputStream;
+import org.bukkit.util.io.BukkitObjectOutputStream;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.Base64;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Puts items in the ender chest of offline players. */
+public final class OfflineDelivery {
+
+    /** @return a future with true when the item is stored, false when the page is full or MCRealm is missing */
+    public CompletableFuture&lt;Boolean&gt; deliver(UUID realmId, UUID playerId, ItemStack item) {
+        MCRealmProvider mcrealm = mcrealm();
+        if (mcrealm == null || Bukkit.getPlayer(playerId) != null) {
+            return CompletableFuture.completedFuture(false);
+        }
+        Account player = Account.player(playerId);
+        return mcrealm.readPage(PageKind.ENDERCHEST, realmId, player, 1).thenCompose(stored -&gt; {
+            ItemStack[] items = stored.map(OfflineDelivery::decode)
+                    .orElseGet(() -&gt; new ItemStack[PageKind.ENDERCHEST.slots()]);
+            for (int slot = 0; slot &lt; items.length; slot++) {
+                if (items[slot] == null) {
+                    items[slot] = item;
+                    return mcrealm.writePage(PageKind.ENDERCHEST, realmId, player, 1, encode(items))
+                            .thenApply(done -&gt; true);
+                }
+            }
+            return CompletableFuture.completedFuture(false);
+        });
+    }
+
+    /** Writes what MCRealm reads: the number of slots, then one item or null for each slot. */
+    @SuppressWarnings("deprecation")
+    static String encode(ItemStack[] items) {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (BukkitObjectOutputStream out = new BukkitObjectOutputStream(bytes)) {
+            out.writeInt(items.length);
+            for (ItemStack item : items) {
+                out.writeObject(item);
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        return Base64.getEncoder().encodeToString(bytes.toByteArray());
+    }
+
+    /** Reads what MCRealm stores: the number of slots, then one item or null for each slot. */
+    @SuppressWarnings("deprecation")
+    static ItemStack[] decode(String contents) {
+        try (BukkitObjectInputStream in = new BukkitObjectInputStream(
+                new ByteArrayInputStream(Base64.getMimeDecoder().decode(contents)))) {
+            ItemStack[] items = new ItemStack[in.readInt()];
+            for (int slot = 0; slot &lt; items.length; slot++) {
+                items[slot] = (ItemStack) in.readObject();
+            }
+            return items;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new IllegalArgumentException("Unreadable page", e);
+        }
+    }
+
+    /** The API of MCRealm, or null on a server without it. Looked up at every call. */
+    private static MCRealmProvider mcrealm() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCRealm")
+                ? Bukkit.getServicesManager().load(MCRealmProvider.class) : null;
+    }
+}
+```
+
+2. Get the id of the realm from `MCRealmProvider`: `realmOfWorld(String worldName).id()` for the realm of a world, or
+   `realmByName(String realmName)`, an `Optional&lt;Realm&gt;`.
+
+3. Read the page first, change it, and write the whole page back. A write replaces every slot. Run one delivery for an
+   account at a time, or the second one removes the item of the first.
+
+4. `Bukkit.getPlayer` only knows this server. When several servers share the realms, make sure the player is offline
+   on all of them.
+
+5. The signature:
+
+   `CompletableFuture&lt;Void&gt; writePage(PageKind kind, UUID realmId, Account key, int pageNumber, String contents)`
+
+   - `pageNumber` is 1 to 1000. Below 1 the future fails with an `IllegalArgumentException`. The page limit of the
+     account is not checked, so do not write a page the account cannot open.
+   - `contents` is Base64 of the exact number of slots, at most 4,000,000 characters.
+   - A missing account is created.
+
+- `io.github.mcrealm.mcrealm.api.models.PageKind`: `INVENTORY` (25 slots a page), `ENDERCHEST` (45 slots a page).
+  `slots()` gives the number.
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns the data. `Account.player(uuid)`
+  is a player. A type of your own, such as `clan`, is lower-case letters, digits and `_`, starts with a letter
+  and has at most 50 characters. Any other type throws an `IllegalArgumentException`.
+
+These functions may be called on any thread and never block. Their futures complete on a thread of an HTTP client:
+do not touch a player, a world or an inventory there. Go back to the thread of the player first, on Folia with the
+scheduler of the entity. Never call `join()` or `get()` on a game thread.
+
+A future fails with an `IllegalStateException` when the central server refuses the request, and with an
+`IOException` when it cannot be reached. `whenComplete` gives you a `CompletionException` with that error as its cause.
+
+## Without MCRealm
+
+`deliver` gives `false`. Keep the item and give it another way. The provider is also missing while `enable` is `false` in `plugins/MCRealm/config.yml`, which is the default, and
+when MCRealm could not reach its central server at start.
+
+## Verification
+
+1. Leave the server, call `deliver` for your UUID, and join again. The item is in page 1 of your ender chest in that realm.
+2. Fill the page and call it again. It gives `false`, and nothing in the page changed.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCRealm</a>
+      <a class="btn" href="../../">About MCRealm</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

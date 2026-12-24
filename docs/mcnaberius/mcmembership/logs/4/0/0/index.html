@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCMembership change log 4.0.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCMembership.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcnaberius";
+    window.PAGE_SECTION = "mcmembership";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCMembership</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">4.0.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 4.0.0</h1>
+      <p class="lead">Permanent page for version 4.0.0. Older releases are in the
+        <a href="https://github.com/MCNaberius/mcmembership/tree/master/wiki/logs" target="_blank" rel="noopener">repository</a>.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">4.0.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-24</span>
+          </div>
+          <p>MCMembership has one API class now, and skills that show other plugins how to use it. This is a major version because the Java packages move and the plugin class loses its getters.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>accountType()</code>, <code>accountsReady()</code> and <code>accountUuid(UUID)</code> on <code>MCMembershipProvider</code>.</li>
+              <li><code>MCMembershipProvider</code> is registered with Bukkit's <code>ServicesManager</code>.</li>
+              <li>Skills for plugin developers in <code>skills/</code>: check, grant and revoke a membership.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>For plugin developers: the Java packages start with <code>io.github.mcnaberius.mcmembership</code>. The provider is <code>io.github.mcnaberius.mcmembership.common.MCMembershipProvider</code>.</li>
+              <li>The command, the player listener and the AI tools use the provider.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Removed</span></h3>
+            <ul>
+              <li><code>MCMembershipPlugin.getProvider()</code> and <code>getAccountSource()</code> (load the provider from the <code>ServicesManager</code>).</li>
+              <li><code>pruneExpired()</code> and <code>shutdown()</code> on the provider, and its constructor that takes a database.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>1. Replace the MCMembership jar and restart. Commands, permissions, <code>config.yml</code>, tables and stored data are unchanged. 2. Plugins built against MCMembership: use the 4.0.0 libraries, change the imports, and load the provider with <code>Bukkit.getServicesManager().load(MCMembershipProvider.class)</code>. The <code>bukkit</code> library is no longer needed.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="./">4.0.0 <span class="logs-nav__pill">Latest</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

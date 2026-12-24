@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read a Chat Session of MCAgentsChat — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin see whether a player is in an AI chat of MCAgentsChat, in which mode, what was said and whether an answer is pending. Use it when your plugin formats chat, shows a status or must not interrupt an AI conversation.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCAgentsChat</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Read a Chat Session of MCAgentsChat</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCAgentsChat</span>
+      <h1>Read a Chat Session of MCAgentsChat</h1>
+      <p class="lead">Lets another plugin see whether a player is in an AI chat of MCAgentsChat, in which mode, what was said and whether an answer is pending. Use it when your plugin formats chat, shows a status or must not interrupt an AI conversation.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcagentschat-read-session/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcagentschat-read-session/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcagentschat-read-session
+description: Lets another plugin see whether a player is in an AI chat of MCAgentsChat, in which mode, what was said and whether an answer is pending. Use it when your plugin formats chat, shows a status or must not interrupt an AI conversation.
+metadata:
+  tags: agents/skill plugin/mcagentschat
+  updated: "2026-12-24"
+---
+
+# Read a Chat Session of MCAgentsChat
+
+This reads the session a player has with the AI on this server.
+
+## When to Use
+
+- Your chat plugin must leave the lines of an AI session alone.
+- A scoreboard or placeholder shows that a player is talking to the AI.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- A server with MCLibs, MCAgents and MCAgentsChat. MCAgentsChat is off until `enable: true` is set in `plugins/MCAgentsChat/config.yml`.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCLibs, MCAgents, MCAgentsChat]
+folia-supported: true
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCPaimon/mcagents-chat'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.9.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcengine.mclibs.api.agent.ChatTurn;
+import io.github.mcpaimon.mcagentschat.common.ChatSessions;
+import io.github.mcpaimon.mcagentschat.common.MCAgentsChatProvider;
+
+import org.bukkit.Bukkit;
+
+import java.util.List;
+import java.util.UUID;
+
+/** The only class of this plugin that reads AI chats. */
+public final class AiStatus {
+
+    /** @return a short status such as "AI Chat Mode, 2 answers", or "" without a session */
+    public String status(UUID playerId) {
+        MCAgentsChatProvider chat = chat();
+        if (chat == null || !chat.isOpen(playerId)) {
+            return "";
+        }
+        String mode = chat.mode(playerId).map(ChatSessions.Mode::displayName).orElse("");
+        List&lt;ChatTurn&gt; turns = chat.history(playerId);
+        String waiting = chat.isAwaitingReply(playerId) ? ", waiting" : "";
+        return mode + ", " + turns.size() / 2 + " answers" + waiting;
+    }
+
+    /** The API of MCAgentsChat, or null on a server without it. Looked up at every call. */
+    private static MCAgentsChatProvider chat() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCAgentsChat")
+                ? Bukkit.getServicesManager().load(MCAgentsChatProvider.class) : null;
+    }
+}
+```
+
+   Keep every MCAgentsChat type inside this class. The rest of your plugin calls it with plain types, so it also loads on
+   a server without MCAgentsChat.
+
+2. The functions. All read memory, answer at once and may be called on any thread:
+
+| Function of `MCAgentsChatProvider` | Returns |
+|---|---|
+| `boolean isOpen(UUID sessionId)` | True while a session is open in either mode |
+| `Optional&lt;ChatSessions.Mode&gt; mode(UUID sessionId)` | `CHAT` or `ASK`, empty without a session. `displayName()` of a mode is `AI Chat Mode` or `AI Ask Mode` |
+| `List&lt;ChatTurn&gt; history(UUID sessionId)` | An unchangeable copy, oldest first. Empty in `ASK` mode |
+| `boolean isAwaitingReply(UUID sessionId)` | True while a player waits for an answer. Always false for the server |
+
+3. The types: `io.github.mcengine.mclibs.api.agent.ChatTurn(String role, String content)` with the role `user` or
+   `assistant`, and `io.github.mcpaimon.mcagentschat.common.ChatSessions.Mode`.
+4. What a player said is private. Do not show `history` to other players or write it anywhere.
+
+A session id is the player's UUID. The server's own session, which the console uses, has the id
+`UUID.fromString(ToolCaller.SERVER.accountUuid())`.
+
+## Without MCAgentsChat
+
+`status` returns an empty string. No player is in an AI chat then. The provider is also missing while `enable` is `false` in the config of MCAgentsChat, which is the default,
+and when MCAgents is not installed.
+
+## Verification
+
+1. Without a session `status` is empty.
+2. Type `/chat` and send a line. After the answer `status` is `AI Chat Mode, 1 answers`.
+3. Remove MCAgentsChat and start again. Your plugin starts with no error.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCAgentsChat</a>
+      <a class="btn" href="../../">About MCAgentsChat</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

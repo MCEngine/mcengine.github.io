@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCPackage — MCEngine docs</title>
+  <meta name="description" content="MCPackage finds plugins, checks their versions, resolves what they depend on and downloads them, by command or through an AI agent.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcseere";
+    window.PAGE_SECTION = "mcpackage";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCSeere</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">MCPackage</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Plugin · MCSeere</span>
+      <h1>MCPackage</h1>
+      <p class="lead">MCPackage finds plugins, checks their versions, resolves what they depend on and downloads them, by command or through an AI agent.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.14.0</span>
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge">Needs MCLibs</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="skills/">Skills</a>
+        <a class="btn" href="logs/">Change log</a>
+        <a class="btn" href="https://github.com/MCSeere/mcpackage" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What it does</h2>
+      <ul>
+        <li><strong>Five sources.</strong> GitHub, GitLab, Modrinth, Hangar and SpigotMC.</li>
+        <li><strong>Safe downloads.</strong> A download never replaces a running plugin. Updates take effect at the next restart.</li>
+        <li><strong>Records.</strong> It remembers only the plugins it installed, and updates or removes only those.</li>
+        <li><strong>AI tools.</strong> With <a href="../../mcpaimon/mcagents/">MCAgents</a> installed, an agent gets one tool for each source and operation.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Commands</h2>
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/mcpackage search &lt;words&gt;</code></td><td>Searches the sources.</td></tr>
+          <tr><td><code>/mcpackage install ...</code></td><td>Downloads a plugin.</td></tr>
+          <tr><td><code>/mcpackage uninstall ...</code></td><td>Removes a plugin that MCPackage installed.</td></tr>
+          <tr><td><code>/mcpackage update</code></td><td>Checks for updates and downloads them.</td></tr>
+          <tr><td><code>/mcpackage reload</code></td><td>Reads the config again.</td></tr>
+        </tbody>
+      </table>
+      <p><code>/package</code> is an alias. Every subcommand has its own node under <code>mcseere.mcpackage.</code>, for operators by default, because this plugin changes what the server runs.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Install</h2>
+      <p>Download <code>MCPackage-0.14.0.jar</code> from the
+        <a href="https://github.com/MCSeere/mcpackage/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a>. The one jar runs on SpigotMC, PaperMC and Folia. Start the server once,
+        set <code>enable</code> to <code>true</code> in <code>plugins/MCPackage/config.yml</code>, and restart.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">For developers</h2>
+      <p>Other plugins use one class, <code>MCPackageProvider</code>, which MCPackage registers with the Bukkit services manager. With it
+        a plugin can search the sources, read versions, install, uninstall and update plugins, and read the installed ones. The <a href="skills/">skills</a> show each of these jobs, step by step, for you or your AI.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

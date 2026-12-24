@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCBackpack — MCEngine docs</title>
+  <meta name="description" content="MCBackpack gives players backpacks: items that hold other items, keep them on every server that shares the storage, and can be locked with a password.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcvalac";
+    window.PAGE_SECTION = "mcbackpack";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCValac</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">MCBackpack</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Plugin · MCValac</span>
+      <h1>MCBackpack</h1>
+      <p class="lead">MCBackpack gives players backpacks: items that hold other items, keep them on every server that shares the storage, and can be locked with a password.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v4.0.0</span>
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge">Needs MCLibs</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="skills/">Skills</a>
+        <a class="btn" href="logs/">Change log</a>
+        <a class="btn" href="https://github.com/MCValac/mcbackpack" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What it does</h2>
+      <ul>
+        <li><strong>Safe storage.</strong> A backpack is reserved while it is open, and its contents are kept until they are stored.</li>
+        <li><strong>Passwords.</strong> The owner can set, change and remove one. Only a hash of it is stored.</li>
+        <li><strong>Looks.</strong> A backpack can have its own head texture or model data.</li>
+        <li><strong>Storage.</strong> SQLite, MySQL, PostgreSQL, MongoDB, or the <a href="../../mcengine/server-expressjs/">central server</a>.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Commands</h2>
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/bp create ...</code></td><td>Creates a backpack.</td></tr>
+          <tr><td><code>/bp texture ...</code></td><td>Gives an item that changes the texture of a backpack.</td></tr>
+          <tr><td><code>/bp get ...</code></td><td>Gives an item that changes the model data of a backpack.</td></tr>
+          <tr><td><code>/bp help</code></td><td>Lists every subcommand, with the ones for passwords.</td></tr>
+        </tbody>
+      </table>
+      <p><code>/backpack</code> is an alias. <code>mcbackpack.create</code>, <code>mcbackpack.texture</code> and <code>mcbackpack.get</code> are for operators by default.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Install</h2>
+      <p>Download <code>MCBackpack-4.0.0.jar</code> from the
+        <a href="https://github.com/MCValac/mcbackpack/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a>. The one jar runs on SpigotMC, PaperMC and Folia. Start the server once,
+        set <code>enable</code> to <code>true</code> in <code>plugins/MCBackpack/config.yml</code>, and restart.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">For developers</h2>
+      <p>Other plugins use one class, <code>MCBackpackProvider</code>, which MCBackpack registers with the Bukkit services manager. With it
+        a plugin can create, open and read a backpack. The <a href="skills/">skills</a> show each of these jobs, step by step, for you or your AI.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

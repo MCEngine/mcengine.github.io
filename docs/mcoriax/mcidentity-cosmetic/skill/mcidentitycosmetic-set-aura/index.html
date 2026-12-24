@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set the Aura of a Player — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin set or clear the aura a player wears in MCIdentityCosmetic. Use it when your plugin grants or removes an aura, such as from a shop or a reward.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCIdentityCosmetic</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Set the Aura of a Player</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCIdentityCosmetic</span>
+      <h1>Set the Aura of a Player</h1>
+      <p class="lead">Lets another plugin set or clear the aura a player wears in MCIdentityCosmetic. Use it when your plugin grants or removes an aura, such as from a shop or a reward.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcidentitycosmetic-set-aura/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcidentitycosmetic-set-aura/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcidentitycosmetic-set-aura
+description: Lets another plugin set or clear the aura a player wears in MCIdentityCosmetic. Use it when your plugin grants or removes an aura, such as from a shop or a reward.
+metadata:
+  tags: agents/skill plugin/mcidentitycosmetic
+  updated: "2026-12-24"
+---
+
+# Set the Aura of a Player
+
+MCIdentityCosmetic stores the aura by player UUID, apart from the skin.
+
+## When to Use
+
+- Your plugin gives a player an aura, or takes it away.
+
+The write checks no permission and no profession, and fires no event. Check your own rules first.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
+- The server runs MCIdentityCosmetic 0.8.0 with MCLibs and MCIdentity 7.0.0 or newer.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCIdentityCosmetic]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. The account needs access to the repositories.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCOriax/mcidentity-cosmetic'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.8.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.8.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add the class. It uses `io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider`, from Bukkit's services manager:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
+
+import org.bukkit.Bukkit;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Sets a aura. Create it only when MCIdentityCosmetic runs. */
+public final class AuraSetter {
+
+    private final MCIdentityCosmeticProvider cosmetics =
+            Bukkit.getServicesManager().load(MCIdentityCosmeticProvider.class);
+
+    public CompletableFuture&lt;Void&gt; give(UUID playerUuid) {
+        if (cosmetics == null) {
+            return CompletableFuture.failedFuture(new IllegalStateException("MCIdentityCosmetic is not enabled"));
+        }
+        return cosmetics.saveAura(playerUuid, "ember");
+    }
+
+    public CompletableFuture&lt;Void&gt; clear(UUID playerUuid) {
+        if (cosmetics == null) {
+            return CompletableFuture.completedFuture(null);
+        }
+        return cosmetics.saveAura(playerUuid, null);
+    }
+}
+```
+
+2. Create it only when MCIdentityCosmetic runs:
+
+```java
+if (getServer().getPluginManager().isPluginEnabled("MCIdentityCosmetic")) {
+    new AuraSetter().give(java.util.UUID.randomUUID());
+}
+```
+
+3. Know the contract:
+
+   - `CompletableFuture&lt;Void&gt; saveAura(UUID playerUuid, String aura)`. A null UUID throws `NullPointerException`.
+   - `null` clears the aura. A blank text reads back as no aura. The skin is not changed.
+   - Any code is accepted; there is no list of auras. Keep it to 255 characters at most, because MySQL and PostgreSQL reject more.
+   - A failed write is logged as a warning and the future still completes. Read it back with
+     `getCosmetics(playerUuid)` (a future with `Cosmetics(String skin, String aura)`) when you must be sure.
+   - Call it from any thread. The future completes on a storage thread.
+   - Two writes of the same field for one player within milliseconds can be stored in either order.
+
+## Without MCIdentityCosmetic
+
+The class is never created. `load` gives `null` while MCIdentityCosmetic is not enabled. Its `config.yml` ships with `enable: false`, so
+that is the default.
+
+## Verification
+
+1. Call `give` for your player, then run `/cosmetic info`. The aura is shown as your code.
+2. Call `clear` and run it again. It shows `none`.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCIdentityCosmetic</a>
+      <a class="btn" href="../../">About MCIdentityCosmetic</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

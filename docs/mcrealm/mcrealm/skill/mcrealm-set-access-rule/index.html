@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set an Access Rule of MCRealm — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin change who may enter a realm or a world of MCRealm, by requiring a membership or by letting in or keeping out one account. Use it when your plugin sells or controls entry to a realm.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Set an Access Rule of MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCRealm</span>
+      <h1>Set an Access Rule of MCRealm</h1>
+      <p class="lead">Lets another plugin change who may enter a realm or a world of MCRealm, by requiring a membership or by letting in or keeping out one account. Use it when your plugin sells or controls entry to a realm.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcrealm-set-access-rule/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcrealm-set-access-rule/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcrealm-set-access-rule
+description: Lets another plugin change who may enter a realm or a world of MCRealm, by requiring a membership or by letting in or keeping out one account. Use it when your plugin sells or controls entry to a realm.
+metadata:
+  tags: agents/skill plugin/mcrealm
+  updated: "2026-12-24"
+---
+
+# Set an Access Rule of MCRealm
+
+A realm or a world of MCRealm can have rules on who may enter. This skill reads and changes them. The rules are the same on every server of the network.
+
+## When to Use
+
+- Your plugin sells entry to a realm to single players.
+- An event of your plugin is only for holders of a membership type.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin. MCRealm needs MCLibs, and you use types of both:
+
+```yaml
+softdepend: [MCLibs, MCRealm]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. MCRealm is private, so the account needs access to it.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCRealm/mcrealm'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.5.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcengine.mclibs.api.access.AccessRule;
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcrealm.mcrealm.api.models.AccessSubject;
+import io.github.mcrealm.mcrealm.common.MCRealmProvider;
+
+import org.bukkit.Bukkit;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Lets single players into a realm that needs a membership. */
+public final class RealmTickets {
+
+    /** Only holders of this membership type, and players with a ticket, may enter from now on. */
+    public CompletableFuture&lt;Boolean&gt; requireMembership(UUID realmId, String membershipType) {
+        MCRealmProvider mcrealm = mcrealm();
+        return mcrealm == null ? CompletableFuture.completedFuture(false)
+                : mcrealm.addAccessRule(AccessSubject.realm(realmId), AccessRule.require(membershipType));
+    }
+
+    /** @return a future with true when the ticket is new */
+    public CompletableFuture&lt;Boolean&gt; give(UUID realmId, UUID playerId) {
+        MCRealmProvider mcrealm = mcrealm();
+        return mcrealm == null ? CompletableFuture.completedFuture(false)
+                : mcrealm.addAccessRule(AccessSubject.realm(realmId), AccessRule.allow(Account.player(playerId)));
+    }
+
+    /** @return a future with true when the player had a ticket */
+    public CompletableFuture&lt;Boolean&gt; take(UUID realmId, UUID playerId) {
+        MCRealmProvider mcrealm = mcrealm();
+        return mcrealm == null ? CompletableFuture.completedFuture(false)
+                : mcrealm.removeAccessRule(AccessSubject.realm(realmId), AccessRule.allow(Account.player(playerId)));
+    }
+
+    /** The API of MCRealm, or null on a server without it. Looked up at every call. */
+    private static MCRealmProvider mcrealm() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCRealm")
+                ? Bukkit.getServicesManager().load(MCRealmProvider.class) : null;
+    }
+}
+```
+
+2. Get the id of the realm from `MCRealmProvider`: `realmByName(String realmName)`, an `Optional&lt;Realm&gt;`. For a world
+   use `world(String worldName)`, an `Optional&lt;WorldRecord&gt;`, and its `id()`.
+
+3. Choose the rule:
+
+| Rule | Meaning |
+|---|---|
+| none | Everyone may enter |
+| `AccessRule.require(String membershipType)` | Only holders of a required type may enter. One of several is enough |
+| `AccessRule.allow(Account account)` | This account may enter, whatever is required |
+| `AccessRule.deny(Account account)` | This account may never enter. It beats the other rules |
+
+   An `allow` rule keeps nobody out by itself. Without a `require` rule everyone still may enter.
+
+4. The signatures:
+
+   - `CompletableFuture&lt;Boolean&gt; addAccessRule(AccessSubject subject, AccessRule rule)`: `true` when it was new.
+   - `CompletableFuture&lt;Boolean&gt; removeAccessRule(AccessSubject subject, AccessRule rule)`: `true` when it existed.
+   - `CompletableFuture&lt;List&lt;AccessRule&gt;&gt; accessRules(AccessSubject subject)`: every rule.
+   - `CompletableFuture&lt;List&lt;AccessRule&gt;&gt; replaceAccessRules(AccessSubject subject, List&lt;AccessRule&gt; rules)`: removes
+     every old rule, also those of administrators and other plugins. Prefer to add and remove your own.
+
+5. A new rule applies to the next entry. Players who are already inside stay there. Rules of the global realm are
+   never checked.
+
+- `io.github.mcrealm.mcrealm.api.models.AccessSubject`: the place. `AccessSubject.realm(realm.id())` or
+  `AccessSubject.world(world.id())`.
+- `io.github.mcengine.mclibs.api.access.AccessRule(AccessRuleKind kind, String membershipType, Account account)`. The kinds
+  are `REQUIRE`, `ALLOW` and `DENY`.
+- A membership type is lower-case letters, digits and `_`, starts with a letter and has at most 50 characters. Any
+  other text throws an `IllegalArgumentException`.
+- `Account` is `io.github.mcengine.mclibs.api.account.Account`, and `Account.player(uuid)` is a player.
+
+These functions may be called on any thread and never block. Their futures complete on a thread of an HTTP client:
+do not touch a player, a world or an inventory there. Go back to the thread of the player first, on Folia with the
+scheduler of the entity. Never call `join()` or `get()` on a game thread.
+
+A future fails with an `IllegalStateException` when the central server refuses the request, and with an
+`IOException` when it cannot be reached. `whenComplete` gives you a `CompletionException` with that error as its cause.
+
+## Without MCRealm
+
+Every function gives `false`. Do not sell tickets then. The provider is also missing while `enable` is `false` in `plugins/MCRealm/config.yml`, which is the default, and
+when MCRealm could not reach its central server at start.
+
+## Verification
+
+1. Call `requireMembership` with `premium` and run `/mcrealm rule &lt;realm&gt; list`. It shows `require premium`.
+2. As a player without that membership and without operator rights, run `/mcrealm join &lt;realm&gt;`. You are refused.
+3. Call `give` for that player and join again. You get in.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCRealm</a>
+      <a class="btn" href="../../">About MCRealm</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

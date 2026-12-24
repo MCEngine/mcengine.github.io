@@ -1,2 +1,5 @@
 # Agent working plans (scratch)
 .agents/plans/
+
+# Python bytecode
+__pycache__/

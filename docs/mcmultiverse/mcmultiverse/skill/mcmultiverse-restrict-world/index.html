@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restrict a World with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin decide who may enter a world of MCMultiverse with require, allow and deny rules, and ask whether a player may enter. Use it when your plugin makes a members-only, private or guild world.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Restrict a World with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Restrict a World with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin decide who may enter a world of MCMultiverse with require, allow and deny rules, and ask whether a player may enter. Use it when your plugin makes a members-only, private or guild world.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-restrict-world/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-restrict-world/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-restrict-world
+description: Lets another Minecraft plugin decide who may enter a world of MCMultiverse with require, allow and deny rules, and ask whether a player may enter. Use it when your plugin makes a members-only, private or guild world.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-24"
+---
+
+# Restrict a World with MCMultiverse
+
+Changes the access rules of a registered world and asks for the decision about one player.
+
+## When to Use
+
+- Your plugin opens a world only to players with a membership, or to the members of a guild.
+- Your plugin must know whether a player may enter before it offers the world.
+
+Not for moving a player into a world.
+
+## Prerequisites
+
+- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin. It makes a world private to a list of players.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.guilds;
+
+import io.github.mcengine.mclibs.api.access.AccessRule;
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord;
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Keeps a world for the members of a guild when the server has MCMultiverse. */
+public final class PrivateWorld {
+
+    /** Only these players and holders of the membership guild_guest may enter. Completes with false when there is no such world. */
+    public CompletableFuture&lt;Boolean&gt; reserve(String worldName, Collection&lt;UUID&gt; members) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        Optional&lt;WorldRecord&gt; world = multiverse.world(worldName);
+        if (world.isEmpty()) {
+            return CompletableFuture.completedFuture(false);
+        }
+        List&lt;AccessRule&gt; rules = new ArrayList&lt;&gt;();
+        rules.add(AccessRule.require("guild_guest")); // without a require rule everyone may enter
+        for (UUID member : members) {
+            rules.add(AccessRule.allow(Account.player(member)));
+        }
+        return multiverse.replaceAccessRules(world.get().id(), rules).thenApply(stored -&gt; true);
+    }
+
+    /** Bans one player. Completes with true when the rule is new. */
+    public CompletableFuture&lt;Boolean&gt; ban(String worldName, UUID playerId) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.world(worldName)
+                .map(world -&gt; multiverse.addAccessRule(world.id(), AccessRule.deny(Account.player(playerId))))
+                .orElseGet(() -&gt; CompletableFuture.completedFuture(false));
+    }
+
+    /** Completes with true when the player may enter now. */
+    public CompletableFuture&lt;Boolean&gt; mayEnter(String worldName, UUID playerId) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.world(worldName)
+                .map(world -&gt; multiverse.checkAccess(world.id(), Account.player(playerId)).thenApply(decision -&gt; decision.allowed()))
+                .orElseGet(() -&gt; CompletableFuture.completedFuture(false));
+    }
+}
+```
+
+2. Call `reserve` again whenever the members change. It replaces every rule of the world, also the ones that an admin added:
+
+```java
+privateWorld.reserve("guild_hall", memberIds);
+```
+
+   Use `addAccessRule` and `removeAccessRule` instead when the world keeps rules of others.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `Optional&lt;WorldRecord&gt; world(String name)` | A registered world by its exact name, from memory. `world(UUID id)` finds it by id. |
+| `CompletableFuture&lt;List&lt;AccessRule&gt;&gt; accessRules(UUID worldId)` | Every rule of the world. Empty means open to everyone. |
+| `CompletableFuture&lt;List&lt;AccessRule&gt;&gt; replaceAccessRules(UUID worldId, List&lt;AccessRule&gt; rules)` | The stored rules. An empty list opens the world to everyone. |
+| `CompletableFuture&lt;Boolean&gt; addAccessRule(UUID worldId, AccessRule rule)` | `true` when added, `false` when the world had it. |
+| `CompletableFuture&lt;Boolean&gt; removeAccessRule(UUID worldId, AccessRule rule)` | `true` when removed, `false` when the world did not have it. |
+| `CompletableFuture&lt;AccessDecision&gt; checkAccess(UUID worldId, Account account)` | The decision, without moving anyone. |
+
+The types in them:
+
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player. `type` is lower-case snake_case, starts with a letter and has at most 50 characters. Choose your own, such as `guild` or `clan`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
+- `io.github.mcengine.mclibs.api.access.AccessRule(AccessRuleKind kind, String membershipType, Account account)`: make one with `AccessRule.require(String membershipType)`, `AccessRule.allow(Account account)` or `AccessRule.deny(Account account)`. The kinds in `AccessRuleKind` are `REQUIRE`, `ALLOW` and `DENY`.
+- `io.github.mcengine.mclibs.api.access.AccessDecision(AccessOutcome outcome, List&lt;String&gt; requiredMemberships)`: `allowed()` is the answer.
+- `io.github.mcengine.mclibs.api.access.AccessOutcome`: allowed are `OPEN`, `ALLOWED` and `MEMBERSHIP`; refused are `CLOSED`, `DENIED` and `MEMBERSHIP_REQUIRED`.
+
+## How the Decision Is Made
+
+1. A closed world refuses everyone.
+2. A deny rule refuses the account, whatever else matches.
+3. An allow rule lets the account in.
+4. With one or more require rules, the account needs an active membership of one of those types.
+5. Without a require rule everyone may enter. An allow rule alone does not close a world.
+
+The rules are checked when a player enters through MCMultiverse. A teleport by the server or by another plugin is stopped only when the world is closed. Changed rules do not move out the players who are inside. The functions that take a `worldId` fail when there is no such world.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCMultiverse
+
+Every method completes with `false`. Protect the world in your own plugin then, or say that private worlds need MCMultiverse.
+
+## Verification
+
+1. Reserve a world for one player, then run `/mcmultiverse world info` with its name. It lists the rules.
+2. That player travels with `/mcmultiverse world access`. Another player is refused.
+3. Ban the first player. The same command now refuses them too.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

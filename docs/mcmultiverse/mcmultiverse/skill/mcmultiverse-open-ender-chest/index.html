@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open a Shared Ender Chest with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin open a shared ender chest page of a player, guild or clan through MCMultiverse, and keep working when it is not installed. Use it when your plugin needs a storage page that several players see live and that is kept in the database.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Open a Shared Ender Chest with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Open a Shared Ender Chest with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin open a shared ender chest page of a player, guild or clan through MCMultiverse, and keep working when it is not installed. Use it when your plugin needs a storage page that several players see live and that is kept in the database.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-open-ender-chest/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-open-ender-chest/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-open-ender-chest
+description: Lets another Minecraft plugin open a shared ender chest page of a player, guild or clan through MCMultiverse, and keep working when it is not installed. Use it when your plugin needs a storage page that several players see live and that is kept in the database.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-24"
+---
+
+# Open a Shared Ender Chest with MCMultiverse
+
+Shows one ender chest page of any account to an online player. MCMultiverse stores the items, and every viewer of a page sees the same live contents.
+
+## When to Use
+
+- Your guild or clan plugin gives its members one common chest.
+- Your plugin opens an ender chest page of a player from a menu or an item.
+
+Not for reading or filling a page without showing it.
+
+## Prerequisites
+
+- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin. It opens page 1 to the page limit of a guild.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.guilds;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Shows the common chest of a guild when the server has MCMultiverse. */
+public final class GuildChest {
+
+    /** Completes with true when the page opened. */
+    public CompletableFuture&lt;Boolean&gt; open(Player member, UUID guildId, int page) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.openEnderChest(member.getUniqueId(), new Account("guild", guildId), page);
+    }
+}
+```
+
+2. Check that the player belongs to the guild, then call it. MCMultiverse checks no permission and no membership of your guild:
+
+```java
+guildChest.open(player, guildId, 1);
+```
+
+   Always use the same UUID for the same guild. The account is created on the first call, with one page.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `CompletableFuture&lt;Boolean&gt; openEnderChest(UUID viewer, Account key, int pageNumber)` | `true` when the page opened. `false` when the player is not online, the page is above the limit of the account, or the contents could not be read. MCMultiverse tells an online player the reason in chat. Pages start at 1. |
+
+The types in them:
+
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player. `type` is lower-case snake_case, starts with a letter and has at most 50 characters. Choose your own, such as `guild` or `clan`.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCMultiverse
+
+`open` completes with `false` at once. Hide the button of the chest, or tell the player that this server has no guild chest.
+
+## Verification
+
+1. Open the chest as two members at once. An item that one puts in appears for the other.
+2. Close it, restart the server and open it again. The item is still there.
+3. Open page 2 of a new guild. The result is `false`, and the player reads how many pages there are.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

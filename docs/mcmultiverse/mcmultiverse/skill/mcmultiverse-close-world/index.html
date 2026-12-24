@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Close and Open a World with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin close a world of MCMultiverse for players and open it again without losing its data. Use it when your plugin runs events, seasons, resets or maintenance in a world.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Close and Open a World with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Close and Open a World with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin close a world of MCMultiverse for players and open it again without losing its data. Use it when your plugin runs events, seasons, resets or maintenance in a world.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-close-world/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-close-world/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-close-world
+description: Lets another Minecraft plugin close a world of MCMultiverse for players and open it again without losing its data. Use it when your plugin runs events, seasons, resets or maintenance in a world.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-24"
+---
+
+# Close and Open a World with MCMultiverse
+
+Closes a registered world, which moves its players to the main world, and opens it again later. The folder, the chests and the rules are kept.
+
+## When to Use
+
+- Your event plugin opens an arena world only while the event runs.
+- Your plugin works on the files of a world and nobody may be in it.
+
+Not for keeping out some players while others stay.
+
+## Prerequisites
+
+- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin. It opens and closes the world of an event.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.events;
+
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+
+import java.util.concurrent.CompletableFuture;
+
+/** Opens and closes the world of an event when the server has MCMultiverse. */
+public final class EventWorld {
+
+    /** Call it on the main thread (Folia: the global region thread). Completes with true when the world is as asked. */
+    public CompletableFuture&lt;Boolean&gt; setOpen(String worldName, boolean open) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return (open ? multiverse.openWorld(worldName) : multiverse.closeWorld(worldName))
+                .thenApply(world -&gt; world.isOpen() == open);
+    }
+}
+```
+
+2. Close the world when the event ends, and go on only after the future is done, because the players leave first:
+
+```java
+eventWorld.setOpen("arena", false).whenComplete((closed, error) -&gt; {
+    if (error != null) {
+        getLogger().warning("The arena could not be closed: " + error);
+    }
+});
+```
+
+   Players with the permission to open the world may still enter a closed one that is loaded.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `CompletableFuture&lt;WorldRecord&gt; openWorld(String name)` | The stored world, now open. It is loaded first, except on Folia. Fails when it is not registered. |
+| `CompletableFuture&lt;WorldRecord&gt; closeWorld(String name)` | The stored world, now closed, once its players are at the spawn of the main world. It is saved and unloaded, except on Folia, where it stays loaded and closed. Fails for the main world and when it is not registered. |
+
+The types in them:
+
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: the owner of a world.
+
+## Threads and Failures
+
+- No function blocks. Call `closeWorld` on the main thread, and on Folia on the global region thread. `openWorld` may be called from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCMultiverse
+
+`setOpen` completes with `false`. Move the players and unload the world in your own plugin then.
+
+## Verification
+
+1. Stand in the world and call `setOpen(worldName, false)`. You are at the spawn of the main world.
+2. `/mcmultiverse world list` shows the world as closed. Travelling there is refused.
+3. Call `setOpen(worldName, true)`. You can travel there, and everything you built is still there.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

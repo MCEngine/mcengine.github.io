@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open a Market for a Player — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin open a shop menu of MCEconomyMarket for an online player, where they buy and sell. Use it when your plugin has an NPC, sign or menu button that leads to a shop.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCEconomyMarket</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Open a Market for a Player</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCEconomyMarket</span>
+      <h1>Open a Market for a Player</h1>
+      <p class="lead">Lets another plugin open a shop menu of MCEconomyMarket for an online player, where they buy and sell. Use it when your plugin has an NPC, sign or menu button that leads to a shop.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mceconomymarket-open-market/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mceconomymarket-open-market/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mceconomymarket-open-market
+description: Lets another plugin open a shop menu of MCEconomyMarket for an online player, where they buy and sell. Use it when your plugin has an NPC, sign or menu button that leads to a shop.
+metadata:
+  tags: agents/skill plugin/mceconomymarket
+  updated: "2026-12-24"
+---
+
+# Open a Market for a Player
+
+This skill opens the shop menu of one market. MCEconomyMarket handles the clicks, the items and the money.
+
+## When to Use
+
+- A click on your NPC or sign opens the food shop.
+- Your server menu has a button for each shop.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCEconomyMarket]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCClauneck/mceconomy-market'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcclauneck:mceconomy-market-api:4.0.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-common:4.0.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+- The server needs MCEconomyMarket with `enable: true` in `plugins/MCEconomyMarket/config.yml`, and
+  MCLibs and MCEconomy, which it depends on.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcclauneck.mceconomymarket.common.MCEconomyMarketProvider;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+/** Opens a shop for a player, for example from an NPC. */
+public final class ShopOpener {
+
+    /** Call it on the thread of the player. */
+    public void open(Player player, String marketId) {
+        MCEconomyMarketProvider markets = markets();
+        if (markets == null || !markets.openMarket(player.getUniqueId(), marketId, 1)) {
+            player.sendMessage("This shop is closed.");
+        }
+    }
+
+    /** The API of MCEconomyMarket, or null on a server without it. Looked up at every call. */
+    private static MCEconomyMarketProvider markets() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCEconomyMarket")
+                ? Bukkit.getServicesManager().load(MCEconomyMarketProvider.class) : null;
+    }
+}
+```
+
+2. The signatures:
+
+   `boolean openMarket(UUID playerUuid, String marketId, int page)`
+
+   - `true` when the menu opened. `false` when the player is not online on this server or there is no such market.
+   - The id is matched exactly first and then ignoring case. It must not be `null`.
+   - `page` starts at 1. A number outside 1 to 100000 is moved into that range.
+
+Call it on the thread that owns the player: the main thread on SpigotMC and PaperMC, the entity scheduler on
+Folia (`player.getScheduler().run(plugin, task -&gt; open(player, "ore"), null)`). A click or command event of
+that player is already on it.
+
+It checks no permission, so check your own first. `/market` asks for
+`mcclauneck.mceconomymarket.command.use`; check it too when your shop should follow the same rule.
+
+## Without the Plugin
+
+The player is told that the shop is closed. The provider is also missing while `enable` is `false` in `plugins/MCEconomyMarket/config.yml`.
+
+## Verification
+
+1. Run your code for `ore`. The menu `Market: ore | P1` opens.
+2. Left-click an item. It is bought as it is through `/market ore`.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCEconomyMarket</a>
+      <a class="btn" href="../../">About MCEconomyMarket</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

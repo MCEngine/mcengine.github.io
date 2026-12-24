@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCRealm change log 0.5.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in version 0.5.0 of MCRealm.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "mcrealm";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.5.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.5.0</h1>
+      <p class="lead">Permanent page for version 0.5.0. Older releases are in the
+        <a href="https://github.com/MCRealm/mcrealm/tree/master/wiki/logs" target="_blank" rel="noopener">repository</a>.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.5.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-24</span>
+          </div>
+          <p>The whole developer API of MCRealm is now one class, <code>MCRealmProvider</code>, and the repository has a guide for each job another plugin has with it. Commands, permission nodes, configuration keys and stored data are unchanged.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li>Developer API: <code>MCRealmProvider</code> also finds worlds, realm types by code and the global realm, reads and changes access rules and memberships, checks access, and lists the servers.</li>
+              <li><code>skills/</code> holds 11 short guides for developers and AI agents, such as opening an ender chest. Each file is complete on its own.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>Developer API: <code>MCRealmProvider</code> in <code>io.github.mcrealm:mcrealm-common</code> replaces <code>MCRealmApi</code>. Its functions keep their names, parameters and results.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Removed</span></h3>
+            <ul>
+              <li>Developer API: <code>MCRealmApi</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <ul>
+              <li>Replace the MCRealm jar and restart. MCLibs 0.2.0 or newer is still required.</li>
+              <li>Plugins that use the API: compile against <code>io.github.mcrealm:mcrealm-common</code> 0.5.0 and load <code>io.github.mcrealm.mcrealm.common.MCRealmProvider</code> from the <code>ServicesManager</code> instead of <code>MCRealmApi</code>.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="./">0.5.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../4/0/">0.4.0</a></li>
+          <li><a href="../../3/0/">0.3.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

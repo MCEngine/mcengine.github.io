@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCAchievement change log — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCAchievement.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcbelial";
+    window.PAGE_SECTION = "mcachievement";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/logs/logs.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCAchievement</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Change log</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log</h1>
+      <p class="lead">What changed in each release of MCAchievement, newest first. Older releases are in the
+        <a href="https://github.com/MCBelial/mcachievement/tree/master/wiki/logs" target="_blank" rel="noopener">repository</a>.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.7.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-24</span>
+          </div>
+          <p>MCAchievement has one API class now, and skills that show other plugins how to use it. This release breaks plugins built against 0.6.x.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>unload(Account)</code> on <code>MCAchievementProvider</code>: writes an account's progress and drops it from memory.</li>
+              <li><code>definitions()</code> and <code>definitionsIn(category)</code> on <code>MCAchievementProvider</code>.</li>
+              <li>Skills for plugin developers in <code>skills/</code>: list achievements, read progress, award and unload.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>For plugin developers: <code>MCAchievementProvider</code> is a class in <code>io.github.mcbelial.mcachievement.common</code>, published as <code>mcachievement-common</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Removed</span></h3>
+            <ul>
+              <li>The <code>io.github.mcbelial.mcachievement.api.MCAchievementProvider</code> interface and <code>AchievementService</code>.</li>
+              <li><code>registry()</code> and <code>AchievementRegistry</code> (use <code>definitions()</code>, <code>definition(id)</code> and <code>definitionsIn(category)</code>).</li>
+              <li><code>MCAchievementPlugin.provider()</code> (load the provider from the <code>ServicesManager</code>).</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>1. Replace the MCAchievement jar and restart. Permission nodes, <code>config.yml</code>, tables and stored progress are unchanged. 2. Plugins built against MCAchievement: compile against <code>mcachievement-api</code> and <code>mcachievement-common</code> 0.7.0 and change the import of the provider.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="./">0.7.0 <span class="logs-nav__pill">Latest</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

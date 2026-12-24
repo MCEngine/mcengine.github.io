@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read the Equipped Runes of a Player — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin read the runes a player has equipped in MCIdentityRune, with their names. Use it when your plugin shows or checks the runes of a player, online or offline.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCIdentityRune</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Read the Equipped Runes of a Player</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCIdentityRune</span>
+      <h1>Read the Equipped Runes of a Player</h1>
+      <p class="lead">Lets another plugin read the runes a player has equipped in MCIdentityRune, with their names. Use it when your plugin shows or checks the runes of a player, online or offline.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcidentityrune-read-runes/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcidentityrune-read-runes/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcidentityrune-read-runes
+description: Lets another plugin read the runes a player has equipped in MCIdentityRune, with their names. Use it when your plugin shows or checks the runes of a player, online or offline.
+metadata:
+  tags: agents/skill plugin/mcidentityrune
+  updated: "2026-12-24"
+---
+
+# Read the Equipped Runes of a Player
+
+MCIdentityRune stores which rune a player holds in which slot.
+
+## When to Use
+
+- Your plugin shows the runes of a player, or checks whether they hold one.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
+- The server runs MCIdentityRune 0.9.0 with MCLibs and MCIdentity 7.0.0 or newer.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCIdentityRune]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. The account needs access to the repositories.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCOriax/mcidentity-rune'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.9.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.9.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add the class. It uses `io.github.mcoriax.mcidentityrune.common.MCIdentityRuneProvider`, from Bukkit's services manager:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcoriax.mcidentityrune.common.MCIdentityRuneProvider;
+import io.github.mcoriax.mcidentityrune.api.model.Rune;
+
+import java.util.UUID;
+import java.util.logging.Logger;
+
+import org.bukkit.Bukkit;
+
+/** Logs the runes of a player. Create it only when MCIdentityRune runs. */
+public final class RuneReader {
+
+    private final MCIdentityRuneProvider runes =
+            Bukkit.getServicesManager().load(MCIdentityRuneProvider.class);
+
+    public void log(UUID playerUuid, Logger logger) {
+        if (runes == null) {
+            return;
+        }
+        runes.getEquippedRunes(playerUuid).thenAcceptBoth(runes.getRunes(), (slots, types) -&gt;
+                slots.forEach((slot, code) -&gt; {
+                    String name = types.stream()
+                            .filter(type -&gt; type.getSystemCode().equals(code))
+                            .map(Rune::getDisplayName)
+                            .findFirst().orElse(code);
+                    logger.info("Slot " + slot + ": " + name);
+                }));
+    }
+}
+```
+
+2. Create it only when MCIdentityRune runs:
+
+```java
+if (getServer().getPluginManager().isPluginEnabled("MCIdentityRune")) {
+    new RuneReader().log(java.util.UUID.randomUUID(), getLogger());
+}
+```
+
+3. Know the contract:
+
+   - `CompletableFuture&lt;Map&lt;Integer, String&gt;&gt; getEquippedRunes(UUID playerUuid)`: slot number to rune code, lower case.
+     A null UUID throws `NullPointerException`. The menu shows slots 1 to 10, and slot 10 is the ultimate.
+   - `CompletableFuture&lt;Collection&lt;Rune&gt;&gt; getRunes()`. `io.github.mcoriax.mcidentityrune.api.model.Rune` has
+     `getSystemCode()`, `getDisplayName()`, `getItem()`.
+   - No runes, or storage failing, gives an empty map or collection.
+   - Runes stay the same whichever profession the player wears.
+   - Call it from any thread. The future completes on a storage thread, so go back to the player's thread (on Folia the
+     entity scheduler) before you use the server API. Never `join()` it on a game thread.
+
+## Without MCIdentityRune
+
+The class is never created. `load` gives `null` while MCIdentityRune is not enabled. Its `config.yml` ships with `enable: false`, so that
+is the default.
+
+## Verification
+
+1. As an operator wearing a profession other than `player`, run `/rune register strength Strength` and
+   `/rune set 1 strength`. Then call `log` for that player. It names slot 1.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCIdentityRune</a>
+      <a class="btn" href="../../">About MCIdentityRune</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

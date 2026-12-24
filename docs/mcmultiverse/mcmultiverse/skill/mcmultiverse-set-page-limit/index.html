@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set a Page Limit with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin read and change how many inventory or ender chest pages an account has in MCMultiverse. Use it when your plugin sells, rewards or unlocks extra storage pages for players, guilds or clans.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Set a Page Limit with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Set a Page Limit with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin read and change how many inventory or ender chest pages an account has in MCMultiverse. Use it when your plugin sells, rewards or unlocks extra storage pages for players, guilds or clans.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-set-page-limit/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-set-page-limit/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-set-page-limit
+description: Lets another Minecraft plugin read and change how many inventory or ender chest pages an account has in MCMultiverse. Use it when your plugin sells, rewards or unlocks extra storage pages for players, guilds or clans.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-24"
+---
+
+# Set a Page Limit with MCMultiverse
+
+Reads and changes how many inventory pages or ender chest pages an account may use. A new account has one page of each kind.
+
+## When to Use
+
+- Your plugin sells or rewards an extra ender chest or inventory page.
+- Your guild plugin gives a guild more pages when it levels up.
+
+Not for changing what lies in a page.
+
+## Prerequisites
+
+- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin. It gives a player more ender chest pages.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.rewards;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcmultiverse.mcmultiverse.api.model.PageKind;
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Changes the ender chest pages of a player when the server has MCMultiverse. */
+public final class ExtraPages {
+
+    private static final int MOST_PAGES = 1000;
+
+    /** Completes with the number of pages after the change, or 0 without MCMultiverse. */
+    public CompletableFuture&lt;Integer&gt; add(UUID playerId, int pages) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(0);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        Account player = Account.player(playerId);
+        return multiverse.createAccount(player)
+                .thenCompose(before -&gt; multiverse.setPageLimit(player, PageKind.ENDERCHEST,
+                        Math.min(MOST_PAGES, before.enderchestPageLimit() + pages)))
+                .thenApply(after -&gt; after.enderchestPageLimit());
+    }
+
+    /** Completes with the number of pages, or 0 when the player has no account yet. */
+    public CompletableFuture&lt;Integer&gt; count(UUID playerId) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(0);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.findAccount(Account.player(playerId))
+                .thenApply(found -&gt; found.map(limits -&gt; limits.enderchestPageLimit()).orElse(0));
+    }
+}
+```
+
+2. Call it, and answer when the future is done:
+
+```java
+extraPages.add(player.getUniqueId(), 1).whenComplete((pages, error) -&gt; {
+    if (error == null &amp;&amp; pages &gt; 0) {
+        player.sendMessage("You now have " + pages + " ender chest pages.");
+    }
+});
+```
+
+   Two calls of `add` for one player at the same time can count as one. Wait for the first before you start the second.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `CompletableFuture&lt;AccountLimits&gt; createAccount(Account key)` | The account with its limits. It is created with one page of each kind when it is missing. |
+| `CompletableFuture&lt;Optional&lt;AccountLimits&gt;&gt; findAccount(Account key)` | The account with its limits, or empty when it does not exist. |
+| `CompletableFuture&lt;AccountLimits&gt; setPageLimit(Account key, PageKind kind, int limit)` | The account after the change. Creates it when it is missing. Fails with `IllegalArgumentException` below 1. Stay at 1000 or below, because a server with central storage refuses more. A lower limit hides pages and never deletes them. The buttons of an online player follow at once. |
+
+The types in them:
+
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player. `type` is lower-case snake_case, starts with a letter and has at most 50 characters. Choose your own, such as `guild` or `clan`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.AccountLimits(Account key, int inventoryPageLimit, int enderchestPageLimit)`: how many pages the account may use.
+- `io.github.mcmultiverse.mcmultiverse.api.model.PageKind`: `INVENTORY` or `ENDERCHEST`.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCMultiverse
+
+Both methods complete with `0`. Do not take money for a page when the result is `0`.
+
+## Verification
+
+1. Note the pages of a player, call `add(playerId, 1)` and open their ender chest with `/enderchest`. The next page button now reaches one page more.
+2. Call `count(playerId)`. It gives the same number.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

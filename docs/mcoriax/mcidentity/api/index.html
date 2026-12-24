@@ -39,7 +39,7 @@
     <!-- 1. Getting the library -->
     <section class="section panel" id="import">
       <h2>1 · Getting the library</h2>
-      <p>The core plugin publishes its developer library to <strong>GitHub Packages</strong>, under the MCOriax mcidentity repository. Every release is published automatically when it reaches the main branch, so the library always matches the plugin. The current version is <strong>6.1.0</strong>.</p>
+      <p>The core plugin publishes its developer library to <strong>GitHub Packages</strong>, under the MCOriax mcidentity repository. Every release is published automatically when it reaches the main branch, so the library always matches the plugin. The current version is <strong>7.0.0</strong>.</p>
       <ul>
         <li><strong>Three modules.</strong> The api module holds the data types, the common module holds the provider and the storage helpers, and the bukkit module holds the events and server-side helpers. Each one brings the ones before it.</li>
         <li><strong>Compile against it, do not bundle it.</strong> MCIdentity is already installed on the server, so your plugin only needs the library while it is being built. Packing a second copy into your own jar causes conflicts.</li>
@@ -52,7 +52,7 @@
     <!-- 2. What you can do -->
     <section class="section panel" id="usage">
       <h2>2 · What you can do</h2>
-      <p>Everything goes through one entry point, the <strong>MCIdentity provider</strong>. It becomes available once MCIdentity has connected to its storage, and a plugin should check that it is ready before using it.</p>
+      <p>Everything goes through one entry point, the <strong>MCIdentity provider</strong>. It is one class, MCIdentityProvider, and MCIdentity registers it with the server's services manager when it starts. A profession can be registered at once. Calls that need player data fail until the storage answers. Each job has a <a href="../skills/">skill</a>: a page with everything an AI agent or a developer needs to do it, ready to copy.</p>
       <div class="callout callout--warn">
         <span class="callout__icon" aria-hidden="true">🧵</span>
         <div class="callout__body"><p><strong>Everything that touches storage runs in the background.</strong> Such calls hand back their answer later rather than immediately, so the game never waits on a database. When the answer arrives, switch back to the server's own thread (or the right region thread on Folia) before changing inventories, entities, or anything else the server only allows on that thread.</p></div>
@@ -65,7 +65,9 @@
             <tr><td>Worn profession</td><td>Ask which profession an online player wears. The answer comes straight from memory, so it is cheap enough for frequent checks. For an offline player it can be read from storage. A plugin can also set or clear it.</td></tr>
             <tr><td>Progress</td><td>Read or replace the level and EXP a player has in a profession.</td></tr>
             <tr><td>Stats</td><td>Read all nine stats or a single one, replace them, or add to one stat safely even while other changes happen at the same time.</td></tr>
-            <tr><td>Professions</td><td>List every profession, and register new ones.</td></tr>
+            <tr><td>Professions</td><td>List every profession, and register new ones: from code, or from a folder of profession files that your own jar brings.</td></tr>
+            <tr><td>Effects</td><td>Register an effect of your own, such as a passive skill. A profession names it in its file, and it runs while a player wears that profession.</td></tr>
+            <tr><td>EXP</td><td>Give EXP for an action, one of MCIdentity or one that only your plugin knows, or give a fixed amount.</td></tr>
             <tr><td>Swap cooldown</td><td>Check, start or clear the wait between two profession changes, and ask how long is left.</td></tr>
             <tr><td>Log</td><td>Add an entry to the record of professions put on and taken off.</td></tr>
           </tbody>

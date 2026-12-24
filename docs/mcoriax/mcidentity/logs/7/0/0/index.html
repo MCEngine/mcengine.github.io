@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 7.0.0 — MCIdentity</title>
+  <meta name="description" content="What changed in version 7.0.0 of MCIdentity.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">Home</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>7.0.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes</span>
+    <h1>Change Log — 7.0.0</h1>
+    <p class="lead">Permalink for version 7.0.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">7.0.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-24</span>
+          </div>
+          <p>One class, <code>MCIdentityProvider</code>, is now the whole API of MCIdentity. Another plugin can add professions, effects and EXP actions from its own jar. Stored data, commands, permissions and settings are unchanged.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>MCIdentityProvider</code> is registered in Bukkit's services manager. See Developer API Usage.</li>
+              <li><code>registerProfession(ProfessionDefinition)</code> adds a profession from code, and <code>registerProfessions(File)</code> adds a folder of files.</li>
+              <li>Effects: a plugin registers a <code>ProfessionEffect</code> with <code>registerEffect</code>, and a profession names it in the new key <code>effects</code>. It runs while a player wears the profession.</li>
+              <li><code>awardExp</code> gives EXP for an action of MCIdentity or of another plugin, or a fixed amount.</li>
+              <li>Functions to read and change the worn profession, level, stats, live values and cooldown.</li>
+              <li>The folder <code>skills/</code>, which teaches AI agents to use MCIdentity. It has a complete guide to profession files with an example of all 73 EXP actions.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>A profession file with broken YAML or an invalid value is skipped with a line in the console. Before, a broken file became a profession with default values.</li>
+              <li>The names of targets and actions in a profession file work in upper and lower case.</li>
+              <li>A stat that a plugin adds reaches an online player at once.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Removed</span></h3>
+            <ul>
+              <li>The interface <code>IdentityProvider</code>, the class <code>MCIdentityManager</code>, and the static <code>instance</code> and <code>hasDatabase()</code> of <code>MCIdentityProvider</code>.</li>
+              <li><code>MCIdentityPlugin#registerProfessions(File)</code>. The function is on <code>MCIdentityProvider</code> now.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Update the add-ons of MCIdentity together with it: MCIdentitySkills, MCIdentityRune, MCIdentityCosmetic, MCIdentityProfessionExamples and MCBackpack. Older versions of them do not work with 7.0.0. Then replace the jar and restart. Profession files and player data stay as they are.</p>
+          </section>
+        </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>

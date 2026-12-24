@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCEconomySlayerRewards common module — MCEngine docs</title>
+  <meta name="description" content="MCEconomySlayerRewards common module: what it holds.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "slayerrewards";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/repo/repo.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCEconomySlayerRewards</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Common</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">MCEconomySlayerRewards module</span>
+      <h1>MCEconomySlayerRewards <code>common</code></h1>
+      <p class="lead"><code>MCEconomySlayerRewardsProvider</code>, the class other plugins call, the storage backends (SQLite, MySQL, PostgreSQL, MongoDB) and the central REST client.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v4.0.0</span>
+        <span class="badge badge--ok">Published</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="../">MCEconomySlayerRewards overview</a>
+        <a class="btn" href="https://github.com/MCClauneck/mceconomy-slayer-rewards/tree/master/common" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="section-title">Coordinates</h2>
+      <div class="deflist">
+        <div class="deflist__row"><div class="deflist__term">groupId</div><div>io.github.mcclauneck</div></div>
+        <div class="deflist__row"><div class="deflist__term">artifactId</div><div>mceconomy-slayer-rewards-common</div></div>
+        <div class="deflist__row"><div class="deflist__term">version</div><div>4.0.0</div></div>
+        <div class="deflist__row"><div class="deflist__term">registry</div><div>https://maven.pkg.github.com/MCClauneck/mceconomy-slayer-rewards</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Add the dependency</h2>
+      <p>The module is published to the plugin's GitHub Packages registry, listed under
+        Coordinates. Reading it needs a token with the <code>read:packages</code> scope. The plugin is
+        installed on the server, so add the registry to your build and declare the module as a
+        compile only dependency, without shading it into your jar.</p>
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">&#9432;</span>
+        <div class="callout__body">
+          <p>Name <code>MCEconomySlayerRewards</code> in your <code>plugin.yml</code> as <code>depend</code> (or
+            <code>softdepend</code> when your plugin also runs without it), so the server loads it first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Where to start</h2>
+      <p>Other plugins reach MCEconomySlayerRewards through <code>MCEconomySlayerRewardsProvider</code>. The <a href="../">MCEconomySlayerRewards</a> overview describes what it
+        offers; each of its <a href="../skills/">skills</a> explains one job with a complete example.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Other modules</h2>
+      <ul>
+        <li><a href="../api/">API</a></li>
+        <li><a href="../bukkit/">Bukkit</a></li>
+        <li><a href="../tools/">Tools</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

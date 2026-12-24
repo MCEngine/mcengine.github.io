@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configure a Profession — MCEngine docs</title>
+  <meta name="description" content="Shows how to write a MCIdentity profession in a .yml file, with working examples of everything it can do, such as levels, stats, skins, EXP for 73 actions and effects. Use it when a server or a plugin needs a new profession or a change to one.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCIdentity</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Configure a Profession</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCIdentity</span>
+      <h1>Configure a Profession</h1>
+      <p class="lead">Shows how to write a MCIdentity profession in a .yml file, with working examples of everything it can do, such as levels, stats, skins, EXP for 73 actions and effects. Use it when a server or a plugin needs a new profession or a change to one.</p>
+      <p>This skill has 10 files. Start with SKILL.md; it says when each of the others is needed.</p>
+      <div class="chip-row">
+        <a class="chip" href="#file-skill">SKILL.md</a>
+        <a class="chip" href="#file-effects">effects.md</a>
+        <a class="chip" href="#file-examples">examples.md</a>
+        <a class="chip" href="#file-exp-actions">exp-actions.md</a>
+        <a class="chip" href="#file-exp-values">exp-values.md</a>
+        <a class="chip" href="#file-fields">fields.md</a>
+        <a class="chip" href="#file-levels">levels.md</a>
+        <a class="chip" href="#file-skins">skins.md</a>
+        <a class="chip" href="#file-stats">stats.md</a>
+        <a class="chip" href="#file-troubleshooting">troubleshooting.md</a>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text file-effects-text file-examples-text file-exp-actions-text file-exp-values-text file-fields-text file-levels-text file-skins-text file-stats-text file-troubleshooting-text">Copy all 10 files</button>
+      </div>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/profession-configure/SKILL.md</strong></p>
+        <button class="btn" type="button" data-copy="file-skill-text">Copy SKILL.md</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/profession-configure/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: profession-configure
+description: Shows how to write a MCIdentity profession in a .yml file, with working examples of everything it can do, such as levels, stats, skins, EXP for 73 actions and effects. Use it when a server or a plugin needs a new profession or a change to one.
+metadata:
+  tags: agents/skill plugin/mcidentity
+  updated: "2026-12-24"
+---
+
+# Configure a Profession
+
+A profession is one `.yml` file. MCIdentity reads it when the server starts, and players can then wear the profession, earn EXP in it and level up.
+
+This folder is complete. Nothing outside it is needed.
+
+| File | What it holds |
+|---|---|
+| `SKILL.md` | A first profession, step by step |
+| `fields.md` | Every key of the file, its default and its limits |
+| `levels.md` | Levels, EXP per level and what a level gives |
+| `stats.md` | `stats` and `stats_random` |
+| `skins.md` | The head in the menu |
+| `exp-values.md` | Every form an EXP reward can have |
+| `exp-actions.md` | All 73 actions that can give EXP |
+| `effects.md` | Effects that run while the profession is worn |
+| `examples.md` | Complete professions to copy |
+| `troubleshooting.md` | Every message in the console, and what to do |
+
+## When to Use
+
+- A server wants a profession of its own, such as a miner who earns EXP with ores.
+- A profession gives too much or too little EXP.
+- A plugin ships professions as files.
+
+## Prerequisites
+
+- MCIdentity 7.0.0 or newer and its required plugin MCLibs are in the `plugins` folder.
+- `plugins/MCIdentity/config.yml` has `enable: true`. It is `false` after the first start.
+- You can restart the server.
+
+## Steps
+
+1. Create the file `plugins/MCIdentity/professions/miner.yml`. The name must end with `.yml` in lower case. Files in folders inside `professions` are not read.
+
+2. Write the profession:
+
+   ```yaml
+   system_code: miner
+   display_name: "Miner"
+
+   level:
+     max: 50
+     exp_up: 500
+
+   break_ore:
+     coal_ore: 2
+     iron_ore: 4
+     diamond_ore: 20~30
+   smelt_furnace: 3
+   ```
+
+   - `system_code` is the name that MCIdentity stores. Choose it once: when you change it, players keep their progress under the old code and start the new one at level 1.
+   - `display_name` is what players see.
+   - A miner needs 500 EXP for each level and stops at level 50.
+   - `break_ore` gives EXP per ore, and nothing for an ore that is not in the list. `diamond_ore` gives a random amount from 20 to 30.
+   - `smelt_furnace` gives 3 EXP for whatever is smelted.
+
+3. Restart the server. There is no command that reloads professions, and a changed file also needs a restart.
+
+4. Allow players to wear it. A player needs one of these permissions:
+
+   | Permission | Allows |
+   |---|---|
+   | `mcoriax.mcidentity.profession.miner` | The profession with the code `miner` |
+   | `mcoriax.mcidentity.profession.*` | Every profession |
+
+5. Wear it with `/identity wear miner`, or choose it in the menu of `/identity`.
+
+## Verification
+
+1. The console shows this line at the start of the server:
+
+   ```text
+   Loaded profession config for: Miner (miner)
+   ```
+
+2. `/identity wear miner` answers `You are now wearing Miner.`
+3. Break a coal ore, then run `/identity check`. The `Exp` line shows `2`.
+
+## From a Plugin
+
+A plugin can ship files in the same format. It hands their folder to MCIdentity in its `onEnable`:
+
+```java
+MCIdentityProvider provider = getServer().getServicesManager().load(MCIdentityProvider.class);
+if (provider != null) {
+    provider.registerProfessions(new File(getDataFolder(), "professions"));
+}
+```
+
+When two professions have the same code, the first one is kept. MCIdentity reads its own `professions` folder before any plugin, so the file of the server owner wins.
+</div>
+    </section>
+
+    <section class="skill-file" id="file-effects">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/profession-configure/effects.md</strong></p>
+        <button class="btn" type="button" data-copy="file-effects-text">Copy effects.md</button>
+      </div>
+      <div class="skill" id="file-effects-text" data-path="skills/profession-configure/effects.md" role="region" aria-label="The text of effects.md" tabindex="0"># Effects
+
+An effect is something that runs as long as a player wears the profession, such as night vision or more health. MCIdentity has none built in: a plugin registers them, and the file names them.
+
+```yaml
+system_code: cave_dweller
+display_name: "Cave Dweller"
+
+effects:
+  - myplugin_night_vision
+  - myplugin_haste
+```
+
+- Each entry is the id that the plugin gave the effect. Letter case does not count.
+- One effect can also be written as `effects: [myplugin_night_vision]`.
+- An id that no plugin registered gives one warning in the console. The profession works without it.
+
+## When an Effect Runs
+
+| Moment | What the effect is told |
+|---|---|
+| The player joins, or puts the profession on | start, with the level |
+| The profession reaches a level | the new level |
+| The player is alive again after a death | stop, then start |
+| The player takes the profession off, changes it or quits, or the server stops | stop |
+
+## A Plugin With an Effect
+
+This is a whole plugin. It has `depend: [MCIdentity]` in its `plugin.yml`, and compiles with `compileOnly` against `io.github.mcoriax:mcidentity-api:7.0.0` and `io.github.mcoriax:mcidentity-common:7.0.0` from `https://maven.pkg.github.com/MCOriax/mcidentity`. That address needs a GitHub user name and a token with `read:packages`.
+
+```java
+package com.example.myplugin;
+
+import io.github.mcoriax.mcidentity.api.effect.ProfessionEffect;
+import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+
+import java.util.UUID;
+
+public final class MyPlugin extends JavaPlugin {
+
+    @Override
+    public void onEnable() {
+        MCIdentityProvider provider = getServer().getServicesManager().load(MCIdentityProvider.class);
+        if (provider != null) {
+            provider.registerEffect(new NightVision());
+        }
+    }
+
+    private static final class NightVision implements ProfessionEffect {
+
+        @Override
+        public String id() {
+            return "myplugin_night_vision";
+        }
+
+        @Override
+        public void onWear(UUID playerUuid, int level) {
+            Player player = Bukkit.getPlayer(playerUuid);
+            if (player != null) {
+                player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, PotionEffect.INFINITE_DURATION, 0));
+            }
+        }
+
+        @Override
+        public void onRemove(UUID playerUuid) {
+            Player player = Bukkit.getPlayer(playerUuid);
+            if (player != null) {
+                player.removePotionEffect(PotionEffectType.NIGHT_VISION);
+            }
+        }
+    }
+}
+```
+</div>
+    </section>
+
+    <section class="skill-file" id="file-examples">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/profession-configure/examples.md</strong></p>
+        <button class="btn" type="button" data-copy="file-examples-text">Copy examples.md</button>
+      </div>
+      <div class="skill" id="file-examples-text" data-path="skills/profession-configure/examples.md" role="region" aria-label="The text of examples.md" tabindex="0"># Examples
+
+Each block is a complete file. Copy one, change the code and the name, and change the numbers.
+
+## Gatherer
+
+Rewards by target, and one reward for the rest of the work.
+
+```yaml
+system_code: lumberjack
+display_name: "Lumberjack"
+
+level:
+  max: 50
+  exp_up: 400
+
+chop_tree:
+  oak_log: 2
+  birch_log: 2
+  spruce_log: 2
+  dark_oak_log: 3
+  mangrove_log: 4
+  crimson_stem: 5
+  warped_stem: 5
+strip_log: 1
+craft_item:
+  stick: 1
+  oak_planks: 1
+  chest: 3
+place_block:
+  oak_sapling: 1
+```
+
+## Fighter
+
+Rewards by mob and by damage. The ranges touch, so no hit falls between them.
+
+```yaml
+system_code: gladiator
+display_name: "Gladiator"
+
+level:
+  max: 100
+  exp_up: 2500
+
+kill_mob:
+  zombie: 20~30
+  skeleton: 25~35
+  creeper: 40~60
+  enderman: 100~150
+  ender_dragon: 1000~2000
+  wither: 1000~2000
+deal_damage:
+  "0-10": 1~3
+  "10-50": 5~10
+  "50-1000": 20
+critical_hit: 5
+receive_damage:
+  "0-10": 1
+  "10-1000": 5
+shield_block: 3
+dodge_action: 10
+```
+
+## Healer
+
+Actions without a target or amount take one reward.
+
+```yaml
+system_code: healer
+display_name: "Healer"
+
+level:
+  max: 40
+  exp_up: 600
+
+heal_target: 15
+apply_buff: 10
+brew_potion: 12
+cure_zombie_villager: 100
+```
+
+## Explorer
+
+A few large rewards instead of many small ones.
+
+```yaml
+system_code: explorer
+display_name: "Explorer"
+
+level:
+  max: 30
+  exp_up: 1000
+
+explore_biome:
+  plains: 10
+  desert: 15
+  jungle: 30
+  deep_dark: 80
+  end_highlands: 120
+discover_structure: 200
+open_loot_chest: 40~60
+enter_portal:
+  nether: 20
+  the_end: 50
+swim_distance: 1
+glide_elytra: 5
+survive_fall:
+  "1-5": 2
+  "5-1000": 10
+```
+
+## Everything
+
+Every field, every form of a reward, an action of another plugin (`myplugin_quest`) and an effect of another plugin.
+
+```yaml
+system_code: jack_of_all_trades
+display_name: "Jack of All Trades"
+
+level:
+  max: 100
+  exp_up: 1500
+
+stats:
+  energy: 100
+  health: 40
+  food: 40
+  strength: 5
+  defense: 5
+  wisdom: 5
+  luck: 5
+  agility: 5
+  resilience: 5
+stats_random: "5~10"
+
+skins:
+  - "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTEzNWExMzUwMjc4MDNiZGMzMmUyNDFjZmNkOTNhZWJjNzNjZTBhZWViZjEzY2ZlODI2ZDk2NGY2ZTcyZTQ3In19fQ=="
+  - "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjE3OTJlYWQ4MzE0OWQ3MTI5YjBmNmFhZGQ4OWMxMmUwZTc3OWNmZmY0YWFiMTI2YTZhMzhiY2FjZDQ2YTljNiJ9fX0="
+
+effects:
+  - myplugin_night_vision
+
+myplugin_quest: 250
+
+deal_damage:
+  "1-10": 2~5
+  "10-50": 10~20
+  "50-100": 30~50
+kill_mob:
+  zombie: 20~30
+  skeleton: 25~35
+  creeper: 40~60
+  enderman: 100~150
+  ender_dragon: 1000~2000
+deal_ranged_damage:
+  "1-10": 3~6
+  "10-50": 12~22
+  "50-100": 35~55
+critical_hit:
+  "1-10": 5~10
+  "10-50": 15~25
+  "50-100": 40~60
+receive_damage:
+  "1-10": 5~10
+  "10-50": 20~40
+  "50-100": 60~100
+  "100-1000": 150~300
+shield_block:
+  "1-10": 5
+  "10-50": 15~30
+  "50-100": 40~70
+dodge_action: 20
+break_ore:
+  coal_ore: 2
+  iron_ore: 4
+  gold_ore: 6
+  diamond_ore: 20
+  emerald_ore: 25
+  ancient_debris: 50
+chop_tree:
+  oak_log: 2
+  birch_log: 2
+  dark_oak_log: 3
+  warped_stem: 5
+harvest_crop:
+  wheat: 2
+  carrots: 2
+  potatoes: 2
+  beetroots: 3
+  nether_wart: 4
+fish_caught: 4~8
+craft_item:
+  stick: 1
+  iron_pickaxe: 8
+  diamond_sword: 30
+  enchanting_table: 50
+smelt_furnace:
+  cooked_beef: 3
+  iron_ingot: 5
+  gold_ingot: 6
+  netherite_scrap: 40
+brew_potion: 12
+tame_animal:
+  wolf: 25
+  cat: 30
+  llama: 30
+  parrot: 35
+  horse: 40
+breed_animal:
+  cow: 8
+  sheep: 8
+  turtle: 30
+  panda: 40
+explore_biome:
+  plains: 10
+  desert: 15
+  jungle: 30
+  deep_dark: 80
+  end_highlands: 120
+heal_target: 20
+enchant_item:
+  book: 15
+  diamond_sword: 35
+  netherite_chestplate: 60
+villager_trade:
+  emerald: 4
+  experience_bottle: 12
+  enchanted_book: 30
+repair_item:
+  iron_pickaxe: 8
+  diamond_chestplate: 20
+  elytra: 40
+place_block:
+  stone: 1
+  oak_planks: 1
+  quartz_block: 3
+  sea_lantern: 5
+consume_food:
+  bread: 2
+  cooked_beef: 4
+  golden_carrot: 10
+  enchanted_golden_apple: 50
+shear_entity:
+  sheep: 4
+  snow_golem: 6
+  mooshroom: 8
+open_loot_chest: 50~80
+glide_elytra: 10~15
+survive_fall:
+  "1-5": 5
+  "5-15": 20
+  "15-100": 40~70
+apply_buff: 15~25
+plant_crop:
+  wheat: 1
+  carrots: 1
+  potatoes: 1
+  nether_wart: 3
+  torchflower_crop: 8
+strip_log:
+  oak_log: 2
+  spruce_log: 2
+  crimson_stem: 4
+milk_entity:
+  cow: 3
+  mooshroom: 5
+  goat: 8
+catch_entity_bucket:
+  cod: 5
+  salmon: 5
+  pufferfish: 8
+  tadpole: 8
+  tropical_fish: 12
+  axolotl: 25
+discover_structure: 80~150
+ride_vehicle:
+  boat: 3
+  minecart: 4
+  chest_boat: 6
+leash_entity:
+  cow: 4
+  sheep: 4
+  llama: 8
+  allay: 15
+play_music_disc: 10~15
+dye_item:
+  black_dye: 2
+  cyan_dye: 4
+  pink_dye: 4
+carve_pumpkin: 5~8
+ring_bell: 3~5
+ignite_fire: 2~4
+consume_potion: 5~10
+apply_debuff: 10~18
+cure_zombie_villager: 100~150
+place_redstone:
+  redstone_wire: 1
+  repeater: 3
+  observer: 5
+  piston: 6
+create_golem:
+  snow_golem: 15~25
+  iron_golem: 40~60
+activate_conduit: 30~50
+swim_distance: 2~4
+enter_portal:
+  nether: 15~25
+  the_end: 40~60
+use_totem: 50~100
+sleep_in_bed: 5~10
+extinguish_fire:
+  fire: 3
+  soul_fire: 6
+survive_explosion:
+  "1-5": 10
+  "5-15": 30
+  "15-100": 60~100
+trigger_raid: 20~40
+win_raid: 150~300
+summon_boss:
+  wither: 200~400
+feed_pet:
+  wolf: 2
+  cat: 3
+  parrot: 4
+hatch_egg: 5~10
+collect_honey: 5~10
+shear_sheep_color:
+  white: 5
+  brown: 15
+  light_blue: 18
+  pink: 25
+shear_mushroom_cow: 20~30
+spawn_axolotl_bucket: 15~25
+sniff_sniffer_egg:
+  torchflower_seeds: 80
+  pitcher_pod: 90
+sculpt_chiseled_block:
+  chiseled_stone_bricks: 4
+  chiseled_deepslate: 5
+  chiseled_quartz_block: 6
+use_smithing_template:
+  diamond_helmet: 10
+  netherite_sword: 25
+  netherite_chestplate: 30
+repair_trident: 12~20
+complete_map_fill: 25~40
+trade_special_wandering:
+  emerald: 8
+  experience_bottle: 20
+  enchanted_book: 40
+ignite_campfire:
+  campfire: 5
+  soul_campfire: 8
+harvest_sweet_berries: 3~5
+brush_archaeology:
+  suspicious_sand: 40~60
+  suspicious_gravel: 50~70
+use_ender_eye_portal: 30~50
+plant_flower:
+  dandelion: 2
+  poppy: 2
+  lily_of_the_valley: 5
+  wither_rose: 12
+clean_armor_trim:
+  dune: 8
+  sentry: 8
+  eye: 15
+  silence: 20
+```
+</div>
+    </section>
+
+    <section class="skill-file" id="file-exp-actions">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/profession-configure/exp-actions.md</strong></p>
+        <button class="btn" type="button" data-copy="file-exp-actions-text">Copy exp-actions.md</button>
+      </div>
+      <div class="skill" id="file-exp-actions-text" data-path="skills/profession-configure/exp-actions.md" role="region" aria-label="The text of exp-actions.md" tabindex="0"># EXP Actions
+
+These are all 73 actions that MCIdentity knows. Each key is a top-level key of the profession file. "Rewarded by" says what the action tells MCIdentity:
+
+- **nothing**: only one value works, such as `use_totem: 50`. A map gives no EXP.
+- **amount**: one value for every amount, or a map of amount ranges, such as `"1-10": 5`.
+- **target**: one value for every target, or a map of targets, such as `zombie: 20`. The names are the names of Minecraft in lower case.
+
+A target or amount that is not in the map gives nothing. Two actions can fire for one act: shearing a sheep fires `shear_entity` and `shear_sheep_color`.
+
+Any other top-level key is an action of another plugin. It gives EXP only when that plugin awards it.
+
+## Combat
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `deal_damage` | The player deals melee damage to another entity. | amount: final damage dealt |
+| `kill_mob` | The player kills an entity. | target: entity type |
+| `deal_ranged_damage` | The player deals damage with a projectile, for example a bow. | amount: final damage dealt |
+| `critical_hit` | The player lands a critical melee hit. | amount: final damage dealt |
+
+```yaml
+deal_damage:
+  "1-10": 2~5
+  "10-50": 10~20
+  "50-100": 30~50
+kill_mob:
+  zombie: 20~30
+  skeleton: 25~35
+  creeper: 40~60
+  enderman: 100~150
+  ender_dragon: 1000~2000
+deal_ranged_damage:
+  "1-10": 3~6
+  "10-50": 12~22
+  "50-100": 35~55
+critical_hit:
+  "1-10": 5~10
+  "10-50": 15~25
+  "50-100": 40~60
+```
+
+## Defense
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `receive_damage` | The player takes damage. | amount: damage taken |
+| `shield_block` | The player blocks incoming damage with a shield. | amount: blocked damage |
+| `dodge_action` | The player evades incoming damage. The `agility` stat raises the chance. | nothing |
+
+```yaml
+receive_damage:
+  "1-10": 5~10
+  "10-50": 20~40
+  "50-100": 60~100
+  "100-1000": 150~300
+shield_block:
+  "1-10": 5
+  "10-50": 15~30
+  "50-100": 40~70
+dodge_action: 20
+```
+
+## Gathering
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `break_ore` | The player breaks an ore block. | target: ore material |
+| `chop_tree` | The player breaks a log block. | target: log material |
+| `harvest_crop` | The player breaks a fully grown crop. | target: crop material |
+| `fish_caught` | The player reels in a fish. | nothing |
+
+```yaml
+break_ore:
+  coal_ore: 2
+  iron_ore: 4
+  gold_ore: 6
+  diamond_ore: 20
+  emerald_ore: 25
+  ancient_debris: 50
+chop_tree:
+  oak_log: 2
+  birch_log: 2
+  dark_oak_log: 3
+  warped_stem: 5
+harvest_crop:
+  wheat: 2
+  carrots: 2
+  potatoes: 2
+  beetroots: 3
+  nether_wart: 4
+fish_caught: 4~8
+```
+
+## Crafting &amp; Processing
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `craft_item` | The player crafts an item. | target: result material |
+| `smelt_furnace` | The player extracts a smelted item from a furnace. | target: result material |
+| `brew_potion` | The player collects a brewed potion from a brewing stand. | nothing |
+
+```yaml
+craft_item:
+  stick: 1
+  iron_pickaxe: 8
+  diamond_sword: 30
+  enchanting_table: 50
+smelt_furnace:
+  cooked_beef: 3
+  iron_ingot: 5
+  gold_ingot: 6
+  netherite_scrap: 40
+brew_potion: 12
+```
+
+## Interaction &amp; Exploration
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `tame_animal` | The player tames an animal. | target: entity type |
+| `breed_animal` | The player breeds two animals. | target: entity type |
+| `explore_biome` | The player enters a biome for the first time since they joined. | target: biome name |
+| `heal_target` | The player heals another entity with a splash potion. | nothing |
+
+```yaml
+tame_animal:
+  wolf: 25
+  cat: 30
+  llama: 30
+  parrot: 35
+  horse: 40
+breed_animal:
+  cow: 8
+  sheep: 8
+  turtle: 30
+  panda: 40
+explore_biome:
+  plains: 10
+  desert: 15
+  jungle: 30
+  deep_dark: 80
+  end_highlands: 120
+heal_target: 20
+```
+
+## Magic &amp; Economy
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `enchant_item` | The player enchants an item at an enchanting table. | target: item material |
+| `villager_trade` | The player collects the result of a villager trade. | target: result material |
+| `repair_item` | The player takes a repaired or combined item out of an anvil. Only durability-bearing items qualify. | target: result material |
+
+```yaml
+enchant_item:
+  book: 15
+  diamond_sword: 35
+  netherite_chestplate: 60
+villager_trade:
+  emerald: 4
+  experience_bottle: 12
+  enchanted_book: 30
+repair_item:
+  iron_pickaxe: 8
+  diamond_chestplate: 20
+  elytra: 40
+```
+
+## Building &amp; Survival
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `place_block` | The player places a block. A location is rewarded only once, preventing the place / break / replace EXP farm. | target: block material |
+| `consume_food` | The player eats a food item. Non-food consumables such as potions and milk are ignored. | target: food material |
+| `shear_entity` | The player shears an entity such as a sheep. | target: entity type |
+
+```yaml
+place_block:
+  stone: 1
+  oak_planks: 1
+  quartz_block: 3
+  sea_lantern: 5
+consume_food:
+  bread: 2
+  cooked_beef: 4
+  golden_carrot: 10
+  enchanted_golden_apple: 50
+shear_entity:
+  sheep: 4
+  snow_golem: 6
+  mooshroom: 8
+```
+
+## Advanced Exploration &amp; Movement
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `open_loot_chest` | The player opens a naturally generated loot container. A vanilla loot table only generates once, so the reward cannot be farmed. | nothing |
+| `glide_elytra` | The player starts gliding with an elytra. Rate-limited per player to prevent rapid toggle farming. | nothing |
+| `survive_fall` | The player takes fall damage but survives it. | amount: survived damage amount |
+
+```yaml
+open_loot_chest: 50~80
+glide_elytra: 10~15
+survive_fall:
+  "1-5": 5
+  "5-15": 20
+  "15-100": 40~70
+```
+
+## Team &amp; Support
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `apply_buff` | The player lands a beneficial (non-healing) potion on another player. Kept distinct from `heal_target`, which covers instant healing. | nothing |
+
+```yaml
+apply_buff: 15~25
+```
+
+## Farming &amp; Ranching
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `plant_crop` | The player plants a crop seed. | target: planted crop material |
+| `strip_log` | The player strips a log with an axe. A location is rewarded only once, preventing the place / strip / break / replace farm. | target: log material |
+| `milk_entity` | The player milks a cow, mushroom cow or goat with a bucket. | target: entity type |
+| `catch_entity_bucket` | The player captures an entity in a bucket, such as a fish or an axolotl. | target: entity type |
+
+```yaml
+plant_crop:
+  wheat: 1
+  carrots: 1
+  potatoes: 1
+  nether_wart: 3
+  torchflower_crop: 8
+strip_log:
+  oak_log: 2
+  spruce_log: 2
+  crimson_stem: 4
+milk_entity:
+  cow: 3
+  mooshroom: 5
+  goat: 8
+catch_entity_bucket:
+  cod: 5
+  salmon: 5
+  pufferfish: 8
+  tadpole: 8
+  tropical_fish: 12
+  axolotl: 25
+```
+
+## Exploration &amp; Travel
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `discover_structure` | The player discovers a major structure, detected through the vanilla advancement granted on entry (stronghold, nether fortress, bastion remnant). | nothing |
+| `ride_vehicle` | The player starts riding a vehicle such as a boat or a minecart. Rate-limited per player. | target: vehicle entity type |
+| `leash_entity` | The player leashes an entity. Rate-limited per player. | target: entity type |
+
+```yaml
+discover_structure: 80~150
+ride_vehicle:
+  boat: 3
+  minecart: 4
+  chest_boat: 6
+leash_entity:
+  cow: 4
+  sheep: 4
+  llama: 8
+  allay: 15
+```
+
+## Interaction &amp; Art
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `play_music_disc` | The player inserts a music disc into an empty jukebox. Ejecting a disc is not rewarded. | nothing |
+| `dye_item` | The player dyes a sheep. Rate-limited per player. | target: dye material |
+| `carve_pumpkin` | The player carves a pumpkin with shears. A location is rewarded only once. | nothing |
+| `ring_bell` | The player rings a bell. Rate-limited per player. | nothing |
+
+```yaml
+play_music_disc: 10~15
+dye_item:
+  black_dye: 2
+  cyan_dye: 4
+  pink_dye: 4
+carve_pumpkin: 5~8
+ring_bell: 3~5
+```
+
+## Magic, Utility &amp; Combat
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `ignite_fire` | The player ignites a fire with flint and steel. Rate-limited per player. | nothing |
+| `consume_potion` | The player drinks a potion. | nothing |
+| `apply_debuff` | The player lands a harmful potion on another entity. | nothing |
+| `cure_zombie_villager` | The player feeds a golden apple to a weakened zombie villager, starting the cure. | nothing |
+
+```yaml
+ignite_fire: 2~4
+consume_potion: 5~10
+apply_debuff: 10~18
+cure_zombie_villager: 100~150
+```
+
+## Engineering &amp; Mechanics
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `place_redstone` | The player places a redstone component such as dust, a repeater, a piston, an observer, a button or a pressure plate. A location is rewarded only once, preventing the place / break / replace farm. | target: block material |
+| `create_golem` | A player builds a utility golem. The Bukkit API does not attribute the build to a player, so the reward is credited to the nearest player around the spawn. | target: entity type |
+| `activate_conduit` | The player places (activates) a conduit. A location is rewarded only once. | nothing |
+
+```yaml
+place_redstone:
+  redstone_wire: 1
+  repeater: 3
+  observer: 5
+  piston: 6
+create_golem:
+  snow_golem: 15~25
+  iron_golem: 40~60
+activate_conduit: 30~50
+```
+
+## Dimensions &amp; Aquatic
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `swim_distance` | Every 10 blocks the player swims (sprint-swimming in water). Distance is accumulated per player so the reward scales with genuine travel rather than firing on every move. | nothing |
+| `enter_portal` | The player travels through a nether or end portal. Rate-limited per player to stop back-and-forth farming. | target: destination environment |
+| `use_totem` | A totem of undying saves the player from death. | nothing |
+
+```yaml
+swim_distance: 2~4
+enter_portal:
+  nether: 15~25
+  the_end: 40~60
+use_totem: 50~100
+```
+
+## Survival &amp; Resilience
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `sleep_in_bed` | The player successfully lies down to sleep in a bed. Rate-limited per player. | nothing |
+| `extinguish_fire` | The player extinguishes a fire block. Rate-limited per player to defeat the ignite / extinguish farm. | target: fire material |
+| `survive_explosion` | The player takes block or entity explosion damage but survives it. | amount: survived damage amount |
+
+```yaml
+sleep_in_bed: 5~10
+extinguish_fire:
+  fire: 3
+  soul_fire: 6
+survive_explosion:
+  "1-5": 10
+  "5-15": 30
+  "15-100": 60~100
+```
+
+## Special Events &amp; Bosses
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `trigger_raid` | The player triggers a village raid, for example by entering a village while carrying Bad Omen. | nothing |
+| `win_raid` | Every player credited with winning a village raid. | nothing |
+| `summon_boss` | A player summons a boss such as the Wither. The reward is credited to the nearest player around the spawn. | target: entity type |
+
+```yaml
+trigger_raid: 20~40
+win_raid: 150~300
+summon_boss:
+  wither: 200~400
+```
+
+## Specialty Farming &amp; Pets
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `feed_pet` | The player feeds one of their own tamed pets an actual food item. Rate-limited per player. | target: entity type |
+| `hatch_egg` | A thrown egg hatches into a chick. | nothing |
+| `collect_honey` | The player bottles honey from a full beehive or bee nest with a glass bottle. Only a full hive yields honey, which the bees take real time to refill. | nothing |
+
+```yaml
+feed_pet:
+  wolf: 2
+  cat: 3
+  parrot: 4
+hatch_egg: 5~10
+collect_honey: 5~10
+```
+
+## Ranching &amp; Wildlife
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `shear_sheep_color` | The player shears a sheep. Fires alongside `shear_entity`, so configs can reward rare colors specifically. Re-shearing is gated by vanilla wool regrowth. | target: sheep's wool color |
+| `shear_mushroom_cow` | The player shears a mooshroom. A mooshroom is sheared only once before it reverts to a cow, so it cannot be farmed. | nothing |
+| `spawn_axolotl_bucket` | The player releases an axolotl from a bucket into the world. The companion action to `catch_entity_bucket`. | nothing |
+| `sniff_sniffer_egg` | A sniffer unearths an ancient seed. The dig is not attributed by the Bukkit API, so the reward is credited to the nearest player around the sniffer. | target: unearthed seed item |
+
+```yaml
+shear_sheep_color:
+  white: 5
+  brown: 15
+  light_blue: 18
+  pink: 25
+shear_mushroom_cow: 20~30
+spawn_axolotl_bucket: 15~25
+sniff_sniffer_egg:
+  torchflower_seeds: 80
+  pitcher_pod: 90
+```
+
+## Workstations &amp; Economy
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `sculpt_chiseled_block` | The player cuts a chiseled block variant on a stonecutter. | target: result material |
+| `use_smithing_template` | The player takes a result out of a smithing table, which always consumes a smithing template. | target: result material |
+| `repair_trident` | The player takes a repaired trident out of an anvil. Kept separate from the general `repair_item` so tridents can be rewarded specifically. | nothing |
+| `complete_map_fill` | The player finalizes a map by locking it at a cartography table. Locking captures a permanent snapshot of the explored map, and the glass-pane cost is the natural gate. | nothing |
+| `trade_special_wandering` | The player completes a trade with a wandering trader specifically. Fires alongside `villager_trade`. | target: result material |
+
+```yaml
+sculpt_chiseled_block:
+  chiseled_stone_bricks: 4
+  chiseled_deepslate: 5
+  chiseled_quartz_block: 6
+use_smithing_template:
+  diamond_helmet: 10
+  netherite_sword: 25
+  netherite_chestplate: 30
+repair_trident: 12~20
+complete_map_fill: 25~40
+trade_special_wandering:
+  emerald: 8
+  experience_bottle: 20
+  enchanted_book: 40
+```
+
+## World Interaction
+
+| Key | When it gives EXP | Rewarded by |
+|---|---|---|
+| `ignite_campfire` | The player lights an unlit campfire with flint and steel or a fire charge. Rate-limited per player to defeat the light / extinguish farm. | target: campfire material |
+| `harvest_sweet_berries` | The player gathers berries from a ripe sweet berry bush. Gated by the vanilla bush growth stage, so it cannot be farmed by re-clicking an empty bush. | nothing |
+| `brush_archaeology` | The player brushes a suspicious block. A suspicious block holds a single loot and is rewarded only once. | target: brushed block material |
+| `use_ender_eye_portal` | The player places an eye of ender into an empty end portal frame. A frame is rewarded only once. | nothing |
+| `plant_flower` | The player plants a flower on the ground or into a flower pot. A location is rewarded only once, preventing the place / break / replace farm. | target: flower material |
+| `clean_armor_trim` | The player washes a trimmed armor piece in a cauldron. Rate-limited per player. | target: trim pattern |
+
+```yaml
+ignite_campfire:
+  campfire: 5
+  soul_campfire: 8
+harvest_sweet_berries: 3~5
+brush_archaeology:
+  suspicious_sand: 40~60
+  suspicious_gravel: 50~70
+use_ender_eye_portal: 30~50
+plant_flower:
+  dandelion: 2
+  poppy: 2
+  lily_of_the_valley: 5
+  wither_rose: 12
+clean_armor_trim:
+  dune: 8
+  sentry: 8
+  eye: 15
+  silence: 20
+```
+</div>
+    </section>
+
+    <section class="skill-file" id="file-exp-values">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/profession-configure/exp-values.md</strong></p>
+        <button class="btn" type="button" data-copy="file-exp-values-text">Copy exp-values.md</button>
+      </div>
+      <div class="skill" id="file-exp-values-text" data-path="skills/profession-configure/exp-values.md" role="region" aria-label="The text of exp-values.md" tabindex="0"># EXP Values
+
+An action has one reward, or a map with a reward for each target or amount.
+
+## A Reward
+
+| Written as | Gives |
+|---|---|
+| `20` | 20 EXP |
+| `10~15` | A random whole number from 10 to 15, both possible |
+| `0` | Nothing |
+
+```yaml
+system_code: values_simple
+display_name: "One Reward"
+
+dodge_action: 20
+glide_elytra: 10~15
+kill_mob: 5
+```
+
+`kill_mob: 5` gives 5 EXP for every kind of mob.
+
+## By Target
+
+The keys are the targets of the action, such as a mob, a block or an item. Use the Minecraft name without `minecraft:`. Letter case does not count.
+
+```yaml
+system_code: values_target
+display_name: "By Target"
+
+kill_mob:
+  zombie: 20
+  creeper: 40~60
+break_ore:
+  coal_ore: 2
+  deepslate_coal_ore: 2
+```
+
+A target that is not in the map gives nothing. There is no key for "everything else": either name every target, or use one reward for all.
+
+## By Amount
+
+An action with an amount, such as damage, takes ranges as keys. Put them in quotes.
+
+```yaml
+system_code: values_amount
+display_name: "By Amount"
+
+receive_damage:
+  "0-10": 5
+  "10-50": 20~40
+  "50-1000": 100
+survive_fall:
+  "1~5": 5
+  "5~100": 25
+deal_damage:
+  "7": 77
+```
+
+- `"1-5"` and `"1~5"` mean the same. Both ends belong to the range.
+- Amounts can lie between whole numbers, such as 10.5 damage. Let the next range start where the last one ends, as above. With `"0-10"` and `"11-50"`, 10.5 damage gives nothing.
+- When two ranges hold the amount, the first in the file counts: 10 damage gives 5 EXP above.
+- Use whole numbers in the keys. The dot in a key such as `"1.5~3"` means something else in this file format, and the range does not work.
+- One number, such as `"7"`, holds only exactly 7.
+
+## Together
+
+Every action has its own form, and a file can mix them.
+
+```yaml
+system_code: values_mixed
+display_name: "All Together"
+
+fish_caught: 4~8
+kill_mob:
+  drowned: 15
+  guardian: 25~35
+survive_explosion:
+  "1-10": 10
+  "10-100": 50~80
+```
+
+## What Does Not Work
+
+| Written as | What happens |
+|---|---|
+| `10-15` as a reward | A warning, and no EXP. The `-` is only for keys; write `10~15`. |
+| `2.5` | A warning, and no EXP. Rewards are whole numbers. |
+| `15~10` | No EXP. The smaller number comes first. |
+| `-5` | No EXP. An action cannot take EXP away. |
+| A map for an action that is rewarded by nothing, such as `use_totem` | No EXP |
+| Targets for an action with an amount, or ranges for one with a target | No EXP |
+| A map inside a map, such as levels inside targets | A warning, and no EXP. A map has one level. |
+| A different reward at a higher profession level | Not possible in a file |
+</div>
+    </section>
+
+    <section class="skill-file" id="file-fields">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/profession-configure/fields.md</strong></p>
+        <button class="btn" type="button" data-copy="file-fields-text">Copy fields.md</button>
+      </div>
+      <div class="skill" id="file-fields-text" data-path="skills/profession-configure/fields.md" role="region" aria-label="The text of fields.md" tabindex="0"># Fields
+
+Every key is optional. A file can be empty: it then is a profession with the name of the file and the defaults.
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `system_code` | text | the file name without `.yml` | The unique code. It is stored in lower case. |
+| `display_name` | text | the code with a capital first letter | The name players see. It cannot be blank. |
+| `level.max` | whole number | `100` | The highest level, at least 1. |
+| `level.exp_up` | whole number | `10000` | The EXP one level costs, at least 0. |
+| `stats` | map of name and whole number | none | Stats kept for other plugins. |
+| `stats_random` | text | `"0"` | A stat roll kept for other plugins. |
+| `skins` | list of text | none | Head textures. The menu shows the first. |
+| `effects` | list of text | none | Effects of other plugins that run while the profession is worn. |
+| any other key | an EXP reward | none | An action that gives EXP. |
+
+A file with every field:
+
+```yaml
+system_code: ranger
+display_name: "Ranger"
+
+level:
+  max: 60
+  exp_up: 750
+
+stats:
+  energy: 120
+  agility: 40
+stats_random: "10~20"
+
+skins:
+  - "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTEzNWExMzUwMjc4MDNiZGMzMmUyNDFjZmNkOTNhZWJjNzNjZTBhZWViZjEzY2ZlODI2ZDk2NGY2ZTcyZTQ3In19fQ=="
+
+effects:
+  - myplugin_swift_feet
+
+kill_mob: 10
+```
+
+## Rules
+
+- The code `player` belongs to MCIdentity. A file with it is skipped.
+- Each code exists once. MCIdentity reads the files by name, and the first file with a code is kept.
+- A code is easiest to use without spaces: `/identity wear` takes one word, and the permission is `mcoriax.mcidentity.profession.` with the code behind it. Use letters, digits and `_`.
+- The display name is shown as it is written. Color codes such as `&amp;a` are not translated.
+- Write the keys of this table in lower case. `Level:` is not `level:`; it is read as an action and does nothing.
+</div>
+    </section>
+
+    <section class="skill-file" id="file-levels">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/profession-configure/levels.md</strong></p>
+        <button class="btn" type="button" data-copy="file-levels-text">Copy levels.md</button>
+      </div>
+      <div class="skill" id="file-levels-text" data-path="skills/profession-configure/levels.md" role="region" aria-label="The text of levels.md" tabindex="0"># Levels
+
+```yaml
+system_code: apprentice
+display_name: "Apprentice"
+
+level:
+  max: 20
+  exp_up: 200
+```
+
+- A profession starts at level 1 with 0 EXP.
+- Every level costs the same: here 200 EXP. The profession cannot make later levels cost more.
+- The EXP that is left after a level counts for the next one. With 190 of 200 EXP, a reward of 30 gives a level and leaves 20 EXP.
+- One reward can give several levels.
+- At level 20 the EXP stays 0, and the action bar shows `MAX`.
+- A player keeps level and EXP of every profession. They go on where they stopped when they wear it again.
+
+## What a Level Gives
+
+Every level of every profession gives the player 100 stat points. The player spends them with `/identity stats add strength 10`. The points and stats belong to the player and stay when they change profession. A profession file cannot change the number of points.
+
+## Choosing Numbers
+
+Levels to reach the maximum: `max - 1`. EXP to get there: `(max - 1) * exp_up`.
+
+| `max` | `exp_up` | EXP in total | With about 1000 EXP per hour |
+|---|---|---|---|
+| 20 | 200 | 3800 | 4 hours |
+| 50 | 500 | 24500 | 25 hours |
+| 100 | 10000 | 990000 | 990 hours |
+
+## A Profession Without Levels
+
+`exp_up: 0` keeps every player at level 1. Use it for a profession that only runs effects.
+
+```yaml
+system_code: tourist
+display_name: "Tourist"
+
+level:
+  max: 1
+  exp_up: 0
+
+effects:
+  - myplugin_no_damage
+```
+
+## The Base Profession
+
+`player` is what a player wears when they wear nothing else. MCIdentity has it built in: 1 EXP for each second online, whatever is worn, and 86400 EXP per level without a maximum. A file cannot change it.
+</div>
+    </section>
+
+    <section class="skill-file" id="file-skins">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/profession-configure/skins.md</strong></p>
+        <button class="btn" type="button" data-copy="file-skins-text">Copy skins.md</button>
+      </div>
+      <div class="skill" id="file-skins-text" data-path="skills/profession-configure/skins.md" role="region" aria-label="The text of skins.md" tabindex="0"># Skins
+
+A skin is the texture of the head that stands for the profession in the menu of `/identity`. It does not change how the player looks in the world.
+
+```yaml
+system_code: tank
+display_name: "Tank"
+
+skins:
+  - "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTEzNWExMzUwMjc4MDNiZGMzMmUyNDFjZmNkOTNhZWJjNzNjZTBhZWViZjEzY2ZlODI2ZDk2NGY2ZTcyZTQ3In19fQ=="
+  - "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjE3OTJlYWQ4MzE0OWQ3MTI5YjBmNmFhZGQ4OWMxMmUwZTc3OWNmZmY0YWFiMTI2YTZhMzhiY2FjZDQ2YTljNiJ9fX0="
+```
+
+- The menu shows the first texture. MCIdentity keeps the others for other plugins, which read them with `provider.getProfession("tank").skins()`.
+- Without `skins` the menu shows the head of the player who looks at it.
+- A value is a Base64 texture. Keep it on one line, in quotes, exactly as it was copied.
+
+## Where to Get a Texture
+
+1. Find a head on a site such as minecraft-heads.com.
+2. Copy the field that is called "Value". It is a long text that starts with `eyJ0ZXh0dXJlcyI6`.
+
+A texture is the address of a picture on `textures.minecraft.net`. To make the value from such an address, put it into this text and encode the text with Base64:
+
+```json
+{"textures":{"SKIN":{"url":"http://textures.minecraft.net/texture/THE_ID_OF_THE_TEXTURE"}}}
+```
+
+On Linux: `printf '%s' '{"textures":...}' | base64 -w 0`
+</div>
+    </section>
+
+    <section class="skill-file" id="file-stats">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/profession-configure/stats.md</strong></p>
+        <button class="btn" type="button" data-copy="file-stats-text">Copy stats.md</button>
+      </div>
+      <div class="skill" id="file-stats-text" data-path="skills/profession-configure/stats.md" role="region" aria-label="The text of stats.md" tabindex="0"># Stats
+
+```yaml
+system_code: guardian
+display_name: "Guardian"
+
+stats:
+  energy: 100
+  health: 200
+  food: 100
+  strength: 15
+  defense: 60
+  wisdom: 5
+  luck: 5
+  agility: 10
+  resilience: 50
+
+stats_random: "100~120"
+```
+
+**MCIdentity keeps these numbers and does not give them to the player.** Wearing the guardian changes no health and no strength. Other plugins can read them: `provider.getProfession("guardian").baseStats()` gives the map, and `statsRandom()` gives the text `100~120`.
+
+## The Values
+
+- `stats` takes any name with a whole number. The nine names above are the stats a player has.
+- `stats_random` is text. Put it in quotes. The plugin that uses it decides what it means; `"100~120"` stands for a roll from 100 to 120, and `"0"`, the default, for none.
+
+## Where the Stats of a Player Come From
+
+- A new player has 100 energy, 20 health, 20 food and 0 of the rest.
+- Every level of a profession gives 100 stat points, which `/identity stats add` turns into stats.
+- They belong to the player and stay when the profession changes.
+
+What MCIdentity does with the stats of a player: `health`, `energy` and `food` are the maximum of the bars, `strength` is added to melee damage, and `agility` is the chance to dodge, 0.2 percent for each point up to 30 percent.
+
+## When the Profession Itself Must Make a Player Stronger
+
+Use an effect, see `effects.md`. A small plugin registers it, and it can read the `stats` of the profession.
+</div>
+    </section>
+
+    <section class="skill-file" id="file-troubleshooting">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/profession-configure/troubleshooting.md</strong></p>
+        <button class="btn" type="button" data-copy="file-troubleshooting-text">Copy troubleshooting.md</button>
+      </div>
+      <div class="skill" id="file-troubleshooting-text" data-path="skills/profession-configure/troubleshooting.md" role="region" aria-label="The text of troubleshooting.md" tabindex="0"># Troubleshooting
+
+## Lines in the Console
+
+| Line | Reason | What to do |
+|---|---|---|
+| `Loaded profession config for: Miner (miner)` | The file works. | Nothing |
+| `Skipped ...: the profession miner already exists.` | Another file or plugin has the same `system_code`, or the code is `player`. | Use another code, or remove one of the two. |
+| `Skipped ...: while parsing a block mapping ...`, or a similar text with a line number | The file is not valid YAML. The most common reasons are a tab, a missing quote and a wrong number of spaces. | Fix the line that the text names. Use spaces, never tabs. |
+| `Skipped ...: the code is blank` | `system_code` or an entry of `effects` is empty. | Fill it in or remove it. |
+| `Skipped ...: the display name of miner is blank` | `display_name` is `""`. | Fill it in or remove it. |
+| `Skipped ...: the maximum level of miner is below 1: 0` | `level.max` is too low. | Use 1 or more. |
+| `Skipped ...: the EXP per level of miner is below 0: -1` | `level.exp_up` is negative. | Use 0 or more. |
+| `Invalid EXP configuration value: 10-15` | A player did the action, and its reward is not a whole number or a range with `~`. | Write `10~15`. |
+| `A profession names the effect x, but no plugin registered it.` | The plugin with the effect is missing or disabled, or the id has a typing error. | Install the plugin, or remove the id from `effects`. |
+| `The profession effect x failed` | The code of the effect has a bug. The text below it shows where. | Tell the author of that plugin. |
+| `No professions are configured. ...` | The folder `professions` is empty, and no plugin brings professions. | Add a file. |
+| `Plugin is disabled in config.yml. ...` | `enable` is `false`. | Set `enable: true` in `plugins/MCIdentity/config.yml` and restart. |
+
+## No Line for the File
+
+- The file is not in `plugins/MCIdentity/professions/`, or it is in a folder inside it.
+- The name does not end with `.yml`. `.yaml` and `.YML` are not read.
+- The server was not restarted.
+
+## The Player Cannot Wear It
+
+| Message | What to do |
+|---|---|
+| `Error: Profession 'x' does not exist!` | Use the `system_code`, not the display name. |
+| `You do not have permission to wear that profession!` | Give the player `mcoriax.mcidentity.profession.x`. |
+| `You must wait ... before changing profession!` | Wait, or lower `profession_swap_cooldown` in `config.yml`. |
+
+## An Action Gives No EXP
+
+There is no message for these cases, because an unknown key can belong to another plugin.
+
+1. The player wears another profession. Check it with `/identity check`.
+2. The key has a typing error. Compare it with `exp-actions.md`.
+3. The target is not in the map. `iron_ore` and `deepslate_iron_ore` are two targets.
+4. The amount falls between two ranges. See "By Amount" in `exp-values.md`.
+5. The action has a map but is rewarded by nothing, or has targets where it needs amounts. The tables in `exp-actions.md` show which is right.
+6. The action waits a few seconds before it counts again, or counts a place only once. This stops players who repeat it for EXP.
+7. The victim is a player. MCIdentity takes the damage from the victim's own health, so `deal_damage`, `deal_ranged_damage` and `critical_hit` see an amount of 0.
+8. The profession is at its maximum level. The EXP stays 0.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCIdentity</a>
+      <a class="btn" href="../../">About MCIdentity</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

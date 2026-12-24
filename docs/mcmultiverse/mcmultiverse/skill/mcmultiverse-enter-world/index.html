@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send a Player to a World with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin list the worlds of MCMultiverse and send a player into one, with its access rules checked. Use it when your plugin has a world menu, a portal, a lobby item or a quest that takes players to a world.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Send a Player to a World with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Send a Player to a World with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin list the worlds of MCMultiverse and send a player into one, with its access rules checked. Use it when your plugin has a world menu, a portal, a lobby item or a quest that takes players to a world.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-enter-world/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-enter-world/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-enter-world
+description: Lets another Minecraft plugin list the worlds of MCMultiverse and send a player into one, with its access rules checked. Use it when your plugin has a world menu, a portal, a lobby item or a quest that takes players to a world.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-24"
+---
+
+# Send a Player to a World with MCMultiverse
+
+Lists the registered worlds and moves a player to the spawn of one when its access rules let them in.
+
+## When to Use
+
+- Your menu, portal or NPC takes players to a world.
+- Your plugin shows which worlds are open.
+
+Not for changing the rules of a world.
+
+## Prerequisites
+
+- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin. It lists the open worlds and sends a player to one.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.lobby;
+
+import io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord;
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
+/** Sends players to the worlds of MCMultiverse when the server has it. */
+public final class WorldMenu {
+
+    /** The names of the worlds that are open, sorted. */
+    public List&lt;String&gt; openWorlds() {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return List.of();
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.worlds().stream().filter(WorldRecord::isOpen).map(WorldRecord::name).toList();
+    }
+
+    /** Completes with the sentence to show to the player. */
+    public CompletableFuture&lt;String&gt; send(Player player, String worldName) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture("This server has no other worlds.");
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.enterWorld(player.getUniqueId(), worldName).handle((entry, error) -&gt; {
+            if (error != null) {
+                return "You cannot travel to " + worldName + " right now.";
+            }
+            if (entry.arrived()) {
+                return "Welcome to " + worldName + ".";
+            }
+            return switch (entry.decision().outcome()) {
+                case CLOSED -&gt; worldName + " is closed.";
+                case MEMBERSHIP_REQUIRED -&gt; "You need: " + String.join(", ", entry.decision().requiredMemberships()) + ".";
+                case DENIED -&gt; "You may not enter " + worldName + ".";
+                default -&gt; "The teleport was cancelled.";
+            };
+        });
+    }
+}
+```
+
+2. Call it from your menu:
+
+```java
+worldMenu.send(player, "farm").thenAccept(player::sendMessage);
+```
+
+   MCMultiverse checks the access rules of the world, but no permission node. Check the permissions of your own plugin first.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `List&lt;WorldRecord&gt; worlds()` | Every registered world, sorted by name, from memory. |
+| `Optional&lt;WorldRecord&gt; world(String name)` | A registered world by its exact name, from memory. |
+| `Optional&lt;WorldRecord&gt; world(UUID id)` | A registered world by its id, from memory. |
+| `CompletableFuture&lt;WorldEntry&gt; enterWorld(UUID player, String name)` | The decision, and whether the player arrived. Fails when the player is not online, the world is not registered, or the world is not loaded. |
+
+The types in them:
+
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: the owner of a world.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEntry(AccessDecision decision, boolean arrived)`: the answer to an attempt to enter. `arrived` is `false` when the player was refused or the teleport was cancelled.
+- `io.github.mcengine.mclibs.api.access.AccessDecision(AccessOutcome outcome, List&lt;String&gt; requiredMemberships)`: `allowed()` tells whether the rules let the player in.
+- `io.github.mcengine.mclibs.api.access.AccessOutcome`: allowed are `OPEN`, `ALLOWED` and `MEMBERSHIP`; refused are `CLOSED`, `DENIED` and `MEMBERSHIP_REQUIRED`.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCMultiverse
+
+`openWorlds()` is empty and `send` answers with a sentence, so an empty menu is all that a player sees.
+
+## Verification
+
+1. Register a world with `/mcmultiverse world register` and its name. `openWorlds()` lists it.
+2. Send a player there. They stand at its spawn and read the welcome.
+3. Close it with `/mcmultiverse world close` and send them again. They stay where they are and read that it is closed.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

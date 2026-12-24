@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List the Backpacks of an Account — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin list the MCBackpack backpacks that an account owns. Use it for a menu, a command or a limit on how many backpacks a player may have.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcvalac";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCBackpack</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">List the Backpacks of an Account</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCBackpack</span>
+      <h1>List the Backpacks of an Account</h1>
+      <p class="lead">Lets another plugin list the MCBackpack backpacks that an account owns. Use it for a menu, a command or a limit on how many backpacks a player may have.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcbackpack-list-backpacks/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcbackpack-list-backpacks/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcbackpack-list-backpacks
+description: Lets another plugin list the MCBackpack backpacks that an account owns. Use it for a menu, a command or a limit on how many backpacks a player may have.
+metadata:
+  tags: agents/skill plugin/mcbackpack
+  updated: "2026-12-24"
+---
+
+# List the Backpacks of an Account
+
+Reads which backpacks an account owns, oldest first.
+
+## When to Use
+
+- You show a player their backpacks.
+- You limit how many backpacks a player may get.
+
+## Prerequisites
+
+- MCBackpack 4.0.0 or newer and its required plugin MCLibs 0.2.0 or newer on the server, with `enable: true` in `plugins/MCBackpack/config.yml`.
+- Java 25.
+- The `plugin.yml` of your plugin has `softdepend: [MCBackpack]`, or `depend: [MCBackpack]` when your plugin is useless without it.
+- Your `build.gradle` has these libraries. The credentials are a GitHub user name and a token with `read:packages` in `GITHUB_ACTOR` and `GITHUB_TOKEN`:
+
+   ```groovy
+   repositories {
+       mavenCentral()
+       maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
+       ['MCValac/mcbackpack', 'MCEngine/plugin-libs'].each { repo -&gt;
+           maven {
+               url = "https://maven.pkg.github.com/${repo}"
+               credentials {
+                   username = System.getenv('GITHUB_ACTOR')
+                   password = System.getenv('GITHUB_TOKEN')
+               }
+           }
+       }
+   }
+
+   dependencies {
+       compileOnly 'org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT'
+       compileOnly 'io.github.mcvalac:mcbackpack-api:4.0.0'
+       compileOnly 'io.github.mcvalac:mcbackpack-common:4.0.0'
+       compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+       compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.2.0'
+   }
+   ```
+
+   Never shade them into your jar.
+
+## Steps
+
+1. Ask with the account of the player:
+
+   ```java
+   package com.example.myplugin;
+
+   import io.github.mcengine.mclibs.api.account.Account;
+   import io.github.mcvalac.mcbackpack.common.MCBackpackProvider;
+   import org.bukkit.entity.Player;
+   import org.bukkit.plugin.Plugin;
+
+   public final class BackpackList {
+
+       private final Plugin plugin;
+
+       public BackpackList(Plugin plugin) {
+           this.plugin = plugin;
+       }
+
+       public void show(Player player) {
+           MCBackpackProvider provider = backpacks();
+           if (provider == null) {
+               return;
+           }
+           provider.listByAccount(Account.player(player.getUniqueId()), 50).thenAccept(list -&gt;
+                   list.forEach(data -&gt; player.sendMessage(data.getUuid() + ": " + data.getSize() + " slots"
+                           + (data.isLocked() ? ", locked" : ""))));
+       }
+
+       private MCBackpackProvider backpacks() {
+           // Asked first, so that no MCBackpack class is loaded on a server without it.
+           if (!plugin.getServer().getPluginManager().isPluginEnabled("MCBackpack")) {
+               return null;
+           }
+           return plugin.getServer().getServicesManager().load(MCBackpackProvider.class);
+       }
+   }
+   ```
+
+## The Functions
+
+`CompletableFuture&lt;List&lt;BackpackData&gt;&gt; listByAccount(Account owner, int limit)`, with `limit` at least 1. `BackpackData` (`io.github.mcvalac.mcbackpack.api.model`) has `getUuid()`, `getTexture()`, `getSize()`, `getContent()`, `isLocked()`, `getPwdHash()` and `getOwner()` (an `Optional&lt;Account&gt;`). A backpack without an owner is in no list.
+
+## Threads and Failures
+
+The future completes on a storage thread, not on a game thread. Go back to the player with `scheduler.runForEntity(player, task)` before you touch the player or an inventory; on Folia that is the player's own region. Sending a chat message is safe as shown. An empty list means there are none or the storage cannot be read, so do not treat it as proof that a player has none before giving a free one.
+
+## Without the Plugin
+
+`backpacks()` gives null and the method does nothing, so your plugin keeps running. With `depend` the check is still harmless.
+
+## Verification
+
+1. Create a backpack with `/bp create` as an operator and use it.
+2. Call `show(player)`: it is listed.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCBackpack</a>
+      <a class="btn" href="../../">About MCBackpack</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

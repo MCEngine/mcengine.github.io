@@ -4,7 +4,7 @@ description: Adds the pages of a new plugin, extension or org to the documentati
 metadata:
   tags: agents/skill area/site
   related: "site-layout page-template public-contract-only"
-  updated: "2026-12-14"
+  updated: "2026-12-24"
 ---
 
 # Add Plugin Pages
@@ -17,11 +17,12 @@ Outcome: the plugin is reachable from its org page, with one page per module and
 
 ## Steps
 
-1. Create the plugin page: `docs/{org}/{plugin}/index.html` for a main plugin, or `docs/{org}/extension/{short-name}/index.html` for an extension (the plugin name without the main plugin's name), plus a card on `docs/{org}/extension/index.html`.
-2. Add a card on `docs/{org}/index.html`. A new org also gets a card on `docs/index.html`, a link in `docs/partials/header.html`, and `docs/partials/{org}/header.html` and `footer.html`.
+1. Create the page at `docs/{org}/{plugin}/index.html`, with the repository name as the folder. An extension, a jar that only adds content to one plugin, goes to `docs/{org}/{plugin}/extension/{extension-id}/index.html` with a card on `docs/{org}/{plugin}/extensions/index.html`.
+2. Add a card on `docs/{org}/index.html`. A new org also gets a card on `docs/index.html`, and `docs/partials/{org}/header.html` and `footer.html`.
 3. Add one page per module the plugin has, at `{plugin}/{module}/`: what it holds, and for a published module its coordinates and Gradle `compileOnly` block. List them in a Modules section on the plugin page.
 4. Build every page from [[page-template]] and keep to [[public-contract-only]].
-5. Add the first change log entry: [Add a Change Log Entry](../add-changelog-entry/SKILL.md).
+5. Add the plugin to `PLUGINS` in `scripts/skills/copy_skills.py`, copy its skills with [Copy the Skills](../copy-the-skills/SKILL.md), and link `skills/` from its page.
+6. Add the first change log entry: [Add a Change Log Entry](../add-changelog-entry/SKILL.md).
 
 ## Verification
 

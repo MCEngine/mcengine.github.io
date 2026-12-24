@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCIdentity extensions — MCEngine docs</title>
+  <meta name="description" content="Extensions of MCIdentity: jars that add professions, effects and EXP actions.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity";
+    window.PAGE_SECTION = "extension";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/home/home.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCIdentity</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Extensions</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">MCIdentity</span>
+      <h1>Extensions</h1>
+      <p class="lead">An extension is a jar of its own that adds professions, effects or EXP actions to MCIdentity. Put it in the plugins folder beside MCIdentity.</p>
+    </section>
+
+    <section class="home-section">
+      <div class="home-section__head">
+        <h2 class="section-title">All extensions</h2>
+      </div>
+      <div class="card-grid">
+        <a class="card" href="../extension/mcidentity-profession-examples/">
+          <h3 class="card__title">MCIdentityProfessionExamples</h3>
+          <p class="card__desc">21 ready-made professions, such as miner, farmer and archer.</p>
+          <div class="module-meta"><span class="chip">v0.2.0</span></div>
+          <span class="card__more">Open &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Make your own</h2>
+      <p>A server owner needs no jar: a profession is one file in the professions folder of MCIdentity. The
+        <a href="../skill/profession-configure/">profession-configure</a> skill shows everything such a file can do.</p>
+      <p>A developer can bring more in one jar:</p>
+      <ul>
+        <li><strong>Professions</strong>, from code or from files inside the jar: <a href="../skill/mcidentity-register-profession/">mcidentity-register-profession</a>.</li>
+        <li><strong>Effects</strong>, code that runs while a player wears a profession: <a href="../skill/mcidentity-add-effect/">mcidentity-add-effect</a>.</li>
+        <li><strong>EXP actions</strong> that only your plugin knows: <a href="../skill/mcidentity-award-exp/">mcidentity-award-exp</a>.</li>
+        <li><strong>Skill handlers</strong> for the items of MCIdentitySkills: see its <a href="../../mcidentity-skills/skills/">skills</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

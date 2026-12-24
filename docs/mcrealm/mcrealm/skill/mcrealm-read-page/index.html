@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read a Page of MCRealm — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin read the items in a stored inventory page or ender chest page of MCRealm, for a player who may be offline. Use it when your plugin counts, shows or checks items that MCRealm keeps.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Read a Page of MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCRealm</span>
+      <h1>Read a Page of MCRealm</h1>
+      <p class="lead">Lets another plugin read the items in a stored inventory page or ender chest page of MCRealm, for a player who may be offline. Use it when your plugin counts, shows or checks items that MCRealm keeps.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcrealm-read-page/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcrealm-read-page/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcrealm-read-page
+description: Lets another plugin read the items in a stored inventory page or ender chest page of MCRealm, for a player who may be offline. Use it when your plugin counts, shows or checks items that MCRealm keeps.
+metadata:
+  tags: agents/skill plugin/mcrealm
+  updated: "2026-12-24"
+---
+
+# Read a Page of MCRealm
+
+MCRealm keeps the items of an account in numbered pages, separate for each realm. This skill reads them from storage.
+
+## When to Use
+
+- Your plugin lists what is in a clan's ender chest.
+- An admin tool looks at the items of an offline player.
+
+Not for the items an online player holds right now: read their `PlayerInventory` for that.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin. MCRealm needs MCLibs, and you use types of both:
+
+```yaml
+softdepend: [MCLibs, MCRealm]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. MCRealm is private, so the account needs access to it.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCRealm/mcrealm'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.5.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class. It counts the items in every ender chest page of an account in one realm:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcrealm.mcrealm.api.models.PageKind;
+import io.github.mcrealm.mcrealm.common.MCRealmProvider;
+
+import org.bukkit.Bukkit;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.io.BukkitObjectInputStream;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Base64;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Counts stored items. */
+public final class StoredItems {
+
+    /** @return a future with the number of filled slots, or empty without MCRealm */
+    public CompletableFuture&lt;Optional&lt;Integer&gt;&gt; countEnderChest(UUID realmId, UUID playerId) {
+        MCRealmProvider mcrealm = mcrealm();
+        if (mcrealm == null) {
+            return CompletableFuture.completedFuture(Optional.empty());
+        }
+        return mcrealm.readPages(PageKind.ENDERCHEST, realmId, Account.player(playerId)).thenApply(pages -&gt; {
+            int filled = 0;
+            for (String contents : pages.values()) {
+                for (ItemStack item : decode(contents)) {
+                    filled += item == null ? 0 : 1;
+                }
+            }
+            return Optional.of(filled);
+        });
+    }
+
+    /** Reads what MCRealm stores: the number of slots, then one item or null for each slot. */
+    @SuppressWarnings("deprecation")
+    static ItemStack[] decode(String contents) {
+        try (BukkitObjectInputStream in = new BukkitObjectInputStream(
+                new ByteArrayInputStream(Base64.getMimeDecoder().decode(contents)))) {
+            ItemStack[] items = new ItemStack[in.readInt()];
+            for (int slot = 0; slot &lt; items.length; slot++) {
+                items[slot] = (ItemStack) in.readObject();
+            }
+            return items;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new IllegalArgumentException("Unreadable page", e);
+        }
+    }
+
+    /** The API of MCRealm, or null on a server without it. Looked up at every call. */
+    private static MCRealmProvider mcrealm() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCRealm")
+                ? Bukkit.getServicesManager().load(MCRealmProvider.class) : null;
+    }
+}
+```
+
+2. Get the id of the realm from `MCRealmProvider`: `realmOfWorld(String worldName).id()` for the realm of a world, or
+   `realmByName(String realmName)`, an `Optional&lt;Realm&gt;`.
+
+3. The signatures:
+
+   - `CompletableFuture&lt;Map&lt;Integer, String&gt;&gt; readPages(PageKind kind, UUID realmId, Account key)`: every stored page
+     by its number, from 1. Empty when nothing is stored.
+   - `CompletableFuture&lt;Optional&lt;String&gt;&gt; readPage(PageKind kind, UUID realmId, Account key, int pageNumber)`: one
+     page, or empty when it was never stored.
+
+- `io.github.mcrealm.mcrealm.api.models.PageKind`: `INVENTORY` (25 slots a page), `ENDERCHEST` (45 slots a page).
+  `slots()` gives the number.
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns the data. `Account.player(uuid)`
+  is a player. A type of your own, such as `clan`, is lower-case letters, digits and `_`, starts with a letter
+  and has at most 50 characters. Any other type throws an `IllegalArgumentException`.
+
+4. Know what is stored. A page that is open, and the inventory of an online player, are saved later, so the stored
+   page can be older than what the player sees. An inventory page holds the 25 storage slots of that page. The hotbar,
+   the armour and the off hand are not in it.
+
+These functions may be called on any thread and never block. Their futures complete on a thread of an HTTP client:
+do not touch a player, a world or an inventory there. Go back to the thread of the player first, on Folia with the
+scheduler of the entity. Never call `join()` or `get()` on a game thread.
+
+A future fails with an `IllegalStateException` when the central server refuses the request, and with an
+`IOException` when it cannot be reached. `whenComplete` gives you a `CompletionException` with that error as its cause.
+
+## Without MCRealm
+
+`countEnderChest` gives empty. Say that nothing is known, not that the chest is empty. The provider is also missing while `enable` is `false` in `plugins/MCRealm/config.yml`, which is the default, and
+when MCRealm could not reach its central server at start.
+
+## Verification
+
+1. Put 3 stacks in your ender chest and close it. `countEnderChest` gives 3.
+2. Do the same in another realm. Each realm has its own number.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCRealm</a>
+      <a class="btn" href="../../">About MCRealm</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set a Membership in MCRealm — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin give, read or remove the membership type of a player that the access rules of MCRealm check. Use it when your plugin sells a rank or a subscription that opens realms.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Set a Membership in MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCRealm</span>
+      <h1>Set a Membership in MCRealm</h1>
+      <p class="lead">Lets another plugin give, read or remove the membership type of a player that the access rules of MCRealm check. Use it when your plugin sells a rank or a subscription that opens realms.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcrealm-set-membership/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcrealm-set-membership/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcrealm-set-membership
+description: Lets another plugin give, read or remove the membership type of a player that the access rules of MCRealm check. Use it when your plugin sells a rank or a subscription that opens realms.
+metadata:
+  tags: agents/skill plugin/mcrealm
+  updated: "2026-12-24"
+---
+
+# Set a Membership in MCRealm
+
+A realm of MCRealm can require a membership type, such as `premium`. This skill sets which type an account holds. MCRealm needs no membership plugin for it.
+
+## When to Use
+
+- Your plugin sells a rank for 30 days that opens a realm.
+- A subscription of your plugin ends and must stop opening realms.
+
+Not for setting which realm requires the type: that is an access rule of the realm.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin. MCRealm needs MCLibs, and you use types of both:
+
+```yaml
+softdepend: [MCLibs, MCRealm]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. MCRealm is private, so the account needs access to it.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCRealm/mcrealm'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.5.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcrealm.mcrealm.common.MCRealmProvider;
+
+import org.bukkit.Bukkit;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Gives players the membership type premium. */
+public final class PremiumRank {
+
+    private static final String TYPE = "premium";
+
+    /** @return a future with true when the player holds it from now on, false without MCRealm */
+    public CompletableFuture&lt;Boolean&gt; give(UUID playerId, Duration length) {
+        MCRealmProvider mcrealm = mcrealm();
+        return mcrealm == null ? CompletableFuture.completedFuture(false)
+                : mcrealm.setMembership(Account.player(playerId), TYPE, Instant.now().plus(length))
+                        .thenApply(membership -&gt; true);
+    }
+
+    /** @return a future with true when the player holds it and it has not expired */
+    public CompletableFuture&lt;Boolean&gt; has(UUID playerId) {
+        MCRealmProvider mcrealm = mcrealm();
+        return mcrealm == null ? CompletableFuture.completedFuture(false)
+                : mcrealm.findMembership(Account.player(playerId)).thenApply(held -&gt; held
+                        .filter(membership -&gt; membership.membershipType().equals(TYPE))
+                        .filter(membership -&gt; membership.isActive(Instant.now()))
+                        .isPresent());
+    }
+
+    /** The API of MCRealm, or null on a server without it. Looked up at every call. */
+    private static MCRealmProvider mcrealm() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCRealm")
+                ? Bukkit.getServicesManager().load(MCRealmProvider.class) : null;
+    }
+}
+```
+
+2. An account holds one membership type at a time. A new one replaces the old one with its expiry, so read it first
+   when another plugin or an administrator may have set one.
+
+3. The signatures:
+
+   - `CompletableFuture&lt;Membership&gt; setMembership(Account account, String membershipType, Instant expiresAt)`: `null`
+     as the expiry means it never ends.
+   - `CompletableFuture&lt;Optional&lt;Membership&gt;&gt; findMembership(Account account)`: active or expired, or empty.
+   - `CompletableFuture&lt;Boolean&gt; clearMembership(Account account)`: `true` when the account held one.
+
+- `io.github.mcengine.mclibs.api.access.Membership(Account account, String membershipType, Instant expiresAt)`. `expiresAt`
+  may be `null`. `isActive(Instant now)` tells whether it still counts.
+- A membership type is lower-case letters, digits and `_`, starts with a letter and has at most 50 characters.
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns the data. `Account.player(uuid)`
+  is a player. A type of your own, such as `clan`, is lower-case letters, digits and `_`, starts with a letter
+  and has at most 50 characters. Any other type throws an `IllegalArgumentException`.
+
+4. A player who is inside a realm stays there when the membership ends. The rules are checked at the next entry.
+
+These functions may be called on any thread and never block. Their futures complete on a thread of an HTTP client:
+do not touch a player, a world or an inventory there. Go back to the thread of the player first, on Folia with the
+scheduler of the entity. Never call `join()` or `get()` on a game thread.
+
+A future fails with an `IllegalStateException` when the central server refuses the request, and with an
+`IOException` when it cannot be reached. `whenComplete` gives you a `CompletionException` with that error as its cause.
+
+## Without MCRealm
+
+`give` and `has` give `false`. Keep the rank in your own plugin and set it again when MCRealm runs. The provider is also missing while `enable` is `false` in `plugins/MCRealm/config.yml`, which is the default, and
+when MCRealm could not reach its central server at start.
+
+## Verification
+
+1. Call `give` for a player and run `/mcrealm membership info &lt;player&gt;`. It shows `premium` and when it expires.
+2. Set `/mcrealm rule &lt;realm&gt; require premium`. That player can join the realm, and another one cannot.
+3. Wait until it expired. `has` gives `false`, and the player is refused at the next entry.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCRealm</a>
+      <a class="btn" href="../../">About MCRealm</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

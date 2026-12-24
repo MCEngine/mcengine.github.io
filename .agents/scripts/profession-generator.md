@@ -10,8 +10,8 @@ related:
 source-paths:
   - scripts/mcoriax/
   - docs/mcoriax/mcidentity/profession/
-  - docs/mcoriax/extension/profession-examples/
-updated: 2026-12-23
+  - docs/mcoriax/mcidentity/extension/mcidentity-profession-examples/
+updated: 2026-12-24
 ---
 
 # Profession Generator
@@ -20,7 +20,7 @@ updated: 2026-12-23
 
 | Path | Role |
 |------|------|
-| `scripts/mcoriax/generate_professions.py` | Renders `docs/mcoriax/mcidentity/profession/` (how professions work, with the action reference), `docs/mcoriax/extension/profession-examples/` (the add-on page and one page per profession), and a redirect at each former profession address |
+| `scripts/mcoriax/generate_professions.py` | Renders `docs/mcoriax/mcidentity/profession/` (how professions work, with the action reference), `docs/mcoriax/mcidentity/extension/mcidentity-profession-examples/` (the add-on page and one page per profession), and a redirect at each former profession address |
 | `scripts/mcoriax/exp_actions.py` | The EXP action catalog the generator reads and renders on the listing page |
 
 ## Rules and Invariants

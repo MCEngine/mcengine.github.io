@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List the Markets of MCEconomyMarket — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin list the shops of MCEconomyMarket with the number of items in each. Use it when your plugin shows which markets exist, in a command, a menu or a sign.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCEconomyMarket</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">List the Markets of MCEconomyMarket</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCEconomyMarket</span>
+      <h1>List the Markets of MCEconomyMarket</h1>
+      <p class="lead">Lets another plugin list the shops of MCEconomyMarket with the number of items in each. Use it when your plugin shows which markets exist, in a command, a menu or a sign.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mceconomymarket-list-markets/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mceconomymarket-list-markets/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mceconomymarket-list-markets
+description: Lets another plugin list the shops of MCEconomyMarket with the number of items in each. Use it when your plugin shows which markets exist, in a command, a menu or a sign.
+metadata:
+  tags: agents/skill plugin/mceconomymarket
+  updated: "2026-12-24"
+---
+
+# List the Markets of MCEconomyMarket
+
+MCEconomyMarket holds one shop per market id. This skill lists them.
+
+## When to Use
+
+- Your server menu shows one button for each shop.
+- Your command suggests market ids as tab completion.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCEconomyMarket]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCClauneck/mceconomy-market'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcclauneck:mceconomy-market-api:4.0.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-common:4.0.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+- The server needs MCEconomyMarket with `enable: true` in `plugins/MCEconomyMarket/config.yml`, and
+  MCLibs and MCEconomy, which it depends on.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcclauneck.mceconomymarket.api.MarketSummary;
+import io.github.mcclauneck.mceconomymarket.common.MCEconomyMarketProvider;
+import org.bukkit.Bukkit;
+import java.util.List;
+
+/** The market ids a player can open with /market. */
+public final class ShopList {
+
+    public List&lt;String&gt; ids() {
+        MCEconomyMarketProvider markets = markets();
+        if (markets == null) {
+            return List.of();
+        }
+        return markets.listMarkets().stream().map(MarketSummary::id).toList();
+    }
+
+    /** The API of MCEconomyMarket, or null on a server without it. Looked up at every call. */
+    private static MCEconomyMarketProvider markets() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCEconomyMarket")
+                ? Bukkit.getServicesManager().load(MCEconomyMarketProvider.class) : null;
+    }
+}
+```
+
+2. The signatures:
+
+   `List&lt;MarketSummary&gt; listMarkets()`
+
+   - Every loaded market, sorted by id. Empty when there is none.
+   - `io.github.mcclauneck.mceconomymarket.api.MarketSummary(String id, int itemCount)`: the id players pass to
+     `/market &lt;id&gt;`, and the number of listings.
+
+It reads memory only, never blocks and may be called on any thread. It checks no permission. It does not
+fail. An administrator can change markets at any time, so call it again instead of keeping the list.
+
+## Without the Plugin
+
+`ids()` returns an empty list. The provider is also missing while `enable` is `false` in `plugins/MCEconomyMarket/config.yml`.
+
+## Verification
+
+1. On a new server, `ids()` holds `ore`, the example market.
+2. Run `/market create food` and call it again. `food` is in the list.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCEconomyMarket</a>
+      <a class="btn" href="../../">About MCEconomyMarket</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
