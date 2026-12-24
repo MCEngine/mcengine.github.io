@@ -30,7 +30,7 @@
       <h1>MCMultiverse</h1>
       <p class="lead">MCMultiverse makes one universe out of many worlds. An account's inventory pages, equipment and ender chest pages are the same in every world and on every server that shares the database.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.9.0</span>
+        <span class="badge">v0.10.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -93,7 +93,7 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCMultiverse-0.9.0.jar</code> from the
+      <p>Download <code>MCMultiverse-0.10.0.jar</code> from the
         <a href="https://github.com/MCMultiverse/mcmultiverse/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. It needs
         <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer beside it and does not start without it.
@@ -105,7 +105,8 @@
         <span class="callout__icon" aria-hidden="true">&#9888;</span>
         <div class="callout__body">
           <p>MCMultiverse and <a href="../../mcrealm/mcrealm/">MCRealm</a> share their tables by name, so a server runs one of the two, never both. MCMultiverse disables itself when MCRealm is enabled.</p>
-          <p><strong>On a world that players already use:</strong> MCMultiverse keeps the items itself, and the first join takes over what a player carries. Black glass panes fill the inventory until the items are loaded. The normal ender chest is not imported. With several servers on one storage, only the first server a player joins is imported.</p>
+          <p><strong>On a world that players already use:</strong> MCMultiverse keeps the items itself and never uses the normal inventory. A player without stored items starts with an empty inventory, so the first join after the install deletes what a player carries. Let players put their items in chests before the install.</p>
+          <p>While the items load, black glass panes fill the inventory and the player cannot pick up or use an item. An item on the ground stays there until the load ends.</p>
         </div>
       </div>
     </section>
