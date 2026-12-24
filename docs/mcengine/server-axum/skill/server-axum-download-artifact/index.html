@@ -58,42 +58,49 @@ Outcome: the wanted jar is on disk and its checksum matches.
 ## Prerequisites
 
 - The server address. The examples use `BASE=http://localhost:3000`. Use HTTPS for a real server.
-- The product slug.
-- For a product that is not public: a token with `artifact:read` whose owner is a member of the
-  organization, or the organization itself. An organization admin creates one with
-  `POST /api/v1/orgs/{org}/tokens` and `{"name":"server","scopes":["artifact:read"]}`.
-- `curl`, `jq` and `sha256sum`.
+- The slug or id of the product.
+- For a product that is not public: an API token with the scope `artifact:read`. For a private product
+  the token must belong to the organization or to one of its members. An organization admin who is signed
+  in creates one with `POST /api/v1/orgs/{org}/tokens` and `{"name":"server","scopes":["artifact:read"]}`.
+- `bash`, `curl`, `jq` and `sha256sum`.
 
 ## Steps
 
+Set `TOKEN` only for a product that is not public, then run:
+
 ```bash
 set -euo pipefail
-AUTH=()                      # public product
-# AUTH=(-H "Authorization: Bearer $TOKEN")   # any other product
+PRODUCT=example-plugin
+AUTH=()
+if [ -n "${TOKEN:-}" ]; then AUTH=(-H "Authorization: Bearer $TOKEN"); fi
 
-info=$(curl -fsS "${AUTH[@]}" "$BASE/api/v1/products/example-plugin/versions/latest?channel=release")
+info=$(curl -fsS "${AUTH[@]}" "$BASE/api/v1/products/$PRODUCT/versions/latest?channel=release")
 version=$(jq -r .version &lt;&lt;&lt;"$info")
 sha=$(jq -r .file.sha256 &lt;&lt;&lt;"$info")
 
-curl -fsS "${AUTH[@]}" -o plugin.jar.part \
-  "$BASE/api/v1/products/example-plugin/versions/$version/download"
+curl -fsS "${AUTH[@]}" -o plugin.jar.part "$BASE/api/v1/products/$PRODUCT/versions/$version/download"
 echo "$sha  plugin.jar.part" | sha256sum -c -
-mv plugin.jar.part "example-plugin-$version.jar"
+mv plugin.jar.part "$PRODUCT-$version.jar"
 ```
 
 Never load a jar whose checksum does not match. The download also sends `X-Artifact-SHA256` and
 `X-Artifact-Size`.
 
-`GET /api/v1/products/{slug}/versions` lists every version. `channel` is `release`, `beta` or `alpha`.
+`channel` is `release`, `beta` or `alpha`. `GET /api/v1/products/{product}/versions` lists every version
+with its checksum and `compatibility`. The word `latest` works for reading a version, not for `/download`.
 
 ## Errors
 
-- `404`: no such product or version. A private product answers 404 to anyone outside its organization.
-- `401 artifact_read_required`: an unlisted product needs a token.
+| Status and code | Meaning |
+|---|---|
+| `404 product_not_found` | No such product, or a private one the token may not see. |
+| `404 version_not_found` | No such version, or none in this channel. |
+| `401 artifact_read_required` | The product is `unlisted`. Send a token. |
+| `403 missing_scope` | The token has no `artifact:read`. |
 
 ## Verification
 
-The script ends with `plugin.jar.part: OK` and the jar exists.
+The script prints `plugin.jar.part: OK`, and the jar has its final name.
 </div>
     </section>
 
