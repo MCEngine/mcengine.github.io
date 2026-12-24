@@ -42,32 +42,39 @@
       <div class="logs-layout">
         <div class="logs-main">
           <article class="log-entry">
-          <div class="log-entry__head">
-            <span class="log-entry__version">3.2.0</span>
-            <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-24</span>
-          </div>
-          <p>MCEconomy supports Minecraft 26.4 and needs MCLibs 0.4.0.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
-            <ul>
-              <li>MCEconomy is built and tested against the Minecraft 26.4 API. The same jar still runs on 26.3. Folia has no 26.4 version yet.</li>
-              <li>Every library is at its newest release, which removes versions with known vulnerabilities.</li>
-              <li>MCLibs now downloads the database drivers for every plugin, so MCEconomy no longer downloads its own.</li>
-              <li>The documentation calls the central server by its new name, <code>MCEngine/server-axum</code>, and names the setting that holds its key, <code>MCCENTRAL_SERVER_API_KEY</code>. The plugin works with it as before.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Update MCLibs to 0.4.0 or newer together with MCEconomy, then restart. Data, commands, permissions and config did not change.</p>
-          </section>
-        </article>
+            <div class="log-entry__head">
+              <span class="log-entry__version">3.3.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2026-12-24</span>
+            </div>
+            <p>MCEconomy can tell you when a newer version exists.</p>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <ul>
+                <li><code>/mceconomy version check</code> tells you whether a newer version of MCEconomy exists. It needs <code>mcclauneck.mceconomy.command.version</code>, which operators have by default.</li>
+                <li>MCEconomy makes the same check once after every server start and writes the result to the server log.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul>
+                <li>Needs MCLibs 0.5.0 or newer.</li>
+                <li>For developers: <code>getAgentsSettings</code>, <code>getAgentsModel</code> and <code>getAgentsToken</code> moved from <code>MCEconomyPlugin</code> to <code>MCEconomyProvider</code>, which the services manager gives.</li>
+                <li>For developers: <code>MCEconomyPlugin#getProvider</code> is removed. Take <code>MCEconomyProvider</code> from the services manager.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <p>Update MCLibs to 0.5.0 or newer together with MCEconomy, then restart. Data and existing commands and permissions did not change. <code>config.yml</code> did not change.</p>
+            </section>
+          </article>
         </div>
 
         <aside class="logs-nav" aria-label="Versions">
           <h2>Versions</h2>
           <ul>
-            <li class="is-current"><a href="./">3.2.0 <span class="pill">Latest</span></a></li>
+            <li class="is-current"><a href="./">3.3.0 <span class="pill">Latest</span></a></li>
+            <li><a href="3/2/0/">3.2.0</a></li>
             <li><a href="3/1/0/">3.1.0</a></li>
             <li><a href="3/0/1/">3.0.1</a></li>
             <li><a href="3/0/0/">3.0.0</a></li>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCMembership change log 4.2.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCMembership.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcnaberius";
+    window.PAGE_SECTION = "mcmembership";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCMembership</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">4.2.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 4.2.0</h1>
+      <p class="lead">Permanent page for version 4.2.0. Older releases are in the
+        <a href="https://github.com/MCNaberius/mcmembership/tree/master/wiki/logs" target="_blank" rel="noopener">repository</a>.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">4.2.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-24</span>
+          </div>
+          <p>MCMembership can tell you when a newer version exists.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>/membership version check</code> tells you whether a newer version of MCMembership exists. It needs <code>mcnaberius.mcmembership.command.version</code>, which operators have by default.</li>
+              <li>MCMembership makes the same check once after every server start and writes the result to the server log.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>Needs MCLibs 0.5.0 or newer.</li>
+              <li>For developers: <code>getAgentsSettings</code>, <code>getAgentsModel</code> and <code>getAgentsToken</code> moved from <code>MCMembershipPlugin</code> to <code>MCMembershipProvider</code>, which the services manager gives.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Update MCLibs to 0.5.0 or newer together with MCMembership, then restart. Data and existing commands and permissions did not change. <code>config.yml</code> did not change.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="./">4.2.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../4/1/0/">4.1.0</a></li>
+          <li><a href="../../../4/0/0/">4.0.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

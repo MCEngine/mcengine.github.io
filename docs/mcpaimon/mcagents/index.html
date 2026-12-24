@@ -28,7 +28,7 @@
         MCAgents is the MCPaimon core plugin. It gives a server one way to reach an AI
         provider, one registry of safe, permission-aware tools, and one place API keys
         live — then hands all of that to the plugins built on top of it. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.4.0 or newer on the same server.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer on the same server.
       </p>
       <div class="btn-row">
         <a class="btn btn--primary" href="https://github.com/MCPaimon/mcagents" target="_blank" rel="noopener">View on GitHub</a>
@@ -169,7 +169,7 @@
     <section>
       <h2>Everyday commands</h2>
       <p class="section-intro">
-        The core's own command is two settings wide. Everything a player does
+        The core's own command holds two settings and the version check. Everything a player does
         with an agent is a command in the plugin that owns that feature.
       </p>
       <div class="card-grid">
@@ -184,6 +184,10 @@
         <div class="card">
           <h3>The server's key</h3>
           <p>Set once in the configuration, and spent by anything acting for the server &mdash; the console, an administrative action, an automated test run. A player is never charged to it.</p>
+        </div>
+        <div class="card">
+          <h3>A newer version</h3>
+          <p>Operators see whether a newer MCAgents exists with <code>/agents version check</code>. The plugin makes the same check once after every server start and writes the result to the server log.</p>
         </div>
         <div class="card">
           <h3>Everything else lives elsewhere</h3>

@@ -28,31 +28,32 @@
 
     <div class="logs-layout">
       <article class="log-entry">
-          <div class="log-entry__head">
-            <span class="log-entry__version">0.10.0</span>
-            <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-24</span>
-          </div>
-          <p>MCIdentityRune supports Minecraft 26.4 and needs MCLibs 0.4.0.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
-            <ul>
-              <li>MCIdentityRune is built and tested against the Minecraft 26.4 API. The same jar still runs on 26.3. Folia has no 26.4 version yet.</li>
-              <li>Every library is at its newest release, which removes versions with known vulnerabilities.</li>
-              <li>MCLibs now downloads the database drivers for every plugin, so MCIdentityRune no longer downloads its own.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
-            <ul>
-              <li><code>equipRune</code> no longer replaces a rune with <code>database.type: central</code>, and no longer puts a rune into a second slot with <code>central</code> or MongoDB.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Update MCLibs to 0.4.0 or newer together with MCIdentityRune, then restart. Data, commands, permissions and config did not change.</p>
-          </section>
-        </article>
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.11.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-24</span>
+        </div>
+        <p>MCIdentityRune can tell you when a newer version exists.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--new">Added</span></h3>
+          <ul>
+            <li><code>/rune version check</code> tells you whether a newer version of MCIdentityRune exists. It needs <code>mcoriax.mcidentity.rune.command.version</code>, which operators have by default.</li>
+            <li>MCIdentityRune makes the same check once after every server start and writes the result to the server log.</li>
+            <li><code>version_check.token</code> in <code>config.yml</code>: a GitHub token that may read the private repository. Blank uses the environment variable <code>GITHUB_TOKEN</code>.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+          <ul>
+            <li>Needs MCLibs 0.5.0 or newer.</li>
+            <li>For developers: <code>getAgentsSettings</code>, <code>getAgentsModel</code> and <code>getAgentsToken</code> moved from <code>MCIdentityRunePlugin</code> to <code>MCIdentityRuneProvider</code>, which the services manager gives.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+          <p>Update MCLibs to 0.5.0 or newer together with MCIdentityRune, then restart. Data and existing commands and permissions did not change. An existing <code>config.yml</code> keeps working; add <code>version_check.token</code> to it for the version check.</p>
+        </section>
+      </article>
 
       <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
       <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>

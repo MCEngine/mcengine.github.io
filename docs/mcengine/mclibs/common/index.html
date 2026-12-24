@@ -32,7 +32,7 @@
       <h1>MCLibs <code>common</code></h1>
       <p class="lead">The shared <code>accounts</code> table, clients for the central server, GitHub, GitLab and Discord, and helpers for web requests, JSON, versions and text. Pure Java.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.4.0</span>
+        <span class="badge">v0.5.0</span>
         <span class="badge badge--ok">Published</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
@@ -46,7 +46,7 @@
       <div class="deflist">
         <div class="deflist__row"><div class="deflist__term">groupId</div><div>io.github.mcengine</div></div>
         <div class="deflist__row"><div class="deflist__term">artifactId</div><div>plugin-libs-common</div></div>
-        <div class="deflist__row"><div class="deflist__term">version</div><div>0.4.0</div></div>
+        <div class="deflist__row"><div class="deflist__term">version</div><div>0.5.0</div></div>
         <div class="deflist__row"><div class="deflist__term">registry</div><div>https://maven.pkg.github.com/MCEngine/plugin-libs</div></div>
       </div>
     </section>
@@ -61,7 +61,8 @@
       <ul>
         <li><strong>Shared accounts.</strong> <code>SharedAccounts</code> creates the <code>accounts</code> table that plugins on one database share, on SQLite, MySQL and PostgreSQL, and adds accounts to it.</li>
         <li><strong>Central server.</strong> <code>CentralHttpClient</code> calls the MCEngine central server. A refused call fails its future. The same package signs requests for servers that ask for it.</li>
-        <li><strong>GitHub and GitLab.</strong> <code>GitHost</code> is one interface for both, with <code>GitHubHost</code> and <code>GitLabHost</code> behind it. It searches repositories, reads releases, tags and files, downloads release files and tells how many requests are left. A self hosted GitLab works too. A missing release, tag or file is an empty result, not an error.</li>
+        <li><strong>GitHub and GitLab.</strong> <code>MCLibsGitProvider</code> is the one entry for both. It searches repositories, reads releases, tags and files, downloads release files and tells how many requests are left. A self hosted GitLab works too. A missing release, tag or file is an empty result, not an error.</li>
+        <li><strong>Version check.</strong> <code>MCLibsGitProvider</code> also compares the version of a plugin with the newest tag of its repository, with or without a <code>v</code> in front.</li>
         <li><strong>Discord.</strong> <code>DiscordApi</code> sends messages to a channel through a webhook or a bot. Messages wait in a queue, so the server never does.</li>
         <li><strong>Web requests.</strong> <code>RestClient</code> and <code>HttpTransport</code> make web requests and downloads, and never send an access token to another site. <code>Json</code> reads and writes JSON, and <code>VersionComparator</code> tells which of two versions is newer.</li>
         <li><strong>Text.</strong> <code>ToolArguments</code> reads what an AI passed to a tool, <code>SkinTexture</code> reads and writes the texture value of a player head, and <code>ErrorText</code> turns an error into one readable line.</li>

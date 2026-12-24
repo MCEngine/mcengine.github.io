@@ -30,11 +30,11 @@
       <h1>MCMembership</h1>
       <p class="lead">MCMembership gives player accounts memberships, such as a premium rank or a title, for a time or for good.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v4.1.0</span>
+        <span class="badge">v4.2.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.4.0+</span>
+        <span class="badge">Needs MCLibs 0.5.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
@@ -59,16 +59,18 @@
         <thead><tr><th>Command</th><th>What it does</th></tr></thead>
         <tbody>
           <tr><td><code>/membership</code></td><td>Opens a menu with your own memberships.</td></tr>
+          <tr><td><code>/membership version check</code></td><td>Tells you whether a newer version exists.</td></tr>
         </tbody>
       </table>
+      <p>The version check needs <code>mcnaberius.mcmembership.command.version</code>, for operators by default. The plugin makes the same check once after every server start and writes the result to the server log.</p>
       <p><code>mcnaberius.mcmembership.command.use</code> opens the menu and is for everyone by default.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCMembership-4.1.0.jar</code> from the
+      <p>Download <code>MCMembership-4.2.0.jar</code> from the
         <a href="https://github.com/MCNaberius/mcmembership/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.4.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Start the server once,
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Start the server once,
         set <code>enable</code> to <code>true</code> in <code>plugins/MCMembership/config.yml</code>, and restart.</p>
     </section>
 

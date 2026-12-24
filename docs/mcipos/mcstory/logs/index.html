@@ -36,29 +36,35 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.9.0</span>
+            <span class="log-entry__version">0.10.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-24</span>
           </div>
-          <p>MCStory supports Minecraft 26.4 and needs MCLibs 0.4.0.</p>
+          <p>MCStory can tell you when a newer version exists.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>/story version check</code> tells you whether a newer version of MCStory exists. It needs <code>mcipos.mcstory.command.version</code>, which operators have by default.</li>
+              <li>MCStory makes the same check once after every server start and writes the result to the server log.</li>
+            </ul>
+          </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>MCStory is built and tested against the Minecraft 26.4 API. The same jar still runs on 26.3. Folia has no 26.4 version yet.</li>
-              <li>Every library is at its newest release, which removes versions with known vulnerabilities.</li>
-              <li>The documentation calls the central server by its new name, <code>MCEngine/server-axum</code>, and names the setting that holds its key, <code>MCCENTRAL_SERVER_API_KEY</code>. The plugin works with it as before.</li>
+              <li>Needs MCLibs 0.5.0 or newer.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Update MCLibs to 0.4.0 or newer together with MCStory, then restart. Data, commands, permissions and config did not change.</p>
+            <p>Update MCLibs to 0.5.0 or newer together with MCStory, then restart. Data and existing commands and permissions did not change. <code>config.yml</code> did not change.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.9.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.10.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/9/0/">0.9.0</a></li>
           <li><a href="0/8/0/">0.8.0</a></li>
         </ul>
       </aside>

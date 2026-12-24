@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCEconomy 3.3.0 — change log — MCClauneck</title>
+  <meta name="description" content="What changed in version 3.3.0 of MCEconomy.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "mceconomy";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcclauneck/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcclauneck/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="container stack">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../../../../">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../../">MCEconomy</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../">Change log</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">3.3.0</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">MCEconomy · permalink</span>
+        <h1>Version 3.3.0</h1>
+        <p class="lead">A permanent link to the MCEconomy 3.3.0 release notes.</p>
+      </section>
+
+      <div class="logs-layout">
+        <div class="logs-main">
+          <article class="log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">3.3.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2026-12-24</span>
+            </div>
+            <p>MCEconomy can tell you when a newer version exists.</p>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <ul>
+                <li><code>/mceconomy version check</code> tells you whether a newer version of MCEconomy exists. It needs <code>mcclauneck.mceconomy.command.version</code>, which operators have by default.</li>
+                <li>MCEconomy makes the same check once after every server start and writes the result to the server log.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul>
+                <li>Needs MCLibs 0.5.0 or newer.</li>
+                <li>For developers: <code>getAgentsSettings</code>, <code>getAgentsModel</code> and <code>getAgentsToken</code> moved from <code>MCEconomyPlugin</code> to <code>MCEconomyProvider</code>, which the services manager gives.</li>
+                <li>For developers: <code>MCEconomyPlugin#getProvider</code> is removed. Take <code>MCEconomyProvider</code> from the services manager.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <p>Update MCLibs to 0.5.0 or newer together with MCEconomy, then restart. Data and existing commands and permissions did not change. <code>config.yml</code> did not change.</p>
+            </section>
+          </article>
+        </div>
+
+        <aside class="logs-nav" aria-label="Versions">
+          <h2>Versions</h2>
+          <ul>
+            <li class="is-current"><a href="./">3.3.0 <span class="pill">Latest</span></a></li>
+            <li><a href="../../../3/2/0/">3.2.0</a></li>
+            <li><a href="../../../3/1/0/">3.1.0</a></li>
+            <li><a href="../../../3/0/1/">3.0.1</a></li>
+            <li><a href="../../../3/0/0/">3.0.0</a></li>
+            <li><a href="../../../1/1/0/">1.1.0</a></li>
+            <li><a href="../../../1/0/0/">1.0.0</a></li>
+          </ul>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
