@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read the Reward of a Mob — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin read what killing one mob pays and drops in MCEconomySlayerRewards. Use it when your plugin shows the reward of a mob, such as in its name tag or an info command.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCEconomySlayerRewards</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Read the Reward of a Mob</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCEconomySlayerRewards</span>
+      <h1>Read the Reward of a Mob</h1>
+      <p class="lead">Lets another plugin read what killing one mob pays and drops in MCEconomySlayerRewards. Use it when your plugin shows the reward of a mob, such as in its name tag or an info command.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mceconomyslayerrewards-read-mob-reward/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mceconomyslayerrewards-read-mob-reward/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mceconomyslayerrewards-read-mob-reward
+description: Lets another plugin read what killing one mob pays and drops in MCEconomySlayerRewards. Use it when your plugin shows the reward of a mob, such as in its name tag or an info command.
+metadata:
+  tags: agents/skill plugin/mceconomyslayerrewards
+  updated: "2026-12-24"
+---
+
+# Read the Reward of a Mob
+
+This skill reads the reward of one mob type.
+
+## When to Use
+
+- Your info command says what the mob in front of the player pays.
+- Your plugin skips its own reward for mobs that already pay one.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCEconomySlayerRewards]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCClauneck/mceconomy-slayer-rewards'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-api:4.0.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-common:4.0.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+- The server needs MCEconomySlayerRewards with `enable: true` in `plugins/MCEconomySlayerRewards/config.yml`,
+  and MCLibs and MCEconomy, which it depends on.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcclauneck.mceconomyslayerrewards.api.MobRewardInfo;
+import io.github.mcclauneck.mceconomyslayerrewards.common.MCEconomySlayerRewardsProvider;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.EntityType;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+
+/** Reads what one mob pays. */
+public final class MobPay {
+
+    public CompletableFuture&lt;Optional&lt;String&gt;&gt; describe(EntityType type) {
+        MCEconomySlayerRewardsProvider rewards = slayerRewards();
+        if (rewards == null) {
+            return CompletableFuture.completedFuture(Optional.empty());
+        }
+        return rewards.getMobReward(type.name()).thenApply(reward -&gt; reward
+                .filter(MobRewardInfo::paysMoney)
+                .map(info -&gt; info.amount() + " " + info.currencyCode()));
+    }
+
+    /** The API of MCEconomySlayerRewards, or null on a server without it. Looked up at every call. */
+    private static MCEconomySlayerRewardsProvider slayerRewards() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCEconomySlayerRewards")
+                ? Bukkit.getServicesManager().load(MCEconomySlayerRewardsProvider.class) : null;
+    }
+}
+```
+
+2. The signatures:
+
+   `CompletableFuture&lt;Optional&lt;MobRewardInfo&gt;&gt; getMobReward(String mobType)`
+
+   - `mobType` is the entity type name in any case, such as `ZOMBIE`. Empty when the mob has no reward, its
+     file cannot be read, or the name is `null` or not 1 to 64 letters, digits and `_`.
+   - `io.github.mcclauneck.mceconomyslayerrewards.api.MobRewardInfo(String mobType, String amount, int minAmount,
+     int maxAmount, String currencyCode, String currencyName, boolean cancelDefaultDrops, List&lt;ItemDropInfo&gt; drops)`
+     - `mobType` is lower case, such as `zombie`. `amount` is the text of the file, such as `25` or `10-50`.
+     - `minAmount` and `maxAmount` are the least and most money of one kill, both 0 when it pays none.
+     - `currencyCode` is the MCEconomy currency. `currencyName` is its display name, or `null` when unknown.
+     - `cancelDefaultDrops` says whether the vanilla drops are removed. `paysMoney()` is `maxAmount &gt; 0`.
+   - `io.github.mcclauneck.mceconomyslayerrewards.api.ItemDropInfo(String item, String displayName, int amount,
+     double chance)`: the material name such as `DIAMOND`, the custom name or `null`, the stack size and the
+     chance in percent.
+
+It may be called on any thread and reads the files off the game threads. The future completes on another
+thread: do not touch a player or a world there, and on Folia go back through the entity scheduler. Never call
+`join()` or `get()` on a game thread. It checks no permission. The future fails with an `IllegalStateException`
+when MCEconomySlayerRewards is disabled. MCEconomySlayerRewards offers no function that pays a reward.
+
+## Without the Plugin
+
+`describe` completes with an empty value. The provider is also missing while `enable` is `false` in `plugins/MCEconomySlayerRewards/config.yml`.
+
+## Verification
+
+1. Set the amount of the zombie to `10-50` with `/slayerrewards edit zombie`.
+2. `describe(EntityType.ZOMBIE)` completes with `10-50 coin`.
+3. `describe(EntityType.BAT)` completes empty when no reward is set for it.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCEconomySlayerRewards</a>
+      <a class="btn" href="../../">About MCEconomySlayerRewards</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

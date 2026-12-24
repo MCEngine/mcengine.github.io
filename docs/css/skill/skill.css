@@ -1,0 +1,74 @@
+/* ==========================================================================
+   The list of skills of a plugin, and the page of one skill.
+   ========================================================================== */
+
+.skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.skills > li {
+  margin: 0;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.skills h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.skills p {
+  margin: .35rem 0 0;
+  color: var(--ink-500);
+  font-size: .95rem;
+}
+
+.skill-file {
+  margin-bottom: 2rem;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.skill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .75rem;
+}
+
+.skill-bar p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.skill-bar .btn,
+.hero button.btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.skill {
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-900);
+  font-family: var(--mono);
+  font-size: .82rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .skill {
+    padding: 1rem;
+    tab-size: 2;
+  }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open the Drop Editor — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin open the MCEconomySlayerRewards drop editor of a mob for an administrator. Use it when your plugin has an admin menu that should lead to mob rewards.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCEconomySlayerRewards</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Open the Drop Editor</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCEconomySlayerRewards</span>
+      <h1>Open the Drop Editor</h1>
+      <p class="lead">Lets another plugin open the MCEconomySlayerRewards drop editor of a mob for an administrator. Use it when your plugin has an admin menu that should lead to mob rewards.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mceconomyslayerrewards-open-drop-editor/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mceconomyslayerrewards-open-drop-editor/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mceconomyslayerrewards-open-drop-editor
+description: Lets another plugin open the MCEconomySlayerRewards drop editor of a mob for an administrator. Use it when your plugin has an admin menu that should lead to mob rewards.
+metadata:
+  tags: agents/skill plugin/mceconomyslayerrewards
+  updated: "2026-12-24"
+---
+
+# Open the Drop Editor
+
+This skill opens the menu where an administrator sets the money and item drops of a mob.
+
+## When to Use
+
+- Your admin menu has a button for each boss mob.
+- Your mob plugin lets the administrator set the reward of a mob right after creating it.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCEconomySlayerRewards]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCClauneck/mceconomy-slayer-rewards'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-api:4.0.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-common:4.0.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+- The server needs MCEconomySlayerRewards with `enable: true` in `plugins/MCEconomySlayerRewards/config.yml`,
+  and MCLibs and MCEconomy, which it depends on.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcclauneck.mceconomyslayerrewards.common.MCEconomySlayerRewardsProvider;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+/** Opens the reward editor of a mob for an administrator. */
+public final class RewardAdmin {
+
+    /** Call it on the thread of the player. */
+    public void edit(Player player, String mobType) {
+        if (!player.hasPermission("mcclauneck.mceconomyslayerrewards.command.edit")) {
+            player.sendMessage("No permission.");
+            return;
+        }
+        MCEconomySlayerRewardsProvider rewards = slayerRewards();
+        if (rewards == null || !rewards.openDropEditor(player.getUniqueId(), mobType, 1)) {
+            player.sendMessage("The reward editor could not be opened.");
+        }
+    }
+
+    /** The API of MCEconomySlayerRewards, or null on a server without it. Looked up at every call. */
+    private static MCEconomySlayerRewardsProvider slayerRewards() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCEconomySlayerRewards")
+                ? Bukkit.getServicesManager().load(MCEconomySlayerRewardsProvider.class) : null;
+    }
+}
+```
+
+2. The signatures:
+
+   `boolean openDropEditor(UUID playerUuid, String mobType, int page)`
+
+   - `true` when the editor opened. `false` when the player is not online on this server, the name is not
+     1 to 64 letters, digits and `_` (or is `null`), or the reward file cannot be read, which the player is
+     then told.
+   - `mobType` is used in any case and names the file `plugins/MCEconomySlayerRewards/mobs/{mob}.yml`. A missing
+     file is created with amount 0.
+   - `page` starts at 1. A number outside 1 to 1000 is moved into that range.
+
+Call it on the thread that owns the player: the main thread on SpigotMC and PaperMC, the entity scheduler on
+Folia. It reads the mob file on that thread.
+
+It opens the menu for whoever you name, so check the permission first. The editor itself lets only a player
+with `mcclauneck.mceconomyslayerrewards.command.edit` change anything.
+
+## Without the Plugin
+
+The player is told that the editor could not be opened. The provider is also missing while `enable` is `false` in `plugins/MCEconomySlayerRewards/config.yml`.
+
+## Verification
+
+1. As an operator, run your code for `zombie`. The drop editor opens.
+2. Close it. `plugins/MCEconomySlayerRewards/mobs/zombie.yml` exists.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCEconomySlayerRewards</a>
+      <a class="btn" href="../../">About MCEconomySlayerRewards</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

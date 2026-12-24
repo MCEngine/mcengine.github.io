@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit a Stored Page with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin read the items of a stored inventory or ender chest page of MCMultiverse and write them back, without opening it. Use it when your plugin fills a guild chest, checks what is stored or copies a page.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Edit a Stored Page with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Edit a Stored Page with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin read the items of a stored inventory or ender chest page of MCMultiverse and write them back, without opening it. Use it when your plugin fills a guild chest, checks what is stored or copies a page.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-edit-stored-page/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-edit-stored-page/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-edit-stored-page
+description: Lets another Minecraft plugin read the items of a stored inventory or ender chest page of MCMultiverse and write them back, without opening it. Use it when your plugin fills a guild chest, checks what is stored or copies a page.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-24"
+---
+
+# Edit a Stored Page with MCMultiverse
+
+Reads and writes the items of one page in the storage of MCMultiverse, without showing it to anyone.
+
+## When to Use
+
+- Your plugin puts a reward into the chest of a guild.
+- Your plugin checks or copies what an account has stored.
+
+Not for a page that somebody has open, and not for the items of an online player. Their live copy is saved later and replaces what you wrote.
+
+## Prerequisites
+
+- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin. It turns a page of an ender chest into items and back. The stored text is the Base64 form of a Bukkit object stream: the number of slots, then one item or `null` per slot.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.guilds;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcmultiverse.mcmultiverse.api.model.PageKind;
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.io.BukkitObjectInputStream;
+import org.bukkit.util.io.BukkitObjectOutputStream;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.Base64;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Reads and writes the stored chest pages of a guild when the server has MCMultiverse. */
+public final class GuildChestItems {
+
+    /** The slots of an ender chest page. An inventory page has 25. */
+    private static final int SLOTS = 45;
+
+    /** Completes with 45 slots, null for an empty one. */
+    public CompletableFuture&lt;ItemStack[]&gt; read(UUID guildId, int page) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(new ItemStack[SLOTS]);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.readPage(PageKind.ENDERCHEST, new Account("guild", guildId), page)
+                .thenApply(contents -&gt; contents.map(GuildChestItems::decode).orElseGet(() -&gt; new ItemStack[SLOTS]));
+    }
+
+    /** Replaces the whole page. Completes with false without MCMultiverse. */
+    public CompletableFuture&lt;Boolean&gt; write(UUID guildId, int page, ItemStack[] items) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.writePage(PageKind.ENDERCHEST, new Account("guild", guildId), page, encode(items))
+                .thenApply(done -&gt; true);
+    }
+
+    static String encode(ItemStack[] items) {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (BukkitObjectOutputStream out = new BukkitObjectOutputStream(bytes)) {
+            out.writeInt(SLOTS);
+            for (int slot = 0; slot &lt; SLOTS; slot++) {
+                out.writeObject(slot &lt; items.length ? items[slot] : null);
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("The items could not be written", e);
+        }
+        return Base64.getEncoder().encodeToString(bytes.toByteArray());
+    }
+
+    static ItemStack[] decode(String contents) {
+        ItemStack[] items = new ItemStack[SLOTS];
+        try (BukkitObjectInputStream in = new BukkitObjectInputStream(
+                new ByteArrayInputStream(Base64.getMimeDecoder().decode(contents)))) {
+            int stored = in.readInt();
+            for (int slot = 0; slot &lt; Math.min(stored, SLOTS); slot++) {
+                items[slot] = (ItemStack) in.readObject();
+            }
+        } catch (IOException | ClassNotFoundException e) {
+            throw new IllegalStateException("The items could not be read", e);
+        }
+        return items;
+    }
+}
+```
+
+2. Read the page, change the array and write it back while nobody has the page open:
+
+```java
+chestItems.read(guildId, 1).thenCompose(items -&gt; {
+    for (int slot = 0; slot &lt; items.length; slot++) {
+        if (items[slot] == null) {
+            items[slot] = reward;
+            return chestItems.write(guildId, 1, items);
+        }
+    }
+    return CompletableFuture.completedFuture(false); // the page is full
+});
+```
+
+   Never write after a `read` that failed. An empty array would replace the items that are there.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `CompletableFuture&lt;Optional&lt;String&gt;&gt; readPage(PageKind kind, Account key, int pageNumber)` | The stored Base64 text, or empty when the page was never saved. A page that is open right now may be newer in memory. Pages start at 1. |
+| `CompletableFuture&lt;Void&gt; writePage(PageKind kind, Account key, int pageNumber, String contents)` | Done when stored. Creates the account when it is missing. A page that is open right now is saved again when it closes, which replaces your items. |
+
+The types in them:
+
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player. `type` is lower-case snake_case, starts with a letter and has at most 50 characters. Choose your own, such as `guild` or `clan`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.PageKind`: `INVENTORY` (25 slots) or `ENDERCHEST` (45 slots). `slots()` gives the number.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCMultiverse
+
+`read` completes with an empty page and `write` with `false`. Give the reward in another way when `write` says `false`.
+
+## Verification
+
+1. Write one diamond to slot 0 of page 1 of a guild, then open that page in the game. The diamond is in the first slot.
+2. Read the page again. Slot 0 holds the diamond and the other slots are `null`.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

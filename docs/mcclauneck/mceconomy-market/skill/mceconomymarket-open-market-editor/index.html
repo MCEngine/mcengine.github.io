@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open the Market Editor — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin open the MCEconomyMarket editor of a shop for an administrator. Use it when your plugin has its own admin menu and it should lead to the shop editor.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCEconomyMarket</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Open the Market Editor</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCEconomyMarket</span>
+      <h1>Open the Market Editor</h1>
+      <p class="lead">Lets another plugin open the MCEconomyMarket editor of a shop for an administrator. Use it when your plugin has its own admin menu and it should lead to the shop editor.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mceconomymarket-open-market-editor/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mceconomymarket-open-market-editor/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mceconomymarket-open-market-editor
+description: Lets another plugin open the MCEconomyMarket editor of a shop for an administrator. Use it when your plugin has its own admin menu and it should lead to the shop editor.
+metadata:
+  tags: agents/skill plugin/mceconomymarket
+  updated: "2026-12-24"
+---
+
+# Open the Market Editor
+
+This skill opens the menu where an administrator puts items into a market and sets their prices.
+
+## When to Use
+
+- Your admin menu has an "edit shop" button.
+- Your setup command creates a shop and opens it for filling.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCEconomyMarket]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCClauneck/mceconomy-market'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcclauneck:mceconomy-market-api:4.0.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-common:4.0.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+- The server needs MCEconomyMarket with `enable: true` in `plugins/MCEconomyMarket/config.yml`, and
+  MCLibs and MCEconomy, which it depends on.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcclauneck.mceconomymarket.common.MCEconomyMarketProvider;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+/** Opens the editor of a shop for an administrator. */
+public final class ShopAdmin {
+
+    /** Call it on the thread of the player. */
+    public void edit(Player player, String marketId) {
+        if (!player.hasPermission("mcclauneck.mceconomymarket.command.edit")) {
+            player.sendMessage("No permission.");
+            return;
+        }
+        MCEconomyMarketProvider markets = markets();
+        if (markets == null) {
+            player.sendMessage("This server has no shops.");
+            return;
+        }
+        markets.openMarketEditor(player.getUniqueId(), marketId, 1);
+    }
+
+    /** The API of MCEconomyMarket, or null on a server without it. Looked up at every call. */
+    private static MCEconomyMarketProvider markets() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCEconomyMarket")
+                ? Bukkit.getServicesManager().load(MCEconomyMarketProvider.class) : null;
+    }
+}
+```
+
+2. The signatures:
+
+   `boolean openMarketEditor(UUID playerUuid, String marketId, int page)`
+
+   - `true` when the editor opened. `false` when the player is not online on this server, or there is no such
+     market. For an unknown market the player also gets the message `Market '{id}' not found.`
+   - The id is matched exactly first and then ignoring case. It must not be `null`.
+   - `page` starts at 1. A number outside 1 to 100000 is moved into that range.
+
+Call it on the thread that owns the player: the main thread on SpigotMC and PaperMC, the entity scheduler on
+Folia. It reads the market files on that thread.
+
+It opens the menu for whoever you name, so check the permission first. The editor itself lets only a player
+with the create, edit or admin permission of MCEconomyMarket change anything, and saves a page when it closes.
+
+## Without the Plugin
+
+`edit` tells the player that there are no shops. The provider is also missing while `enable` is `false` in `plugins/MCEconomyMarket/config.yml`.
+
+## Verification
+
+1. As an operator, run your code for `ore`. The editor opens.
+2. Close it. You get `Market saved!`.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCEconomyMarket</a>
+      <a class="btn" href="../../">About MCEconomyMarket</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

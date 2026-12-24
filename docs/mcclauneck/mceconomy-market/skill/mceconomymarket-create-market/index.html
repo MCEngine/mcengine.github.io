@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a Market — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin create an empty shop in MCEconomyMarket. Use it when your plugin sets up shops for a new world, team or event.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCEconomyMarket</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Create a Market</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCEconomyMarket</span>
+      <h1>Create a Market</h1>
+      <p class="lead">Lets another plugin create an empty shop in MCEconomyMarket. Use it when your plugin sets up shops for a new world, team or event.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mceconomymarket-create-market/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mceconomymarket-create-market/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mceconomymarket-create-market
+description: Lets another plugin create an empty shop in MCEconomyMarket. Use it when your plugin sets up shops for a new world, team or event.
+metadata:
+  tags: agents/skill plugin/mceconomymarket
+  updated: "2026-12-24"
+---
+
+# Create a Market
+
+This skill creates a market without listings. A player with editor rights fills it afterwards.
+
+## When to Use
+
+- Your setup command creates the shops your server needs.
+- Your event plugin creates a shop for the season.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCEconomyMarket]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCClauneck/mceconomy-market'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcclauneck:mceconomy-market-api:4.0.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-common:4.0.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+- The server needs MCEconomyMarket with `enable: true` in `plugins/MCEconomyMarket/config.yml`, and
+  MCLibs and MCEconomy, which it depends on.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcclauneck.mceconomymarket.api.MarketCreation;
+import io.github.mcclauneck.mceconomymarket.common.MCEconomyMarketProvider;
+import org.bukkit.Bukkit;
+
+/** Makes sure a shop exists. */
+public final class ShopSetup {
+
+    /** Whether the market exists after the call. */
+    public boolean ensure(String name) {
+        MCEconomyMarketProvider markets = markets();
+        if (markets == null) {
+            return false;
+        }
+        MarketCreation result = markets.createMarket(name);
+        if (result == MarketCreation.CREATED) {
+            return true;
+        }
+        return result == MarketCreation.EXISTS &amp;&amp; markets.getMarket(name).isPresent();
+    }
+
+    /** The API of MCEconomyMarket, or null on a server without it. Looked up at every call. */
+    private static MCEconomyMarketProvider markets() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCEconomyMarket")
+                ? Bukkit.getServicesManager().load(MCEconomyMarketProvider.class) : null;
+    }
+}
+```
+
+2. The signatures:
+
+   `MarketCreation createMarket(String name)`
+
+   - `name` must not be `null`. It is 1 to 64 letters, digits, `_` or `-`, and not `config`, `create` or `edit`.
+     The market is stored in lower case as `plugins/MCEconomyMarket/{name}.yml`.
+   - `io.github.mcclauneck.mceconomymarket.api.MarketCreation`: `CREATED`, `EXISTS` (a market has this name,
+     or the file could not be written, which the console shows) or `INVALID_NAME`.
+
+   `Optional&lt;MarketContents&gt; getMarket(String marketId)` finds a market, ignoring case.
+
+It reads and writes files on the calling thread and then reads all markets again. It may be called on any
+thread, but do not call it often on a game thread. It checks no permission.
+
+## Without the Plugin
+
+`ensure` returns `false`. The provider is also missing while `enable` is `false` in `plugins/MCEconomyMarket/config.yml`.
+
+## Verification
+
+1. `ensure("food")` returns `true`, and `plugins/MCEconomyMarket/food.yml` exists.
+2. `/market food` opens the empty shop without a restart.
+3. `ensure("edit")` returns `false`.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCEconomyMarket</a>
+      <a class="btn" href="../../">About MCEconomyMarket</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

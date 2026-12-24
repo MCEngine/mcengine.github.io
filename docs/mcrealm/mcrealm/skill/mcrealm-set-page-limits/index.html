@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set the Page Limits of MCRealm — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin change how many inventory pages and ender chest pages a player or clan has in MCRealm. Use it when your plugin sells or awards more storage pages.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Set the Page Limits of MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCRealm</span>
+      <h1>Set the Page Limits of MCRealm</h1>
+      <p class="lead">Lets another plugin change how many inventory pages and ender chest pages a player or clan has in MCRealm. Use it when your plugin sells or awards more storage pages.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcrealm-set-page-limits/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcrealm-set-page-limits/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcrealm-set-page-limits
+description: Lets another plugin change how many inventory pages and ender chest pages a player or clan has in MCRealm. Use it when your plugin sells or awards more storage pages.
+metadata:
+  tags: agents/skill plugin/mcrealm
+  updated: "2026-12-24"
+---
+
+# Set the Page Limits of MCRealm
+
+MCRealm gives each account numbered inventory pages and ender chest pages. The limit says how many of them can be reached, in every realm.
+
+## When to Use
+
+- Your plugin sells one more ender chest page.
+- A rank or a reward changes the number of pages.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin. MCRealm needs MCLibs, and you use types of both:
+
+```yaml
+softdepend: [MCLibs, MCRealm]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. MCRealm is private, so the account needs access to it.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCRealm/mcrealm'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.5.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcrealm.mcrealm.common.MCRealmProvider;
+
+import org.bukkit.Bukkit;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Raises the number of ender chest pages of a player. */
+public final class ExtraPages {
+
+    private static final int HIGHEST = 1000;
+
+    /** @return a future with the new limit, or 0 without MCRealm */
+    public CompletableFuture&lt;Integer&gt; addEnderChestPage(UUID playerId) {
+        MCRealmProvider mcrealm = mcrealm();
+        if (mcrealm == null) {
+            return CompletableFuture.completedFuture(0);
+        }
+        Account player = Account.player(playerId);
+        return mcrealm.createAccount(player)
+                .thenCompose(account -&gt; mcrealm.setPageLimits(player, null,
+                        Math.min(HIGHEST, account.enderchestPageLimit() + 1)))
+                .thenApply(updated -&gt; updated.orElseThrow().enderchestPageLimit());
+    }
+
+    /** The API of MCRealm, or null on a server without it. Looked up at every call. */
+    private static MCRealmProvider mcrealm() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCRealm")
+                ? Bukkit.getServicesManager().load(MCRealmProvider.class) : null;
+    }
+}
+```
+
+2. Take the payment only after the future completed, or give it back when it fails. Do not start two raises for the
+   same player at once: both read the same limit, and one is lost.
+
+3. The signature, with `null` for a limit you leave as it is:
+
+   `CompletableFuture&lt;Optional&lt;AccountProperty&gt;&gt; setPageLimits(Account key, Integer inventoryPageLimit, Integer enderchestPageLimit)`
+
+   - A limit is 1 to 1000. Below 1 the future fails with an `IllegalArgumentException`, and above 1000 the central
+     server refuses it.
+   - The result is empty when the account does not exist. `createAccount(Account key)` creates it when it is missing.
+   - A lower limit deletes nothing. The pages above it cannot be reached until the limit is raised again.
+   - An ender chest uses the new limit at its next opening. A player who is online gets a new inventory limit when
+     they next join or change realm.
+
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns the data. `Account.player(uuid)`
+  is a player. A type of your own, such as `clan`, is lower-case letters, digits and `_`, starts with a letter
+  and has at most 50 characters. Any other type throws an `IllegalArgumentException`.
+- `io.github.mcrealm.mcrealm.api.models.AccountProperty(Account key, int inventoryPageLimit, int enderchestPageLimit)`
+
+The function may be called on any thread and never blocks. The future completes on a thread of an HTTP client:
+do not touch a player, a world or an inventory there. Go back to the thread of the player first, on Folia with the
+scheduler of the entity. Never call `join()` or `get()` on a game thread.
+
+The future fails with an `IllegalStateException` when the central server refuses the request, and with an
+`IOException` when it cannot be reached. `whenComplete` gives you a `CompletionException` with that error as its cause.
+
+## Without MCRealm
+
+`addEnderChestPage` gives 0. Do not sell pages then. The provider is also missing while `enable` is `false` in `plugins/MCRealm/config.yml`, which is the default, and
+when MCRealm could not reach its central server at start.
+
+## Verification
+
+1. Call `addEnderChestPage` for a player and open their ender chest. The title ends with the new limit, such as `Page 1/2`.
+2. Restart the server. The limit is still there.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCRealm</a>
+      <a class="btn" href="../../">About MCRealm</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

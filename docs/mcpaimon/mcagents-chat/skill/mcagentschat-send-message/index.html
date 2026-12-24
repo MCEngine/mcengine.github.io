@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send a Message Through MCAgentsChat — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin send a chat message to the AI for a player through MCAgentsChat and get the reply, following the memory of their session. Use it when your own command, sign or NPC should talk to the AI.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCAgentsChat</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Send a Message Through MCAgentsChat</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCAgentsChat</span>
+      <h1>Send a Message Through MCAgentsChat</h1>
+      <p class="lead">Lets another plugin send a chat message to the AI for a player through MCAgentsChat and get the reply, following the memory of their session. Use it when your own command, sign or NPC should talk to the AI.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcagentschat-send-message/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcagentschat-send-message/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcagentschat-send-message
+description: Lets another plugin send a chat message to the AI for a player through MCAgentsChat and get the reply, following the memory of their session. Use it when your own command, sign or NPC should talk to the AI.
+metadata:
+  tags: agents/skill plugin/mcagentschat
+  updated: "2026-12-24"
+---
+
+# Send a Message Through MCAgentsChat
+
+This sends text to the AI as a player and returns the reply. Your plugin shows it.
+
+## When to Use
+
+- Your own command, NPC or menu talks to the AI, and the conversation should continue the chat session of the player.
+
+Not for a fixed prompt that must use only some tools.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- A server with MCLibs, MCAgents and MCAgentsChat. MCAgentsChat is off until `enable: true` is set in `plugins/MCAgentsChat/config.yml`.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCLibs, MCAgents, MCAgentsChat]
+folia-supported: true
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCPaimon/mcagents-chat'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.9.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+    compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.2.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class. Create it in `onEnable`:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcengine.mclibs.api.agent.ToolCaller;
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
+import io.github.mcpaimon.mcagentschat.common.MCAgentsChatProvider;
+import io.github.mcpaimon.mcagentschat.common.MissingCredentialException;
+
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
+
+/** The only class of this plugin that talks to the AI. */
+public final class AiTalk {
+
+    private final Plugin plugin;
+
+    public AiTalk(Plugin plugin) {
+        this.plugin = plugin;
+    }
+
+    public void say(Player player, String text) {
+        MCAgentsChatProvider chat = chat();
+        if (chat == null) {
+            player.sendMessage("The AI is not available.");
+            return;
+        }
+        // Built here, so this class loads on a server without MCLibs.
+        PlatformScheduler scheduler = PlatformSchedulers.create(this.plugin);
+        chat.sendMessage(ToolCaller.player(player.getUniqueId()), text, line -&gt; { })
+                .whenComplete((reply, error) -&gt; {
+                    String answer;
+                    if (error == null) {
+                        answer = reply.content();
+                    } else {
+                        Throwable cause = error.getCause() == null ? error : error.getCause();
+                        answer = cause instanceof MissingCredentialException
+                                ? cause.getMessage() : "The AI could not answer.";
+                    }
+                    scheduler.runForEntity(player, () -&gt; player.sendMessage(answer));
+                });
+    }
+
+    /** The API of MCAgentsChat, or null on a server without it. Looked up at every call. */
+    private static MCAgentsChatProvider chat() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCAgentsChat")
+                ? Bukkit.getServicesManager().load(MCAgentsChatProvider.class) : null;
+    }
+}
+```
+
+   Keep every MCAgentsChat type inside this class. The rest of your plugin calls it with plain types, so it also loads on
+   a server without MCAgentsChat. Create it with `new AiTalk(this)`.
+
+2. The function is
+   `CompletableFuture&lt;AgentReply&gt; sendMessage(ToolCaller caller, String message, Consumer&lt;String&gt; progress)`.
+   - `caller`: `ToolCaller.player(UUID)` spends the API key the player stored with MCAgents. `ToolCaller.SERVER` spends the
+     key of the server, so never send text of a player as the server.
+   - `progress` receives short lines while the AI works, on any thread. Pass `line -&gt; { }` to ignore them.
+   - With a `CHAT` session open, the earlier turns go with the message and the exchange is remembered. In `ASK` mode or
+     with no session, the message goes alone and is written to the chat log.
+   - The AI may use every tool the caller may use.
+3. `io.github.mcengine.mclibs.api.agent.AgentReply(String content, int promptTokens, int completionTokens, int totalTokens)`
+   is the reply.
+4. | The future fails with | When |
+|---|---|
+| `IllegalArgumentException` | The text is `null` or blank |
+| `io.github.mcpaimon.mcagentschat.common.MissingCredentialException` | The caller has no model or no API key. Its message says what to set and may be shown to them |
+| `IllegalStateException` | The player still waits for an earlier answer, or MCAgents is off |
+| anything else | The AI request failed |
+
+   A failure may be wrapped in a `CompletionException`, so look at its cause.
+5. The call may be made on any thread and does not block. The future completes on a thread of MCAgents, so go back to the
+   thread of the player, as the example does, before you touch the player or the world.
+
+## Without MCAgentsChat
+
+`say` tells the player that the AI is not available. The provider is also missing while `enable` is `false` in the config of MCAgentsChat, which is the default,
+and when MCAgents is not installed.
+
+## Verification
+
+1. Call `say` with a player who stored a model and key with `/agents`. They get a reply.
+2. Call it with a player without a key. They get the line that says how to store one.
+3. Remove MCAgentsChat and start again. Your plugin starts with no error.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCAgentsChat</a>
+      <a class="btn" href="../../">About MCAgentsChat</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

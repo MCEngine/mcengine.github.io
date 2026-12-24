@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills of MCAgentsChat — MCEngine docs</title>
+  <meta name="description" content="Guides that let a developer and an AI work with MCAgentsChat, one job each.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/skill/skill.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCAgentsChat</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Skills</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skills · MCAgentsChat</span>
+      <h1>Skills of MCAgentsChat</h1>
+      <p class="lead">Each skill is one guide for one job with MCAgentsChat. Choose one, copy it into your own project, and let your AI follow it. It needs no other page.</p>
+    </section>
+
+    <ul class="skills">
+      <li>
+        <h2><a href="../skill/mcagentschat-check-model/">Check the AI Model With MCAgentsChat</a></h2>
+        <p>Lets another plugin ask MCAgentsChat which AI model a player or the server runs on and whether an API key is stored. Use it before your plugin offers an AI button or command.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagentschat-end-session/">End a Chat Session of MCAgentsChat</a></h2>
+        <p>Lets another plugin end an AI chat session of MCAgentsChat and save its transcript. Use it when your plugin must give a player their public chat back, such as when a fight or a minigame starts.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagentschat-hand-over-session/">Hand Over a Chat Session of MCAgentsChat</a></h2>
+        <p>Lets another plugin move an AI chat session of MCAgentsChat between servers that share the central server. Use it when your network plugin moves a player without them leaving or joining in the usual way.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagentschat-open-session/">Open a Chat Session of MCAgentsChat</a></h2>
+        <p>Lets another plugin open an AI chat session for a player in MCAgentsChat, such as when they talk to a helper NPC. Use it when the next chat lines of a player should go to the AI without them typing /chat.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagentschat-read-session/">Read a Chat Session of MCAgentsChat</a></h2>
+        <p>Lets another plugin see whether a player is in an AI chat of MCAgentsChat, in which mode, what was said and whether an answer is pending. Use it when your plugin formats chat, shows a status or must not interrupt an AI conversation.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagentschat-send-message/">Send a Message Through MCAgentsChat</a></h2>
+        <p>Lets another plugin send a chat message to the AI for a player through MCAgentsChat and get the reply, following the memory of their session. Use it when your own command, sign or NPC should talk to the AI.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagentschat-send-prompt/">Run a Prompt Through MCAgentsChat</a></h2>
+        <p>Lets another plugin run one prompt through MCAgentsChat outside the chat memory, limited to chosen AI tools. Use it when a button or command of your plugin should ask the AI one fixed thing.</p>
+      </li>
+    </ul>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

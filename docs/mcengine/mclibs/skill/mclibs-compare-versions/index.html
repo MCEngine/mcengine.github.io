@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Version Names — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin order version names such as v1.10, 1.9 and 2.0-beta with MCLibs. Use it when your plugin decides whether a version is newer than the installed one.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCLibs</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Compare Version Names</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCLibs</span>
+      <h1>Compare Version Names</h1>
+      <p class="lead">Lets another plugin order version names such as v1.10, 1.9 and 2.0-beta with MCLibs. Use it when your plugin decides whether a version is newer than the installed one.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mclibs-compare-versions/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mclibs-compare-versions/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mclibs-compare-versions
+description: Lets another plugin order version names such as v1.10, 1.9 and 2.0-beta with MCLibs. Use it when your plugin decides whether a version is newer than the installed one.
+metadata:
+  tags: agents/skill plugin/mclibs
+  updated: "2026-12-24"
+---
+
+# Compare Version Names
+
+Order version names the way plugin sites mean them.
+
+## When to Use
+
+- Your plugin compares two version names.
+
+## Prerequisites
+
+- Java 25. MCLibs is a server plugin that must be installed beside yours.
+- `plugin.yml` of your plugin:
+
+```yaml
+depend: [MCLibs]
+```
+
+- `build.gradle`. GitHub Packages needs a login: the environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` (scope `read:packages`). Your project already compiles against the Spigot, Paper or Folia API. The server provides Gson; it is needed to compile. `plugin-libs-common` brings `plugin-libs-api` with it.
+
+```groovy
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcengine:plugin-libs-common:0.3.0'
+    compileOnly 'com.google.code.gson:gson:2.14.0'
+}
+```
+
+- Never shade MCLibs into your jar.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcengine.mclibs.common.MCLibsProvider;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public final class Versions {
+
+    public boolean updateOffered(String offered, String installed) {
+        return MCLibsProvider.isNewerVersion(offered, installed);
+    }
+
+    public boolean alreadyHas(String offered, String installed) {
+        return MCLibsProvider.isSameVersion(offered, installed);
+    }
+
+    public List&lt;String&gt; oldestFirst(List&lt;String&gt; versions) {
+        List&lt;String&gt; sorted = new ArrayList&lt;&gt;(versions);
+        sorted.sort(MCLibsProvider::compareVersions);
+        return sorted;
+    }
+}
+```
+
+2. Use these rules and signatures:
+
+- `isNewerVersion(String candidate, String installed)`, `isSameVersion(String a, String b)`, `compareVersions(String a, String b)`.
+- A leading `v` is ignored. Parts split on `.`, `-`, `_`, `+` and spaces. Numbers compare as numbers.
+- `1.2.0` equals `1.2`. `1.2-beta` is older than `1.2`. `1.10` is newer than `1.9`.
+- `null` reads as empty. The functions may be called on any thread.
+
+## Verification
+
+1. `updateOffered("v1.10", "1.9")` is `true`.
+2. `alreadyHas("1.2.0", "v1.2")` is `true`.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCLibs</a>
+      <a class="btn" href="../../">About MCLibs</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

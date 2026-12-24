@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Replace or Clear a Rune Slot — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin replace or clear the rune in a slot of a player in MCIdentityRune. Use it when your plugin removes runes or swaps one for another.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCIdentityRune</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Replace or Clear a Rune Slot</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCIdentityRune</span>
+      <h1>Replace or Clear a Rune Slot</h1>
+      <p class="lead">Lets another plugin replace or clear the rune in a slot of a player in MCIdentityRune. Use it when your plugin removes runes or swaps one for another.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcidentityrune-set-slot/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcidentityrune-set-slot/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcidentityrune-set-slot
+description: Lets another plugin replace or clear the rune in a slot of a player in MCIdentityRune. Use it when your plugin removes runes or swaps one for another.
+metadata:
+  tags: agents/skill plugin/mcidentityrune
+  updated: "2026-12-24"
+---
+
+# Replace or Clear a Rune Slot
+
+Overwrites one slot. An equipped rune is permanent for players, so this is an administrative action.
+
+## When to Use
+
+- Your plugin resets the runes of a player, or swaps one for an upgrade.
+
+Not for giving a rune into a free slot: use `equipRune`, which does not overwrite. These writes check no permission
+and fire no event.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
+- The server runs MCIdentityRune 0.9.0 with MCLibs and MCIdentity 7.0.0 or newer.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCIdentityRune]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. The account needs access to the repositories.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCOriax/mcidentity-rune'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.9.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.9.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add the class. It uses `io.github.mcoriax.mcidentityrune.common.MCIdentityRuneProvider`, from Bukkit's services manager:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcoriax.mcidentityrune.common.MCIdentityRuneProvider;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+import org.bukkit.Bukkit;
+
+/** Replaces and clears slots. Create it only when MCIdentityRune runs. */
+public final class RuneSlots {
+
+    private final MCIdentityRuneProvider runes =
+            Bukkit.getServicesManager().load(MCIdentityRuneProvider.class);
+
+    public CompletableFuture&lt;Void&gt; replace(UUID playerUuid, int slot, String code) {
+        if (runes == null) {
+            return CompletableFuture.completedFuture(null);
+        }
+        return runes.setEquippedRune(playerUuid, slot, code);
+    }
+
+    public CompletableFuture&lt;Void&gt; clear(UUID playerUuid, int slot) {
+        return replace(playerUuid, slot, null);
+    }
+}
+```
+
+2. Create it only when MCIdentityRune runs:
+
+```java
+if (getServer().getPluginManager().isPluginEnabled("MCIdentityRune")) {
+    new RuneSlots().clear(java.util.UUID.randomUUID(), 1);
+}
+```
+
+3. Know the contract:
+
+   - `CompletableFuture&lt;Void&gt; setEquippedRune(UUID playerUuid, int slot, String runeCode)`. `null` clears the slot.
+     A null UUID throws `NullPointerException`. Codes ignore letter case.
+   - Pass a registered code (see `getRunes()`, a future of types with `getSystemCode()`). What an unregistered one does
+     depends on the storage.
+   - It does not check for the same rune in another slot. The menu shows slots 1 to 10.
+   - A failed write is logged as a warning and the future still completes. Read back with
+     `getEquippedRunes(playerUuid)`, a future of slot number to code, when you must be sure.
+   - Call it from any thread. The future completes on a storage thread, so go back to the player's thread (on Folia the
+     entity scheduler) before you use the server API. Never `join()` it on a game thread.
+
+## Without MCIdentityRune
+
+The class is never created. `load` gives `null` while MCIdentityRune is not enabled. Its `config.yml` ships with `enable: false`, so that
+is the default.
+
+## Verification
+
+1. Equip a rune with `/rune set 1 &lt;code&gt;`, call `clear` for slot 1 and open `/rune`. The slot is empty.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCIdentityRune</a>
+      <a class="btn" href="../../">About MCIdentityRune</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

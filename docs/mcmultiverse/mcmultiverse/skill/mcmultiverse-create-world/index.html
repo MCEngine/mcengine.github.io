@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a World with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin create a world or register a loaded one with MCMultiverse and set its owner, on Spigot, Paper and Folia. Use it when your plugin makes a world for a player, a guild or an event.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Create a World with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Create a World with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin create a world or register a loaded one with MCMultiverse and set its owner, on Spigot, Paper and Folia. Use it when your plugin makes a world for a player, a guild or an event.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-create-world/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-create-world/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-create-world
+description: Lets another Minecraft plugin create a world or register a loaded one with MCMultiverse and set its owner, on Spigot, Paper and Folia. Use it when your plugin makes a world for a player, a guild or an event.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-24"
+---
+
+# Create a World with MCMultiverse
+
+Creates and registers a world, or registers one that is already loaded, and says who owns it. Items and ender chests follow the players into every registered world.
+
+## When to Use
+
+- Your plugin makes a world for a guild, a player or an event.
+- Your plugin loads its own world, and MCMultiverse should know it.
+
+Not for opening or closing a world that is registered. MCMultiverse never deletes a world.
+
+## Prerequisites
+
+- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin. It makes sure that a guild has a registered world.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.guilds;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment;
+import io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord;
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Gives a guild a world of its own when the server has MCMultiverse. */
+public final class GuildWorld {
+
+    /** Call it on the main thread (Folia: the global region thread). Completes with true when the guild owns the world. */
+    public CompletableFuture&lt;Boolean&gt; prepare(String worldName, UUID guildId) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        if (multiverse.world(worldName).isPresent()) {
+            return CompletableFuture.completedFuture(true);
+        }
+        CompletableFuture&lt;WorldRecord&gt; stored;
+        if (Bukkit.getWorld(worldName) != null) {
+            stored = multiverse.registerWorld(worldName);
+        } else if (multiverse.canCreateWorlds()) {
+            stored = multiverse.createWorld(worldName, WorldEnvironment.NORMAL);
+        } else {
+            return CompletableFuture.completedFuture(false); // Folia: an admin adds the world and restarts
+        }
+        return stored.thenCompose(world -&gt; multiverse.setWorldOwner(world.name(), new Account("guild", guildId)))
+                .thenApply(world -&gt; true);
+    }
+}
+```
+
+2. Call it from a command or an event on the main thread:
+
+```java
+guildWorld.prepare("guild_hall", guildId).whenComplete((ready, error) -&gt;
+        sender.sendMessage(error == null &amp;&amp; ready ? "The world is ready." : "The world could not be made."));
+```
+
+   The server stands still while it makes the first chunks, so do it rarely and never in a loop.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `Optional&lt;WorldRecord&gt; world(String name)` | A registered world by its exact name, from memory. |
+| `boolean canCreateWorlds()` | `true` on Spigot and Paper, `false` on Folia, which cannot create or load a world while it runs. |
+| `CompletableFuture&lt;WorldRecord&gt; createWorld(String name, WorldEnvironment environment)` | The stored world, open and owned by the server. The name has 1 to 64 letters, digits, `_`, `-` or `.`. Fails on Folia, for a wrong name, and when a world with that name is loaded. |
+| `CompletableFuture&lt;WorldRecord&gt; registerWorld(String name)` | The stored world. Fails when no world with that name is loaded, or when it is registered already. |
+| `CompletableFuture&lt;WorldRecord&gt; setWorldOwner(String name, Account owner)` | The stored world. `null` gives it back to the server. Fails when the world is not registered. The owner is a note for plugins and admins: it gives no access. |
+
+The types in them:
+
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player. `type` is lower-case snake_case, starts with a letter and has at most 50 characters. Choose your own, such as `guild` or `clan`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
+
+## Threads and Failures
+
+- No function blocks. Call `createWorld` and `registerWorld` on the main thread, and on Folia call `registerWorld` on the global region thread. The others may be called from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCMultiverse
+
+`prepare` completes with `false`. Create the world with Bukkit in your own plugin, or say that guild worlds need MCMultiverse.
+
+## Verification
+
+1. Call `prepare` on Spigot or Paper. `/mcmultiverse world list` shows the world as open and loaded.
+2. `/mcmultiverse world info` with its name shows the guild as the owner.
+3. Restart the server. The world is loaded again.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

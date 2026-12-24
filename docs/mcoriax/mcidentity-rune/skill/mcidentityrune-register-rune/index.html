@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register a Rune Type — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin register its own rune types in MCIdentityRune. Use it when your plugin brings runes that players can equip.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCIdentityRune</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Register a Rune Type</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCIdentityRune</span>
+      <h1>Register a Rune Type</h1>
+      <p class="lead">Lets another plugin register its own rune types in MCIdentityRune. Use it when your plugin brings runes that players can equip.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcidentityrune-register-rune/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcidentityrune-register-rune/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcidentityrune-register-rune
+description: Lets another plugin register its own rune types in MCIdentityRune. Use it when your plugin brings runes that players can equip.
+metadata:
+  tags: agents/skill plugin/mcidentityrune
+  updated: "2026-12-24"
+---
+
+# Register a Rune Type
+
+A rune type is a code, a display name and an optional item.
+
+## When to Use
+
+- Your plugin adds rune types to the server. Registering gives a rune no effect; your plugin does that itself.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
+- The server runs MCIdentityRune 0.9.0 with MCLibs and MCIdentity 7.0.0 or newer.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCIdentityRune]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. The account needs access to the repositories.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCOriax/mcidentity-rune'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.9.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.9.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add the class. It uses `io.github.mcoriax.mcidentityrune.common.MCIdentityRuneProvider`, from Bukkit's services manager:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcoriax.mcidentityrune.common.MCIdentityRuneProvider;
+
+import java.util.logging.Logger;
+
+import org.bukkit.Bukkit;
+
+/** Registers the runes of this plugin. Create it only when MCIdentityRune runs. */
+public final class RuneRegistrar {
+
+    private final MCIdentityRuneProvider runes =
+            Bukkit.getServicesManager().load(MCIdentityRuneProvider.class);
+
+    public void register(Logger logger) {
+        if (runes == null) {
+            return;
+        }
+        runes.createRune("strength", "Rune of Strength", null)
+                .thenCompose(done -&gt; runes.getRunes())
+                .thenAccept(types -&gt; types.forEach(
+                        type -&gt; logger.info(type.getSystemCode() + ": " + type.getDisplayName())));
+    }
+}
+```
+
+2. Call it in `onEnable`:
+
+```java
+if (getServer().getPluginManager().isPluginEnabled("MCIdentityRune")) {
+    new RuneRegistrar().register(getLogger());
+}
+```
+
+3. Know the contract:
+
+   - `CompletableFuture&lt;Void&gt; createRune(String systemCode, String displayName, String item)`. The code is stored in
+     lower case. A code that exists is kept as it is, so calling this on every start is safe and never renames a rune.
+   - `item` is a Base64 `ItemStack` written with `BukkitObjectOutputStream`, or `null`. It describes how the rune looks.
+   - `CompletableFuture&lt;Collection&lt;Rune&gt;&gt; getRunes()`, in no fixed order.
+     `io.github.mcoriax.mcidentityrune.api.model.Rune` has `getSystemCode()`, `getDisplayName()`, `getItem()`.
+   - The tables are created just after the server starts. A write made before that, or while storage is down, is
+     logged as a warning and still completes. Check with `getRunes()` and register again if the code is missing.
+   - Call it from any thread. The future completes on a storage thread, so go back to the player's thread (on Folia the
+     entity scheduler) before you use the server API. Never `join()` it on a game thread.
+
+## Without MCIdentityRune
+
+The class is never created. `load` gives `null` while MCIdentityRune is not enabled. Its `config.yml` ships with `enable: false`, so that
+is the default.
+
+## Verification
+
+1. Start the server and run `/rune list`. It shows `strength`.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCIdentityRune</a>
+      <a class="btn" href="../../">About MCIdentityRune</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

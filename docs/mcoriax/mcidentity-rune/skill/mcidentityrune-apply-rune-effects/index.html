@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Give Equipped Runes an Effect — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin read the runes a player has equipped in MCIdentityRune and give them effects, which MCIdentityRune itself does not. Use it when a rune should change what happens in the game.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCIdentityRune</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Give Equipped Runes an Effect</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCIdentityRune</span>
+      <h1>Give Equipped Runes an Effect</h1>
+      <p class="lead">Lets another plugin read the runes a player has equipped in MCIdentityRune and give them effects, which MCIdentityRune itself does not. Use it when a rune should change what happens in the game.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcidentityrune-apply-rune-effects/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcidentityrune-apply-rune-effects/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcidentityrune-apply-rune-effects
+description: Lets another plugin read the runes a player has equipped in MCIdentityRune and give them effects, which MCIdentityRune itself does not. Use it when a rune should change what happens in the game.
+metadata:
+  tags: agents/skill plugin/mcidentityrune
+  updated: "2026-12-24"
+---
+
+# Give Equipped Runes an Effect
+
+MCIdentityRune stores which runes a player holds. It gives them no effect, so your plugin does.
+
+## When to Use
+
+- A rune should add damage, a potion effect, or any other behaviour of your own.
+
+There is no effect registry. You match rune codes yourself and ignore codes you do not know.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
+- The server runs MCIdentityRune 0.9.0 with MCLibs and MCIdentity 7.0.0 or newer.
+- `plugin.yml` of your plugin:
+
+```yaml
+depend: [MCLibs, MCIdentityRune]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. The account needs access to the repositories.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCOriax/mcidentity-rune'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.9.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.9.0'
+    compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.1.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add the listener. Events need the answer at once and storage is asynchronous, so it keeps the runes of online
+   players in memory. It reads them on join and every 5 seconds, because API writes fire no event.
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
+import io.github.mcoriax.mcidentityrune.common.MCIdentityRuneProvider;
+
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.plugin.Plugin;
+
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+/** The strength rune adds damage. Needs MCLibs and MCIdentityRune in depend. */
+public final class RuneEffects implements Listener {
+
+    private static final long READ_TICKS = 100L;
+
+    private final MCIdentityRuneProvider runes =
+            Bukkit.getServicesManager().load(MCIdentityRuneProvider.class);
+    private final PlatformScheduler scheduler;
+    private final Map&lt;UUID, Set&lt;String&gt;&gt; equipped = new ConcurrentHashMap&lt;&gt;();
+
+    public RuneEffects(Plugin plugin) {
+        this.scheduler = PlatformSchedulers.create(plugin);
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        if (runes != null) {
+            refresh(event.getPlayer());
+        }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        equipped.remove(event.getPlayer().getUniqueId());
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onDamage(EntityDamageByEntityEvent event) {
+        if (event.getDamager() instanceof Player player
+                &amp;&amp; equipped.getOrDefault(player.getUniqueId(), Set.of()).contains("strength")) {
+            event.setDamage(event.getDamage() + 2);
+        }
+    }
+
+    private void refresh(Player player) {
+        if (!player.isOnline()) {
+            return;
+        }
+        UUID uuid = player.getUniqueId();
+        runes.getEquippedRunes(uuid).thenAccept(slots -&gt; scheduler.runForEntity(player, () -&gt; {
+            if (player.isOnline()) {
+                equipped.put(uuid, Set.copyOf(slots.values()));
+            }
+        }));
+        scheduler.runForEntityLater(player, () -&gt; refresh(player), READ_TICKS);
+    }
+}
+```
+
+2. Register it in `onEnable`:
+
+```java
+getServer().getPluginManager().registerEvents(new RuneEffects(this), this);
+```
+
+3. Know what you get:
+
+   - `CompletableFuture&lt;Map&lt;Integer, String&gt;&gt; getEquippedRunes(UUID playerUuid)` on `MCIdentityRuneProvider`, loaded
+     from Bukkit's services manager: slot number (1 to 10, 10 is the ultimate) to rune code in lower case. The provider
+     is `null` while MCIdentityRune is disabled (`enable: false` is its default).
+   - No runes, or storage failing, gives an empty map.
+   - The future completes on a storage thread, so the example goes back through `runForEntity`.
+   - Runes stay equipped whichever profession the player wears. MCIdentityRune's own commands refuse the base
+     profession `player`; if your effects should too, check the worn profession in MCIdentity.
+   - To react faster to `/rune set` and `/rune clear`, also listen to
+     `io.github.mcoriax.mcidentityrune.bukkit.event.MCIdentityRuneSetEvent` (artifact
+     `io.github.mcoriax:mcidentity-rune-bukkit:0.9.0`). It fires before the value is stored, so read again a few
+     seconds later, not in the handler.
+
+## Verification
+
+1. Run `/rune register strength Strength` and `/rune set 1 strength` while wearing a profession. Within 5 seconds your
+   hits do 2 more damage.
+2. Run `/rune clear 1`. Within 5 seconds the extra damage stops.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCIdentityRune</a>
+      <a class="btn" href="../../">About MCIdentityRune</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

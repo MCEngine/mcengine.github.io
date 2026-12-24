@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check the AI Model With MCAgentsChat — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin ask MCAgentsChat which AI model a player or the server runs on and whether an API key is stored. Use it before your plugin offers an AI button or command.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCAgentsChat</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Check the AI Model With MCAgentsChat</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCAgentsChat</span>
+      <h1>Check the AI Model With MCAgentsChat</h1>
+      <p class="lead">Lets another plugin ask MCAgentsChat which AI model a player or the server runs on and whether an API key is stored. Use it before your plugin offers an AI button or command.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcagentschat-check-model/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcagentschat-check-model/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcagentschat-check-model
+description: Lets another plugin ask MCAgentsChat which AI model a player or the server runs on and whether an API key is stored. Use it before your plugin offers an AI button or command.
+metadata:
+  tags: agents/skill plugin/mcagentschat
+  updated: "2026-12-24"
+---
+
+# Check the AI Model With MCAgentsChat
+
+This tells whether a request of a caller can be sent, without sending one.
+
+## When to Use
+
+- Your menu shows an AI button only to players who can use it.
+- Your plugin explains what a player must set first.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- A server with MCLibs, MCAgents and MCAgentsChat. MCAgentsChat is off until `enable: true` is set in `plugins/MCAgentsChat/config.yml`.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCLibs, MCAgents, MCAgentsChat]
+folia-supported: true
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCPaimon/mcagents-chat'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.9.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcengine.mclibs.api.agent.AgentCredential;
+import io.github.mcengine.mclibs.api.agent.ToolCaller;
+import io.github.mcpaimon.mcagentschat.common.MCAgentsChatProvider;
+
+import org.bukkit.Bukkit;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** The only class of this plugin that asks about AI models. */
+public final class AiReady {
+
+    /** @return a future holding true when the player has a model and a key */
+    public CompletableFuture&lt;Boolean&gt; canUseAi(UUID playerId) {
+        MCAgentsChatProvider chat = chat();
+        if (chat == null) {
+            return CompletableFuture.completedFuture(false);
+        }
+        return chat.credential(ToolCaller.player(playerId))
+                .thenApply(found -&gt; found.map(AgentCredential::hasKey).orElse(false))
+                .exceptionally(error -&gt; false);
+    }
+
+    /** The API of MCAgentsChat, or null on a server without it. Looked up at every call. */
+    private static MCAgentsChatProvider chat() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCAgentsChat")
+                ? Bukkit.getServicesManager().load(MCAgentsChatProvider.class) : null;
+    }
+}
+```
+
+   Keep every MCAgentsChat type inside this class. The rest of your plugin calls it with plain types, so it also loads on
+   a server without MCAgentsChat.
+
+2. The function is `CompletableFuture&lt;Optional&lt;AgentCredential&gt;&gt; credential(ToolCaller caller)`.
+   - `ToolCaller.player(UUID)` answers with the model and key the player stored with MCAgents.
+   - `ToolCaller.SERVER` answers for the server, where the `agents` block of the MCAgentsChat config comes first.
+3. `io.github.mcengine.mclibs.api.agent.AgentCredential(String model, boolean hasKey)`. The result is empty when there
+   is no model. The key itself is never returned.
+4. A player sets them with `/agents model set &lt;openrouter model&gt;` and `/agents token set &lt;openrouter api key&gt;`.
+5. The future fails when MCAgents is off. It may be called on any thread and completes on a thread of MCAgents, so on
+   Folia schedule through the entity scheduler before you touch a player.
+
+## Without MCAgentsChat
+
+`canUseAi` answers `false`. Hide the AI button. The provider is also missing while `enable` is `false` in the config of MCAgentsChat, which is the default,
+and when MCAgents is not installed.
+
+## Verification
+
+1. For a player without a key `canUseAi` answers `false`.
+2. After `/agents model set` and `/agents token set` it answers `true`.
+3. Remove MCAgentsChat and start again. Your plugin starts with no error.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCAgentsChat</a>
+      <a class="btn" href="../../">About MCAgentsChat</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

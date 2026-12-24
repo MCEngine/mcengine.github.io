@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills of MCAgents — MCEngine docs</title>
+  <meta name="description" content="Guides that let a developer and an AI work with MCAgents, one job each.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/skill/skill.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCAgents</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Skills</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skills · MCAgents</span>
+      <h1>Skills of MCAgents</h1>
+      <p class="lead">Each skill is one guide for one job with MCAgents. Choose one, copy it into your own project, and let your AI follow it. It needs no other page.</p>
+    </section>
+
+    <ul class="skills">
+      <li>
+        <h2><a href="../skill/mcagents-add-tool/">Add an AI Tool with MCAgents</a></h2>
+        <p>Lets another plugin give the AI agents of a Minecraft server a new tool through MCAgents, with a permission node that decides which players may use it. Use it when an agent has to read or do something in your plugin, on SpigotMC, PaperMC or Folia.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagents-ask-agent/">Ask an AI Agent with MCAgents</a></h2>
+        <p>Lets another plugin send a prompt or the next message of a conversation to an AI agent through MCAgents and show the answer, paid with the player&#x27;s own key. Use it when a feature of your plugin needs an answer of an AI, on SpigotMC, PaperMC or Folia.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagents-ask-central-agent/">Ask the Central Agent with MCAgents</a></h2>
+        <p>Lets another plugin ask the agent of the MCEngine central server, which searches the knowledge of the whole network and the web, through MCAgents. Use it when an answer needs facts from other servers of the network or a web search.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagents-choose-model/">Choose a Model with MCAgents</a></h2>
+        <p>Lets another plugin list the AI models registered in MCAgents, register a new one and choose the model that answers a player. Use it when your plugin has its own menu or command for the AI model.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagents-guard-key-tools/">Guard the Key Tools of MCAgents</a></h2>
+        <p>Lets another plugin watch or stop the AI when it is about to read, store, change or delete an API key or register a model in MCAgents, through cancellable Bukkit events. Use it for your own rules, an audit log or protected accounts.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagents-read-prompts/">Read Saved Prompts with MCAgents</a></h2>
+        <p>Lets another plugin read the prompts that the server and each player saved in MCAgents, with the tools each one is limited to. Use it when your plugin lists saved prompts or runs one by its name.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagents-read-settings/">Read the AI Settings of MCAgents</a></h2>
+        <p>Lets another plugin use the AI models, the API address and the server key that the owner set in MCAgents, so they are configured once. Use it when your plugin has its own agents settings or calls an AI service itself, for example for embeddings.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagents-resolve-credential/">Resolve a Credential with MCAgents</a></h2>
+        <p>Lets another plugin find out which AI model a player runs on in MCAgents and whether a key pays for it, without ever seeing the key. Use it before you offer an AI feature or send a request for a player.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagents-save-prompt/">Save a Prompt with MCAgents</a></h2>
+        <p>Lets another plugin save a reusable AI prompt for the server or a player in MCAgents, change the tools it is limited to, and get suggestions for fitting tools. Use it when your plugin has its own editor or command for prompts.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mcagents-store-key/">Store an API Key with MCAgents</a></h2>
+        <p>Lets another plugin store, replace or remove the AI API key of a player or another account in MCAgents, and check whether one is stored. Use it when your plugin has its own menu or command for the key, or owns accounts such as guilds or towns.</p>
+      </li>
+    </ul>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set a Membership with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin give, read and remove the membership of a player in MCMultiverse, which the access rules of worlds check. Use it when your plugin sells a rank such as premium that opens worlds.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Set a Membership with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Set a Membership with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin give, read and remove the membership of a player in MCMultiverse, which the access rules of worlds check. Use it when your plugin sells a rank such as premium that opens worlds.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-set-membership/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-set-membership/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-set-membership
+description: Lets another Minecraft plugin give, read and remove the membership of a player in MCMultiverse, which the access rules of worlds check. Use it when your plugin sells a rank such as premium that opens worlds.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-24"
+---
+
+# Set a Membership with MCMultiverse
+
+Gives a player the one membership that world rules such as `require premium` check, with an optional end date.
+
+## When to Use
+
+- Your shop or rank plugin sells access to special worlds.
+- Your plugin must end such access early.
+
+Not for deciding which world needs a membership.
+
+## Prerequisites
+
+- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:common:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin. It gives, checks and removes the membership `premium`.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.shop;
+
+import io.github.mcengine.mclibs.api.access.Membership;
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Manages the premium membership of players when the server has MCMultiverse. */
+public final class PremiumAccess {
+
+    private static final String TYPE = "premium";
+
+    /** Adds days to the membership. Completes with false without MCMultiverse. */
+    public CompletableFuture&lt;Boolean&gt; addDays(UUID playerId, int days) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        Account player = Account.player(playerId);
+        return multiverse.findMembership(player)
+                .thenCompose(held -&gt; {
+                    Instant now = Instant.now();
+                    Membership running = held.filter(m -&gt; m.membershipType().equals(TYPE) &amp;&amp; m.isActive(now)).orElse(null);
+                    if (running != null &amp;&amp; running.expiresAt() == null) {
+                        return CompletableFuture.completedFuture(running); // it never ends
+                    }
+                    Instant start = running == null ? now : running.expiresAt();
+                    return multiverse.setMembership(player, TYPE, start.plus(Duration.ofDays(days)));
+                })
+                .thenApply(stored -&gt; true);
+    }
+
+    /** Completes with true while the player is premium. */
+    public CompletableFuture&lt;Boolean&gt; isPremium(UUID playerId) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.findMembership(Account.player(playerId)).thenApply(held -&gt;
+                held.filter(m -&gt; m.membershipType().equals(TYPE) &amp;&amp; m.isActive(Instant.now())).isPresent());
+    }
+
+    /** Completes with true when a membership was removed. */
+    public CompletableFuture&lt;Boolean&gt; remove(UUID playerId) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.clearMembership(Account.player(playerId));
+    }
+}
+```
+
+2. Call it after the player has paid:
+
+```java
+premiumAccess.addDays(player.getUniqueId(), 30);
+```
+
+   An account holds one membership. Setting another type replaces the first, so agree on the names with the other plugins of the server.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `CompletableFuture&lt;Optional&lt;Membership&gt;&gt; findMembership(Account account)` | The membership, also when it has ended, or empty. Always ask `isActive`. |
+| `CompletableFuture&lt;Membership&gt; setMembership(Account account, String membershipType, Instant expiresAt)` | The stored membership. It replaces the one held before and creates the account when it is missing. `null` as `expiresAt` means it never ends. Fails when the type is not lower-case snake_case of 1 to 50 characters that starts with a letter. |
+| `CompletableFuture&lt;Boolean&gt; clearMembership(Account account)` | `true` when one was removed, `false` when the account held none. |
+
+The types in them:
+
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player. `type` is lower-case snake_case, starts with a letter and has at most 50 characters. Choose your own, such as `guild` or `clan`.
+- `io.github.mcengine.mclibs.api.access.Membership(Account account, String membershipType, Instant expiresAt)`: `expiresAt` is `null` for one that never ends. `isActive(Instant now)` tells whether it still counts.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCMultiverse
+
+Every method completes with `false`. Refuse the sale when `addDays` says `false`, or keep the rank in your own plugin.
+
+## Verification
+
+1. Call `addDays(playerId, 30)`, then run `/mcmultiverse membership info` with the name of the player. It shows `premium` and a date in 30 days.
+2. Call it again. The date is 60 days away.
+3. Call `remove(playerId)`. The command says that the player holds no membership.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

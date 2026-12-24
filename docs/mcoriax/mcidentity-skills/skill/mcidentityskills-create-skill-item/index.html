@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a Skill Item — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin create a skill item of MCIdentitySkills and give it to a player. Use it when a quest, shop or reward hands out skills.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCIdentitySkills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Create a Skill Item</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCIdentitySkills</span>
+      <h1>Create a Skill Item</h1>
+      <p class="lead">Lets another plugin create a skill item of MCIdentitySkills and give it to a player. Use it when a quest, shop or reward hands out skills.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcidentityskills-create-skill-item/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcidentityskills-create-skill-item/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcidentityskills-create-skill-item
+description: Lets another plugin create a skill item of MCIdentitySkills and give it to a player. Use it when a quest, shop or reward hands out skills.
+metadata:
+  tags: agents/skill plugin/mcidentityskills
+  updated: "2026-12-24"
+---
+
+# Create a Skill Item
+
+A skill item is a player head that carries a skill code and one profession. Right-clicking it casts the skill.
+
+## When to Use
+
+- A reward, a shop or a kit gives a skill.
+
+## Prerequisites
+
+- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.12.0 on the server with MCLibs and MCIdentity 7.0.0 or newer.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCLibs, MCIdentity, MCIdentitySkills]
+```
+
+- `build.gradle` of your plugin, next to your server API. `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    ['MCOriax/mcidentity-skills', 'MCEngine/plugin-libs'].each { name -&gt;
+        maven {
+            url = "https://maven.pkg.github.com/${name}"
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.12.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.12.0'
+}
+```
+
+- Never shade these libraries. The server already runs them.
+
+## Steps
+
+1. Add this class:
+
+   ```java
+   package com.example.yourplugin;
+
+   import io.github.mcoriax.mcidentityskills.api.model.SkillData;
+   import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
+
+   import org.bukkit.Bukkit;
+
+   import java.util.UUID;
+   import java.util.concurrent.CompletableFuture;
+
+   public final class SkillRewards {
+
+       /** @return a future with true when the player got the item */
+       public CompletableFuture&lt;Boolean&gt; give(UUID playerUuid, String skillCode, String profession) {
+           MCIdentitySkillsProvider skills = skills();
+           return skills == null ? CompletableFuture.completedFuture(false)
+                   : skills.giveSkillItem(playerUuid, new SkillData(skillCode, profession, "Dash", null, 5));
+       }
+
+       /** The API of MCIdentitySkills, or null on a server without it. */
+       private static MCIdentitySkillsProvider skills() {
+           return Bukkit.getPluginManager().isPluginEnabled("MCIdentitySkills")
+                   ? Bukkit.getServicesManager().load(MCIdentitySkillsProvider.class) : null;
+       }
+   }
+   ```
+
+2. The signature is `CompletableFuture&lt;Boolean&gt; giveSkillItem(UUID playerUuid, SkillData skill)`. `false` means the player is offline or the item could not be written. What does not fit in the inventory drops at their feet. No permission is checked.
+3. `SkillData(String skillCode, String profession, String displayName, String skillSkin, int cooldownSeconds)`:
+   - `skillCode`: a MythicMobs skill or a custom skill id. Required.
+   - `profession`: the MCIdentity profession code that may use it. Required.
+   - `displayName`, `skillSkin`: may be `null`.
+   - `cooldownSeconds`: 0 to 86400; 0 adds no cooldown.
+
+   The constructor throws `IllegalArgumentException` when a required value is blank or longer than 128 characters. `SkillData.of(skillCode, profession)` sets only the required values.
+4. The future may complete on a server or caller thread. Go back to the player's scheduler before you use the server API.
+
+## Without MCIdentitySkills
+
+`give` gives false.
+
+## Verification
+
+1. Call `give` for an online player: the head appears. `/skill info` shows its code and profession.
+2. Call it for an offline player: false.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCIdentitySkills</a>
+      <a class="btn" href="../../">About MCIdentitySkills</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

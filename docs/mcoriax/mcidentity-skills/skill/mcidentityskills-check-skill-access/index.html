@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Skill Access — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin check whether a player may use a skill of MCIdentitySkills and why not. Use it before you show or offer a skill.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCIdentitySkills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Check Skill Access</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCIdentitySkills</span>
+      <h1>Check Skill Access</h1>
+      <p class="lead">Lets another plugin check whether a player may use a skill of MCIdentitySkills and why not. Use it before you show or offer a skill.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcidentityskills-check-skill-access/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcidentityskills-check-skill-access/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcidentityskills-check-skill-access
+description: Lets another plugin check whether a player may use a skill of MCIdentitySkills and why not. Use it before you show or offer a skill.
+metadata:
+  tags: agents/skill plugin/mcidentityskills
+  updated: "2026-12-24"
+---
+
+# Check Skill Access
+
+A player may use a skill only while wearing exactly the profession of the skill. The base `player` profession has no skills.
+
+## When to Use
+
+- Your menu greys out skills a player cannot use.
+
+Using a skill item is already checked by the plugin.
+
+## Prerequisites
+
+- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.12.0 on the server with MCLibs and MCIdentity 7.0.0 or newer.
+- `plugin.yml` of your plugin:
+
+```yaml
+softdepend: [MCLibs, MCIdentity, MCIdentitySkills]
+```
+
+- `build.gradle` of your plugin, next to your server API. `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a GitHub account and a token that can read packages.
+
+```groovy
+repositories {
+    ['MCOriax/mcidentity-skills', 'MCEngine/plugin-libs'].each { name -&gt;
+        maven {
+            url = "https://maven.pkg.github.com/${name}"
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.12.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.12.0'
+}
+```
+
+- Never shade these libraries. The server already runs them.
+
+## Steps
+
+1. Add this class:
+
+   ```java
+   package com.example.yourplugin;
+
+   import io.github.mcoriax.mcidentityskills.api.model.SkillData;
+   import io.github.mcoriax.mcidentityskills.common.MCIdentitySkillsProvider;
+
+   import org.bukkit.Bukkit;
+
+   import java.util.UUID;
+
+   public final class Access {
+
+       /** @return false also on a server without MCIdentitySkills */
+       public boolean mayUse(UUID playerUuid, String skillCode, String profession) {
+           MCIdentitySkillsProvider skills = skills();
+           return skills != null &amp;&amp; skills.checkSkill(playerUuid, SkillData.of(skillCode, profession)).isAllowed();
+       }
+
+       /** The API of MCIdentitySkills, or null on a server without it. */
+       private static MCIdentitySkillsProvider skills() {
+           return Bukkit.getPluginManager().isPluginEnabled("MCIdentitySkills")
+                   ? Bukkit.getServicesManager().load(MCIdentitySkillsProvider.class) : null;
+       }
+   }
+   ```
+
+2. The signature is `SkillAccessResult checkSkill(UUID playerUuid, SkillData skill)`. It reads memory and may be called on any thread. Cooldown and slots are not part of it.
+3. `SkillAccessResult(SkillAccess access, String requiredProfession, String activeProfession)` in `io.github.mcoriax.mcidentityskills.api.model`; either name may be `null`. `SkillAccess` is `ALLOWED`, `NOT_A_SKILL_ITEM`, `MALFORMED_SKILL_ITEM` (also for a `null` skill), `NO_ACTIVE_PROFESSION` (also offline), `PROFESSION_MISMATCH` or `BASE_PROFESSION`. Only `ALLOWED` permits.
+
+## Without MCIdentitySkills
+
+`mayUse` is false.
+
+## Verification
+
+1. Wear the profession `miner`: `mayUse(uuid, "dash", "miner")` is true.
+2. Wear another one: false.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCIdentitySkills</a>
+      <a class="btn" href="../../">About MCIdentitySkills</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
