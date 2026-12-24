@@ -37,47 +37,29 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.2.0</span>
+            <span class="log-entry__version">0.3.0</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-23 &middot; GitHub, GitLab and Discord</span>
+            <span class="log-entry__date">2026-12-24</span>
           </div>
-          <p>MCLibs now includes the GitHub, GitLab and Discord clients, which were libraries of their own, and more code that plugins used to carry separately.</p>
+          <p>MCLibs now has one API file, <code>MCLibsProvider</code>, and skills that show plugin developers how to use it.</p>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span> More shared code</h3>
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
             <ul>
-              <li>GitHub and GitLab behind one interface: search, releases, tags, files, downloads and rate limits.</li>
-              <li>Discord: messages to a channel through a webhook or a bot, without blocking the server.</li>
-              <li>Helpers for web requests, JSON and version numbers.</li>
-              <li>Signing of central server requests, the central server settings, and access rules for worlds and realms.</li>
+              <li><code>MCLibsProvider</code> in <code>common</code>: one entry to GitHub, GitLab, Discord, the central server, the shared <code>accounts</code> table, version comparison, JSON, hashes, head textures, error text and AI tool arguments.</li>
+              <li>Skills for plugin developers, one for each job, in the <code>skills</code> folder.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Changed</span> First start and license</h3>
-            <ul>
-              <li>The server downloads BouncyCastle when MCLibs loads, so it needs internet access the first time.</li>
-              <li>MCLibs is open core now. The license is the MCEngine Open Core License: the MIT License, with the condition to say where the original comes from. <a href="../../../license/">Read what this means</a>.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Fixed</span> Problems of the old libraries</h3>
-            <ul>
-              <li>The Discord client never sent a message, and did not report messages it dropped.</li>
-              <li>The GitHub and GitLab clients sent the access token to other sites that an answer linked to.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Upgrading</span> What to do</h3>
-            <ul>
-              <li>Replace the jar and restart. Plugins built for 0.1.0 keep working.</li>
-              <li>A plugin that used the separate GitHub, GitLab or Discord library moves to the classes in MCLibs, which have new names and packages.</li>
-            </ul>
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Replace the jar and restart. Nothing was removed or changed, so plugins built for 0.1.0 or 0.2.0 keep working.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.2.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.3.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/2/0/">0.2.0</a></li>
           <li><a href="0/1/0/">0.1.0</a></li>
         </ul>
       </aside>

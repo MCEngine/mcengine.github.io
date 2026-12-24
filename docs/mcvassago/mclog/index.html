@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCLog — MCEngine docs</title>
+  <meta name="description" content="MCLog captures server events, commands and packets in the background. An AI agent writes each one worth keeping into a log, and you search that log by meaning.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcvassago";
+    window.PAGE_SECTION = "mclog";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCVassago</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">MCLog</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Plugin · MCVassago</span>
+      <h1>MCLog</h1>
+      <p class="lead">MCLog captures server events, commands and packets in the background. An AI agent writes each one worth keeping into a log, and you search that log by meaning.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.8.0</span>
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge">Needs MCLibs and MCAgents</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="skills/">Skills</a>
+        <a class="btn" href="logs/">Change log</a>
+        <a class="btn" href="https://github.com/MCVassago/mclog" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What it does</h2>
+      <ul>
+        <li><strong>Capture.</strong> Events, commands and packets in both directions are taken off the game thread and queued.</li>
+        <li><strong>Write.</strong> The agent of <a href="../../mcpaimon/mcagents/">MCAgents</a> turns a capture into a clear entry that names every player. In filter mode it also decides what is worth keeping.</li>
+        <li><strong>Search.</strong> Each entry has an embedding, so a question finds entries that mean the same in other words. AI agents can search it too.</li>
+        <li><strong>Storage.</strong> SQLite, PostgreSQL with pgvector, or the <a href="../../mcengine/server-expressjs/">central server</a>.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Commands</h2>
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/mclog status</code></td><td>Shows the capture queue and the number of entries.</td></tr>
+          <tr><td><code>/mclog search &lt;words&gt;</code></td><td>Searches the log by meaning.</td></tr>
+          <tr><td><code>/mclog recent</code></td><td>Shows the newest entries.</td></tr>
+          <tr><td><code>/mclog reload</code></td><td>Reads the config again.</td></tr>
+        </tbody>
+      </table>
+      <p>Every node starts with <code>mcvassago.mclog.</code> and is for operators by default, because the log records what every player did.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Install</h2>
+      <p>Download <code>MCLog-0.8.0.jar</code> from the
+        <a href="https://github.com/MCVassago/mclog/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> and <a href="../../mcpaimon/mcagents/">MCAgents</a>. The one jar runs on SpigotMC, PaperMC and Folia. Start the server once,
+        set <code>enable</code> to <code>true</code> in <code>plugins/MCLog/config.yml</code>, and restart.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">For developers</h2>
+      <p>Other plugins use one class, <code>MCLogProvider</code>, which MCLog registers with the Bukkit services manager. With it
+        a plugin can add an entry, search by meaning, read the newest entries and read the state of the log. The <a href="skills/">skills</a> show each of these jobs, step by step, for you or your AI.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

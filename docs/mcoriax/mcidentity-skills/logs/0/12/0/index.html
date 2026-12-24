@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.12.0 — MCIdentitySkills</title>
+  <meta name="description" content="What changed in version 0.12.0 of MCIdentitySkills.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../mcidentity/">Home</a><span class="sep">/</span>
+      <a href="../../../../../mcidentity/logs/">Change Logs</a><span class="sep">/</span>
+      <a href="../../../">MCIdentitySkills</a><span class="sep">/</span><span>0.12.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentitySkills</span>
+    <h1>Change Log — MCIdentitySkills 0.12.0</h1>
+    <p class="lead">Permalink for MCIdentitySkills version 0.12.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.12.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-24</span>
+          </div>
+          <p>Other plugins can now add their own identity skills, and use everything this plugin does through one class.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li>Custom skills: a plugin registers an <code>IdentitySkill</code> with an id, and a skill item with that skill code runs it instead of a MythicMobs skill. The profession and cooldown checks are the same. MythicMobs is not needed for them.</li>
+              <li><code>MCIdentitySkillsProvider</code>, the whole API, in Bukkit's services manager: register skills, check access, read and equip skills, create skill items and read cooldowns.</li>
+              <li>Skills for developers of other plugins under <code>skills/</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>MCIdentity 7.0.0 or newer is required.</li>
+              <li>Item cooldowns ignore the letter case of the skill code.</li>
+              <li>For developers: the Java package is <code>io.github.mcoriax.mcidentityskills</code>. <code>EquipResult</code> is now in <code>api.model</code>, <code>SkillCooldowns</code> in <code>common</code>, and <code>CreateSkillItem</code> is gone.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <ul>
+              <li>On a server, update MCIdentity to 7.0.0 and replace the jar. Skill items, equipped skills, commands, permissions and settings stay the same.</li>
+              <li>In code, change the package name in your imports.</li>
+            </ul>
+          </section>
+        </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>

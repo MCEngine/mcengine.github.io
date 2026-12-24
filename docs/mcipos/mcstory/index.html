@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCStory — MCEngine docs</title>
+  <meta name="description" content="MCStory is the historian of the server. It gathers what happens, lets an AI agent turn it into stories and achievements, and keeps them.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcipos";
+    window.PAGE_SECTION = "mcstory";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCIpos</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">MCStory</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Plugin · MCIpos</span>
+      <h1>MCStory</h1>
+      <p class="lead">MCStory is the historian of the server. It gathers what happens, lets an AI agent turn it into stories and achievements, and keeps them.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.8.0</span>
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge">Needs MCLibs</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="skills/">Skills</a>
+        <a class="btn" href="logs/">Change log</a>
+        <a class="btn" href="https://github.com/MCIpos/mcstory" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What it does</h2>
+      <ul>
+        <li><strong>Gather.</strong> Events come from the server and from other plugins.</li>
+        <li><strong>Tell.</strong> With <a href="../../mcpaimon/mcagents/">MCAgents</a> installed, its agent writes the stories and awards achievements for them.</li>
+        <li><strong>Keep.</strong> Stories and achievements belong to the player account and stay in SQLite or on the <a href="../../mcengine/server-expressjs/">central server</a>.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Commands</h2>
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/story recent</code></td><td>Shows the newest stories.</td></tr>
+          <tr><td><code>/story achievements [player]</code></td><td>Shows your achievements, or those of another player.</td></tr>
+          <tr><td><code>/story create &lt;prompt&gt;</code></td><td>Lets the agent add or change a story.</td></tr>
+          <tr><td><code>/story status</code></td><td>Shows the storage, the queue and the agent.</td></tr>
+        </tbody>
+      </table>
+      <p>Nodes start with <code>mcipos.mcstory.command.</code>. Everyone may read; creating, the status and the achievements of others are for operators by default.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Install</h2>
+      <p>Download <code>MCStory-0.8.0.jar</code> from the
+        <a href="https://github.com/MCIpos/mcstory/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a>. The one jar runs on SpigotMC, PaperMC and Folia. Start the server once,
+        set <code>enable</code> to <code>true</code> in <code>plugins/MCStory/config.yml</code>, and restart.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">For developers</h2>
+      <p>Other plugins use one class, <code>MCStoryProvider</code>, which MCStory registers with the Bukkit services manager. With it
+        a plugin can report an event, read and write stories, and read and award achievements. The <a href="skills/">skills</a> show each of these jobs, step by step, for you or your AI.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

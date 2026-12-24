@@ -35,74 +35,46 @@
 
     <div class="logs-layout">
       <article class="log-entry">
-        <div class="log-entry__head">
-          <span class="log-entry__version">7.0.0</span>
-          <span class="badge everyone">Latest</span>
-          <span class="log-entry__date">2026-12-22 &middot; One typed service, safer keys</span>
-        </div>
-        <p class="lead">Other plugins now reach MCAgents through a service that the MCLibs plugin defines, and stored API keys are protected better.</p>
-
-        <div class="notice">
-          <strong>Breaking.</strong> MCAgents needs <a href="../../../mcengine/mclibs/">MCLibs</a> 0.1.0 or newer, and plugins built for MCAgents 6 do not find it any more. Keys stored under the old default secret have to be set again; read <em>Upgrading</em> first.
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--note">Note</span> Upgrading</h3>
-          <ul>
-            <li>Install <a href="../../../mcengine/mclibs/">MCLibs</a> 0.1.0 or newer, and update every plugin that uses MCAgents to a version made for 7.0.0.</li>
-            <li>Check <code>token.secret</code> in the configuration. A secret of your own keeps working and every stored key stays readable.</li>
-            <li>Blank or <code>secretkey</code> on one server: MCAgents writes a random secret to <code>secret.key</code> in its folder on the first start. Back that file up. Every player sets their key once more with <code>/agents token set</code>.</li>
-            <li>Blank or <code>secretkey</code> on several servers that share a database or the central server: set the same long random <code>token.secret</code> on every one before the first start. Players then set their keys once more.</li>
-            <li>Keys stored under the old default could be read by anyone with a copy of the database. Replace a key at OpenRouter if a copy may have left your hands.</li>
-            <li>Move old settings: <code>agents.model</code> to <code>agents.text</code>, <code>server_openrouter_api_key</code> to <code>agents.token</code>, and the database type <code>api</code> to <code>central</code> with the <code>central_server</code> section.</li>
-            <li>Tables, commands and permission nodes are unchanged.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--new">Added</span> A service other plugins can compile against</h3>
-          <ul>
-            <li>MCAgents registers the <code>AgentService</code> and <code>PromptLibrary</code> of MCLibs with the server while it is enabled, so a plugin no longer reaches it by reflection.</li>
-            <li>A random secret, kept in <code>secret.key</code>, when none is configured.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Changed</span> Clear failures and stricter tools</h3>
-          <ul>
-            <li>A request that cannot be answered fails with the reason, instead of returning the error text as the answer.</li>
-            <li>A tool implements <code>AgentTool</code> of MCLibs. Registering a tool again replaces the earlier one, and a tool whose permission check fails with an error is refused.</li>
-            <li>An unknown database type or an invalid address stops MCAgents with one clear error.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Fixed</span> Storage and registries</h3>
-          <ul>
-            <li>PostgreSQL no longer runs out of connections after many keys were read, and SQLite checks its table links on every connection.</li>
-            <li>Conversations of the server, and of an account without a key, can be logged.</li>
-            <li>Removing a key works with the central server.</li>
-            <li>The prompt and category files are no longer overwritten when they contain a typo.</li>
-            <li>Stopping the server right after it started no longer closes the database while its tables are being created.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--improve">Security</span> Keys and tools</h3>
-          <ul>
-            <li>The public default secret is no longer used, and a key that cannot be encrypted is not saved.</li>
-            <li>The tool that checks a key only reports whether one is set. It used to send the key to the AI service.</li>
-            <li>A request limited to certain tools can no longer run another one.</li>
-          </ul>
-        </div>
-
-        <div class="log-section">
-          <h3><span class="log-tag log-tag--note">Removed</span> For developers</h3>
-          <ul>
-            <li>The old library surface around <code>MCAgentsProvider</code>, and the <code>mcagents-tools</code> package. The repository's extension guide names every replacement.</li>
-          </ul>
-        </div>
-      </article>
+          <div class="log-entry__head">
+            <span class="log-entry__version">8.0.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-24</span>
+          </div>
+          <p>A major release for plugin developers. <code>MCAgentsProvider</code> is now the one class that holds the whole API of MCAgents. Plugins that use the <code>AgentService</code> of MCLibs need no change, and neither do servers.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>MCAgentsProvider</code> is registered with Bukkit's services manager while MCAgents is enabled, next to <code>AgentService</code>. It is the same object with more functions:
+                <ul>
+                  <li><code>saveKey</code> and <code>hasKey</code> for the API key of an account. The key is never handed out.</li>
+                  <li><code>models</code>, <code>addModel</code> and <code>selectModel</code> for the models accounts can choose.</li>
+                  <li><code>savedPrompt</code>, <code>createPrompt</code>, <code>updatePromptTools</code> and <code>suggestTools</code> for saved prompts.</li>
+                  <li><code>hasGlobalAgent</code> and <code>askGlobalAgent</code> for the agent of the central server.</li>
+                </ul>
+              </li>
+              <li><code>skills/</code>: one file for each job another plugin has with MCAgents, such as adding a tool or asking an agent. Each works without any other file.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li><code>MCAgentsProvider</code> implements <code>AgentService</code>.</li>
+              <li>The <code>/agents</code> command and the built-in tools use the same functions as other plugins.</li>
+              <li>MCAgents stops offering itself before it closes its storage.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Removed</span></h3>
+            <ul>
+              <li><code>MCAgentsService</code> and <code>MCAgentsProvider.create</code>. <code>MCAgentsProviderFactory</code> connects the parts.</li>
+              <li>The getters of <code>MCAgentsProvider</code> that handed out its parts: <code>settings</code>, <code>platform</code>, <code>accounts</code>, <code>keys</code>, <code>accountPrompts</code>, <code>tools</code>, <code>categories</code>, <code>runner</code> and <code>globalAgent</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Replace the jar. Stored data, <code>config.yml</code>, commands, permission nodes and tool names are unchanged. A plugin that used <code>MCAgentsProvider</code> from <code>mcagents-common</code> follows the migration notes.</p>
+          </section>
+        </article>
 
       <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
     </div>

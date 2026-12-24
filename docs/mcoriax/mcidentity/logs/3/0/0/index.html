@@ -33,7 +33,7 @@
           <span class="badge">Archived</span>
           <span class="log-entry__date">2026-07-28 · Skill decoupling</span>
         </div>
-        <p class="lead">Skills leave the core plugin. MCIdentity now focuses purely on identity, stats, and session management, and the skill system ships separately as <a href="../../../../../extension/skills/">MCIdentitySkill</a> — where a skill's data lives on the item instead of in the database.</p>
+        <p class="lead">Skills leave the core plugin. MCIdentity now focuses purely on identity, stats, and session management, and the skill system ships separately as <a href="../../../../../mcidentity-skills/">MCIdentitySkill</a> — where a skill's data lives on the item instead of in the database.</p>
 
         <div class="callout callout--warn">
           <span class="callout__icon" aria-hidden="true">⚠️</span>
@@ -45,7 +45,7 @@
         <div class="log-section">
           <h3><span class="log-tag log-tag--improve">Changed</span> Skills moved to a standalone add-on</h3>
           <ul>
-            <li>The ability system was removed from this plugin. Profession restricted skill items now live in <a href="../../../../../extension/skills/">MCIdentitySkill</a>, a separate jar installed alongside this one.</li>
+            <li>The ability system was removed from this plugin. Profession restricted skill items now live in <a href="../../../../../mcidentity-skills/">MCIdentitySkill</a>, a separate jar installed alongside this one.</li>
             <li>The new add-on stores a skill's data in the item's <strong>Persistent Data Container</strong> rather than in a table, so a skill item carries its own skill ID and profession wherever it goes.</li>
             <li>Nothing about identities, professions, stats, cosmetics, runes, or sessions changed. Those still live in your chosen storage backend exactly as before.</li>
           </ul>
@@ -81,7 +81,7 @@
         <div class="log-section">
           <h3><span class="log-tag log-tag--note">Note</span> Server owners</h3>
           <ul>
-            <li>Install <a href="../../../../../extension/skills/">MCIdentitySkill</a> alongside this plugin if you use skills. It requires both MCIdentity and MythicMobs, and refuses to enable without them.</li>
+            <li>Install <a href="../../../../../mcidentity-skills/">MCIdentitySkill</a> alongside this plugin if you use skills. It requires both MCIdentity and MythicMobs, and refuses to enable without them.</li>
             <li>Existing ability items stop working — the add-on reads its own persistent data keys, not the old ones. Re-issue them with /skill give.</li>
           </ul>
         </div>

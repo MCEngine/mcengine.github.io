@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Logs — MCIdentityRune</title>
+  <meta name="description" content="Release notes for MCIdentityRune, showing the latest version with a navigation bar for earlier logs.">
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../mcidentity/">Home</a><span class="sep">/</span>
+      <a href="../../mcidentity/logs/">Change Logs</a><span class="sep">/</span><span>MCIdentityRune</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentityRune</span>
+    <h1>MCIdentityRune Change Logs</h1>
+    <p class="lead">The latest release of the rune add-on is shown below. Use the version list on the right to view a specific log. The core plugin's own logs live on the <a href="../../mcidentity/logs/">main change log page</a>.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.9.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-24</span>
+          </div>
+          <p>One class now holds the whole API of MCIdentityRune. It requires MCIdentity 7.0.0. Commands, permissions, settings and stored data did not change.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>MCIdentityRuneProvider</code> in Bukkit's services manager, with <code>createRune</code>, <code>getRunes</code>, <code>getEquippedRunes</code>, <code>equipRune</code> and <code>setEquippedRune</code>.</li>
+              <li>Skills under <code>skills/</code> that show other plugins how to register, read and equip runes, guard a change and give runes an effect.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>MCIdentityRune needs MCIdentity 7.0.0 or newer. On an older one it logs one message and disables itself.</li>
+              <li>A null player UUID, and a null rune code for <code>equipRune</code>, throw <code>NullPointerException</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Removed</span></h3>
+            <ul>
+              <li>The <code>RuneProvider</code> interface.</li>
+              <li><code>MCIdentityRuneProvider.instance</code> and <code>MCIdentityRuneProvider.shutdown</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>1. Install MCIdentity 7.0.0 or newer. 2. Replace the MCIdentityRune jar and restart. Stored data is unchanged. 3. A plugin that used <code>RuneProvider</code> or <code>MCIdentityRuneProvider.instance</code> must load <code>MCIdentityRuneProvider</code> from the services manager and be rebuilt.</p>
+          </section>
+        </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.8.0 — MCIdentityCosmetic</title>
+  <meta name="description" content="What changed in version 0.8.0 of MCIdentityCosmetic.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../mcidentity/">Home</a><span class="sep">/</span>
+      <a href="../../../../../mcidentity/logs/">Change Logs</a><span class="sep">/</span>
+      <a href="../../../">MCIdentityCosmetic</a><span class="sep">/</span><span>0.8.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentityCosmetic</span>
+    <h1>Change Log — MCIdentityCosmetic 0.8.0</h1>
+    <p class="lead">Permalink for MCIdentityCosmetic version 0.8.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.8.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-24</span>
+          </div>
+          <p>One class now holds the whole API of MCIdentityCosmetic. It requires MCIdentity 7.0.0. Commands, permissions, settings and stored data did not change.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>MCIdentityCosmeticProvider</code> in Bukkit's services manager, with <code>getCosmetics</code>, <code>saveSkin</code> and <code>saveAura</code>.</li>
+              <li>Skills under <code>skills/</code> that show other plugins how to read, set and guard cosmetics and how to draw an aura.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>MCIdentityCosmetic needs MCIdentity 7.0.0 or newer. On an older one it logs one message and disables itself.</li>
+              <li>The three functions throw <code>NullPointerException</code> for a null player UUID.</li>
+              <li><code>IMCIdentityCosmeticDB</code> declares the three storage operations itself.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Removed</span></h3>
+            <ul>
+              <li>The <code>CosmeticProvider</code> interface.</li>
+              <li><code>MCIdentityCosmeticProvider.instance</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>1. Install MCIdentity 7.0.0 or newer. 2. Replace the MCIdentityCosmetic jar and restart. Stored data is unchanged. 3. A plugin that used <code>CosmeticProvider</code> or <code>MCIdentityCosmeticProvider.instance</code> must load <code>MCIdentityCosmeticProvider</code> from the services manager and be rebuilt.</p>
+          </section>
+        </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>
