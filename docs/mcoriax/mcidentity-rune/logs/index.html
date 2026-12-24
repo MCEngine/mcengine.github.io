@@ -29,35 +29,28 @@
     <div class="logs-layout">
       <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.9.0</span>
+            <span class="log-entry__version">0.10.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-24</span>
           </div>
-          <p>One class now holds the whole API of MCIdentityRune. It requires MCIdentity 7.0.0. Commands, permissions, settings and stored data did not change.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
-            <ul>
-              <li><code>MCIdentityRuneProvider</code> in Bukkit's services manager, with <code>createRune</code>, <code>getRunes</code>, <code>getEquippedRunes</code>, <code>equipRune</code> and <code>setEquippedRune</code>.</li>
-              <li>Skills under <code>skills/</code> that show other plugins how to register, read and equip runes, guard a change and give runes an effect.</li>
-            </ul>
-          </section>
+          <p>MCIdentityRune supports Minecraft 26.4 and needs MCLibs 0.4.0.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>MCIdentityRune needs MCIdentity 7.0.0 or newer. On an older one it logs one message and disables itself.</li>
-              <li>A null player UUID, and a null rune code for <code>equipRune</code>, throw <code>NullPointerException</code>.</li>
+              <li>MCIdentityRune is built and tested against the Minecraft 26.4 API. The same jar still runs on 26.3. Folia has no 26.4 version yet.</li>
+              <li>Every library is at its newest release, which removes versions with known vulnerabilities.</li>
+              <li>MCLibs now downloads the database drivers for every plugin, so MCIdentityRune no longer downloads its own.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Removed</span></h3>
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
             <ul>
-              <li>The <code>RuneProvider</code> interface.</li>
-              <li><code>MCIdentityRuneProvider.instance</code> and <code>MCIdentityRuneProvider.shutdown</code>.</li>
+              <li><code>equipRune</code> no longer replaces a rune with <code>database.type: central</code>, and no longer puts a rune into a second slot with <code>central</code> or MongoDB.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>1. Install MCIdentity 7.0.0 or newer. 2. Replace the MCIdentityRune jar and restart. Stored data is unchanged. 3. A plugin that used <code>RuneProvider</code> or <code>MCIdentityRuneProvider.instance</code> must load <code>MCIdentityRuneProvider</code> from the services manager and be rebuilt.</p>
+            <p>Update MCLibs to 0.4.0 or newer together with MCIdentityRune, then restart. Data, commands, permissions and config did not change.</p>
           </section>
         </article>
 

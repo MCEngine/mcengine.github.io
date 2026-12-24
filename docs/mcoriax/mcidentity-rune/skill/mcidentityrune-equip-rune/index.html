@@ -82,8 +82,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.9.0'
-    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.9.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.10.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.10.0'
 }
 ```
 
@@ -98,7 +98,6 @@ package com.example.yourplugin;
 
 import io.github.mcoriax.mcidentityrune.common.MCIdentityRuneProvider;
 
-import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -115,10 +114,7 @@ public final class RuneGiver {
         if (runes == null || slot &lt; 1 || slot &gt; 10) {
             return CompletableFuture.completedFuture(false);
         }
-        return runes.getEquippedRunes(playerUuid).thenCompose(slots -&gt;
-                slots.containsKey(slot) || slots.containsValue(code.toLowerCase(Locale.ROOT))
-                        ? CompletableFuture.completedFuture(false)
-                        : runes.equipRune(playerUuid, slot, code));
+        return runes.equipRune(playerUuid, slot, code);
     }
 }
 ```
@@ -135,9 +131,8 @@ if (getServer().getPluginManager().isPluginEnabled("MCIdentityRune")) {
 
    - `CompletableFuture&lt;Boolean&gt; equipRune(UUID playerUuid, int slot, String runeCode)`. A null UUID or code throws
      `NullPointerException`. Codes ignore letter case.
-   - `false`: the slot was refused, the code is not registered, or the write failed.
-   - Keep the `getEquippedRunes` check of the example. SQLite, MySQL and PostgreSQL refuse a filled slot and a rune held
-     in another slot, but MongoDB allows the second copy and the central server replaces a filled slot.
+   - `false`: the slot is filled, the player holds the rune in another slot, the code is not registered, or the write
+     failed.
    - The menu shows slots 1 to 10. Slot 10 is the ultimate. Other numbers are stored but not shown.
    - Call it from any thread. The future completes on a storage thread, so go back to the player's thread (on Folia the
      entity scheduler) before you use the server API. Never `join()` it on a game thread.

@@ -36,37 +36,39 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">4.0.0</span>
+            <span class="log-entry__version">4.1.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-24</span>
           </div>
-          <p>The whole API is now <code>MCBackpackProvider</code>. Plugins that used the old interface or the static accessor need a change. Stored data, commands, permissions and config did not change.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
-            <ul>
-              <li><code>MCBackpackProvider</code> is registered with Bukkit's services manager.</li>
-              <li>Skills in <code>skills/</code> for creating, listing, reading and filling backpacks, managing passwords, changing textures and claiming backpacks.</li>
-            </ul>
-          </section>
+          <p>The central server backend works. Earlier versions called addresses that no central server had. Stored data, commands, permissions and config did not change.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>MCIdentity, when installed, must be 7.0.0 or newer. MCBackpack still works without it.</li>
+              <li>Built and tested against the Minecraft 26.4 API. The same jar still runs on 26.3. Folia has no 26.4 version yet.</li>
+              <li>Every library is at its newest release, which removes versions with known vulnerabilities. MCLibs now downloads the database drivers for every plugin.</li>
+              <li><code>database.type: central</code> calls <code>/api/mcbackpack</code> and needs <code>MCEngine/server-axum</code> 1.0.0 or newer.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Removed</span></h3>
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
             <ul>
-              <li><code>IMCBackpackProvider</code>, <code>MCBackpackProvider.getProvider()</code> and <code>MCBackpackPlugin.getProvider()</code>.</li>
-              <li><code>changePwd</code> (use <code>setPwd</code>), <code>create</code> without an owner (pass null) and <code>close</code> on the provider.</li>
+              <li>A forged backpack item can no longer point a request to the central server at another address.</li>
             </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <ol>
+              <li>Replace the MCBackpack jar, update MCLibs to 0.4.0 or newer, and restart.</li>
+              <li>With <code>database.type: central</code>: update the central server to 1.0.0 or newer first, and set <code>central_server.token</code> to its <code>MCCENTRAL_SERVER_API_KEY</code>.</li>
+            </ol>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">4.0.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">4.1.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="4/0/0/">4.0.0</a></li>
         </ul>
       </aside>
     </div>

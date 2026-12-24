@@ -36,43 +36,31 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.5.0</span>
+            <span class="log-entry__version">0.6.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-24</span>
           </div>
-          <p>Other plugins now reach everything MCMultiverse offers through one class, and there is a skill file for each job they may have. Commands, permission nodes, configuration keys and stored data are unchanged.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
-            <ul>
-              <li>Developer API: other plugins can now read and set memberships, change the access rules of a world, ask whether an account may enter, send a player to a world, and create, register, open and close worlds.</li>
-              <li>Eight skill files in <code>skills/</code>, one per job, with a complete example that also works on a server without MCMultiverse.</li>
-            </ul>
-          </section>
+          <p>MCMultiverse supports Minecraft 26.4 and needs MCLibs 0.4.0.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>Developer API: <code>MCMultiverseProvider</code> in the <code>common</code> module is the one class to call. Get it with <code>Bukkit.getServicesManager().load(MCMultiverseProvider.class)</code>. The result is <code>null</code> while MCMultiverse is not enabled.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Removed</span></h3>
-            <ul>
-              <li>Developer API: <code>MCMultiverseApi</code> and <code>MCMultiverse</code>. The functions have the same names and parameters on <code>MCMultiverseProvider</code>.</li>
+              <li>MCMultiverse is built and tested against the Minecraft 26.4 API. The same jar still runs on 26.3. Folia has no 26.4 version yet.</li>
+              <li>Every library is at its newest release, which removes versions with known vulnerabilities.</li>
+              <li>MCLibs now downloads the database drivers for every plugin, so MCMultiverse no longer downloads its own.</li>
+              <li>The documentation calls the central server by its new name, <code>MCEngine/server-axum</code>, and names the setting that holds its key, <code>MCCENTRAL_SERVER_API_KEY</code>. The plugin works with it as before.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <ul>
-              <li>Replace the MCMultiverse jar and restart. MCLibs 0.2.0 or newer is still enough.</li>
-              <li>Plugins that use the developer API: compile against <code>io.github.mcmultiverse:common</code> 0.5.0 besides <code>api</code>, and load <code>MCMultiverseProvider</code> instead of <code>MCMultiverseApi</code> or <code>MCMultiverse.api()</code>.</li>
-            </ul>
+            <p>Update MCLibs to 0.4.0 or newer together with MCMultiverse, then restart. Data, commands, permissions and config did not change.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.5.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.6.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/5/0/">0.5.0</a></li>
           <li><a href="0/4/0/">0.4.0</a></li>
           <li><a href="0/3/0/">0.3.0</a></li>
         </ul>

@@ -10,6 +10,7 @@ updated: 2026-12-24
 
 ## 2026
 
+- 2026-12-24: [[2026-12-24-minecraft-26-4-releases|Minecraft 26.4 Releases]]
 - 2026-12-24: [[2026-12-24-plugin-addresses-and-skill-pages|Plugin Addresses and Skill Pages]]
 - 2026-12-23: [[2026-12-23-license-and-profession-pages|License and Profession Pages]]
 - 2026-12-23: [[2026-12-23-skills-repository-name|Skills Repository Name]]

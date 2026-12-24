@@ -30,7 +30,7 @@ updated: 2026-12-24
 
 | Path | Holds |
 |------|-------|
-| `docs/mcengine/` | Org page, `mclibs/` with modules and logs, and `gradle-plugin/` (`getting-started`, `conventions`, `configuration`, `publishing`, `migrating`, `logs`), `server-expressjs/`, `actions/` |
+| `docs/mcengine/` | Org page, `mclibs/` with modules and logs, and `gradle-plugin/` (`getting-started`, `conventions`, `configuration`, `publishing`, `migrating`, `logs`), `server-axum/`, `actions/` |
 | `docs/mcoriax/` | `mcidentity/` (`features`, `profession`, `commands`, `gui`, `storage`, `installation`, modules, logs, `extensions/`, `extension/mcidentity-profession-examples/` and more) and `mcidentity-{skills,rune,cosmetic,perks}/` |
 | `docs/mcclauneck/` | `mceconomy/`, `mceconomy-market/` and `mceconomy-slayer-rewards/`, each with modules and logs |
 | `docs/mcpaimon/` | `mcagents/` with modules and logs, and `mcagents-{chat,npc}/` |
@@ -40,6 +40,7 @@ updated: 2026-12-24
 | `docs/mcseere/`, `docs/mcvassago/`, `docs/mcipos/`, `docs/mcnaberius/`, `docs/mcbelial/`, `docs/mcvalac/` | `mcpackage/`, `mclog/`, `mcstory/`, `mcmembership/`, `mcachievement/` and `mcbackpack/`: one page and logs each |
 | `docs/{org}/extension/` | Redirect stubs to the addresses the plugins have now |
 | `docs/github/`, `docs/gitlab/`, `docs/mcengine/{github,gitlab}/` | Redirect stubs to `/mcengine/mclibs/common/` and the MCLibs change log, because the libraries joined MCLibs 0.2.0 |
+| `docs/mcengine/server-expressjs/` | Redirect stubs to `/mcengine/server-axum/`, the name of the central server since 1.0.0 |
 
 ## Rules and Invariants
 

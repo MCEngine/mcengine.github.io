@@ -89,9 +89,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.5.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.5.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.6.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.6.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.4.0'
 }
 ```
 
@@ -173,7 +173,7 @@ public final class Realms {
 ## Without MCRealm
 
 `realmIdOf` returns empty. Treat the whole server as one realm then. The provider is also missing while `enable` is `false` in `plugins/MCRealm/config.yml`, which is the default, and
-when MCRealm could not reach its central server at start.
+when MCRealm could not reach its storage at start.
 
 ## Verification
 

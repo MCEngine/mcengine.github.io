@@ -88,9 +88,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.5.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.5.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.2.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.6.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.6.0'
+    compileOnly 'io.github.mcengine:plugin-libs-api:0.4.0'
 }
 ```
 
@@ -133,7 +133,7 @@ public final class RealmServers {
 }
 ```
 
-2. Keep the result for some seconds when you show it often. Every call is a request to the central server.
+2. Keep the result for some seconds when you show it often. Every call is a request to the storage.
 
 3. The signature: `CompletableFuture&lt;List&lt;Instance&gt;&gt; instances()`
 
@@ -148,13 +148,13 @@ The function may be called on any thread and never blocks. The future completes 
 do not touch a player, a world or an inventory there. Go back to the thread of the player first, on Folia with the
 scheduler of the entity. Never call `join()` or `get()` on a game thread.
 
-The future fails with an `IllegalStateException` when the central server refuses the request, and with an
-`IOException` when it cannot be reached. `whenComplete` gives you a `CompletionException` with that error as its cause.
+The future fails with an `IllegalStateException` when the storage of MCRealm refuses the request, and with the
+exception of the database or HTTP client, such as an `IOException`, when the storage cannot be reached. `whenComplete` gives you a `CompletionException` with that error as its cause.
 
 ## Without MCRealm
 
 `lines` gives an empty list. The provider is also missing while `enable` is `false` in `plugins/MCRealm/config.yml`, which is the default, and
-when MCRealm could not reach its central server at start.
+when MCRealm could not reach its storage at start.
 
 ## Verification
 

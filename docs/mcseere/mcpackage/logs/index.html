@@ -36,43 +36,30 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.14.0</span>
+            <span class="log-entry__version">0.15.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-24</span>
           </div>
-          <p>The developer API of MCPackage is now one class, <code>MCPackageProvider</code>, and the repository has a guide for each job another plugin has with it. Commands, permission nodes, AI tools, settings and stored records are the same.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
-            <ul>
-              <li>Developer API: <code>MCPackageProvider</code> in <code>io.github.mcseere:mcpackage-common</code>, on Bukkit's <code>ServicesManager</code>. It searches, reads versions and dependencies, installs, uninstalls, updates and reads or writes the install records. It checks no permission.</li>
-              <li><code>skills/</code> holds 7 short guides for developers and AI agents, such as installing a plugin. Each file is complete on its own.</li>
-            </ul>
-          </section>
+          <p>MCPackage supports Minecraft 26.4 and needs MCLibs 0.4.0.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>Developer API: <code>PackageTools.all</code> also takes the provider, and <code>MCPackageRuntime</code> holds only the settings and the services.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Removed</span></h3>
-            <ul>
-              <li>Developer API: <code>MCPackagePlugin.runtime()</code> and <code>reloadRuntime()</code>, <code>InstallService.pluginsDirectory()</code>, and the <code>provider</code>, <code>installed</code>, <code>install</code> and <code>recordPackage</code> functions of <code>PackageToolPort</code>.</li>
+              <li>MCPackage is built and tested against the Minecraft 26.4 API. The same jar still runs on 26.3. Folia has no 26.4 version yet.</li>
+              <li>Every library is at its newest release, which removes versions with known vulnerabilities.</li>
+              <li>The documentation calls the central server by its new name, <code>MCEngine/server-axum</code>, and names the setting that holds its key, <code>MCCENTRAL_SERVER_API_KEY</code>. The plugin works with it as before.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <ul>
-              <li>Replace the MCPackage jar and restart. MCLibs 0.2.0 or newer is still required.</li>
-              <li>Plugins that used <code>MCPackagePlugin.runtime()</code>: load <code>MCPackageProvider</code> from the <code>ServicesManager</code>.</li>
-            </ul>
+            <p>Update MCLibs to 0.4.0 or newer together with MCPackage, then restart. Data, commands, permissions and config did not change.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.14.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.15.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/14/0/">0.14.0</a></li>
         </ul>
       </aside>
     </div>

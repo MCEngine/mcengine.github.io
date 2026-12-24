@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills of the central server — MCEngine docs</title>
+  <meta name="description" content="Guides that let a developer and an AI work with the central server, one job each.">
+  <script>
+    window.SITE_ROOT = "../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../css/skill/skill.css">
+  <script src="../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">the central server</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Skills</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skills · the central server</span>
+      <h1>Skills of the central server</h1>
+      <p class="lead">Each skill is one guide for one job with the central server. Choose one, copy it into your own project, and let your AI follow it. It needs no other page.</p>
+    </section>
+
+    <ul class="skills">
+      <li>
+        <h2><a href="../skill/server-axum-call-central-api/">Call the Central Plugin API</a></h2>
+        <p>Lets a plugin or client call the central plugin routes of server-axum with the master key or a signed request, and handle their errors. Use it when writing or debugging a central storage client for an MCEngine family plugin.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/server-axum-download-artifact/">Download an Artifact</a></h2>
+        <p>Lets a game server or script download a jar from server-axum and check its SHA-256. Use it when installing or updating a plugin from the central artifact catalogue.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/server-axum-manage-central-keys/">Manage Central API Keys</a></h2>
+        <p>Lets an operator issue, list and revoke scoped central API keys of server-axum. Use it when a game server should get its own key instead of the master key, or a key leaked.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/server-axum-publish-artifact/">Publish an Artifact</a></h2>
+        <p>Lets a developer or CI job publish a plugin or mod jar to server-axum, from creating the organization to uploading a version. Use it when releasing a jar to the central artifact catalogue.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/server-axum-run-server/">Run the MCEngine Central Server</a></h2>
+        <p>Lets an operator start the MCEngine central server with Docker or as a binary and set what it needs. Use it when installing, configuring, upgrading or checking a server-axum deployment, including turning on the central plugin routes.</p>
+      </li>
+    </ul>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
