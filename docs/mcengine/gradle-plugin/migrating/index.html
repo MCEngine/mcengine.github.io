@@ -47,8 +47,8 @@
         <li>Replace the root <code>build.gradle</code> with the plugin and an <code>mcengineBuild</code> block that sets
           <code>pluginName</code> and anything that differs from the defaults.</li>
         <li>Remove from every module build what the <a href="../conventions/">conventions</a> already do: plugins,
-          repositories, publishing, jar names, tests, the server API, and in <code>engine</code> the jar, resource and export
-          blocks. Delete a build file that ends up empty.</li>
+          repositories, publishing, jar names, tests, the server API, and the jar, resource and export
+          blocks of the server jar. Delete a build file that ends up empty.</li>
       </ol>
       <p>A build that sets no <code>pluginName</code> keeps its module builds unchanged, except that a version on the Shadow plugin has to go: Gradle refuses a version for a plugin that is already on the classpath.</p>
       <div class="table-wrap">
@@ -68,8 +68,19 @@
     </section>
 
     <section class="panel">
+      <h2 class="section-title">Removing the engine module</h2>
+      <p>From 0.5.0 <code>bukkit</code> builds the server jar when the build has no shaded module, so a <code>platforms/engine</code> that holds only <code>plugin.yml</code>, <code>config.yml</code> and tests can go.</p>
+      <ol>
+        <li>Move its resources and its tests to the same folders in <code>bukkit</code>.</li>
+        <li>Remove <code>platforms:engine</code> from <code>settings.gradle</code>, and delete the folder.</li>
+        <li>Point tests and scripts that read the old paths at the new ones.</li>
+      </ol>
+      <p>Keep the module when it holds code that must not be in <code>bukkit</code>.</p>
+    </section>
+
+    <section class="panel">
       <h2 class="section-title">Check the result</h2>
-      <p>Run <code>build</code> and <code>publishToMavenLocal</code>. The build passes, the server jar is in <code>platforms/engine/build/libs/</code>, and the local Maven repository holds one folder per published module, each POM with the same address as before.</p>
+      <p>Run <code>build</code> and <code>publishToMavenLocal</code>. The build passes, the server jar is in <code>build/libs/</code>, and the local Maven repository holds one folder per published module, each POM with the same address as before.</p>
     </section>
 
     <div class="btn-row">

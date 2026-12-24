@@ -33,4 +33,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-version-check-releases|Version Check Releases]]
+- [[2026-12-24-server-jar-from-bukkit|Server Jar From bukkit]]

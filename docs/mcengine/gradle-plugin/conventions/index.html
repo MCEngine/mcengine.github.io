@@ -65,7 +65,7 @@
 
     <section class="panel">
       <h2 class="section-title">Shaded modules</h2>
-      <p>A subproject whose name or path is in <code>shadowModules</code> (default <code>engine</code>) gets <code>com.gradleup.shadow</code> applied. Shadow 9.6.1 is a dependency of the plugin, so it is on the build classpath for every module, and any module can apply <code>id 'com.gradleup.shadow'</code> with no version.</p>
+      <p>A subproject whose name or path is in <code>shadowModules</code> (default <code>engine</code>) gets <code>com.gradleup.shadow</code> applied. With <a href="../configuration/"><code>pluginName</code></a> set and no such subproject in the build, <code>bukkit</code> gets it instead and builds the server jar. Shadow 9.6.1 is a dependency of the plugin, so it is on the build classpath for every module, and any module can apply <code>id 'com.gradleup.shadow'</code> with no version.</p>
     </section>
 
     <section class="panel">
@@ -76,12 +76,13 @@
           <thead><tr><th>Module</th><th>Gets</th></tr></thead>
           <tbody>
             <tr><td>Every module</td><td><code>java-library</code>, the SpigotMC and PaperMC repositories, JUnit Jupiter, its compile only dependencies in tests, and a jar named after the project and the module</td></tr>
-            <tr><td><code>bukkit</code></td><td>The server API in <code>bukkitApi</code>, and the <code>api</code>, <code>common</code> and <code>tools</code> modules</td></tr>
-            <tr><td>Shaded modules (<code>engine</code>)</td><td>The server API in <code>engineApi</code>, the <code>api</code>, <code>common</code>, <code>tools</code> and <code>bukkit</code> modules bundled into one jar, and the jar name made of <code>pluginName</code> and the version</td></tr>
+            <tr><td><code>bukkit</code></td><td>The server API in <code>bukkitApi</code>, and the <code>api</code>, <code>common</code> and <code>tools</code> modules. Without a shaded module, also the server jar, in <code>build/libs/</code></td></tr>
+            <tr><td>Shaded modules (<code>engine</code>), when the build has one</td><td>The server API in <code>engineApi</code>, the <code>api</code>, <code>common</code>, <code>tools</code> and <code>bukkit</code> modules bundled into one jar, and the jar name made of <code>pluginName</code> and the version</td></tr>
           </tbody>
         </table>
       </div>
-      <p>A module that does not exist is skipped. In the <code>plugin.yml</code> of <code>engine</code>, the placeholders <code>${name}</code>, <code>${version}</code> and <code>${group}</code> are filled in, so any other dollar sign in that file has to be escaped with a backslash.</p>
+      <p>A module that does not exist is skipped. In the <code>plugin.yml</code> of the module that builds the server jar, the placeholders <code>${name}</code>, <code>${version}</code> and <code>${group}</code> are filled in, so any other dollar sign in that file has to be escaped with a backslash.</p>
+      <p><code>bukkit</code> stays a thin library when it builds the server jar: its published jar holds neither the other modules nor <code>plugin.yml</code>.</p>
       <p>How <code>common</code> and <code>tools</code> depend on other modules differs between plugins, so they declare it themselves.</p>
     </section>
 

@@ -43,29 +43,20 @@
         <div class="logs-main">
           <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">3.3.0</span>
+              <span class="log-entry__version">3.3.1</span>
               <span class="badge badge--ok">Latest</span>
               <span class="log-entry__date">2026-12-24</span>
             </div>
-            <p>MCEconomy can tell you when a newer version exists.</p>
-            <section class="log-group">
-              <h3><span class="log-tag log-tag--new">Added</span></h3>
-              <ul>
-                <li><code>/mceconomy version check</code> tells you whether a newer version of MCEconomy exists. It needs <code>mcclauneck.mceconomy.command.version</code>, which operators have by default.</li>
-                <li>MCEconomy makes the same check once after every server start and writes the result to the server log.</li>
-              </ul>
-            </section>
+            <p>This release only changes how MCEconomy is built. The jar has the same contents as 3.3.0.</p>
             <section class="log-group">
               <h3><span class="log-tag log-tag--improve">Changed</span></h3>
               <ul>
-                <li>Needs MCLibs 0.5.0 or newer.</li>
-                <li>For developers: <code>getAgentsSettings</code>, <code>getAgentsModel</code> and <code>getAgentsToken</code> moved from <code>MCEconomyPlugin</code> to <code>MCEconomyProvider</code>, which the services manager gives.</li>
-                <li>For developers: <code>MCEconomyPlugin#getProvider</code> is removed. Take <code>MCEconomyProvider</code> from the services manager.</li>
+                <li>The files <code>plugin.yml</code> and <code>config.yml</code> are in the <code>bukkit</code> module, which now builds the jar. The <code>platforms/engine</code> module is gone.</li>
               </ul>
             </section>
             <section class="log-group">
               <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-              <p>Update MCLibs to 0.5.0 or newer together with MCEconomy, then restart. Data and existing commands and permissions did not change. <code>config.yml</code> did not change.</p>
+              <p>Replace the jar and restart. Data, configuration, commands and permissions did not change.</p>
             </section>
           </article>
         </div>
@@ -73,7 +64,8 @@
         <aside class="logs-nav" aria-label="Versions">
           <h2>Versions</h2>
           <ul>
-            <li class="is-current"><a href="./">3.3.0 <span class="pill">Latest</span></a></li>
+            <li class="is-current"><a href="./">3.3.1 <span class="pill">Latest</span></a></li>
+            <li><a href="3/3/0/">3.3.0</a></li>
             <li><a href="3/2/0/">3.2.0</a></li>
             <li><a href="3/1/0/">3.1.0</a></li>
             <li><a href="3/0/1/">3.0.1</a></li>

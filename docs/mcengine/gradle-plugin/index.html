@@ -31,7 +31,7 @@
       <h1>Build logic for Minecraft server plugins</h1>
       <p class="lead"><code>io.github.mcengine.build-logic</code> configures a whole multi-module Bukkit, Spigot, Paper or Folia plugin build from one <code>plugins { }</code> line: the Java toolchain, UTF-8, repositories, GitHub Packages publishing for the modules other plugins compile against, and Shadow for the module that becomes the server jar.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.4.1</span>
+        <span class="badge">v0.5.0</span>
         <span class="badge badge--accent">Gradle 9</span>
         <span class="badge">Java 17+ to run Gradle</span>
         <span class="badge badge--ok">Shadow 9.6.1 included</span>
@@ -45,7 +45,7 @@
 
     <section class="panel">
       <h2 class="section-title">Why it exists</h2>
-      <p>A Minecraft plugin that runs on several server platforms is usually split into modules: a pure Java <code>api</code> other plugins compile against, a <code>common</code> core, a <code>bukkit</code> layer, and an <code>engine</code> module that shades them all into the one jar a server loads. Every such project ends up with the same 60 line root <code>build.gradle</code>: <code>allprojects { }</code> for group, version and repositories, <code>subprojects { }</code> for the toolchain and encoding, publishing for the library modules, and Shadow for the jar. Copied between repositories, those blocks drift.</p>
+      <p>A Minecraft plugin that runs on several server platforms is usually split into modules: a pure Java <code>api</code> other plugins compile against, a <code>common</code> core, and a <code>bukkit</code> layer that also shades them all into the one jar a server loads. Every such project ends up with the same 60 line root <code>build.gradle</code>: <code>allprojects { }</code> for group, version and repositories, <code>subprojects { }</code> for the toolchain and encoding, publishing for the library modules, and Shadow for the jar. Copied between repositories, those blocks drift.</p>
       <p>This plugin is that root build, versioned and tested. Applying it replaces the copied blocks, and every repository that applies the same version builds the same way.</p>
       <p>It is used by more than fifteen plugins in the MCEngine family, but it assumes nothing about them: the names it publishes under and the modules it touches come from your own <code>gradle.properties</code> and an optional <code>mcengineBuild { }</code> block.</p>
     </section>
@@ -53,7 +53,7 @@
     <section class="panel">
       <h2 class="section-title">A whole root build</h2>
       <p>With the plugin, a root <code>build.gradle</code> applies <code>io.github.mcengine.build-logic</code> and sets one value, <code>pluginName</code>, in the <a href="configuration/"><code>mcengineBuild</code></a> block. The project itself is named by four properties in <code>gradle.properties</code>: group, version, GitHub owner and GitHub repository.</p>
-      <p>Every module then compiles with the Java 25 toolchain. The <code>api</code>, <code>common</code> and <code>bukkit</code> modules publish to the repository's GitHub Packages registry, named after the project, and <code>engine</code> builds the server jar. A module that only holds source code needs no build file of its own.</p>
+      <p>Every module then compiles with the Java 25 toolchain. The <code>api</code>, <code>common</code> and <code>bukkit</code> modules publish to the repository's GitHub Packages registry, named after the project, and <code>bukkit</code> also builds the server jar. A module that only holds source code needs no build file of its own.</p>
       <p>Each of those choices can be changed in the same block.</p>
     </section>
 
