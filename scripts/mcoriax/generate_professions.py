@@ -23,7 +23,7 @@ ORG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
                    "docs", "mcoriax")
 CORE = os.path.join(ORG, "mcidentity", "profession")
 ADDON = os.path.join(ORG, "mcidentity", "extension", "mcidentity-profession-examples")
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 SCOPE = "mcoriax/mcidentity"
 STAT_ORDER = ["energy", "health", "food", "strength", "defense",
               "wisdom", "luck", "agility", "resilience"]
@@ -695,7 +695,7 @@ def addon_page():
     body.append('        <span class="badge badge--ok">SpigotMC</span>')
     body.append('        <span class="badge badge--ok">PaperMC</span>')
     body.append('        <span class="badge badge--ok">Folia</span>')
-    body.append('        <span class="badge">Requires MCIdentity 7.0.0+</span>')
+    body.append('        <span class="badge">Requires MCLibs 0.4.0+ and MCIdentity 7.0.0+</span>')
     body.append('      </div>')
     body.append('    </section>')
     body.append('    <section class="section">')
@@ -708,7 +708,7 @@ def addon_page():
     body.append('    <section class="section panel" id="install">')
     body.append('      <h2>Install</h2>')
     body.append('      <ol>'
-                '<li>Put <a href="../../../../mcengine/mclibs/">MCLibs</a>, <a href="../../installation/">MCIdentity</a> '
+                '<li>Put <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.4.0 or newer, <a href="../../installation/">MCIdentity</a> '
                 '7.0.0 or newer and this jar in the plugins folder of your server.</li>'
                 '<li>Start the server once. The add-on writes its configuration file and then waits, because it ships switched off.</li>'
                 '<li>Turn it on in that file, and turn MCIdentity on in its own file.</li>'
