@@ -36,35 +36,29 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.9.0</span>
+            <span class="log-entry__version">0.10.0</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-24</span>
+            <span class="log-entry__date">2026-12-25</span>
           </div>
-          <p>Players keep the items they carry when MCMultiverse is installed, and nobody can use an item while the stored items load.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
-            <ul>
-              <li>The first join takes over the normal inventory. It happens once: a mark in the player file stops a second import, so items cannot be copied. The normal ender chest is not imported.</li>
-              <li>Black glass panes fill the hotbar and the storage slots while the stored items load. They are never stored, dropped or kept.</li>
-            </ul>
-          </section>
+          <p>A new player starts with an empty inventory. Items picked up or carried before the storage has loaded never count.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>While items load, a player also cannot use or place an item, break a block, or touch an item frame or an armor stand.</li>
-              <li>When the items cannot be loaded, or the player leaves too early, the normal inventory goes back to the player file.</li>
+              <li>The first join no longer takes over the normal inventory. A player without stored items starts with an empty inventory, which is stored at once.</li>
+              <li>When the items cannot be loaded, or the player leaves too early, nothing is saved. The normal inventory is not given back.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Replace the jar and restart. Configuration, commands and permissions did not change. A page has 25 slots, two fewer than the normal inventory. When a full inventory is imported, up to two stacks drop at the player's feet. With several servers on one storage, only the first server a player joins is imported.</p>
+            <p>Replace the jar and restart. Configuration, commands and permissions did not change. Stored items stay as they are. <strong>Installing MCMultiverse on a server that players already use:</strong> the first join deletes what a player carries. Let players put their items in chests before the install.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.9.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.10.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/9/0/">0.9.0</a></li>
           <li><a href="0/8/0/">0.8.0</a></li>
           <li><a href="0/7/1/">0.7.1</a></li>
           <li><a href="0/7/0/">0.7.0</a></li>

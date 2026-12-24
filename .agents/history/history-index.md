@@ -3,13 +3,14 @@ name: History Index
 description: Reverse-chronological index of all change records for this repository.
 tags:
   - agents/history
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # History Index
 
 ## 2026
 
+- 2026-12-25: [[2026-12-25-empty-first-inventory-pages|Empty First Inventory Pages]]
 - 2026-12-24: [[2026-12-24-first-join-import-pages|First Join Import Pages]]
 - 2026-12-24: [[2026-12-24-run-by-default-releases|Run by Default Releases]]
 - 2026-12-24: [[2026-12-24-server-jar-from-bukkit|Server Jar From bukkit]]

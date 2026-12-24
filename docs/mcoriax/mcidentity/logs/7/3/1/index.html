@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 7.3.1 — MCIdentity</title>
+  <meta name="description" content="What changed in version 7.3.1 of MCIdentity.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">Home</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>7.3.1</span>
+    </nav>
+
+    <span class="eyebrow">Release notes</span>
+    <h1>Change Log — 7.3.1</h1>
+    <p class="lead">EXP is always saved right, and saving is faster.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">7.3.1</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-25</span>
+        </div>
+        <p>EXP is always saved right, and saving is faster.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+          <ul>
+            <li>With MySQL and PostgreSQL, an older EXP value could be saved after a newer one when a player earned EXP quickly. The changes of one player are now saved in the order they happened.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+          <ul>
+            <li>SQLite, MySQL and PostgreSQL keep their connections open instead of opening one for every save.</li>
+            <li>When EXP arrives faster than the storage saves it, only the newest value is written.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+          <p>Replace the jar and restart. Configuration, commands and permissions did not change.</p>
+        </section>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>
