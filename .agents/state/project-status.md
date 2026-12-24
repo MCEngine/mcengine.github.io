@@ -33,4 +33,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-plugin-addresses-and-skill-pages|Plugin Addresses and Skill Pages]]
+- [[2026-12-24-minecraft-26-4-releases|Minecraft 26.4 Releases]]
