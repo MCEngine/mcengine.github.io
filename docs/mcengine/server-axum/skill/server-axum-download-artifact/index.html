@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download an Artifact — MCEngine docs</title>
+  <meta name="description" content="Lets a game server or script download a jar from server-axum and check its SHA-256. Use it when installing or updating a plugin from the central artifact catalogue.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">the central server</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Download an Artifact</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · the central server</span>
+      <h1>Download an Artifact</h1>
+      <p class="lead">Lets a game server or script download a jar from server-axum and check its SHA-256. Use it when installing or updating a plugin from the central artifact catalogue.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/server-axum-download-artifact/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/server-axum-download-artifact/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: server-axum-download-artifact
+description: Lets a game server or script download a jar from server-axum and check its SHA-256. Use it when installing or updating a plugin from the central artifact catalogue.
+metadata:
+  tags: agents/skill plugin/server-axum
+  updated: "2026-12-24"
+---
+
+# Download an Artifact
+
+Outcome: the wanted jar is on disk and its checksum matches.
+
+## When to Use
+
+- A script or game server installs or updates a jar from the catalogue.
+
+## Prerequisites
+
+- The server address. The examples use `BASE=http://localhost:3000`. Use HTTPS for a real server.
+- The product slug.
+- For a product that is not public: a token with `artifact:read` whose owner is a member of the
+  organization, or the organization itself. An organization admin creates one with
+  `POST /api/v1/orgs/{org}/tokens` and `{"name":"server","scopes":["artifact:read"]}`.
+- `curl`, `jq` and `sha256sum`.
+
+## Steps
+
+```bash
+set -euo pipefail
+AUTH=()                      # public product
+# AUTH=(-H "Authorization: Bearer $TOKEN")   # any other product
+
+info=$(curl -fsS "${AUTH[@]}" "$BASE/api/v1/products/example-plugin/versions/latest?channel=release")
+version=$(jq -r .version &lt;&lt;&lt;"$info")
+sha=$(jq -r .file.sha256 &lt;&lt;&lt;"$info")
+
+curl -fsS "${AUTH[@]}" -o plugin.jar.part \
+  "$BASE/api/v1/products/example-plugin/versions/$version/download"
+echo "$sha  plugin.jar.part" | sha256sum -c -
+mv plugin.jar.part "example-plugin-$version.jar"
+```
+
+Never load a jar whose checksum does not match. The download also sends `X-Artifact-SHA256` and
+`X-Artifact-Size`.
+
+`GET /api/v1/products/{slug}/versions` lists every version. `channel` is `release`, `beta` or `alpha`.
+
+## Errors
+
+- `404`: no such product or version. A private product answers 404 to anyone outside its organization.
+- `401 artifact_read_required`: an unlisted product needs a token.
+
+## Verification
+
+The script ends with `plugin.jar.part: OK` and the jar exists.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of the central server</a>
+      <a class="btn" href="../../">About the central server</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
