@@ -48,7 +48,8 @@ to the scope's own `logs/`.
 | `docs/index.html` | `""` |
 | `docs/{org}/index.html` | `"../"` |
 | `docs/{org}/{plugin}/index.html` | `"../../"` |
-| `docs/{org}/extension/{plugin}/index.html` | `"../../../"` |
+| `docs/{org}/{plugin}/skill/{skill-id}/index.html` | `"../../../../"` |
+| `docs/{org}/{plugin}/extension/{extension-id}/index.html` | `"../../../../"` |
 | `docs/{org}/{plugin}/logs/{maj}/{min}/{patch}/index.html` | `"../../../../../../"` |
 
 ## Shared theme assets (imported by other sites)

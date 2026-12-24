@@ -4,7 +4,7 @@ description: Serves docs/ locally over HTTP and checks the affected pages. Use b
 metadata:
   tags: agents/skill area/site
   related: "page-template"
-  updated: "2026-12-14"
+  updated: "2026-12-24"
 ---
 
 # Preview the Site
@@ -26,10 +26,14 @@ Outcome: the affected pages load their header and footer, links resolve and the 
    python3 -m http.server 8000 --directory docs
    ```
 2. Open `http://localhost:8000/` and click through the affected pages.
+3. Check every link and page depth.
+   ```bash
+   python3 scripts/check_links.py
+   ```
 
 ## Verification
 
-- The header and footer load, every link resolves and the browser console shows no errors.
+- `check_links.py` reports 0 problems. The header and footer load, every link resolves and the browser console shows no errors.
 
 ## Related
 

@@ -3,19 +3,20 @@ name: Project Status
 description: Current state of the documentation site repository, including documented orgs, build and test health, and hosting, as last verified.
 tags:
   - agents/state
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Project Status
 
 > [!abstract] Snapshot
-> The site documents seven org sections from one `docs/` tree with a shared theme. It has no build step, no tests, no CI workflow and no git tags.
+> The site documents thirteen org sections from one `docs/` tree with a shared theme. It has no build step, no tests, no CI workflow and no git tags.
 
 ## Implemented Capabilities
 
-- Hub, important notices and seven org sections: complete, see [[org-sections]]
+- Hub, important notices and thirteen org sections: complete, see [[org-sections]]
 - Shared Silver Glass theme, runtime header and footer, versioned change logs: complete, see [[site-layout]]
 - MCIdentity profession page generator: complete, see [[profession-generator]]
+- Skill pages copied from the plugin repositories: complete, see [Copy the Skills](../skills/copy-the-skills/SKILL.md)
 - Redirect stubs at every former address: complete, see [[site-layout]]
 - License page at `/license/`: complete, see [[site-layout]]
 
@@ -23,7 +24,8 @@ updated: 2026-12-23
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Local preview | `python3 -m http.server 8000 --directory docs` | pages load, no console error | 2026-12-23 |
+| Local preview | `python3 -m http.server 8000 --directory docs` | pages load, no console error | 2026-12-24 |
+| Links | `python3 scripts/check_links.py` | 0 problems | 2026-12-24 |
 
 ## Versions and Environment
 
@@ -31,4 +33,4 @@ updated: 2026-12-23
 
 ## Last Change
 
-- [[2026-12-23-license-and-profession-pages|License and Profession Pages]]
+- [[2026-12-24-plugin-addresses-and-skill-pages|Plugin Addresses and Skill Pages]]

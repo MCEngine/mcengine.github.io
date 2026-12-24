@@ -4,12 +4,14 @@ description: Extension folders drop the main plugin's name, and links end in a s
 tags:
   - agents/decision
 date: 2026-12-23
-status: accepted
+status: superseded
 related:
   - "[[site-layout]]"
 ---
 
 # 0006 Short Extension Addresses
+
+> [!note] Superseded by [[0007-every-plugin-below-its-org]].
 
 ## Context
 

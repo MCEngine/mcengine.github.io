@@ -3,13 +3,14 @@ name: History Index
 description: Reverse-chronological index of all change records for this repository.
 tags:
   - agents/history
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # History Index
 
 ## 2026
 
+- 2026-12-24: [[2026-12-24-plugin-addresses-and-skill-pages|Plugin Addresses and Skill Pages]]
 - 2026-12-23: [[2026-12-23-license-and-profession-pages|License and Profession Pages]]
 - 2026-12-23: [[2026-12-23-skills-repository-name|Skills Repository Name]]
 - 2026-12-22: [[2026-12-22-plugin-optimization-pages|Plugin Optimization Pages]]

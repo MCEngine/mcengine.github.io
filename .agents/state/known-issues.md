@@ -3,16 +3,10 @@ name: Known Issues
 description: Known bugs, limitations, and technical debt currently present in the repository.
 tags:
   - agents/state
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 # Known Issues
-
-## Compiled bytecode is tracked ^tracked-pyc
-
-- **Where:** `scripts/mcoriax/__pycache__/exp_actions.cpython-313.pyc`
-- **Symptom:** a generated `.pyc` file is committed and the repository has no `.gitignore` rule for `__pycache__/`.
-- **Evidence:** `git ls-files scripts`
 
 ## Two themes coexist ^two-themes
 

@@ -22,8 +22,8 @@ docs/
   partials/{scope}/header.html, footer.html  per org or org/plugin; logs-nav.html for shared version lists
   index.html                     hub
   {org}/index.html               org page
-  {org}/{plugin}/...             main plugin pages, modules and logs
-  {org}/extension/{plugin}/...   extension pages, modules and logs
+  {org}/{plugin}/...             plugin pages, modules, skills and logs
+  {org}/{plugin}/extension/...   extension pages, modules, skills and logs
 ```
 
 A page links stylesheets in order: `shared/main.css` → `shared/layout.css` →

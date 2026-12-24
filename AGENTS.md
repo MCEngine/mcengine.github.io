@@ -3,7 +3,7 @@ name: Agent Entry File
 description: Entry point for AI agents working in the mcengine.github.io repository. Summarizes the repository and links to detailed docs, skills, current state, and history.
 tags:
   - agents/entry
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Agent Entry File
@@ -11,13 +11,13 @@ updated: 2026-12-23
 > [!info] Audience
 > This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `wiki/`, and `DESIGN.md` is the design system reference.
 
-`mcengine.github.io` is the one static documentation website for every MCEngine family org, served by GitHub Pages from `docs/`. Each org has a section under `/{org}/`, with main plugins at `/{org}/{plugin}/` and extensions at `/{org}/extension/{plugin}/`. The old per-org sites only redirect here.
+`mcengine.github.io` is the one static documentation website for every MCEngine family org, served by GitHub Pages from `docs/`. Each org has a section under `/{org}/`, with every plugin at `/{org}/{plugin}/` and its skills at `/{org}/{plugin}/skills/`. The old per-org sites only redirect here.
 
 ## Tech Stack
 
 - Plain HTML, CSS and one JavaScript loader (`docs/js/site.js`); no build step, no package manager, no external assets
 - Silver Glass design system in `DESIGN.md` and `docs/css/shared/`
-- Python 3 scripts in `scripts/mcoriax/` generate the profession pages
+- Python 3 scripts in `scripts/mcoriax/` generate the profession pages, and `scripts/skills/` copies the skills of the plugins
 
 ## Repository Map
 
@@ -26,7 +26,8 @@ updated: 2026-12-23
 | `docs/` | The served site: hub, `important/`, `license/`, org sections |
 | `docs/css/`, `docs/js/`, `docs/partials/` | Theme, loader and shared header and footer |
 | `docs/styles/`, `docs/scripts/` | Legacy assets imported by external sites |
-| `scripts/mcoriax/` | Profession page generator |
+| `scripts/mcoriax/`, `scripts/skills/` | Generators of the profession pages and the skill pages |
+| `scripts/check_links.py` | Link checker |
 | `wiki/` | Human docs: requirements, API, environment, system |
 | `DESIGN.md` | Design system source of truth |
 
@@ -45,7 +46,7 @@ updated: 2026-12-23
 
 - [Site Layout](.agents/architecture/site-layout.md): URL layout and file layout
 - [Page Template](.agents/architecture/page-template.md): page head, partials, stylesheets
-- [Org Sections](.agents/architecture/org-sections.md): orgs, plugins and extensions documented
+- [Org Sections](.agents/architecture/org-sections.md): orgs and plugins documented
 - [Public Contract Only](.agents/content/public-contract-only.md): what pages may show
 - [Site Conventions](.agents/content/site-conventions.md): self-containment and structure rules
 - [Legacy Shared Assets](.agents/legacy/legacy-shared-assets.md): files that must not move
@@ -55,6 +56,7 @@ updated: 2026-12-23
 
 - [Add Plugin Pages](.agents/skills/add-plugin-pages/SKILL.md): document a plugin, extension or org
 - [Add a Change Log Entry](.agents/skills/add-changelog-entry/SKILL.md): new version log
+- [Copy the Skills](.agents/skills/copy-the-skills/SKILL.md): write the skill pages from the repositories
 - [Preview the Site](.agents/skills/preview-the-site/SKILL.md): serve and check pages
 - [Regenerate Profession Pages](.agents/skills/regenerate-profession-pages/SKILL.md): run the generator
 - [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current

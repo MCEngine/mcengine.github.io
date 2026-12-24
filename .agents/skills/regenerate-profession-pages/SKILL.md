@@ -4,12 +4,12 @@ description: Re-runs the MCIdentity profession page generator after the bundled 
 metadata:
   tags: agents/skill area/scripts
   related: "profession-generator"
-  updated: "2026-12-23"
+  updated: "2026-12-24"
 ---
 
 # Regenerate Profession Pages
 
-Outcome: `docs/mcoriax/mcidentity/profession/` and `docs/mcoriax/extension/profession-examples/` match the generator data.
+Outcome: `docs/mcoriax/mcidentity/profession/` and `docs/mcoriax/mcidentity/extension/mcidentity-profession-examples/` match the generator data.
 
 ## When to Use
 
