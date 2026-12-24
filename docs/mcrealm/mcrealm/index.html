@@ -30,11 +30,11 @@
       <h1>MCRealm</h1>
       <p class="lead">MCRealm splits a network into isolated realms. A realm holds one or more worlds, and a player's inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.6.0</span>
+        <span class="badge">v0.7.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.4.0+</span>
+        <span class="badge">Needs MCLibs 0.5.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="https://github.com/MCRealm/mcrealm" target="_blank" rel="noopener">Source on GitHub</a>
@@ -104,18 +104,20 @@
           <tr><td><code>/mcrealm personal</code></td><td>Creates your personal realm on first use and takes you there.</td></tr>
           <tr><td><code>/mcrealm instance list</code></td><td>Lists the servers in the network.</td></tr>
           <tr><td><code>/enderchest [page]</code></td><td>Opens your ender chest pages in your current realm.</td></tr>
+          <tr><td><code>/mcrealm version check</code></td><td>Tells you whether a newer version exists.</td></tr>
         </tbody>
       </table>
+      <p>The version check needs <code>mcrealm.mcrealm.version.check</code>, for operators by default. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set <code>version_check.token</code> in <code>config.yml</code>, or the environment variable <code>GITHUB_TOKEN</code>.</p>
       <p><code>/realm</code> is an alias of <code>/mcrealm</code>. Every command and permission node is listed in the
         <a href="https://github.com/MCRealm/mcrealm/blob/master/wiki/commands.md" target="_blank" rel="noopener">commands reference</a>.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCRealm-0.6.0.jar</code> from the
+      <p>Download <code>MCRealm-0.7.0.jar</code> from the
         <a href="https://github.com/MCRealm/mcrealm/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.4.0 or newer beside it and does not start without it.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer beside it and does not start without it.
         <code>database.type</code> in its config chooses where the data lives, and every server of the network uses the same place.</p>
       <ul>
         <li><strong>The <a href="../../mcengine/server-axum/">MCEngine central server</a></strong> is the default. Set its address

@@ -30,11 +30,11 @@
       <h1>MCAchievement</h1>
       <p class="lead">MCAchievement keeps the achievements of your server. You define them in the config, and other plugins or an AI agent award them.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.8.0</span>
+        <span class="badge">v0.9.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.4.0+</span>
+        <span class="badge">Needs MCLibs 0.5.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
@@ -54,14 +54,15 @@
 
     <section class="panel">
       <h2 class="section-title">Commands</h2>
-      <p>MCAchievement has no commands, and playing alone awards nothing yet: something has to award each achievement.</p>
+      <p><code>/mcachievement version check</code> tells operators whether a newer version exists. It needs <code>mcbelial.mcachievement.command.version</code>. The plugin makes the same check once after every server start and writes the result to the server log.</p>
+      <p>There is no command for players, and playing alone awards nothing yet: something has to award each achievement.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCAchievement-0.8.0.jar</code> from the
+      <p>Download <code>MCAchievement-0.9.0.jar</code> from the
         <a href="https://github.com/MCBelial/mcachievement/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.4.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Start the server once,
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Start the server once,
         set <code>enable</code> to <code>true</code> in <code>plugins/MCAchievement/config.yml</code>, and restart.</p>
     </section>
 

@@ -33,4 +33,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-minecraft-26-4-releases|Minecraft 26.4 Releases]]
+- [[2026-12-24-version-check-releases|Version Check Releases]]

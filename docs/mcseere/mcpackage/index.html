@@ -30,11 +30,11 @@
       <h1>MCPackage</h1>
       <p class="lead">MCPackage finds plugins, checks their versions, resolves what they depend on and downloads them, by command or through an AI agent.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.15.0</span>
+        <span class="badge">v0.16.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.4.0+</span>
+        <span class="badge">Needs MCLibs 0.5.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
@@ -63,16 +63,18 @@
           <tr><td><code>/mcpackage uninstall ...</code></td><td>Removes a plugin that MCPackage installed.</td></tr>
           <tr><td><code>/mcpackage update</code></td><td>Checks for updates and downloads them.</td></tr>
           <tr><td><code>/mcpackage reload</code></td><td>Reads the config again.</td></tr>
+          <tr><td><code>/mcpackage version check</code></td><td>Tells you whether a newer version exists.</td></tr>
         </tbody>
       </table>
+      <p>The version check needs <code>mcseere.mcpackage.version</code>, for operators by default. The plugin makes the same check once after every server start and writes the result to the server log.</p>
       <p><code>/package</code> is an alias. Every subcommand has its own node under <code>mcseere.mcpackage.</code>, for operators by default, because this plugin changes what the server runs.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCPackage-0.15.0.jar</code> from the
+      <p>Download <code>MCPackage-0.16.0.jar</code> from the
         <a href="https://github.com/MCSeere/mcpackage/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.4.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Start the server once,
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Start the server once,
         set <code>enable</code> to <code>true</code> in <code>plugins/MCPackage/config.yml</code>, and restart.</p>
     </section>
 

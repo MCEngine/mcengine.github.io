@@ -35,7 +35,7 @@
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
         <span class="badge badge--accent">Own database</span>
-        <span class="badge">Requires MCLibs 0.4.0+ and MCIdentity 7.0.0+</span>
+        <span class="badge">Requires MCLibs 0.5.0+ and MCIdentity 7.0.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Agent skills</a>
@@ -263,9 +263,11 @@
             <tr><td>/skill equip &lt;slot&gt;</td><td>Fill an empty slot with the held skill item. Does what a click in the menu does, for the cases a click cannot cover.</td><td>mcoriax.mcidentity.skill.command.equip</td><td>operators</td></tr>
             <tr><td>/skill give &lt;player&gt; &lt;skill&gt; &lt;profession&gt; [cooldown]</td><td>Create a skill item and give it to a player.</td><td>mcoriax.mcidentity.skill.command.give</td><td>operators</td></tr>
             <tr><td>/skill clear</td><td>Strip skill data from the held item, turning it back into an ordinary item.</td><td>mcoriax.mcidentity.skill.command.clear</td><td>operators</td></tr>
+            <tr><td>/skill version check</td><td>Tells you whether a newer version exists.</td><td>mcoriax.mcidentity.skill.command.version</td><td>operators</td></tr>
           </tbody>
         </table>
       </div>
+      <p>The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set version_check.token in config.yml, or the environment variable GITHUB_TOKEN.</p>
 
       <h3>Permission nodes</h3>
       <div class="table-wrap">
@@ -309,7 +311,7 @@
           <tbody>
             <tr><td>Java 25 or newer</td><td>Matches the core plugin.</td></tr>
             <tr><td>SpigotMC, PaperMC, or Folia</td><td>Minecraft 26.3 or 26.4. Folia has no 26.4 version yet. One universal jar; the server type is detected at startup.</td></tr>
-            <tr><td><strong>MCLibs 0.4.0 or newer</strong></td><td>Hard dependency. It holds the code every plugin of the family shares.</td></tr>
+            <tr><td><strong>MCLibs 0.5.0 or newer</strong></td><td>Hard dependency. It holds the code every plugin of the family shares.</td></tr>
             <tr><td><strong>MCIdentity 7.0.0 or newer</strong></td><td>Hard dependency. It says which profession a player wears. On an older core the add-on logs an error and switches itself off.</td></tr>
             <tr><td>MythicMobs</td><td>Optional. It owns and runs every skill, so nothing can be cast without it.</td></tr>
             <tr><td>A database</td><td>Optional in practice: SQLite is the default and needs no setup.</td></tr>

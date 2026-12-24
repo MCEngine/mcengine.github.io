@@ -36,38 +36,35 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">4.1.0</span>
+            <span class="log-entry__version">4.2.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-24</span>
           </div>
-          <p>The central server backend works. Earlier versions called addresses that no central server had. Stored data, commands, permissions and config did not change.</p>
+          <p>MCBackpack can tell you when a newer version exists.</p>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
             <ul>
-              <li>Built and tested against the Minecraft 26.4 API. The same jar still runs on 26.3. Folia has no 26.4 version yet.</li>
-              <li>Every library is at its newest release, which removes versions with known vulnerabilities. MCLibs now downloads the database drivers for every plugin.</li>
-              <li><code>database.type: central</code> calls <code>/api/mcbackpack</code> and needs <code>MCEngine/server-axum</code> 1.0.0 or newer.</li>
+              <li><code>/bp version check</code> tells you whether a newer version of MCBackpack exists. It needs <code>mcbackpack.version</code>, which operators have by default.</li>
+              <li>MCBackpack makes the same check once after every server start and writes the result to the server log.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>A forged backpack item can no longer point a request to the central server at another address.</li>
+              <li>Needs MCLibs 0.5.0 or newer.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <ol>
-              <li>Replace the MCBackpack jar, update MCLibs to 0.4.0 or newer, and restart.</li>
-              <li>With <code>database.type: central</code>: update the central server to 1.0.0 or newer first, and set <code>central_server.token</code> to its <code>MCCENTRAL_SERVER_API_KEY</code>.</li>
-            </ol>
+            <p>Update MCLibs to 0.5.0 or newer together with MCBackpack, then restart. Data and existing commands and permissions did not change. <code>config.yml</code> did not change.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">4.1.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">4.2.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="4/1/0/">4.1.0</a></li>
           <li><a href="4/0/0/">4.0.0</a></li>
         </ul>
       </aside>
