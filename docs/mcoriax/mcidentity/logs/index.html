@@ -28,27 +28,20 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">7.3.1</span>
+          <span class="log-entry__version">7.4.2</span>
           <span class="badge badge--ok">Latest</span>
           <span class="log-entry__date">2026-12-25</span>
         </div>
-        <p>EXP is always saved right, and saving is faster.</p>
-        <section class="log-group">
-          <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
-          <ul>
-            <li>With MySQL and PostgreSQL, an older EXP value could be saved after a newer one when a player earned EXP quickly. The changes of one player are now saved in the order they happened.</li>
-          </ul>
-        </section>
+        <p>The plugin works as before. It is built with MCLibs 0.8.0, whose repository is now named <code>mclibs</code>.</p>
         <section class="log-group">
           <h3><span class="log-tag log-tag--improve">Changed</span></h3>
           <ul>
-            <li>SQLite, MySQL and PostgreSQL keep their connections open instead of opening one for every save.</li>
-            <li>When EXP arrives faster than the storage saves it, only the newest value is written.</li>
+            <li>Needs MCLibs 0.8.0 or newer.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-          <p>Replace the jar and restart. Configuration, commands and permissions did not change.</p>
+          <p>Update MCLibs first, then replace the jar and restart. Data, configuration, commands and permissions did not change.</p>
         </section>
       </article>
 

@@ -36,8 +36,8 @@
           define. A player may own many passes, keeps exactly one active, and can buy its levels
           with a currency from MCEconomy.</p>
         <div class="chip-row" style="margin-top:1.2rem">
-          <span class="chip">Version 0.15.0</span>
-          <span class="chip">Requires MCLibs 0.5.0 or newer</span>
+          <span class="chip">Version 0.16.0</span>
+          <span class="chip">Requires MCLibs 0.8.0 or newer</span>
           <span class="chip">SpigotMC, PaperMC, Folia</span>
           <span class="chip">Minecraft 26.3 and 26.4</span>
           <span class="chip">Java 25</span>
@@ -149,7 +149,7 @@
             <thead><tr><th>Command</th><th>What it does</th><th>Permission</th></tr></thead>
             <tbody>
               <tr><td><code>/mcpass gui</code></td><td>Opens your passes.</td><td>none</td></tr>
-              <tr><td><code>/mcpass get &lt;pass&gt;</code></td><td>Gives you the activation head of an existing pass.</td><td>none</td></tr>
+              <tr><td><code>/mcpass get &lt;pass&gt;</code></td><td>Gives you the activation head of a pass you own. It works only for you.</td><td>none</td></tr>
               <tr><td><code>/mcpass list</code></td><td>Lists your passes.</td><td>none</td></tr>
               <tr><td><code>/mcpass active</code></td><td>Shows your active pass and its points.</td><td>none</td></tr>
               <tr><td><code>/mcpass level</code></td><td>Shows the active pass's level, its cap and the next price.</td><td>none</td></tr>
@@ -170,7 +170,7 @@
       <section id="storage" class="section doc-section">
         <h2>Setup and storage</h2>
         <ol>
-          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer, and MCEconomy if passes should sell levels.</li>
+          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.8.0 or newer, and MCEconomy if passes should sell levels.</li>
           <li>Add the MCPass file and restart the server. It works right away and keeps its data in a local file.</li>
           <li>To use another storage, choose where passes are stored in the settings file, then restart.</li>
         </ol>
@@ -181,7 +181,7 @@
               <tr><td>SQLite</td><td>The default. A local file with nothing to set up.</td></tr>
               <tr><td>MySQL or MariaDB, PostgreSQL</td><td>A database several servers share.</td></tr>
               <tr><td>MongoDB</td><td>A network that already runs MongoDB.</td></tr>
-              <tr><td><a href="../../mcengine/server-axum/">Central server</a></td><td>One shared web service for a whole network. It must be version 1.0.0 or newer.</td></tr>
+              <tr><td><a href="../../mcengine/server-axum/">Central server</a></td><td>One shared web service for a whole network. It must be version 1.1.0 or newer.</td></tr>
             </tbody>
           </table>
         </div>

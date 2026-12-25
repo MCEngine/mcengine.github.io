@@ -82,7 +82,7 @@ repositories {
         }
     }
     maven {
-        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
         credentials {
             username = System.getenv('GITHUB_ACTOR')
             password = System.getenv('GITHUB_TOKEN')
@@ -91,9 +91,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.12.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
-    compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.5.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.13.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.0'
 }
 ```
 
@@ -157,8 +157,7 @@ public final class AiPrompt {
    - `caller`: `ToolCaller.player(UUID)` spends the API key the player stored with MCAgents. `ToolCaller.SERVER` spends the
      key of the server, so never send text of a player as the server.
    - `toolNames`: the only AI tools the request may use, such as `get_chat_session`. Never `null`. An empty list means no
-     limit, and names that no plugin registered are skipped. When none is left the request is not limited, so spell
-     names exactly.
+     limit. A name that no plugin registered makes the request fail with an `IllegalArgumentException`.
    - `progress` receives short lines while the AI works, on any thread.
 3. The exchange is written to the chat log of MCAgents. A session of the player does not see it.
 4. `io.github.mcengine.mclibs.api.agent.AgentReply(String content, int promptTokens, int completionTokens, int totalTokens)`

@@ -49,7 +49,7 @@
           <p>The <a href="../server/">central server</a>. Best for whole networks that want one authenticated service to own all the data.</p>
         </div>
       </div>
-      <p>Each database backend has its own connection section in the configuration file, where you enter the host, port, database name, and login (or, for MongoDB, a connection address). The central server needs only its address, the API token it was started with, and an optional timeout.</p>
+      <p>Each database backend has its own connection section in the configuration file, where you enter the host, port, database name, and login (or, for MongoDB, a connection address). The connection to MySQL and PostgreSQL is encrypted when the database can do it, and the setting ssl also checks its certificate. The central server needs only its address, a key and an optional timeout.</p>
     </section>
 
     <section class="section">
@@ -57,11 +57,11 @@
       <ul>
         <li>Every backend offers the plugin exactly the same set of operations, so gameplay behaves identically whichever one is active.</li>
         <li>The three SQL databases share the same logic and differ only in small dialect details. MongoDB keeps one collection for each kind of data.</li>
-        <li>The central server backend sends each operation to the central server over the network, authenticated with the configured token, instead of talking to a database.</li>
+        <li>The central server backend sends each operation to the central server over the network, signed with the configured key, instead of talking to a database.</li>
         <li>Every read and write runs in the background on its own worker threads, so the game never pauses to wait for storage.</li>
         <li>Data that is in use is cached in memory, so most reads never reach the backend at all.</li>
-        <li>If a read fails, the plugin falls back to a safe empty answer and logs the problem, so the server keeps running.</li>
-        <li>When the server stops, the plugin waits up to ten seconds for changes that are still being saved.</li>
+        <li>If a read fails when a player joins, that player gets a message and plays without a profession until they join again. Nothing they own is overwritten.</li>
+        <li>EXP that cannot be saved is kept and tried again every five minutes and when the server stops. The plugin waits up to ten seconds for changes that are still being saved.</li>
         <li>Stat names are checked against a fixed list before they are stored, both by the plugin and, for the central server, by the server as well.</li>
       </ul>
     </section>

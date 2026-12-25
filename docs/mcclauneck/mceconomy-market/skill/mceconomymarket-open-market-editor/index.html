@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcclauneck:mceconomy-market-api:4.3.0'
-    compileOnly 'io.github.mcclauneck:mceconomy-market-common:4.3.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-api:4.4.1'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-common:4.4.1'
 }
 ```
 
@@ -128,8 +128,8 @@ public final class ShopAdmin {
 
    `boolean openMarketEditor(UUID playerUuid, String marketId, int page)`
 
-   - `true` when the editor opened. `false` when the player is not online on this server, or there is no such
-     market. For an unknown market the player also gets the message `Market '{id}' not found.`
+   - `true` when the editor opened. `false` when the player is not online on this server, there is no such
+     market, or another administrator edits it. In the last two cases the player gets a message that says so.
    - The id is matched exactly first and then ignoring case. It must not be `null`.
    - `page` starts at 1. A number outside 1 to 100000 is moved into that range.
 

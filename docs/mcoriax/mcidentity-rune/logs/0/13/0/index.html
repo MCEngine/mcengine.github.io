@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.13.0 — MCIdentityRune</title>
+  <meta name="description" content="What changed in version 0.13.0 of MCIdentityRune.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../mcidentity/">Home</a><span class="sep">/</span>
+      <a href="../../../../../mcidentity/logs/">Change Logs</a><span class="sep">/</span>
+      <a href="../../../">MCIdentityRune</a><span class="sep">/</span><span>0.13.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentityRune</span>
+    <h1>Change Log — MCIdentityRune 0.13.0</h1>
+    <p class="lead">Fixes from a security check of the plugin. A rune can no longer be in two slots, and a failed save is told to the player.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.13.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-25</span>
+        </div>
+        <p>Fixes from a security check of the plugin. A rune can no longer be in two slots, and a failed save is told to the player.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+          <ul>
+            <li>The same rune could be put into two slots, or a second server could replace a filled slot.</li>
+            <li>A save that failed was shown as done. The player now reads that it could not be saved.</li>
+            <li><code>/rune register</code> said "Registered" for a code that already existed. It now says that nothing changed.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+          <ul>
+            <li>MySQL and PostgreSQL connections are encrypted when the database can do it. The new key <code>ssl: true</code> also checks the certificate.</li>
+            <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+          <p>Needs MCLibs 0.8.0 and MCIdentity 7.0.0 or newer. Update them first, then replace the jar and restart. Drop the rune tables of a test server once, because they have new rules.</p>
+        </section>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>

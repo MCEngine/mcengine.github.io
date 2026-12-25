@@ -83,8 +83,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.12.0'
-    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.12.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.13.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.13.0'
 }
 ```
 
@@ -136,10 +136,10 @@ if (getServer().getPluginManager().isPluginEnabled("MCIdentityRune")) {
    - `CompletableFuture&lt;Void&gt; setEquippedRune(UUID playerUuid, int slot, String runeCode)`. `null` clears the slot.
      A null UUID throws `NullPointerException`. Codes ignore letter case.
    - Pass a registered code (see `getRunes()`, a future of types with `getSystemCode()`). What an unregistered one does
-     depends on the storage.
-   - It does not check for the same rune in another slot. The menu shows slots 1 to 10.
-   - A failed write is logged as a warning and the future still completes. Read back with
-     `getEquippedRunes(playerUuid)`, a future of slot number to code, when you must be sure.
+     depends on the storage: a SQL database refuses it and keeps the slot as it was.
+   - Clear a rune from its other slot first. A SQL database refuses the same rune in a second slot. The menu shows slots 1 to 10.
+   - The future fails when the storage failed or refused the change. `getEquippedRunes(playerUuid)` gives a future of
+     slot number to code.
    - Call it from any thread. The future completes on a storage thread, so go back to the player's thread (on Folia the
      entity scheduler) before you use the server API. Never `join()` it on a game thread.
 

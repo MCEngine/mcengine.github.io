@@ -68,7 +68,7 @@ softdepend: [MCLibs, MCIdentity, MCIdentitySkills]
 
 ```groovy
 repositories {
-    ['MCOriax/mcidentity-skills', 'MCEngine/plugin-libs'].each { name -&gt;
+    ['MCOriax/mcidentity-skills', 'MCEngine/mclibs'].each { name -&gt;
         maven {
             url = "https://maven.pkg.github.com/${name}"
             credentials {
@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.15.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.15.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.16.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.16.0'
 }
 ```
 
@@ -119,7 +119,7 @@ dependencies {
    }
    ```
 
-2. The signature is `CompletableFuture&lt;Boolean&gt; giveSkillItem(UUID playerUuid, SkillData skill)`. `false` means the player is offline or the item could not be written. What does not fit in the inventory drops at their feet. No permission is checked.
+2. The signature is `CompletableFuture&lt;Boolean&gt; giveSkillItem(UUID playerUuid, SkillData skill)`. `false` means the player is offline or the item could not be written. What does not fit in the inventory drops at their feet. This is the only way to make a skill item: it writes a seal, and an item without one is refused. No permission is checked.
 3. `SkillData(String skillCode, String profession, String displayName, String skillSkin, int cooldownSeconds)`:
    - `skillCode`: a MythicMobs skill or a custom skill id. Required.
    - `profession`: the MCIdentity profession code that may use it. Required.

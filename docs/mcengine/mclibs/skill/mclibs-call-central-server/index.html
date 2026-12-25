@@ -64,13 +64,13 @@ Call your routes of the central server without blocking.
 depend: [MCLibs]
 ```
 
-- `build.gradle`. GitHub Packages needs a login: the environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` (scope `read:packages`). Your project already compiles against the Spigot, Paper or Folia API. `plugin-libs-bukkit` brings `plugin-libs-common` and `plugin-libs-api` with it.
+- `build.gradle`. GitHub Packages needs a login: the environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` (scope `read:packages`). Your project already compiles against the Spigot, Paper or Folia API. `mclibs-bukkit` brings `mclibs-common` and `mclibs-api` with it.
 
 ```groovy
 repositories {
     mavenCentral()
     maven {
-        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
         credentials {
             username = System.getenv('GITHUB_ACTOR')
             password = System.getenv('GITHUB_TOKEN')
@@ -79,7 +79,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.6.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.0'
 }
 ```
 
@@ -158,11 +158,11 @@ Signatures:
 - `CentralSettings.read(ConfigurationSection central, Function&lt;String, String&gt; env)` returns `CentralEndpoint(String url, String apiKey, int timeoutSeconds)`.
 - `MCLibsProvider.centralSetting(String configValue, String envName, Function&lt;String, String&gt; env)` picks one setting the same way.
 - `MCLibsProvider.centralUrlProblem(String url)` returns the reason to refuse an address. Only `https` passes, and `http` to this machine.
-- `MCLibsProvider.centralClient(String baseUrl, String token, Duration timeout)` throws `IllegalArgumentException` for an address that is not HTTP.
-- `CentralHttpClient`: `send(String method, String path, JsonObject body)` returns every answer; `write(method, path, body)` fails on a non-2xx status; `read(String path, T missing, Function&lt;JsonElement, T&gt; parser)` answers `missing` on 404; `checkHealth()` calls `/health`; `close()`.
+- `MCLibsProvider.centralClient(String baseUrl, String token, Duration timeout)` throws `IllegalArgumentException` for an address that `centralUrlProblem` refuses. An issued `mcc_` key signs each request with ML-DSA-65 and never leaves the server. Any other key is sent as a bearer token.
+- `CentralHttpClient`: `send(String method, String path, JsonObject body)` returns every answer; `write(method, path, body)` fails on a non-2xx status; `read(String path, T missing, Function&lt;JsonElement, T&gt; parser)` answers `missing` on 404; `checkHealth()` calls `/health`; `close()`. A busy answer (429) is tried again twice.
 - A refused call fails with `io.github.mcengine.mclibs.common.central.CentralServerException`, which has `int status()`.
 
-Signed requests: `MCLibsProvider.centralCredential(String apiKey)` returns a `CentralCredential` whose `authorization(String method, String pathAndQuery, String bodySha256Hex)` gives the `Authorization` header for your own HTTP request. An issued `mcc_` key signs the request, any other key is a bearer token. Hash the body with `MCLibsProvider.sha256Hex(byte[])`. `CentralHttpClient` sends the key as a bearer token and does not sign.
+Signed requests: `MCLibsProvider.centralCredential(String apiKey)` returns a `CentralCredential` whose `authorization(String method, String pathAndQuery, String bodySha256Hex)` gives the `Authorization` header for your own HTTP request. `CentralHttpClient` already does this. Hash the body with `MCLibsProvider.sha256Hex(byte[])`.
 
 No function blocks. Futures complete off the game threads; schedule back before you touch Bukkit. Never log the key.
 

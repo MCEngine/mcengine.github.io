@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCBackpack change log 4.4.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCBackpack.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcvalac";
+    window.PAGE_SECTION = "mcbackpack";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCBackpack</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">4.4.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 4.4.0</h1>
+      <p class="lead">Fixes from a security check of the plugin. Items can no longer be doubled or lost between servers, and passwords stay out of the log.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">4.4.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-25</span>
+          </div>
+          <p>Fixes from a security check of the plugin. Items can no longer be doubled or lost between servers, and passwords stay out of the log.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <ul>
+              <li>A backpack with too much data was not saved and gave its old contents again. What does not fit now goes back to the player.</li>
+              <li>Two servers could open one backpack and overwrite each other. An open backpack is now locked in the database. After a crash it is free again within 2 minutes.</li>
+              <li>When a save fails, the contents are kept in the folder <code>unsaved</code> and saved again later.</li>
+              <li>A password question works only for the backpack in your hand, for 60 seconds. It could open another one before.</li>
+              <li>Wrong passwords: after 5 tries a player waits, from 30 seconds up to 1 hour.</li>
+              <li>A backpack inside a bundle or shulker box is refused.</li>
+              <li>The AI shows only backpacks the player carries.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li><code>/bp setpwd</code>, <code>/bp changepwd</code> and <code>/bp deletepwd</code> take no password any more. The plugin asks for it in chat, where only you see it, because a server writes every command to its log.</li>
+              <li>MySQL and PostgreSQL connections are encrypted when the database can do it. The new key <code>ssl: true</code> also checks the certificate.</li>
+              <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+              <li>For other plugins: <code>save</code> is now <code>edit(uuid, change)</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Needs MCLibs 0.8.0 or newer. Update MCLibs first. Delete the old backpack database, because its format changed, then replace the jar and restart. With the central server, update it to 1.1.0 too.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="./">4.4.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../4/3/0/">4.3.0</a></li>
+          <li><a href="../../../4/2/1/">4.2.1</a></li>
+          <li><a href="../../../4/2/0/">4.2.0</a></li>
+          <li><a href="../../../4/1/0/">4.1.0</a></li>
+          <li><a href="../../../4/0/0/">4.0.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

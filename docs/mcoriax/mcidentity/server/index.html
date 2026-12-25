@@ -31,7 +31,7 @@
     <section class="section">
       <h2>How it works</h2>
       <ol class="steps">
-        <li><p>Start the central server. Then put its address and its key in the central server section of the MCIdentity settings file on each game server, and choose the central storage type. The address must start with http:// or https://. With any other address MCIdentity switches itself off with a message.</p></li>
+        <li><p>Start the central server. Then put its address and its key in the central server section of the MCIdentity settings file on each game server, and choose the central storage type. Use an issued key for each game server: it signs every request and is never sent. The address must start with https://, or with http:// when the central server runs on the same machine. With any other address MCIdentity switches itself off with a message.</p></li>
         <li><p>When a player logs in, the game server first checks that the central server is reachable. That check also wakes a deployment that sleeps when idle, and players are asked to come back in a minute while it starts.</p></li>
         <li><p>From then on every read and write goes to the central server in the background, so the game never pauses for it. Data in use is still kept in the game server's memory.</p></li>
         <li><p>If a request fails, the game server logs one line and carries on with the data it has in memory.</p></li>

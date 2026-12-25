@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCLog change log 0.12.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCLog.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcvassago";
+    window.PAGE_SECTION = "mclog";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCLog</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.12.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.12.0</h1>
+      <p class="lead">Fixes from a security check of the plugin. Passwords and keys stay out of the log, and a flood of packets can no longer spend your AI key.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.12.0</span>
+            <span class="log-entry__date">2026-12-25</span>
+          </div>
+          <p>Fixes from a security check of the plugin. Passwords and keys stay out of the log, and a flood of packets can no longer spend your AI key.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>database.retention_days</code>: entries older than 30 days are deleted once a day. <code>0</code> keeps everything. On a shared database the lowest value of all servers counts.</li>
+              <li><code>queue.max_agent_batches_per_hour</code>: the AI writes at most 120 groups an hour. Above that, captures are stored as plain entries. <code>0</code> never uses the AI.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <ul>
+              <li>Chat and command packets are no longer captured, because they can hold a password or an API key. Chat and commands are still logged, as events.</li>
+              <li>The arguments of the commands of MCAgents and MCBackpack are always hidden, and API keys are masked in every entry.</li>
+              <li>At most 5 packets a second are kept for each player and direction, so a flood cannot fill the memory or hide a command.</li>
+              <li>A player can no longer make the AI write a false entry without a trace. Every entry of the AI also holds the raw captures.</li>
+              <li>In mode <code>filter</code>, commands, kicks and game mode changes are always written.</li>
+              <li>A failed embedding no longer loses or doubles an entry, and a stop writes everything that is left.</li>
+              <li><code>/mclog reload</code> no longer freezes the server. When the new settings do not work, the old ones stay.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>Embeddings go to the AI service MCAgents is set to, not always to openrouter.ai.</li>
+              <li>Messages that plugins send to players are no longer logged by default. Add <code>SystemChat</code> to the packet list to get them back.</li>
+              <li>PostgreSQL connections are encrypted when the database can do it. <code>ssl: true</code> also checks its certificate.</li>
+              <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Needs MCLibs 0.7.0 or newer. Update MCLibs first. Delete the old log database, because its format changed, then replace the jar and restart. With the central server, update it to 1.1.0 too: an older one cannot delete old entries.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a href="../../../0/12/1/">0.12.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.12.0</a></li>
+          <li><a href="../../../0/11/0/">0.11.0</a></li>
+          <li><a href="../../../0/10/1/">0.10.1</a></li>
+          <li><a href="../../../0/10/0/">0.10.0</a></li>
+          <li><a href="../../../0/9/0/">0.9.0</a></li>
+          <li><a href="../../../0/8/0/">0.8.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

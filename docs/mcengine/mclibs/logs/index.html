@@ -37,27 +37,36 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.6.0</span>
+            <span class="log-entry__version">0.8.0</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-24</span>
+            <span class="log-entry__date">2026-12-25</span>
           </div>
-          <p>Plugins can ask MCLibs whether the server is Spigot, Paper or Folia.</p>
+          <p>Helps plugins to unload empty worlds, and publishes its libraries under the name <code>mclibs</code>.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--new">Added</span></h3>
             <ul>
-              <li>For developers: <code>ServerType</code> in <code>plugin-libs-bukkit</code>, and the skill <code>mclibs-read-server-type</code> that shows how to use it.</li>
+              <li><code>IdleWorlds</code> tells a plugin which loaded worlds had no player for a while. <code>LastPlace</code> brings a player back to the place they left, when the world was unloaded meanwhile.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>The libraries are named <code>mclibs-api</code>, <code>mclibs-common</code> and <code>mclibs-bukkit</code>. The classes are the same. The old names <code>plugin-libs-*</code> end at 0.7.0.</li>
+              <li>The repository moves to <code>MCEngine/mclibs</code>.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Replace the jar and restart. Every plugin that works with 0.5.0 works with this version.</p>
+            <p>Replace the jar and restart. Plugins built for older versions keep working. A plugin that you build yourself needs the new library names.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.6.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.8.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/7/0/">0.7.0</a></li>
+          <li><a href="0/6/0/">0.6.0</a></li>
           <li><a href="0/5/1/">0.5.1</a></li>
           <li><a href="0/5/0/">0.5.0</a></li>
           <li><a href="0/4/0/">0.4.0</a></li>

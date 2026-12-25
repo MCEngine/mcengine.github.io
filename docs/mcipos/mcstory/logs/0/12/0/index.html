@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCStory change log 0.12.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCStory.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcipos";
+    window.PAGE_SECTION = "mcstory";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCStory</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.12.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.12.0</h1>
+      <p class="lead">Fixes from a security check of the plugin.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.12.0</span>
+            <span class="log-entry__date">2026-12-25</span>
+          </div>
+          <p>Fixes from a security check of the plugin.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <ul>
+              <li>A player name or item name with orders for the AI can no longer make it give achievements. The AI can award only players of the events it reads, at most three times for each group of events.</li>
+              <li>A group of events that failed after something was saved is not written twice.</li>
+              <li>An AI that never answers no longer stops the chronicle. MCStory waits 15 minutes at most.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>An AI agent asks a person before it writes a story or gives an achievement. The own agent of MCStory does not ask.</li>
+              <li>Colour codes are removed from events, stories and achievements.</li>
+              <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Needs MCLibs 0.7.0 or newer. Update MCLibs first, then replace the jar and restart.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a href="../../../0/12/1/">0.12.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.12.0</a></li>
+          <li><a href="../../../0/11/0/">0.11.0</a></li>
+          <li><a href="../../../0/10/1/">0.10.1</a></li>
+          <li><a href="../../../0/10/0/">0.10.0</a></li>
+          <li><a href="../../../0/9/0/">0.9.0</a></li>
+          <li><a href="../../../0/8/0/">0.8.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

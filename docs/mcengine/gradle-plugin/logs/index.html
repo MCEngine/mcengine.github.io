@@ -37,33 +37,28 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.5.0</span>
+            <span class="log-entry__version">0.5.1</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-24</span>
+            <span class="log-entry__date">2026-12-25</span>
           </div>
-          <p>A server plugin no longer needs a <code>platforms/engine</code> module that holds only resources.</p>
+          <p>Looks up the libraries of MCEngine family plugins in one place only.</p>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
             <ul>
-              <li>A build that sets <code>pluginName</code> and has no shadow module gets its server jar from <code>bukkit</code>, as <code>build/libs/{pluginName}-{version}.jar</code> in the root. The published <code>bukkit</code> library stays thin: no other module, no <code>plugin.yml</code>, and no <code>tools</code> in its POM.</li>
+              <li>A library of an owner in <code>packageRepositories</code> is looked up in GitHub Packages only. Before, public repositories were asked for the same name first, so a stranger could have offered a library there. A local folder such as <code>mavenLocal()</code> still works.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Unchanged</span></h3>
-            <ul>
-              <li>A build that keeps <code>platforms/engine</code> builds the same jar in the same folder.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Upgrading a plugin</span></h3>
-            <p>Change the version to <code>0.5.0</code>. To drop <code>platforms/engine</code>, follow <a href="../migrating/">Migrating a plugin</a>.</p>
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Raise the version of <code>io.github.mcengine.build-logic</code>. Nothing else changes.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.5.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.5.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/5/0/">0.5.0</a></li>
           <li><a href="0/4/1/">0.4.1</a></li>
           <li><a href="0/4/0/">0.4.0</a></li>
           <li><a href="0/3/0/">0.3.0</a></li>

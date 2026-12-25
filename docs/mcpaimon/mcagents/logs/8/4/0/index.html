@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 8.4.0 — MCAgents | MCPaimon</title>
+  <meta name="description" content="What changed in version 8.4.0 of MCAgents.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23767f8d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCAgents</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>8.4.0</span>
+    </nav>
+
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change Log — 8.4.0</h1>
+      <p class="section-intro">Permalink for version 8.4.0.</p>
+    </section>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">8.4.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-25</span>
+        </div>
+        <p>Fixes from a security check of the plugin. The AI asks before it changes something, and keys stay out of the log.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--new">Added</span></h3>
+          <ul>
+            <li><code>/agents confirm &lt;code&gt;</code>: when the AI wants to use a tool that changes something, you see the tool and all its values first. It runs only after you type this, once, within 2 minutes.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+          <ul>
+            <li>A text of a player could make the AI change keys, models or prompts.</li>
+            <li>Every player could read the log of the whole network through <code>ask_global</code>. Now only the server and holders of <code>mcvassago.mclog.search</code> can.</li>
+            <li>Stored API keys use strong encryption now (AES-256-GCM), and a key works only for the account it belongs to.</li>
+            <li><code>/agents token set</code> takes no key any more. It asks for it in chat, where only you see it, because a server writes every command to its log.</li>
+            <li>An AI call ends after 120 seconds. One request starts at most 10 agents, and an agent that ran out of time stops spending.</li>
+            <li>On Windows, a value could run as a command in a script tool.</li>
+            <li>A tool whose permission node nobody declared was open to everyone. It is now for operators only.</li>
+            <li>A database that was down at the start is tried again.</li>
+            <li>A player has at most 50 saved prompts of 4000 characters.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+          <ul>
+            <li>MySQL and PostgreSQL connections are encrypted when the database can do it. The new key <code>ssl: true</code> also checks the certificate.</li>
+            <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+            <li>Script tools read their values as JSON from standard input. They have 30 seconds.</li>
+            <li>For other plugins: <code>askGlobalAgent</code> has a third value, whether the log may be read.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+          <p>Needs MCLibs 0.8.0 or newer. Update MCLibs first, then replace the jar and restart. Every player must store their API key again. Change your own script tools to read standard input.</p>
+        </section>
+      </article>
+
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCMembership change log 4.4.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCMembership.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcnaberius";
+    window.PAGE_SECTION = "mcmembership";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCMembership</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">4.4.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 4.4.0</h1>
+      <p class="lead">Fixes from a security check of the plugin.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">4.4.0</span>
+            <span class="log-entry__date">2026-12-25</span>
+          </div>
+          <p>Fixes from a security check of the plugin.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <ul>
+              <li>A membership changed on another server counts here after at most 60 seconds, and at once when the player joins. Before, an old answer could stay in memory.</li>
+              <li>An end date the plugin cannot read is an error. Before, it made the membership permanent.</li>
+              <li>End dates are stored in UTC, so they no longer move when a server has another time zone.</li>
+              <li>A grant or revoke that is still running when the server stops is saved first.</li>
+              <li>On MongoDB, two grants at the same moment no longer make two memberships.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>MySQL and PostgreSQL connections are encrypted when the database can do it. <code>ssl: true</code> also checks its certificate.</li>
+              <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Needs MCLibs 0.7.0 or newer. Update MCLibs first, then replace the jar and restart. End dates written by an older version are not converted. On MongoDB, an old index of the memberships stops the start: drop it, or start with an empty database.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a href="../../../4/4/1/">4.4.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">4.4.0</a></li>
+          <li><a href="../../../4/3/0/">4.3.0</a></li>
+          <li><a href="../../../4/2/1/">4.2.1</a></li>
+          <li><a href="../../../4/2/0/">4.2.0</a></li>
+          <li><a href="../../../4/1/0/">4.1.0</a></li>
+          <li><a href="../../../4/0/0/">4.0.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

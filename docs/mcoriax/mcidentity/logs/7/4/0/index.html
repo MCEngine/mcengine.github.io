@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 7.4.0 — MCIdentity</title>
+  <meta name="description" content="What changed in version 7.4.0 of MCIdentity.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">Home</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>7.4.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes</span>
+    <h1>Change Log — 7.4.0</h1>
+    <p class="lead">Fixes from a security check of the plugin. EXP can no longer be farmed without limit, and a storage error can no longer reset a player.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">7.4.0</span>
+          <span class="log-entry__date">2026-12-25</span>
+        </div>
+        <p>Fixes from a security check of the plugin. EXP can no longer be farmed without limit, and a storage error can no longer reset a player.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+          <ul>
+            <li>When the storage cannot be read at a join, the player gets a message and plays without a profession until they join again. Before, they could fall back to level 1.</li>
+            <li>Placing and breaking the same ore or log gives no EXP, also when a piston moved it.</li>
+            <li>Taking a potion, crafting, trading, repairing or cutting gives EXP only when an item is really made and taken.</li>
+            <li>Leaving and joining no longer heals. Health, food and energy stay as they were.</li>
+            <li>Armor counts once, golden hearts are used up, and healing potions heal the profession health.</li>
+            <li>Fighting gives EXP only for real mobs: not for players, armor stands, pets, or mobs of spawners and eggs.</li>
+            <li>Many small actions can no longer be repeated for endless EXP, such as milking, reading a disc, shield blocks or berries.</li>
+            <li>Two servers that share one database no longer overwrite each other's EXP, levels and stats.</li>
+            <li>When EXP cannot be saved, MCIdentity keeps it and tries again every 5 minutes and when the server stops. Commands and menus say when a change was not saved.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--new">Added</span></h3>
+          <ul>
+            <li>Other plugins can change several stats in one step with <code>MCIdentityProvider#changeStats</code>.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+          <ul>
+            <li>MySQL and PostgreSQL connections are encrypted when the database can do it. The new key <code>ssl: true</code> also checks its certificate.</li>
+            <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+          <p>Needs MCLibs 0.7.0 or newer. Update MCLibs first, then replace the jar and restart. With <code>database.type: central</code>, update the central server to 1.1.0 first. With an older one, stat points cannot be spent.</p>
+        </section>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>

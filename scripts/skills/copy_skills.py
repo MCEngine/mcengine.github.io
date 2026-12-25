@@ -20,7 +20,7 @@ DOCS = Path(__file__).resolve().parents[2] / "docs"
 PLUGINS = {
     "actions": ("MCEngine actions", "mcengine/actions"),
     "gradle-plugin": ("build-logic Gradle plugin", "mcengine/gradle-plugin"),
-    "plugin-libs": ("MCLibs", "mcengine/mclibs"),
+    "mclibs": ("MCLibs", "mcengine/mclibs"),
     "server-axum": ("the central server", "mcengine/server-axum"),
     "mcidentity": ("MCIdentity", "mcoriax/mcidentity"),
     "mcidentity-skills": ("MCIdentitySkills", "mcoriax/mcidentity-skills"),

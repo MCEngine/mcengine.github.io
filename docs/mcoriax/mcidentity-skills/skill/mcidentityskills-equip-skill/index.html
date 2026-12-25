@@ -68,7 +68,7 @@ softdepend: [MCLibs, MCIdentity, MCIdentitySkills]
 
 ```groovy
 repositories {
-    ['MCOriax/mcidentity-skills', 'MCEngine/plugin-libs'].each { name -&gt;
+    ['MCOriax/mcidentity-skills', 'MCEngine/mclibs'].each { name -&gt;
         maven {
             url = "https://maven.pkg.github.com/${name}"
             credentials {
@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.15.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.15.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.16.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.16.0'
 }
 ```
 
@@ -129,12 +129,13 @@ dependencies {
 | `INVALID_SLOT` | Not 1 to 10 |
 | `NO_PROFESSION`, `BASE_PROFESSION` | The player wears none, or the base `player` profession |
 | `WRONG_PROFESSION` | The item is for another profession; the player was told |
-| `UNREADABLE_ITEM` | The hand holds no usable skill item |
+| `UNREADABLE_ITEM` | The hand holds no usable skill item, or one this server did not make |
 | `ITEM_MOVED`, `BUSY` | The item left the hand, or an equip is running. Try again |
 | `STORAGE_FAILED` | Nothing stored, the player keeps the item |
+| `STORAGE_UNCLEAR` | Storage failed during the write. The item is not given back; the server log holds it |
 | `PLAYER_OFFLINE` | The player is not online |
 
-4. Only `EQUIPPED` changes anything. Your code tells the player about the other results.
+4. Only `EQUIPPED` is a success. Your code tells the player about the other results.
 
 ## Without MCIdentitySkills
 

@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-api:4.3.0'
-    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-common:4.3.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-api:4.4.1'
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-common:4.4.1'
 }
 ```
 
@@ -127,8 +127,8 @@ public final class RewardAdmin {
    `boolean openDropEditor(UUID playerUuid, String mobType, int page)`
 
    - `true` when the editor opened. `false` when the player is not online on this server, the name is not
-     1 to 64 letters, digits and `_` (or is `null`), or the reward file cannot be read, which the player is
-     then told.
+     1 to 64 letters, digits and `_` (or is `null`), another administrator edits this mob, or the
+     reward file cannot be read. In the last two cases the player gets a message that says so.
    - `mobType` is used in any case and names the file `plugins/MCEconomySlayerRewards/mobs/{mob}.yml`. A missing
      file is created with amount 0.
    - `page` starts at 1. A number outside 1 to 1000 is moved into that range.

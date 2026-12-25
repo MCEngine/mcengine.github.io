@@ -69,7 +69,7 @@
 
     <section class="panel">
       <h2 class="section-title">Removing the engine module</h2>
-      <p>From 0.5.0 <code>bukkit</code> builds the server jar when the build has no shaded module, so a <code>platforms/engine</code> that holds only <code>plugin.yml</code>, <code>config.yml</code> and tests can go.</p>
+      <p>From 0.5.1 <code>bukkit</code> builds the server jar when the build has no shaded module, so a <code>platforms/engine</code> that holds only <code>plugin.yml</code>, <code>config.yml</code> and tests can go.</p>
       <ol>
         <li>Move its resources and its tests to the same folders in <code>bukkit</code>.</li>
         <li>Remove <code>platforms:engine</code> from <code>settings.gradle</code>, and delete the folder.</li>
