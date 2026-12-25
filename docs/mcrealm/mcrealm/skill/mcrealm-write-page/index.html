@@ -44,7 +44,7 @@ name: mcrealm-write-page
 description: Lets another plugin replace a stored inventory page or ender chest page of MCRealm, for example to put a reward in the ender chest of an offline player. Use it when your plugin changes items that MCRealm keeps.
 metadata:
   tags: agents/skill plugin/mcrealm
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Write a Page of MCRealm
@@ -80,7 +80,7 @@ repositories {
         }
     }
     maven {
-        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
         credentials {
             username = System.getenv('GITHUB_ACTOR')
             password = System.getenv('GITHUB_TOKEN')
@@ -89,9 +89,10 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.10.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.10.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.11.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.1'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.1'
 }
 ```
 
@@ -105,19 +106,14 @@ dependencies {
 package com.example.yourplugin;
 
 import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcengine.mclibs.bukkit.item.StoredItems;
 import io.github.mcrealm.mcrealm.api.models.PageKind;
 import io.github.mcrealm.mcrealm.common.MCRealmProvider;
 
 import org.bukkit.Bukkit;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.util.io.BukkitObjectInputStream;
-import org.bukkit.util.io.BukkitObjectOutputStream;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.util.Base64;
+import java.util.Arrays;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -132,47 +128,17 @@ public final class OfflineDelivery {
         }
         Account player = Account.player(playerId);
         return mcrealm.readPage(PageKind.ENDERCHEST, realmId, player, 1).thenCompose(stored -&gt; {
-            ItemStack[] items = stored.map(OfflineDelivery::decode)
-                    .orElseGet(() -&gt; new ItemStack[PageKind.ENDERCHEST.slots()]);
+            int slots = PageKind.ENDERCHEST.slots();
+            ItemStack[] items = Arrays.copyOf(StoredItems.decode(stored.orElse(null), slots), slots);
             for (int slot = 0; slot &lt; items.length; slot++) {
                 if (items[slot] == null) {
                     items[slot] = item;
-                    return mcrealm.writePage(PageKind.ENDERCHEST, realmId, player, 1, encode(items))
+                    return mcrealm.writePage(PageKind.ENDERCHEST, realmId, player, 1, StoredItems.encode(items))
                             .thenApply(done -&gt; true);
                 }
             }
             return CompletableFuture.completedFuture(false);
         });
-    }
-
-    /** Writes what MCRealm reads: the number of slots, then one item or null for each slot. */
-    @SuppressWarnings("deprecation")
-    static String encode(ItemStack[] items) {
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        try (BukkitObjectOutputStream out = new BukkitObjectOutputStream(bytes)) {
-            out.writeInt(items.length);
-            for (ItemStack item : items) {
-                out.writeObject(item);
-            }
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-        return Base64.getEncoder().encodeToString(bytes.toByteArray());
-    }
-
-    /** Reads what MCRealm stores: the number of slots, then one item or null for each slot. */
-    @SuppressWarnings("deprecation")
-    static ItemStack[] decode(String contents) {
-        try (BukkitObjectInputStream in = new BukkitObjectInputStream(
-                new ByteArrayInputStream(Base64.getMimeDecoder().decode(contents)))) {
-            ItemStack[] items = new ItemStack[in.readInt()];
-            for (int slot = 0; slot &lt; items.length; slot++) {
-                items[slot] = (ItemStack) in.readObject();
-            }
-            return items;
-        } catch (IOException | ClassNotFoundException e) {
-            throw new IllegalArgumentException("Unreadable page", e);
-        }
     }
 
     /** The API of MCRealm, or null on a server without it. Looked up at every call. */
@@ -189,8 +155,8 @@ public final class OfflineDelivery {
 3. Read the page first, change it, and write the whole page back. A write replaces every slot. Run one delivery for an
    account at a time, or the second one removes the item of the first.
 
-4. `Bukkit.getPlayer` only knows this server. When several servers share the realms, make sure the player is offline
-   on all of them.
+4. `Bukkit.getPlayer` only knows this server. A player who is on another server makes the write fail, so nothing is
+   lost. Between the read and the write the player can join and leave, so deliver to players who stay away.
 
 5. The signature:
 
@@ -198,7 +164,10 @@ public final class OfflineDelivery {
 
    - `pageNumber` is 1 to 1000. Below 1 the future fails with an `IllegalArgumentException`. The page limit of the
      account is not checked, so do not write a page the account cannot open.
-   - `contents` is Base64 of the exact number of slots, at most 4,000,000 characters.
+   - `contents` is what `StoredItems.encode(ItemStack[] items)` of MCLibs gives, with one entry for each slot and `null`
+     for an empty one. It is at most 16,000,000 characters.
+   - The write needs the session lock of the account. While another server uses the account, the future fails with
+     an exception whose message says so. Try again later.
    - A missing account is created.
 
 - `io.github.mcrealm.mcrealm.api.models.PageKind`: `INVENTORY` (25 slots a page), `ENDERCHEST` (45 slots a page).

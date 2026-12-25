@@ -44,7 +44,7 @@ name: mcrealm-set-access-rule
 description: Lets another plugin change who may enter a realm or a world of MCRealm, by requiring a membership or by letting in or keeping out one account. Use it when your plugin sells or controls entry to a realm.
 metadata:
   tags: agents/skill plugin/mcrealm
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Set an Access Rule of MCRealm
@@ -78,7 +78,7 @@ repositories {
         }
     }
     maven {
-        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
         credentials {
             username = System.getenv('GITHUB_ACTOR')
             password = System.getenv('GITHUB_TOKEN')
@@ -87,9 +87,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.10.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.10.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.11.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.1'
 }
 ```
 
@@ -145,7 +145,7 @@ public final class RealmTickets {
 ```
 
 2. Get the id of the realm from `MCRealmProvider`: `realmByName(String realmName)`, an `Optional&lt;Realm&gt;`. For a world
-   use `world(String worldName)`, an `Optional&lt;WorldRecord&gt;`, and its `id()`.
+   use `findWorld(String realmName, String universeName, String worldName)`, an `Optional&lt;WorldRecord&gt;`, and its `id()`.
 
 3. Choose the rule:
 
@@ -166,8 +166,11 @@ public final class RealmTickets {
    - `CompletableFuture&lt;List&lt;AccessRule&gt;&gt; replaceAccessRules(AccessSubject subject, List&lt;AccessRule&gt; rules)`: removes
      every old rule, also those of administrators and other plugins. Prefer to add and remove your own.
 
-5. A new rule applies to the next entry. Players who are already inside stay there. Rules of the global realm are
-   never checked.
+5. A new rule applies to the next entry, and within a minute to players who are already inside: who may not be there any
+   more has to leave. Rules of the global realm are never checked.
+
+6. A personal realm is private. Its owner may enter, and everyone else needs an `allow` rule or a type that a `require`
+   rule names.
 
 - `io.github.mcrealm.mcrealm.api.models.AccessSubject`: the place. `AccessSubject.realm(realm.id())` or
   `AccessSubject.world(world.id())`.

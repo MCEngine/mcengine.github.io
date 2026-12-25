@@ -36,28 +36,40 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.18.0</span>
+            <span class="log-entry__version">0.19.0</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-24</span>
+            <span class="log-entry__date">2026-12-25</span>
           </div>
-          <p>MCPackage runs as soon as it is installed. Nothing has to be switched on.</p>
+          <p>Fixes from a security check of the plugin. A jar is checked before it reaches the server, and the AI installs nothing without your yes.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <ul>
+              <li>The AI can no longer install or record a jar by itself. MCAgents asks the person first, so a text in chat cannot make it install something.</li>
+              <li>A download is compared with the size and checksum of the platform (Modrinth, Hangar, GitHub). A jar that differs is refused. GitLab and SpigotMC publish no checksum, so the report says NOT VERIFIED.</li>
+              <li>Jars come only from <code>https</code> addresses. A link inside a SpigotMC web page is no longer followed: the message names the page, and you download it by hand.</li>
+              <li>An update never replaces the jar of another plugin, and uninstall also removes the old jar of an update that renamed it.</li>
+              <li>A failed install takes its jar out again, and a new install is no longer deleted by an old uninstall.</li>
+              <li>A jar that only adds a word to its version is no longer updated on every run.</li>
+            </ul>
+          </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>The <code>enable</code> key is gone from <code>config.yml</code>. The plugin always runs.</li>
-              <li>The list of installed plugins is kept in a file, unless <code>database.type</code> names another storage.</li>
+              <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+              <li>A platform with a <code>base_url</code> that is not <code>https</code> is switched off, and the log says so.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Replace the jar and restart. An <code>enable</code> key in an old <code>config.yml</code> is ignored. <strong>A server that had <code>enable: false</code> now runs the plugin.</strong> Remove the jar to keep it off.</p>
+            <p>Needs MCLibs 0.8.0 or newer. Update MCLibs first, then replace the jar and restart.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.18.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.19.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/18/0/">0.18.0</a></li>
           <li><a href="0/17/0/">0.17.0</a></li>
           <li><a href="0/16/1/">0.16.1</a></li>
           <li><a href="0/16/0/">0.16.0</a></li>

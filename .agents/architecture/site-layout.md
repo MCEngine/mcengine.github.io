@@ -34,7 +34,7 @@ updated: 2026-12-24
 | `/{org}/{plugin}/extensions/` | The extensions of a plugin that has some, such as `/mcoriax/mcidentity/extensions/` |
 | `/{org}/{plugin}/extension/{extension-id}/**` | An extension: a jar that only adds content to that plugin. Same subpages as a plugin |
 
-The folder of a plugin or an extension is its repository name (`mcidentity-skills`, `mceconomy-market`): [[0007-every-plugin-below-its-org]]. MCLibs is the exception: its repository is `plugin-libs` and its folder `mclibs`.
+The folder of a plugin or an extension is its repository name (`mcidentity-skills`, `mceconomy-market`): [[0007-every-plugin-below-its-org]].
 
 Redirect stubs stay at every address that was published before: `/github/`, `/gitlab/`, `/mcengine/{github,gitlab}/`, `/mcengine/server-expressjs/**`, `/mcoriax/mcidentity/profession/{code}/`, and every address under `/{org}/extension/`.
 

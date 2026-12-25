@@ -64,13 +64,13 @@ Write one tool and hand it to the AI provider, which is the MCAgents plugin.
 depend: [MCLibs]
 ```
 
-- `build.gradle`. GitHub Packages needs a login: the environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` (scope `read:packages`). Your project already compiles against the Spigot, Paper or Folia API. `plugin-libs-bukkit` brings `plugin-libs-common` and `plugin-libs-api` with it.
+- `build.gradle`. GitHub Packages needs a login: the environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` (scope `read:packages`). Your project already compiles against the Spigot, Paper or Folia API. `mclibs-bukkit` brings `mclibs-common` and `mclibs-api` with it.
 
 ```groovy
 repositories {
     mavenCentral()
     maven {
-        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
         credentials {
             username = System.getenv('GITHUB_ACTOR')
             password = System.getenv('GITHUB_TOKEN')
@@ -79,7 +79,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.6.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.1'
 }
 ```
 
@@ -150,6 +150,7 @@ public final class RepeatTool implements AgentTool {
 2. Use these rules and signatures:
 
 - `AgentTool` methods: `getName()` unique snake_case, `getDescription()` for the model, `getParametersJsonSchema()`, `getCategories()`, `getPermission()`, `execute(Map&lt;String, Object&gt; arguments, ToolCaller caller)`.
+- Override `needsConfirmation()` with `true` when the tool installs, deletes or changes something that matters. The AI reads text that players wrote, so a person must confirm such a call.
 - `AgentServices.register(Plugin plugin, List&lt;? extends AgentTool&gt; tools)` returns `false` and logs one line when there is no AI provider. Your plugin carries on.
 - To describe a category to the model: `AgentServices.find(plugin).ifPresent(a -&gt; a.registerCategory("yourplugin", "What these tools do"))`. A tool with the same name replaces the older one.
 - A player needs the permission node before the AI may run the tool for them. Operators pass and the server is never restricted. Declare the node in your `plugin.yml`.

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCPass 0.16.0 — Change log — MCBelith documentation</title>
+  <meta name="description" content="What changed in version 0.16.0 of MCPass.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcbelith";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcbelith/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcbelith/logs/logs.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container narrow">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../../../../">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../">Change log</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>0.16.0</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">Change log</span>
+        <h1>MCPass 0.16.0</h1>
+        <p class="lead">Fixes from a security check of the plugin. Passes and levels can no longer be had for free.</p>
+      </section>
+
+      <div class="logs-layout">
+        <div class="logs-main">
+          <article class="panel log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">0.16.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2026-12-25</span>
+            </div>
+            <p class="log-entry__summary">Fixes from a security check of the plugin. Passes and levels can no longer be had for free.</p>
+            <section class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--new">Added</span></div>
+              <ul class="log-list">
+                <li>Node <code>mcpass.get.any</code> (operators): get the head of a pass you do not own.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--improve">Fixed</span></div>
+              <ul class="log-list">
+                <li><code>/mcpass get</code> gave every player the head of every pass. It now works only for a pass you own, the head works only for you, and you get one at a time.</li>
+                <li>A pass that ended can no longer be activated, and sells no levels.</li>
+                <li>A level stayed when the database did not answer in time and no money was taken. It is now set back.</li>
+                <li>Two activations at the same moment left two active passes.</li>
+                <li>Points stop at 2147483647 and no longer turn negative.</li>
+                <li>A pass ends at the same moment in every time zone.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--improve">Changed</span></div>
+              <ul class="log-list">
+                <li>MySQL and PostgreSQL connections are encrypted when the database can do it. The new key <code>ssl: true</code> also checks the certificate.</li>
+                <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--note">Upgrading</span></div>
+              <p>Needs MCLibs 0.8.0 or newer. Update MCLibs first. Delete the old pass database, because its format changed, then replace the jar and restart.</p>
+            </section>
+          </article>
+        </div>
+
+        <nav class="logs-nav" aria-label="Versions">
+          <p class="logs-nav__title">Versions</p>
+          <ul>
+            <li><a class="is-current" href="./"><span>0.16.0</span><span class="pill">Latest</span></a></li>
+            <li><a href="../../../0/15/0/"><span>0.15.0</span></a></li>
+            <li><a href="../../../0/14/1/"><span>0.14.1</span></a></li>
+            <li><a href="../../../0/14/0/"><span>0.14.0</span></a></li>
+            <li><a href="../../../0/13/0/"><span>0.13.0</span></a></li>
+            <li><a href="../../../0/12/0/"><span>0.12.0</span></a></li>
+            <li><a href="../../../0/11/1/"><span>0.11.1</span></a></li>
+            <li><a href="../../../0/11/0/"><span>0.11.0</span></a></li>
+            <li><a href="../../../0/4/0/"><span>0.4.0</span></a></li>
+            <li><a href="../../../0/3/0/"><span>0.3.0</span></a></li>
+            <li><a href="../../../0/2/0/"><span>0.2.0</span></a></li>
+            <li><a href="../../../0/1/0/"><span>0.1.0</span></a></li>
+            <li><a href="../../../0/0/0/"><span>0.0.0</span></a></li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js"></script>
+</body>
+</html>

@@ -44,19 +44,19 @@ name: mcrealm-find-realm
 description: Lets another plugin find realms, realm types and worlds of MCRealm, such as the realm a player stands in, and keep working without MCRealm. Use it when your plugin needs a realm id or must act differently in each realm.
 metadata:
   tags: agents/skill plugin/mcrealm
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Find a Realm of MCRealm
 
-MCRealm splits a server network into realms. A realm holds one or more worlds, and the items of a player belong to the realm of the world they stand in. This skill reads which realms and worlds exist.
+MCRealm splits a server network into realms. A realm holds universes, a universe holds worlds, and the items of a player belong to the realm of the world they stand in. This skill reads which realms, universes and worlds exist.
 
 ## When to Use
 
 - Your plugin keeps its own data for each realm, such as a score.
 - Another function of MCRealm needs the id of a realm.
 
-Not for creating or changing realms: administrators do that with `/mcrealm`.
+Not for creating or changing realms: administrators do that with `/mcrealm`. Universes and world loading have functions of their own in `MCRealmProvider`.
 
 ## Prerequisites
 
@@ -80,7 +80,7 @@ repositories {
         }
     }
     maven {
-        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
         credentials {
             username = System.getenv('GITHUB_ACTOR')
             password = System.getenv('GITHUB_TOKEN')
@@ -89,9 +89,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.10.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.10.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.11.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.1'
 }
 ```
 
@@ -154,7 +154,12 @@ public final class Realms {
 | `Realm realmOfWorld(String worldName)` | The realm of a world. A world MCRealm does not know is in `global` |
 | `List&lt;RealmType&gt; realmTypes()` | Every realm type, by code |
 | `Optional&lt;RealmType&gt; realmType(String systemCode)` | The type with this code, such as `personal` |
-| `Optional&lt;WorldRecord&gt; world(String worldName)` | The registered world with this folder name |
+| `Optional&lt;WorldRecord&gt; world(String worldName)` | The registered world with this name of the server, `World#getName()` |
+| `Optional&lt;WorldRecord&gt; findWorld(String realmName, String universeName, String worldName)` | The world by the names people type |
+| `String worldPath(WorldRecord world)` | The name to show, such as `season_1/main/arena` |
+| `List&lt;Universe&gt; universesOfRealm(UUID realmId)` | The universes of a realm. Every realm has `main` |
+| `Optional&lt;Universe&gt; universeOfWorld(UUID worldId)` | The universe a world is in |
+| `List&lt;WorldRecord&gt; worldsOfUniverse(UUID universeId)` | The worlds of a universe |
 | `List&lt;WorldRecord&gt; worldsOfRealm(UUID realmId)` | The worlds of a realm by name. Some may be loaded on another server |
 
    Only `realm` and `realmByName` accept `null`, and answer empty.
@@ -165,8 +170,11 @@ public final class Realms {
   `owner` is `null` unless it is a personal realm. `isOpen()` is `false` for a closed realm.
 - `io.github.mcrealm.mcrealm.api.models.SubjectStatus`: `OPEN`, `CLOSED`.
 - `RealmType(int id, String systemCode, String displayName)`
-- `WorldRecord(UUID id, String worldName, WorldEnvironment environment, Account owner, SubjectStatus status)`. The id is
-  the UID of the Bukkit world. `owner` may be `null`. `isOpen()` works as for a realm.
+- `Universe(UUID id, UUID realmId, String name)`. A name is unique inside its realm.
+- `WorldRecord(UUID id, String worldName, WorldEnvironment environment, Account owner, SubjectStatus status, boolean dropOnDeath)`.
+  The id is the UID of the Bukkit world. `worldName` is what the server calls the world, such as
+  `realms_season_1/main/arena`. Never show it or cut it in pieces: use `worldPath`. `owner` may be `null`. `isOpen()`
+  works as for a realm.
 - `WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
 - `Account` is `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`.
 

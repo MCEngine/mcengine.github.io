@@ -10,6 +10,7 @@ updated: 2026-12-25
 
 ## 2026
 
+- 2026-12-26: [[2026-12-26-mclibs-and-security|MCLibs Name and Security Releases]]
 - 2026-12-25: [[2026-12-25-empty-first-inventory-pages|Empty First Inventory Pages]]
 - 2026-12-24: [[2026-12-24-first-join-import-pages|First Join Import Pages]]
 - 2026-12-24: [[2026-12-24-run-by-default-releases|Run by Default Releases]]

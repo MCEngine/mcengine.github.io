@@ -32,7 +32,7 @@
         servers store their data here instead of in their own database, so every server sees the same
         accounts, worlds and rules.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v1.0.0</span>
+        <span class="badge">v1.1.0</span>
         <span class="badge badge--ok">SQLite</span>
         <span class="badge badge--ok">PostgreSQL</span>
         <span class="badge badge--ok">MySQL</span>
@@ -60,13 +60,12 @@
         payload. There are two kinds.</p>
       <ul>
         <li>An issued key is a post-quantum ML-DSA-65 key pair for one Minecraft server, which the operator can
-          revoke at any time. MCRealm and MCMultiverse use it. The plugin keeps the private half and
+          revoke at any time. Every plugin can use it. The plugin keeps the private half and
           signs each request: the method, the path, the time, a one use nonce and a hash of the body.
           The key itself never crosses the network, and a captured request cannot be replayed or
           changed.</li>
         <li>Each issued key is limited to the plugins it was issued for.</li>
-        <li>The master key, <code>MCCENTRAL_SERVER_API_KEY</code>, opens the routes of every plugin and issues the
-          other keys. The other plugins send it as their token, so run the server behind HTTPS.</li>
+        <li>The master key, <code>MCCENTRAL_SERVER_API_KEY</code>, opens the routes of every plugin and travels with each request. It is optional: use one issued key for each Minecraft server instead. The plugins refuse an address without HTTPS, unless the server runs on the same machine.</li>
       </ul>
       <p>Each plugin reads the server address and key from its config. MCRealm and MCMultiverse also read
         the MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables when the config leaves

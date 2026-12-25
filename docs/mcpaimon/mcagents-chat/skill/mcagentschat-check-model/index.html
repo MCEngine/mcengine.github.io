@@ -80,7 +80,7 @@ repositories {
         }
     }
     maven {
-        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
         credentials {
             username = System.getenv('GITHUB_ACTOR')
             password = System.getenv('GITHUB_TOKEN')
@@ -89,8 +89,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.12.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.13.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
 }
 ```
 
@@ -142,7 +142,7 @@ public final class AiReady {
    - `ToolCaller.SERVER` answers for the server, where the `agents` block of the MCAgentsChat config comes first.
 3. `io.github.mcengine.mclibs.api.agent.AgentCredential(String model, boolean hasKey)`. The result is empty when there
    is no model. The key itself is never returned.
-4. A player sets them with `/agents model set &lt;openrouter model&gt;` and `/agents token set &lt;openrouter api key&gt;`.
+4. A player sets them with `/agents model set &lt;openrouter model&gt;` and `/agents token set`.
 5. The future fails when MCAgents is off. It may be called on any thread and completes on a thread of MCAgents, so on
    Folia schedule through the entity scheduler before you touch a player.
 

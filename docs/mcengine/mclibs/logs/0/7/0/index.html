@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change log 0.7.0 — MCLibs</title>
+  <meta name="description" content="What changed in version 0.7.0 of MCLibs.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "mclibs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../../">MCLibs</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.7.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.7.0</h1>
+      <p class="lead">Safer shared code: signed requests, safe item reading and encrypted database connections.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.7.0</span>
+            <span class="log-entry__date">2026-12-25</span>
+          </div>
+          <p>Safer shared code: signed requests, safe item reading and encrypted database connections.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li>A warning at start when Java has no post-quantum key exchange for HTTPS. Use Java 25.0.5 or newer.</li>
+              <li>For developers: <code>StoredItems</code>, <code>MCLibsProvider.mysqlUrl</code> and <code>postgresqlUrl</code>, <code>AgentTool.needsConfirmation()</code>, and the skill <code>mclibs-store-items</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <ul>
+              <li>Every plugin signs its requests to the central server with ML-DSA-65 when it has an issued key. The key itself is no longer sent, and an address without <code>https</code> is refused, except on this machine.</li>
+              <li>A task for a player who left and joined again no longer runs on the old player, which could lose or double items.</li>
+              <li>A server that stops answering in the middle of an answer no longer blocks a plugin for ever, and an answer that is too large is refused.</li>
+              <li>A plugin is only downloaded over <code>https</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Replace the jar and restart. Use an issued key of the central server in place of the master key.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a href="../../../0/8/1/">0.8.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../0/8/0/">0.8.0</a></li>
+          <li><a class="is-current" href="./">0.7.0</a></li>
+          <li><a href="../../../0/6/0/">0.6.0</a></li>
+          <li><a href="../../../0/5/1/">0.5.1</a></li>
+          <li><a href="../../../0/5/0/">0.5.0</a></li>
+          <li><a href="../../../0/4/0/">0.4.0</a></li>
+          <li><a href="../../../0/3/0/">0.3.0</a></li>
+          <li><a href="../../../0/2/0/">0.2.0</a></li>
+          <li><a href="../../../0/1/0/">0.1.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

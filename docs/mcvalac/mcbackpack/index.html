@@ -30,7 +30,7 @@
       <h1>MCBackpack</h1>
       <p class="lead">MCBackpack gives players backpacks: items that hold other items, keep them on every server that shares the storage, and can be locked with a password.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v4.3.0</span>
+        <span class="badge">v4.4.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -46,10 +46,10 @@
     <section class="panel">
       <h2 class="section-title">What it does</h2>
       <ul>
-        <li><strong>Safe storage.</strong> A backpack is reserved while it is open, and its contents are kept until they are stored.</li>
-        <li><strong>Passwords.</strong> The owner can set, change and remove one. Only a hash of it is stored.</li>
+        <li><strong>Safe storage.</strong> A backpack is locked on every server while it is open, and its contents are kept until they are stored. It opens only while you hold it in your hand.</li>
+        <li><strong>Passwords.</strong> The owner can set, change and remove one. MCBackpack asks for it in chat, where nobody else sees it, and only a hash of it is stored. Wrong passwords are slowed down.</li>
         <li><strong>Looks.</strong> A backpack can have its own head texture or model data.</li>
-        <li><strong>Storage.</strong> SQLite, MySQL, PostgreSQL, MongoDB, or the <a href="../../mcengine/server-axum/">central server</a> 1.0.0 or newer.</li>
+        <li><strong>Storage.</strong> SQLite, MySQL, PostgreSQL, MongoDB, or the <a href="../../mcengine/server-axum/">central server</a> 1.1.0 or newer.</li>
       </ul>
     </section>
 
@@ -71,9 +71,9 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCBackpack-4.3.0.jar</code> from the
+      <p>Download <code>MCBackpack-4.4.0.jar</code> from the
         <a href="https://github.com/MCValac/mcbackpack/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.8.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         MCBackpack uses SQLite, a file in its own folder, so nothing has to be set up.</p>
     </section>
 

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Load a World of MCRealm — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin load a world of MCRealm on this server, unload it and see whether it is loaded. Use it when your plugin needs a realm world that is not loaded, for example before an event starts there.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Load a World of MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCRealm</span>
+      <h1>Load a World of MCRealm</h1>
+      <p class="lead">Lets another plugin load a world of MCRealm on this server, unload it and see whether it is loaded. Use it when your plugin needs a realm world that is not loaded, for example before an event starts there.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcrealm-load-world/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcrealm-load-world/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcrealm-load-world
+description: Lets another plugin load a world of MCRealm on this server, unload it and see whether it is loaded. Use it when your plugin needs a realm world that is not loaded, for example before an event starts there.
+metadata:
+  tags: agents/skill plugin/mcrealm
+  updated: "2026-12-25"
+---
+
+# Load a World of MCRealm
+
+MCRealm does not load its worlds when the server starts. It loads one when a player goes there, and unloads it again after some minutes without a player. This skill loads and unloads a world yourself.
+
+## When to Use
+
+- Your plugin prepares a world before players go there.
+- Your plugin frees a world after a match.
+
+Not for sending a player to a world: `/mcrealm world access` loads the world first by itself.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin. MCRealm needs MCLibs, and you use types of both:
+
+```yaml
+softdepend: [MCLibs, MCRealm]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. MCRealm is private, so the account needs access to it.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCRealm/mcrealm'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.11.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.1'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcrealm.mcrealm.api.models.WorldRecord;
+import io.github.mcrealm.mcrealm.common.MCRealmProvider;
+
+import org.bukkit.Bukkit;
+
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+
+/** Loads and frees the arena of this plugin. */
+public final class ArenaWorld {
+
+    /** @return a future with the name to pass to Bukkit.getWorld; empty without MCRealm or such a world */
+    public CompletableFuture&lt;Optional&lt;String&gt;&gt; load(String realmName, String universeName, String worldName) {
+        MCRealmProvider mcrealm = mcrealm();
+        Optional&lt;WorldRecord&gt; world = mcrealm == null ? Optional.empty()
+                : mcrealm.findWorld(realmName, universeName, worldName);
+        return world.isEmpty() ? CompletableFuture.completedFuture(Optional.empty())
+                : mcrealm.loadWorld(world.get().id()).thenApply(loaded -&gt; Optional.of(world.get().worldName()));
+    }
+
+    /** Saves and unloads the world when it is loaded here. */
+    public CompletableFuture&lt;Void&gt; unload(String realmName, String universeName, String worldName) {
+        MCRealmProvider mcrealm = mcrealm();
+        Optional&lt;WorldRecord&gt; world = mcrealm == null ? Optional.empty()
+                : mcrealm.findWorld(realmName, universeName, worldName).filter(found -&gt; mcrealm.isWorldLoaded(found.id()));
+        return world.isEmpty() ? CompletableFuture.completedFuture(null) : mcrealm.unloadWorld(world.get().id());
+    }
+
+    /** The API of MCRealm, or null on a server without it. Looked up at every call. */
+    private static MCRealmProvider mcrealm() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCRealm")
+                ? Bukkit.getServicesManager().load(MCRealmProvider.class) : null;
+    }
+}
+```
+
+2. Use the world soon after it loaded. Without a player it is unloaded after `worlds.unload_after_minutes` of the
+   MCRealm config, so call `load` again before you need it later.
+
+3. Never keep a `World` object over time. Ask `Bukkit.getWorld(name)` each time, and expect `null`.
+
+4. The signatures:
+
+   - `CompletableFuture&lt;Void&gt; loadWorld(UUID worldId)`: a loaded world is left as it is. It refuses a closed world, a
+     world that another server of the network has, and a server that has its highest number of worlds.
+   - `CompletableFuture&lt;Void&gt; unloadWorld(UUID worldId)`: players inside go to the spawn of the main world. It refuses the
+     main world, its nether and its end, a world that is not loaded, and a world with a chest that is not stored yet.
+   - `boolean isWorldLoaded(UUID worldId)`: whether it is loaded on this server.
+
+5. Folia cannot load or unload worlds while it runs. Both futures fail there with an
+   `UnsupportedOperationException`.
+
+These functions may be called on any thread and never block. Their futures can complete on another thread:
+do not touch a player, a world or an inventory there. Go back to the thread of the player first, on Folia with the
+scheduler of the entity. Never call `join()` or `get()` on a game thread.
+
+A future fails with an `IllegalStateException` when MCRealm refuses, with a message you can show, and with the
+exception of the database or HTTP client when the storage cannot be reached. `whenComplete` gives you a
+`CompletionException` with that error as its cause.
+
+## Without MCRealm
+
+`load` gives empty and `unload` does nothing. The provider is also missing when MCRealm could not reach its storage at start.
+
+## Verification
+
+1. Call `load` for a world that `/mcrealm world info &lt;realm&gt; &lt;universe&gt; &lt;world&gt;` shows as not loaded. It shows `yes` afterwards.
+2. Go into the world and call `unload`. You are at the spawn of the main world, and `world info` shows `no`.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCRealm</a>
+      <a class="btn" href="../../">About MCRealm</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

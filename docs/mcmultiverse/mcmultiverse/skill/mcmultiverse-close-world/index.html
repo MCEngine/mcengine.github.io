@@ -44,7 +44,7 @@ name: mcmultiverse-close-world
 description: Lets another Minecraft plugin close a world of MCMultiverse for players and open it again without losing its data. Use it when your plugin runs events, seasons, resets or maintenance in a world.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Close and Open a World with MCMultiverse
@@ -60,7 +60,7 @@ Not for keeping out some players while others stay.
 
 ## Prerequisites
 
-- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
 - `plugin.yml` of your plugin names both, so they start first:
 
 ```yaml
@@ -72,7 +72,7 @@ softdepend: [MCLibs, MCMultiverse]
 
 ```groovy
 repositories {
-    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+    ['MCMultiverse/mcmultiverse', 'MCEngine/mclibs'].each { repo -&gt;
         maven {
             url = uri("https://maven.pkg.github.com/${repo}")
             credentials {
@@ -84,9 +84,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcmultiverse:api:0.10.0'
-    compileOnly 'io.github.mcmultiverse:common:0.10.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:api:0.11.0'
+    compileOnly 'io.github.mcmultiverse:common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
 }
 ```
 
@@ -132,6 +132,7 @@ eventWorld.setOpen("arena", false).whenComplete((closed, error) -&gt; {
 ```
 
    Players with the permission to open the world may still enter a closed one that is loaded.
+   Before you work on its files, check that `isWorldLoaded(worldName)` is `false`, because a world whose chests cannot be stored stays loaded.
 
 ## Functions
 
@@ -139,12 +140,13 @@ All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvi
 
 | Function | Result |
 |---|---|
-| `CompletableFuture&lt;WorldRecord&gt; openWorld(String name)` | The stored world, now open. It is loaded first, except on Folia. Fails when it is not registered. |
+| `CompletableFuture&lt;WorldRecord&gt; openWorld(String name)` | The stored world, now open. It loads when the first player goes there. Fails when it is not registered. |
 | `CompletableFuture&lt;WorldRecord&gt; closeWorld(String name)` | The stored world, now closed, once its players are at the spawn of the main world. It is saved and unloaded, except on Folia, where it stays loaded and closed. Fails for the main world and when it is not registered. |
+| `boolean isWorldLoaded(String name)` | Whether the world is loaded on this server now. |
 
 The types in them:
 
-- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status, boolean dropOnDeath)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
 - `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: the owner of a world.

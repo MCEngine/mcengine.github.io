@@ -81,7 +81,7 @@ repositories {
         }
     }
     maven {
-        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
         credentials {
             username = System.getenv('GITHUB_ACTOR')
             password = System.getenv('GITHUB_TOKEN')
@@ -90,8 +90,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.12.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.13.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
 }
 ```
 
@@ -147,7 +147,7 @@ public final class AiHandOver {
    - `void releaseSession(UUID sessionId)`: drops the session from this server without ending it. Without the central
      server the session is lost and no chat log is written, so check `isShared()` first.
    - `CompletableFuture&lt;Optional&lt;ChatSessions.Mode&gt;&gt; restoreSession(UUID sessionId)`: opens here the stored session and
-     holds its mode, `CHAT` or `ASK`. Empty when nothing is stored or sessions are not shared. It does not fail: a
+     holds its mode, `CHAT` or `ASK`. Empty when nothing is stored, a session is already open here or sessions are not shared. It does not fail: a
      failing central server gives empty and MCAgentsChat logs it. It completes on a thread of the central client.
 3. A session is stored when it opens and after each remembered answer. The server's own session is never shared.
 4. If the player may have left while you waited, call `releaseSession` again when the future answers `true`.

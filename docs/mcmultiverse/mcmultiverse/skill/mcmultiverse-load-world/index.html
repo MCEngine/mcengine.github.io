@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Load and Unload a World with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin load and unload a world of MCMultiverse by name on Spigot and Paper. Use it when your plugin needs a world ready before players arrive, works on blocks of a world nobody is in, or wants its memory back after an event.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Load and Unload a World with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Load and Unload a World with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin load and unload a world of MCMultiverse by name on Spigot and Paper. Use it when your plugin needs a world ready before players arrive, works on blocks of a world nobody is in, or wants its memory back after an event.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-load-world/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-load-world/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-load-world
+description: Lets another Minecraft plugin load and unload a world of MCMultiverse by name on Spigot and Paper. Use it when your plugin needs a world ready before players arrive, works on blocks of a world nobody is in, or wants its memory back after an event.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-25"
+---
+
+# Load and Unload a World with MCMultiverse
+
+MCMultiverse loads a world when the first player goes there and unloads it when nobody was in it for a while. Your plugin can do both earlier.
+
+## When to Use
+
+- Your event plugin wants its arena loaded before the first player travels.
+- Your plugin reads or changes blocks of a world nobody is in.
+- Your plugin copied a world folder to the server, and MCMultiverse should know it.
+
+Not for keeping players out, and not for making a new world.
+
+## Prerequisites
+
+- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/mclibs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.11.0'
+    compileOnly 'io.github.mcmultiverse:common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.events;
+
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+
+import java.util.concurrent.CompletableFuture;
+
+/** Loads the world of an event when the server has MCMultiverse. */
+public final class EventWorldLoader {
+
+    /** Completes with true once the world is loaded. */
+    public CompletableFuture&lt;Boolean&gt; load(String worldName) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.loadWorld(worldName, null).thenApply(world -&gt; true);
+    }
+
+    /** Completes with true once the world is unloaded. */
+    public CompletableFuture&lt;Boolean&gt; unload(String worldName) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.unloadWorld(worldName).thenApply(world -&gt; true);
+    }
+}
+```
+
+2. Load the world, then go back to the main thread before you touch it:
+
+```java
+eventWorldLoader.load("arena").thenAccept(loaded -&gt; Bukkit.getScheduler().runTask(plugin, () -&gt; {
+    World arena = Bukkit.getWorld("arena");
+    if (arena != null) {
+        prepare(arena);
+    }
+}));
+```
+
+   Ask for the world each time and never keep a `World` in a field. After an unload it is a dead object.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `CompletableFuture&lt;WorldRecord&gt; loadWorld(String name, WorldEnvironment environment)` | The registered world, once it is loaded. A world folder that is not registered is registered. `null` as the environment takes the registered one, or guesses from a name that ends in `_nether` or `_the_end`. Fails for a closed world, when there is no such folder, and on Folia when it is not loaded. |
+| `CompletableFuture&lt;WorldRecord&gt; unloadWorld(String name)` | The registered world, once its players are at the spawn of the main world, its chests are stored and it is unloaded. Fails and leaves it loaded for the main world, nether and end, when its chests cannot be stored now, when a player stays inside, and on Folia. |
+| `boolean isWorldLoaded(String name)` | Whether the world is loaded on this server now. |
+| `CompletableFuture&lt;List&lt;String&gt;&gt; unregisteredWorlds()` | The worlds of this server that MCMultiverse does not know yet, loaded or only a folder. |
+| `boolean canCreateWorlds()` | `true` on Spigot and Paper, `false` on Folia, which cannot load or unload a world while it runs. |
+
+The types in them:
+
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status, boolean dropOnDeath)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: the owner of a world.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread. The server itself stands still while it loads a world.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+- A world without players unloads again after `worlds.unload_after_minutes`, 5 by default. Finish your work before that, or load it again.
+
+## Without MCMultiverse
+
+Both methods complete with `false`. Load the world with Bukkit in your own plugin then.
+
+## Verification
+
+1. Call `load("arena")`. `/mcmultiverse world list` shows the world as loaded.
+2. Stand in it and call `unload("arena")`. You are at the spawn of the main world, and the list shows it as not loaded.
+3. Travel there with `/mcmultiverse world access arena`. It loads, and everything you built is still there.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

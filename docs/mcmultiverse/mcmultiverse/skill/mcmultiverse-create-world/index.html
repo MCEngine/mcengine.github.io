@@ -44,7 +44,7 @@ name: mcmultiverse-create-world
 description: Lets another Minecraft plugin create a world or register a loaded one with MCMultiverse and set its owner, on Spigot, Paper and Folia. Use it when your plugin makes a world for a player, a guild or an event.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Create a World with MCMultiverse
@@ -56,11 +56,11 @@ Creates and registers a world, or registers one that is already loaded, and says
 - Your plugin makes a world for a guild, a player or an event.
 - Your plugin loads its own world, and MCMultiverse should know it.
 
-Not for opening or closing a world that is registered. MCMultiverse never deletes a world.
+Not for opening, closing or loading a world that is registered, and not for a folder that is already there. MCMultiverse never deletes a world.
 
 ## Prerequisites
 
-- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
 - `plugin.yml` of your plugin names both, so they start first:
 
 ```yaml
@@ -72,7 +72,7 @@ softdepend: [MCLibs, MCMultiverse]
 
 ```groovy
 repositories {
-    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+    ['MCMultiverse/mcmultiverse', 'MCEngine/mclibs'].each { repo -&gt;
         maven {
             url = uri("https://maven.pkg.github.com/${repo}")
             credentials {
@@ -84,9 +84,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcmultiverse:api:0.10.0'
-    compileOnly 'io.github.mcmultiverse:common:0.10.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:api:0.11.0'
+    compileOnly 'io.github.mcmultiverse:common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
 }
 ```
 
@@ -151,22 +151,22 @@ All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvi
 
 | Function | Result |
 |---|---|
-| `Optional&lt;WorldRecord&gt; world(String name)` | A registered world by its exact name, from memory. |
+| `Optional&lt;WorldRecord&gt; world(String name)` | A registered world by its name, from memory. Upper and lower case count as the same. |
 | `boolean canCreateWorlds()` | `true` on Spigot and Paper, `false` on Folia, which cannot create or load a world while it runs. |
-| `CompletableFuture&lt;WorldRecord&gt; createWorld(String name, WorldEnvironment environment)` | The stored world, open and owned by the server. The name has 1 to 64 letters, digits, `_`, `-` or `.`. Fails on Folia, for a wrong name, and when a world with that name is loaded. |
+| `CompletableFuture&lt;WorldRecord&gt; createWorld(String name, WorldEnvironment environment)` | The stored world, open and owned by the server. The name has 1 to 64 letters, digits, `_`, `-` or `.`, and no dot at the start or the end. Fails on Folia, for a wrong name, and when a world or a folder with that name exists. |
 | `CompletableFuture&lt;WorldRecord&gt; registerWorld(String name)` | The stored world. Fails when no world with that name is loaded, or when it is registered already. |
 | `CompletableFuture&lt;WorldRecord&gt; setWorldOwner(String name, Account owner)` | The stored world. `null` gives it back to the server. Fails when the world is not registered. The owner is a note for plugins and admins: it gives no access. |
 
 The types in them:
 
 - `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player. `type` is lower-case snake_case, starts with a letter and has at most 50 characters. Choose your own, such as `guild` or `clan`.
-- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status, boolean dropOnDeath)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
 
 ## Threads and Failures
 
-- No function blocks. Call `createWorld` and `registerWorld` on the main thread, and on Folia call `registerWorld` on the global region thread. The others may be called from any thread.
+- No function blocks. You may call these functions from any thread. The class above reads `Bukkit.getWorld`, so call it on the main thread.
 - A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
 - When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
 
@@ -178,7 +178,7 @@ The types in them:
 
 1. Call `prepare` on Spigot or Paper. `/mcmultiverse world list` shows the world as open and loaded.
 2. `/mcmultiverse world info` with its name shows the guild as the owner.
-3. Restart the server. The world is loaded again.
+3. Restart the server. The world is still listed, and it loads when a player goes there.
 </div>
     </section>
 

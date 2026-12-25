@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MCRealm — MCEngine docs</title>
-  <meta name="description" content="MCRealm splits a network into isolated realms. A realm holds one or more worlds, and a player&#x27;s inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.">
+  <meta name="description" content="MCRealm splits a network into isolated realms. A realm holds universes, a universe holds worlds, and a player&#x27;s inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.">
   <script>
     window.SITE_ROOT = "../../";
     window.PAGE_SCOPE = "mcrealm";
@@ -28,13 +28,13 @@
     <section class="hero">
       <span class="eyebrow">Main plugin · MCRealm</span>
       <h1>MCRealm</h1>
-      <p class="lead">MCRealm splits a network into isolated realms. A realm holds one or more worlds, and a player's inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.</p>
+      <p class="lead">MCRealm splits a network into isolated realms. A realm holds universes, a universe holds worlds, and a player's inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.10.0</span>
+        <span class="badge">v0.11.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.5.0+</span>
+        <span class="badge">Needs MCLibs 0.8.1+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="https://github.com/MCRealm/mcrealm" target="_blank" rel="noopener">Source on GitHub</a>
@@ -46,7 +46,7 @@
 
     <section class="panel">
       <h2 class="section-title">Realms</h2>
-      <p>A <strong>realm</strong> is an isolated universe: one or more worlds whose players share
+      <p>A <strong>realm</strong> is a group of worlds whose players share
         nothing with any other realm. An account's inventory pages, equipment, ender chest pages
         and the chests of the realm's worlds are stored under the realm, so entering a new realm
         is like starting a new game, and leaving it keeps everything for the next visit.</p>
@@ -54,11 +54,15 @@
         <li>A <strong>realm type</strong> classifies realms, such as <code>global</code>,
           <code>personal</code> or <code>cyberpunk</code>. Types are seeded from
           <code>realm_types</code> in <code>config.yml</code>.</li>
-        <li>Every world sits in exactly one realm. New worlds join the <code>global</code> realm,
-          which always exists and never closes.</li>
+        <li>A <strong>universe</strong> groups worlds inside a realm. Every realm starts with the universe
+          <code>main</code>. The name of a world is unique only inside its universe, so two universes can both
+          have a world named <code>farm</code>. Items stay bound to the realm, not to the universe.</li>
+        <li>Every world sits in exactly one universe. A world that MCRealm did not make belongs to the universe
+          <code>main</code> of the <code>global</code> realm, which always exists and never closes.</li>
         <li>A player's realm is the realm of the world they stand in. Changing realm saves
           everything under the old realm and loads the new one.</li>
-        <li><code>/mcrealm personal</code> gives each player a personal realm of their own.</li>
+        <li><code>/mcrealm personal</code> gives each player a personal realm of their own. It is
+          private, and its owner chooses who may enter.</li>
       </ul>
     </section>
 
@@ -72,9 +76,26 @@
         entry from these rules and the player's membership, so no membership plugin is needed and
         every server in the network gives the same answer.</p>
       <p>Every action also has a permission node, from <code>mcrealm.mcrealm.realm.create</code> to
-        <code>mcrealm.mcrealm.world.access</code>. A node can be granted for one realm or world by its
+        <code>mcrealm.mcrealm.world.access</code>. A node can be granted for one realm, universe or world by its
         name, and <code>mcrealm.mcrealm.*</code> grants everything. Opening, closing, creating and
         rule changes are for operators by default; joining is for everyone.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Worlds load when they are needed</h2>
+      <p>A world loads by command, or when a player wants to go there: the player waits until the world is
+        ready and then moves. A world without players is unloaded after 5 minutes, which you can change or
+        turn off with <code>worlds.unload_after_minutes</code>. A player who left in an unloaded world comes
+        back to the same place. Folia cannot load or unload a world while it runs.</p>
+      <p>On PaperMC a world of a realm lies in the folder
+        <code>world/dimensions/realms/{realm}/{universe}/{world}/</code> of the server.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What a death costs</h2>
+      <p>Each world has the setting <code>drop_on_death</code>. It is off by default, so nobody loses items. When it
+        is on, a death in that world drops the items of all inventory pages. The ender chest never drops.
+        This setting decides, not the game rule <code>keepInventory</code>.</p>
     </section>
 
     <section class="panel">
@@ -94,12 +115,15 @@
       <table>
         <thead><tr><th>Command</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td><code>/mcrealm list</code></td><td>Lists every realm with its type, status and worlds.</td></tr>
+          <tr><td><code>/mcrealm list</code></td><td>Lists every realm with its type and number of worlds.</td></tr>
           <tr><td><code>/mcrealm create &lt;name&gt; &lt;type&gt;</code></td><td>Creates a realm of a configured type.</td></tr>
           <tr><td><code>/mcrealm open|close &lt;realm&gt;</code></td><td>Opens or closes a realm.</td></tr>
           <tr><td><code>/mcrealm rule &lt;realm&gt; ...</code></td><td>Reads or changes who may enter a realm.</td></tr>
           <tr><td><code>/mcrealm membership ...</code></td><td>Sets, clears or shows a player's membership type.</td></tr>
-          <tr><td><code>/mcrealm world ...</code></td><td>Adds, creates, opens, closes and rules worlds, and takes you to one.</td></tr>
+          <tr><td><code>/mcrealm world ...</code></td><td>Lists, creates, moves, opens, closes and rules worlds, and takes you to one.</td></tr>
+          <tr><td><code>/mcrealm universe list|create|delete</code></td><td>Lists, creates or deletes the universes of a realm.</td></tr>
+          <tr><td><code>/mcrealm load|unload &lt;realm&gt; &lt;universe&gt; &lt;world&gt;</code></td><td>Loads a world, or saves and unloads it.</td></tr>
+          <tr><td><code>/mcrealm drop_on_death &lt;realm&gt; &lt;universe&gt; &lt;world&gt; &lt;true|false&gt;</code></td><td>Chooses whether a death in the world drops items.</td></tr>
           <tr><td><code>/mcrealm join &lt;realm&gt;</code></td><td>Takes you to a realm, on whichever server holds it.</td></tr>
           <tr><td><code>/mcrealm personal</code></td><td>Creates your personal realm on first use and takes you there.</td></tr>
           <tr><td><code>/mcrealm instance list</code></td><td>Lists the servers in the network.</td></tr>
@@ -114,15 +138,15 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCRealm-0.10.0.jar</code> from the
+      <p>Download <code>MCRealm-0.11.0.jar</code> from the
         <a href="https://github.com/MCRealm/mcrealm/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer beside it and does not start without it.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.8.1 or newer beside it and does not start without it.
         <code>database.type</code> in its config chooses where the data lives.</p>
       <ul>
         <li><strong>SQLite</strong> is the default: a file in the folder of the plugin, with nothing to set up. It is for one
           server. The servers of a network all use one of the others, the same one.</li>
-        <li><strong>The <a href="../../mcengine/server-axum/">MCEngine central server</a>.</strong> Set its address
+        <li><strong>The <a href="../../mcengine/server-axum/">MCEngine central server</a></strong>, 1.1.0 or newer. Set its address
           and API key in the central block of the config, or leave them blank and set the
           MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables. Issued keys sign every
           request with ML-DSA-65, a post-quantum signature, so the key itself never travels.</li>
@@ -135,6 +159,7 @@
         <div class="callout__body">
           <p>MCRealm and <a href="../../mcmultiverse/mcmultiverse/">MCMultiverse</a> share their tables by name, so a server runs one of the two, never both. MCRealm disables itself when MCMultiverse is enabled.</p>
           <p><strong>On a world that players already use:</strong> MCRealm keeps the items itself and never uses the normal inventory. A player without stored items in a realm starts with an empty inventory, so the first join after the install deletes what a player carries. Let players put their items in chests before the install.</p>
+          <p>MCRealm cannot read a database from before 0.11.0. Use an empty database. Never delete the folder <code>plugins/MCRealm/unsaved</code>, because it can hold the only copy of items.</p>
           <p>While the items load, black glass panes fill the inventory and the player cannot pick up or use an item. An item on the ground stays there until the load ends.</p>
         </div>
       </div>

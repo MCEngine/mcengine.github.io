@@ -44,7 +44,7 @@ name: mcmultiverse-enter-world
 description: Lets another Minecraft plugin list the worlds of MCMultiverse and send a player into one, with its access rules checked. Use it when your plugin has a world menu, a portal, a lobby item or a quest that takes players to a world.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Send a Player to a World with MCMultiverse
@@ -60,7 +60,7 @@ Not for changing the rules of a world.
 
 ## Prerequisites
 
-- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
 - `plugin.yml` of your plugin names both, so they start first:
 
 ```yaml
@@ -72,7 +72,7 @@ softdepend: [MCLibs, MCMultiverse]
 
 ```groovy
 repositories {
-    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+    ['MCMultiverse/mcmultiverse', 'MCEngine/mclibs'].each { repo -&gt;
         maven {
             url = uri("https://maven.pkg.github.com/${repo}")
             credentials {
@@ -84,9 +84,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcmultiverse:api:0.10.0'
-    compileOnly 'io.github.mcmultiverse:common:0.10.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:api:0.11.0'
+    compileOnly 'io.github.mcmultiverse:common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
 }
 ```
 
@@ -160,13 +160,13 @@ All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvi
 | Function | Result |
 |---|---|
 | `List&lt;WorldRecord&gt; worlds()` | Every registered world, sorted by name, from memory. |
-| `Optional&lt;WorldRecord&gt; world(String name)` | A registered world by its exact name, from memory. |
+| `Optional&lt;WorldRecord&gt; world(String name)` | A registered world by its name, from memory. Upper and lower case count as the same. |
 | `Optional&lt;WorldRecord&gt; world(UUID id)` | A registered world by its id, from memory. |
-| `CompletableFuture&lt;WorldEntry&gt; enterWorld(UUID player, String name)` | The decision, and whether the player arrived. Fails when the player is not online, the world is not registered, or the world is not loaded. |
+| `CompletableFuture&lt;WorldEntry&gt; enterWorld(UUID player, String name)` | The decision, and whether the player arrived. Fails when the player is not online, the world is not registered, or it cannot be loaded. A world that is not loaded is loaded first, which can take a few seconds. On Folia it must be loaded already. |
 
 The types in them:
 
-- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status, boolean dropOnDeath)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
 - `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: the owner of a world.

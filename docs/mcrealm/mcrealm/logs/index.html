@@ -36,29 +36,60 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.10.0</span>
+            <span class="log-entry__version">0.11.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-25</span>
           </div>
-          <p>A new player starts with an empty inventory. Items picked up or carried before the storage has loaded never count.</p>
+          <p>Fixes from a security check of the plugin. Items can no longer be doubled or lost between servers. A realm now holds universes, worlds load when they are needed, and each world decides whether a death drops items.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li>Universes: a realm holds universes, and a universe holds worlds. The name of a world is unique only inside its universe. Every realm starts with the universe <code>main</code>. See <code>/realm universe list|create|delete</code>.</li>
+              <li><code>/realm drop_on_death &lt;realm&gt; &lt;universe&gt; &lt;world&gt; &lt;true|false&gt;</code>: with <code>true</code>, a death drops the items of all inventory pages. The default is <code>false</code>: nobody loses items. The ender chest never drops.</li>
+              <li><code>/realm load</code> and <code>/realm unload</code> for a world, and <code>/realm world list|info</code>, each with its own permission.</li>
+              <li><code>worlds.unload_after_minutes</code> in <code>config.yml</code>: a world without players is unloaded after 5 minutes. <code>0</code> turns this off.</li>
+              <li>For other plugins: universes, load and unload a world, and read or change <code>drop_on_death</code>.</li>
+            </ul>
+          </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>The first join no longer takes over the normal inventory. A player without stored items in a realm starts with an empty inventory, which is stored at once.</li>
-              <li>When the items cannot be loaded, or the player leaves too early, nothing is saved. The normal inventory is not given back.</li>
-              <li>The autosave stores only the pages that are not stored yet, not every page the player has opened.</li>
+              <li>Commands for a world take <code>&lt;realm&gt; &lt;universe&gt; &lt;world&gt;</code>.</li>
+              <li>A new world lies in <code>world/dimensions/realms/{realm}/{universe}/{world}/</code> on Paper and Folia, and in <code>realms_{realm}/{universe}/{world}/</code> on Spigot.</li>
+              <li>A world loads when a player wants to go there: the player waits, then moves. A player who left in an unloaded world comes back to the same place.</li>
+              <li>A personal realm is private. Its owner invites others with <code>/realm rule</code>.</li>
+              <li>The permission for one world is now <code>mcrealm.mcrealm.{realm}.{universe}.{world}.{action}</code>.</li>
+              <li><code>require_tls</code> also checks the certificate of the database.</li>
+              <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <ul>
+              <li>Too many or too large items made a save fail, and the old items came back. What cannot be stored is kept in the folder <code>unsaved</code> and saved again later.</li>
+              <li>A player who left and joined again quickly got the items from before.</li>
+              <li>Two players who entered a world at the same moment could set a running world back to an old copy.</li>
+              <li>Worlds with the same name on two servers shared their chests. A world could also run on two servers at once.</li>
+              <li>A server that lost the lock of a player could write old items over newer ones.</li>
+              <li>A crash could throw away the newest state of a world.</li>
+              <li>An explosion or a wind charge could empty a stored chest.</li>
+              <li>Items, minecarts and animals could move to another realm through a portal.</li>
+              <li>Rules of a realm did not count when a player joined the server.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Replace the jar and restart. Configuration, commands and permissions did not change. Stored items stay as they are. <strong>Installing MCRealm on a server that players already use:</strong> the first join deletes what a player carries. Let players put their items in chests before the install.</p>
+            <p>Needs MCLibs 0.8.1 or newer. Update MCLibs first. <strong>An old database does not work</strong>, because its format changed: delete <code>mcrealm.db</code>, or use an empty database. The items stored in it are gone. Then replace the jar and restart. With the central server, update it to 1.1.0 too. Give the permissions for single worlds again under their new name. Never delete the folder <code>plugins/MCRealm/unsaved</code>. It can hold the only copy of items.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.10.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.11.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/10/2/">0.10.2</a></li>
+          <li><a href="0/10/1/">0.10.1</a></li>
+          <li><a href="0/10/0/">0.10.0</a></li>
           <li><a href="0/9/0/">0.9.0</a></li>
           <li><a href="0/8/0/">0.8.0</a></li>
           <li><a href="0/7/1/">0.7.1</a></li>

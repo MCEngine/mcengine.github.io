@@ -28,7 +28,7 @@
         MCAgents is the MCPaimon core plugin. It gives a server one way to reach an AI
         provider, one registry of safe, permission-aware tools, and one place API keys
         live — then hands all of that to the plugins built on top of it. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer on the same server.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.8.0 or newer on the same server.
       </p>
       <div class="btn-row">
         <a class="btn btn--primary" href="https://github.com/MCPaimon/mcagents" target="_blank" rel="noopener">View on GitHub</a>
@@ -83,7 +83,7 @@
         </li>
         <li>
           <h3>One registry of tools</h3>
-          <p>Built-in tools, external scripts, and tools contributed by other plugins all live in one place, so an agent reached through any plugin can call all of them — inside the permission rules of each tool.</p>
+          <p>Built-in tools, external scripts, and tools contributed by other plugins all live in one place, so an agent reached through any plugin can call all of them — inside the permission rules of each tool. A tool that changes something waits until you confirm it with the code MCAgents shows you, because the AI also reads text that other players wrote.</p>
         </li>
         <li>
           <h3>One staged workflow, with caching</h3>
@@ -100,7 +100,7 @@
       <h2>The central API server</h2>
       <p class="section-intro">
         MCAgents can keep its data in a local database, or delegate storage to the
-        central Express.js server that powers the wider MCEngine/MCPaimon ecosystem.
+        central server that powers the wider MCEngine/MCPaimon ecosystem.
       </p>
       <div class="card-grid">
         <div class="card">
@@ -109,7 +109,7 @@
         </div>
         <div class="card">
           <h3>Token-protected</h3>
-          <p>Every request carries a Bearer token, and the server enforces rate limits, so only trusted game servers can read or write agent data.</p>
+          <p>Every request is signed with the key of the game server, and the central server enforces rate limits, so only trusted game servers can read or write agent data.</p>
         </div>
         <div class="card">
           <h3>Shared across servers</h3>
@@ -169,13 +169,13 @@
     <section>
       <h2>Everyday commands</h2>
       <p class="section-intro">
-        The core's own command holds two settings and the version check. Everything a player does
+        The core's own command holds two settings, the confirmation of a tool call and the version check. Everything a player does
         with an agent is a command in the plugin that owns that feature.
       </p>
       <div class="card-grid">
         <div class="card">
           <h3>Your key</h3>
-          <p>Register the OpenRouter key your requests spend. It is encrypted before it is stored, with a secret only this server knows, and it is yours alone &mdash; no plugin built on the core ever sees it.</p>
+          <p>Register the OpenRouter key your requests spend. The command asks for it, and your next chat message is taken as the key without reaching the chat or the log. It is encrypted before it is stored, with a secret only this server knows, and it is yours alone &mdash; no plugin built on the core ever sees it.</p>
         </div>
         <div class="card">
           <h3>Your model</h3>

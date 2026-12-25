@@ -44,7 +44,7 @@ name: mcmultiverse-edit-stored-page
 description: Lets another Minecraft plugin read the items of a stored inventory or ender chest page of MCMultiverse and write them back, without opening it. Use it when your plugin fills a guild chest, checks what is stored or copies a page.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Edit a Stored Page with MCMultiverse
@@ -60,7 +60,7 @@ Not for a page that somebody has open, and not for the items of an online player
 
 ## Prerequisites
 
-- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
 - `plugin.yml` of your plugin names both, so they start first:
 
 ```yaml
@@ -72,7 +72,7 @@ softdepend: [MCLibs, MCMultiverse]
 
 ```groovy
 repositories {
-    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+    ['MCMultiverse/mcmultiverse', 'MCEngine/mclibs'].each { repo -&gt;
         maven {
             url = uri("https://maven.pkg.github.com/${repo}")
             credentials {
@@ -84,17 +84,18 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcmultiverse:api:0.10.0'
-    compileOnly 'io.github.mcmultiverse:common:0.10.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:api:0.11.0'
+    compileOnly 'io.github.mcmultiverse:common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.0'
 }
 ```
 
-  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+  Your Spigot or Paper API dependency stays as it is. Keep all four `compileOnly`: never shade them.
 
 ## Steps
 
-1. Add this class to your plugin. It turns a page of an ender chest into items and back. The stored text is the Base64 form of a Bukkit object stream: the number of slots, then one item or `null` per slot.
+1. Add this class to your plugin. It turns a page of an ender chest into items and back. `StoredItems` of MCLibs writes and reads the stored text. It is compressed, and nothing but items can be read from it, so do not write a reader of your own.
 
    Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
 
@@ -102,17 +103,13 @@ dependencies {
 package com.example.guilds;
 
 import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcengine.mclibs.bukkit.item.StoredItems;
 import io.github.mcmultiverse.mcmultiverse.api.model.PageKind;
 import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
 import org.bukkit.Bukkit;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.util.io.BukkitObjectInputStream;
-import org.bukkit.util.io.BukkitObjectOutputStream;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.util.Base64;
+import java.util.Arrays;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -129,7 +126,9 @@ public final class GuildChestItems {
         }
         MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
         return multiverse.readPage(PageKind.ENDERCHEST, new Account("guild", guildId), page)
-                .thenApply(contents -&gt; contents.map(GuildChestItems::decode).orElseGet(() -&gt; new ItemStack[SLOTS]));
+                .thenApply(contents -&gt; contents
+                        .map(text -&gt; Arrays.copyOf(StoredItems.decode(text, SLOTS), SLOTS))
+                        .orElseGet(() -&gt; new ItemStack[SLOTS]));
     }
 
     /** Replaces the whole page. Completes with false without MCMultiverse. */
@@ -138,35 +137,9 @@ public final class GuildChestItems {
             return CompletableFuture.completedFuture(false);
         }
         MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
-        return multiverse.writePage(PageKind.ENDERCHEST, new Account("guild", guildId), page, encode(items))
+        return multiverse.writePage(PageKind.ENDERCHEST, new Account("guild", guildId), page,
+                        StoredItems.encode(Arrays.copyOf(items, SLOTS)))
                 .thenApply(done -&gt; true);
-    }
-
-    static String encode(ItemStack[] items) {
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        try (BukkitObjectOutputStream out = new BukkitObjectOutputStream(bytes)) {
-            out.writeInt(SLOTS);
-            for (int slot = 0; slot &lt; SLOTS; slot++) {
-                out.writeObject(slot &lt; items.length ? items[slot] : null);
-            }
-        } catch (IOException e) {
-            throw new IllegalStateException("The items could not be written", e);
-        }
-        return Base64.getEncoder().encodeToString(bytes.toByteArray());
-    }
-
-    static ItemStack[] decode(String contents) {
-        ItemStack[] items = new ItemStack[SLOTS];
-        try (BukkitObjectInputStream in = new BukkitObjectInputStream(
-                new ByteArrayInputStream(Base64.getMimeDecoder().decode(contents)))) {
-            int stored = in.readInt();
-            for (int slot = 0; slot &lt; Math.min(stored, SLOTS); slot++) {
-                items[slot] = (ItemStack) in.readObject();
-            }
-        } catch (IOException | ClassNotFoundException e) {
-            throw new IllegalStateException("The items could not be read", e);
-        }
-        return items;
     }
 }
 ```
@@ -194,7 +167,7 @@ All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvi
 | Function | Result |
 |---|---|
 | `CompletableFuture&lt;Optional&lt;String&gt;&gt; readPage(PageKind kind, Account key, int pageNumber)` | The stored Base64 text, or empty when the page was never saved. A page that is open right now may be newer in memory. Pages start at 1. |
-| `CompletableFuture&lt;Void&gt; writePage(PageKind kind, Account key, int pageNumber, String contents)` | Done when stored. Creates the account when it is missing. A page that is open right now is saved again when it closes, which replaces your items. |
+| `CompletableFuture&lt;Void&gt; writePage(PageKind kind, Account key, int pageNumber, String contents)` | Done when stored. Creates the account when it is missing. Fails with `SessionHeldException` (`io.github.mcmultiverse.mcmultiverse.common.account`) while another server uses the account, and for more than 16,000,000 characters. Nothing is stored then. A page that is open right now is saved again when it closes, which replaces your items. |
 
 The types in them:
 

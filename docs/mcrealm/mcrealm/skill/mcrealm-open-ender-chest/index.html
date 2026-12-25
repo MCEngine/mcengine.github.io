@@ -44,7 +44,7 @@ name: mcrealm-open-ender-chest
 description: Lets another plugin open an ender chest page of MCRealm for an online player, such as the shared ender chest of their clan, and keep working without MCRealm. Use it when your plugin has a command or menu that shows shared storage.
 metadata:
   tags: agents/skill plugin/mcrealm
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Open an Ender Chest of MCRealm
@@ -78,7 +78,7 @@ repositories {
         }
     }
     maven {
-        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
         credentials {
             username = System.getenv('GITHUB_ACTOR')
             password = System.getenv('GITHUB_TOKEN')
@@ -87,9 +87,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.10.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.10.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.11.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.1'
 }
 ```
 
@@ -157,7 +157,10 @@ public final class ClanChest {
    - `true` when the page opened, `false` when the viewer is not online on this server.
    - It fails with an `IllegalArgumentException` when no realm has this id.
    - A page outside 1 to the limit of the account opens the nearest page. A missing account is created with one page.
-   - Everyone who views the same page sees and changes the same items.
+   - Everyone who views the same page on this server sees and changes the same items. On Folia one viewer at a time
+     can open a page; the others get a message.
+   - A page is open on one server at a time. While another server uses the account, the future fails and the viewer is
+     told to try again.
 
 - `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns the data. `Account.player(uuid)`
   is a player. A type of your own, such as `clan`, is lower-case letters, digits and `_`, starts with a letter

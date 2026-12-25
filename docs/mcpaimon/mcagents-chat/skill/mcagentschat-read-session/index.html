@@ -80,7 +80,7 @@ repositories {
         }
     }
     maven {
-        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
         credentials {
             username = System.getenv('GITHUB_ACTOR')
             password = System.getenv('GITHUB_TOKEN')
@@ -89,8 +89,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.12.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.13.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
 }
 ```
 
@@ -115,7 +115,7 @@ import java.util.UUID;
 /** The only class of this plugin that reads AI chats. */
 public final class AiStatus {
 
-    /** @return a short status such as "AI Chat Mode, 2 answers", or "" without a session */
+    /** @return a short status such as "AI Chat Mode, 2 remembered answers", or "" without a session */
     public String status(UUID playerId) {
         MCAgentsChatProvider chat = chat();
         if (chat == null || !chat.isOpen(playerId)) {
@@ -124,7 +124,7 @@ public final class AiStatus {
         String mode = chat.mode(playerId).map(ChatSessions.Mode::displayName).orElse("");
         List&lt;ChatTurn&gt; turns = chat.history(playerId);
         String waiting = chat.isAwaitingReply(playerId) ? ", waiting" : "";
-        return mode + ", " + turns.size() / 2 + " answers" + waiting;
+        return mode + ", " + turns.size() / 2 + " remembered answers" + waiting;
     }
 
     /** The API of MCAgentsChat, or null on a server without it. Looked up at every call. */
@@ -144,7 +144,7 @@ public final class AiStatus {
 |---|---|
 | `boolean isOpen(UUID sessionId)` | True while a session is open in either mode |
 | `Optional&lt;ChatSessions.Mode&gt; mode(UUID sessionId)` | `CHAT` or `ASK`, empty without a session. `displayName()` of a mode is `AI Chat Mode` or `AI Ask Mode` |
-| `List&lt;ChatTurn&gt; history(UUID sessionId)` | An unchangeable copy, oldest first. Empty in `ASK` mode |
+| `List&lt;ChatTurn&gt; history(UUID sessionId)` | An unchangeable copy, oldest first, of the last 20 exchanges or 32,000 characters. Empty in `ASK` mode |
 | `boolean isAwaitingReply(UUID sessionId)` | True while a player waits for an answer. Always false for the server |
 
 3. The types: `io.github.mcengine.mclibs.api.agent.ChatTurn(String role, String content)` with the role `user` or
@@ -161,7 +161,7 @@ A session id is the player's UUID. The server's own session, which the console u
 ## Verification
 
 1. Without a session `status` is empty.
-2. Type `/chat` and send a line. After the answer `status` is `AI Chat Mode, 1 answers`.
+2. Type `/chat` and send a line. After the answer `status` is `AI Chat Mode, 1 remembered answers`.
 3. Remove MCAgentsChat and start again. Your plugin starts with no error.
 </div>
     </section>

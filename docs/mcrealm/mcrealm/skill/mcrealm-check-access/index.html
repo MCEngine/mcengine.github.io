@@ -44,7 +44,7 @@ name: mcrealm-check-access
 description: Lets another plugin ask MCRealm whether a player may enter a realm or a world, and why not. Use it when your plugin teleports players or shows a menu of places to go.
 metadata:
   tags: agents/skill plugin/mcrealm
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Check Access with MCRealm
@@ -80,7 +80,7 @@ repositories {
         }
     }
     maven {
-        url = 'https://maven.pkg.github.com/MCEngine/plugin-libs'
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
         credentials {
             username = System.getenv('GITHUB_ACTOR')
             password = System.getenv('GITHUB_TOKEN')
@@ -89,9 +89,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.10.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.10.0'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.11.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.1'
 }
 ```
 
@@ -104,6 +104,8 @@ dependencies {
 ```java
 package com.example.yourplugin;
 
+import io.github.mcengine.mclibs.api.access.AccessDecision;
+import io.github.mcengine.mclibs.api.access.AccessOutcome;
 import io.github.mcengine.mclibs.api.account.Account;
 import io.github.mcrealm.mcrealm.api.models.AccessSubject;
 import io.github.mcrealm.mcrealm.api.models.Realm;
@@ -127,11 +129,20 @@ public final class RealmAccess {
         Realm realm = mcrealm.realmOfWorld(worldName);
         CompletableFuture&lt;Boolean&gt; realmAllows = realm.id().equals(mcrealm.globalRealm().id())
                 ? CompletableFuture.completedFuture(true)
-                : mcrealm.checkAccess(AccessSubject.realm(realm.id()), player).thenApply(decision -&gt; decision.allowed());
+                : mcrealm.checkAccess(AccessSubject.realm(realm.id()), player)
+                        .thenApply(decision -&gt; allowed(realm, player, decision));
         return realmAllows.thenCompose(allowed -&gt; !allowed || mcrealm.world(worldName).isEmpty()
                 ? CompletableFuture.completedFuture(allowed)
                 : mcrealm.checkAccess(AccessSubject.world(mcrealm.world(worldName).get().id()), player)
                         .thenApply(decision -&gt; decision.allowed()));
+    }
+
+    /** A personal realm is private: others than the owner need a rule that lets them in. */
+    private static boolean allowed(Realm realm, Account player, AccessDecision decision) {
+        if (!realm.realmType().equals("personal") || player.equals(realm.owner())) {
+            return decision.allowed();
+        }
+        return decision.outcome() == AccessOutcome.ALLOWED || decision.outcome() == AccessOutcome.MEMBERSHIP;
     }
 
     /** The API of MCRealm, or null on a server without it. Looked up at every call. */
@@ -149,6 +160,9 @@ public final class RealmAccess {
    - The answer for a world does not include its realm, so ask for both.
    - The global realm is never closed and MCRealm checks no rule for it.
    - A closed place refuses everyone. A `deny` rule beats every other rule, and an `allow` rule beats a `require` rule.
+   - A personal realm, with the type `personal`, is private: MCRealm lets others than its owner in only with the outcome
+     `ALLOWED` or `MEMBERSHIP`. `checkAccess` answers `OPEN` for them when no rule exists, so look at the owner yourself,
+     as the class above does.
    - Permissions are not looked at. MCRealm lets a player in without asking when they have
      `mcrealm.mcrealm.realm.open` for a realm or `mcrealm.mcrealm.world.open` for a world.
 

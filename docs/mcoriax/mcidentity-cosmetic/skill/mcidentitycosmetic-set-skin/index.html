@@ -82,8 +82,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.11.0'
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.11.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.12.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.12.0'
 }
 ```
 
@@ -109,11 +109,12 @@ public final class SkinSetter {
     private final MCIdentityCosmeticProvider cosmetics =
             Bukkit.getServicesManager().load(MCIdentityCosmeticProvider.class);
 
-    public CompletableFuture&lt;Void&gt; give(UUID playerUuid) {
+    /** The skin is the Base64 "textures" value of a player profile or a head website. */
+    public CompletableFuture&lt;Void&gt; give(UUID playerUuid, String skin) {
         if (cosmetics == null) {
             return CompletableFuture.failedFuture(new IllegalStateException("MCIdentityCosmetic is not enabled"));
         }
-        return cosmetics.saveSkin(playerUuid, "eyJ0ZXh0dXJlcyI6e319");
+        return cosmetics.saveSkin(playerUuid, skin);
     }
 
     public CompletableFuture&lt;Void&gt; clear(UUID playerUuid) {
@@ -129,7 +130,7 @@ public final class SkinSetter {
 
 ```java
 if (getServer().getPluginManager().isPluginEnabled("MCIdentityCosmetic")) {
-    new SkinSetter().give(java.util.UUID.randomUUID());
+    new SkinSetter().clear(java.util.UUID.randomUUID());
 }
 ```
 
@@ -137,11 +138,13 @@ if (getServer().getPluginManager().isPluginEnabled("MCIdentityCosmetic")) {
 
    - `CompletableFuture&lt;Void&gt; saveSkin(UUID playerUuid, String skin)`. A null UUID throws `NullPointerException`.
    - `null` clears the skin. A blank text reads back as no skin. The aura is not changed.
-   - The value is a Base64 head texture. MCIdentityCosmetic stores it as given and never parses it.
-   - A failed write is logged as a warning and the future still completes. Read it back with
-     `getCosmetics(playerUuid)` (a future with `Cosmetics(String skin, String aura)`) when you must be sure.
+   - The value is a Base64 head texture. It must name a skin on `textures.minecraft.net`; any other value
+     throws `IllegalArgumentException`.
+   - The future fails when the storage failed. `getCosmetics(playerUuid)` gives a future with
+     `Cosmetics(String skin, String aura)`.
    - Call it from any thread. The future completes on a storage thread.
-   - Two writes of the same field for one player within milliseconds can be stored in either order.
+   - Two writes of the same field for one player within milliseconds can be stored in either order, so
+     wait for the first future.
 
 ## Without MCIdentityCosmetic
 

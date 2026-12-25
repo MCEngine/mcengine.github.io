@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCEconomy 3.5.0 — change log — MCClauneck</title>
+  <meta name="description" content="What changed in version 3.5.0 of MCEconomy.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "mceconomy";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcclauneck/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcclauneck/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="container stack">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../../../../">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../../">MCEconomy</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../">Change log</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">3.5.0</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">MCEconomy · permalink</span>
+        <h1>Version 3.5.0</h1>
+        <p class="lead">Fixes from a security check of the plugin. The most important one: money can no longer appear twice when the central server is busy.</p>
+      </section>
+
+      <div class="logs-layout">
+        <div class="logs-main">
+          <article class="log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">3.5.0</span>
+              <span class="log-entry__date">2026-12-25</span>
+            </div>
+            <p>Fixes from a security check of the plugin. The most important one: money can no longer appear twice when the central server is busy.</p>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+              <ul>
+                <li>With the central server, a payment is one request with its own number. When the answer is lost, MCEconomy sends the same request again, and the server counts it once. Before, a player could sell an item and get both the money and the item.</li>
+                <li>With the central server, two game servers that change one balance at the same time no longer overwrite each other. Spent money cannot come back.</li>
+                <li>When MySQL or PostgreSQL loses the connection at the last step, MCEconomy looks whether the payment was stored before it reports a failure.</li>
+                <li>Stopping the server waits at most 10 seconds for payments that are still running.</li>
+                <li>Repeating <code>/balance</code> quickly starts no second read, and reading a balance writes nothing.</li>
+                <li><code>/pay</code> and its tab completion no longer show hidden players.</li>
+                <li>On MongoDB, two servers that start together no longer create the same currency twice.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul>
+                <li>An unknown <code>database.type</code> stops the plugin with a clear message. Before, a typing mistake opened a new, empty economy.</li>
+                <li>MySQL and PostgreSQL connections are encrypted when the database can do it. The new key <code>ssl: true</code> also checks its certificate.</li>
+                <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <p>Needs MCLibs 0.7.0 or newer. Update MCLibs first, then replace the jar and restart. With <code>database.type: central</code>, update the central server to 1.1.0 at the same time. An older one refuses every payment.</p>
+            </section>
+          </article>
+        </div>
+
+        <aside class="logs-nav" aria-label="Versions">
+          <h2>Versions</h2>
+          <ul>
+            <li><a href="../../../3/5/1/">3.5.1 <span class="pill">Latest</span></a></li>
+            <li class="is-current"><a href="./">3.5.0</a></li>
+            <li><a href="../../../3/4/0/">3.4.0</a></li>
+            <li><a href="../../../3/3/1/">3.3.1</a></li>
+            <li><a href="../../../3/3/0/">3.3.0</a></li>
+            <li><a href="../../../3/2/0/">3.2.0</a></li>
+            <li><a href="../../../3/1/0/">3.1.0</a></li>
+            <li><a href="../../../3/0/1/">3.0.1</a></li>
+            <li><a href="../../../3/0/0/">3.0.0</a></li>
+            <li><a href="../../../1/1/0/">1.1.0</a></li>
+            <li><a href="../../../1/0/0/">1.0.0</a></li>
+          </ul>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

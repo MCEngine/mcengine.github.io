@@ -50,7 +50,7 @@
 
     <section class="section">
       <h2>Internal gameplay listeners</h2>
-      <p>Alongside the public events, MCIdentity runs a set of modular gameplay listeners that award profession experience for what players do. They are grouped by category so each stays focused on one kind of action, and every reward respects anti-farm safeguards (location-once rewards, rate limiting, and vanilla gating). The exact EXP values are set per profession in each profession's file — see <a href="../profession/">Professions &amp; EXP</a>.</p>
+      <p>Alongside the public events, MCIdentity runs a set of modular gameplay listeners that award profession experience for what players do. They are grouped by category so each stays focused on one kind of action, and every reward respects anti-farm safeguards (location-once rewards, rate limiting, and vanilla gating). A block that a player placed gives nothing, an item counts only when it is really made and taken, and fighting counts only for real mobs, not for players, pets or mobs of spawners and eggs. The exact EXP values are set per profession in each profession's file — see <a href="../profession/">Professions &amp; EXP</a>.</p>
       <div class="listener-cat">
         <div class="listener-cat__item"><h3>EXP-gain listeners</h3><p>Modular listeners grouped by category (combat, defense, gathering, crafting, exploration, farming, and more) translate player actions into profession EXP according to each profession's configuration.</p></div>
         <div class="listener-cat__item"><h3>Stats and menu listeners</h3><p>Handle the menus, load a player's data when they join, and apply the effects of stats, such as extra damage from strength and dodging from agility.</p></div>

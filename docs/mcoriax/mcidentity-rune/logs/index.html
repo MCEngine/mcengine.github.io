@@ -29,21 +29,29 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.12.0</span>
+          <span class="log-entry__version">0.13.0</span>
           <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2026-12-24</span>
+          <span class="log-entry__date">2026-12-25</span>
         </div>
-        <p>MCIdentityRune runs as soon as it is installed. Nothing has to be switched on.</p>
+        <p>Fixes from a security check of the plugin. A rune can no longer be in two slots, and a failed save is told to the player.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+          <ul>
+            <li>The same rune could be put into two slots, or a second server could replace a filled slot.</li>
+            <li>A save that failed was shown as done. The player now reads that it could not be saved.</li>
+            <li><code>/rune register</code> said "Registered" for a code that already existed. It now says that nothing changed.</li>
+          </ul>
+        </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--improve">Changed</span></h3>
           <ul>
-            <li>The <code>enable</code> key is gone from <code>config.yml</code>. The plugin always runs.</li>
-            <li>Data is kept in SQLite, a file in the folder of the plugin, unless <code>database.type</code> names another storage.</li>
+            <li>MySQL and PostgreSQL connections are encrypted when the database can do it. The new key <code>ssl: true</code> also checks the certificate.</li>
+            <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-          <p>Replace the jar and restart. An <code>enable</code> key in an old <code>config.yml</code> is ignored. <strong>A server that had <code>enable: false</code> now runs the plugin.</strong> Remove the jar to keep it off.</p>
+          <p>Needs MCLibs 0.8.0 and MCIdentity 7.0.0 or newer. Update them first, then replace the jar and restart. Drop the rune tables of a test server once, because they have new rules.</p>
         </section>
       </article>
 
