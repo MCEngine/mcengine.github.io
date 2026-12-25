@@ -30,11 +30,11 @@
       <h1>MCMultiverse</h1>
       <p class="lead">MCMultiverse makes one universe out of many worlds. An account's inventory pages, equipment and ender chest pages are the same in every world and on every server that shares the database.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.10.0</span>
+        <span class="badge">v0.11.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.5.0+</span>
+        <span class="badge">Needs MCLibs 0.8.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="https://github.com/MCMultiverse/mcmultiverse" target="_blank" rel="noopener">Source on GitHub</a>
@@ -73,6 +73,23 @@
     </section>
 
     <section class="panel">
+      <h2 class="section-title">Worlds load when they are needed</h2>
+      <p>MCMultiverse knows every world of the server, but only the overworld, the nether and the end load at
+        the start. Another world loads by command, or when a player wants to go there: the player waits until
+        the world is ready and then moves. A world without players is unloaded after 5 minutes, which you can
+        change or turn off with <code>worlds.unload_after_minutes</code>. Farms in an unloaded world stand
+        still. Folia cannot load or unload a world while it runs.</p>
+      <p>A world lies in the folder <code>world/dimensions/minecraft/{world name}/</code> of the server.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">What a death costs</h2>
+      <p>Each world has the setting <code>drop_on_death</code>. It is off by default, so nobody loses items. When it
+        is on, a death in that world drops the items of all inventory pages. The ender chest never drops.
+        This setting decides, not the game rule <code>keepInventory</code>.</p>
+    </section>
+
+    <section class="panel">
       <h2 class="section-title">Commands</h2>
       <table>
         <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -82,6 +99,8 @@
           <tr><td><code>/mcmultiverse world list|info</code></td><td>Lists worlds, or shows one with its status and rules.</td></tr>
           <tr><td><code>/mcmultiverse world rule &lt;name&gt; ...</code></td><td>Reads or changes who may enter a world.</td></tr>
           <tr><td><code>/mcmultiverse world access &lt;name&gt;</code></td><td>Takes you to a world if its rules let you in.</td></tr>
+          <tr><td><code>/mcmultiverse load|unload &lt;world&gt;</code></td><td>Loads a world, or saves and unloads it.</td></tr>
+          <tr><td><code>/mcmultiverse drop_on_death &lt;world&gt; &lt;true|false&gt;</code></td><td>Chooses whether a death in the world drops items.</td></tr>
           <tr><td><code>/mcmultiverse membership ...</code></td><td>Sets, clears or shows a player's membership type.</td></tr>
           <tr><td><code>/mcmultiverse version check</code></td><td>Tells you whether a newer version exists.</td></tr>
         </tbody>
@@ -93,19 +112,21 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCMultiverse-0.10.0.jar</code> from the
+      <p>Download <code>MCMultiverse-0.11.0.jar</code> from the
         <a href="https://github.com/MCMultiverse/mcmultiverse/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer beside it and does not start without it.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.8.0 or newer beside it and does not start without it.
         Storage is SQLite by default; MySQL, PostgreSQL and the MCEngine central server are also
         supported. For the central server, set its address and API key in the central block of the
         config or in the MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables;
+        the server must be 1.1.0 or newer, and
         issued keys sign every request with ML-DSA-65, a post-quantum signature.</p>
       <div class="callout callout--warn">
         <span class="callout__icon" aria-hidden="true">&#9888;</span>
         <div class="callout__body">
           <p>MCMultiverse and <a href="../../mcrealm/mcrealm/">MCRealm</a> share their tables by name, so a server runs one of the two, never both. MCMultiverse disables itself when MCRealm is enabled.</p>
           <p><strong>On a world that players already use:</strong> MCMultiverse keeps the items itself and never uses the normal inventory. A player without stored items starts with an empty inventory, so the first join after the install deletes what a player carries. Let players put their items in chests before the install.</p>
+          <p>MCMultiverse cannot read a database from before 0.11.0. Use an empty database. Servers that share one database need different values of <code>level-name</code>.</p>
           <p>While the items load, black glass panes fill the inventory and the player cannot pick up or use an item. An item on the ground stays there until the load ends.</p>
         </div>
       </div>

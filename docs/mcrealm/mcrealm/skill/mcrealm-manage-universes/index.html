@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Universes of MCRealm — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin create a universe in a realm of MCRealm, delete an empty one and move worlds between universes. Use it when your plugin sorts worlds into groups, such as one universe for each season or team.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Manage Universes of MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCRealm</span>
+      <h1>Manage Universes of MCRealm</h1>
+      <p class="lead">Lets another plugin create a universe in a realm of MCRealm, delete an empty one and move worlds between universes. Use it when your plugin sorts worlds into groups, such as one universe for each season or team.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcrealm-manage-universes/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcrealm-manage-universes/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcrealm-manage-universes
+description: Lets another plugin create a universe in a realm of MCRealm, delete an empty one and move worlds between universes. Use it when your plugin sorts worlds into groups, such as one universe for each season or team.
+metadata:
+  tags: agents/skill plugin/mcrealm
+  updated: "2026-12-25"
+---
+
+# Manage Universes of MCRealm
+
+MCRealm sorts the worlds of a realm into universes. A world name is unique only inside its universe, so `islands/arena` and `mines/arena` are two worlds of one realm. This skill creates and deletes universes and moves worlds.
+
+## When to Use
+
+- Your plugin makes a group of worlds of its own in a realm.
+- Your plugin moves a world it created into the right realm.
+
+Not for separating items: the items of a player belong to the realm, and are the same in all its universes.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin. MCRealm needs MCLibs, and you use types of both:
+
+```yaml
+softdepend: [MCLibs, MCRealm]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. MCRealm is private, so the account needs access to it.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCRealm/mcrealm'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.11.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.1'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class:
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcrealm.mcrealm.api.models.Realm;
+import io.github.mcrealm.mcrealm.api.models.Universe;
+import io.github.mcrealm.mcrealm.common.MCRealmProvider;
+
+import org.bukkit.Bukkit;
+import org.bukkit.World;
+
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Puts worlds of this plugin into a universe. */
+public final class WorldGroups {
+
+    /** @return a future with true when the world is in the universe afterwards, false without MCRealm or the realm */
+    public CompletableFuture&lt;Boolean&gt; move(World world, String realmName, String universeName) {
+        MCRealmProvider mcrealm = mcrealm();
+        Optional&lt;Realm&gt; realm = mcrealm == null ? Optional.empty() : mcrealm.realmByName(realmName);
+        if (realm.isEmpty()) {
+            return CompletableFuture.completedFuture(false);
+        }
+        UUID worldId = world.getUID();
+        return universe(mcrealm, realm.get().id(), universeName)
+                .thenCompose(universe -&gt; mcrealm.assignWorld(worldId, universe.id()))
+                .thenApply(moved -&gt; true);
+    }
+
+    private static CompletableFuture&lt;Universe&gt; universe(MCRealmProvider mcrealm, UUID realmId, String name) {
+        return mcrealm.universesOfRealm(realmId).stream()
+                .filter(universe -&gt; universe.name().equalsIgnoreCase(name)).findFirst()
+                .map(CompletableFuture::completedFuture)
+                .orElseGet(() -&gt; mcrealm.createUniverse(realmId, name));
+    }
+
+    /** The API of MCRealm, or null on a server without it. Looked up at every call. */
+    private static MCRealmProvider mcrealm() {
+        return Bukkit.getPluginManager().isPluginEnabled("MCRealm")
+                ? Bukkit.getServicesManager().load(MCRealmProvider.class) : null;
+    }
+}
+```
+
+2. Call `move` on the thread that owns the world, after the world has loaded. MCRealm registers every world that loads in
+   the universe `main` of the realm `global`, a moment after the load. A world it does not know yet makes the future
+   fail: try again a second later.
+
+3. The signatures:
+
+   - `CompletableFuture&lt;Universe&gt; createUniverse(UUID realmId, String universeName)`: lower-case letters, digits, `_` or
+     `-`, at most 64. A name that the realm has already is refused.
+   - `CompletableFuture&lt;Void&gt; deleteUniverse(UUID universeId)`: refuses `main` and a universe with worlds.
+   - `CompletableFuture&lt;Void&gt; assignWorld(UUID worldId, UUID universeId)`: the world keeps its name and folder. A
+     universe that has a world of that name refuses it. When the realm changes too, players inside get their items of
+     the new realm.
+
+- `io.github.mcrealm.mcrealm.api.models.Universe(UUID id, UUID realmId, String name)`. `isMain()` is `true` for the
+  universe that every realm has.
+
+These functions may be called on any thread and never block. Their futures can complete on another thread:
+do not touch a player, a world or an inventory there. Go back to the thread of the player first, on Folia with the
+scheduler of the entity. Never call `join()` or `get()` on a game thread.
+
+A future fails with an `IllegalStateException` when MCRealm refuses, with a message you can show, and with the
+exception of the database or HTTP client when the storage cannot be reached. `whenComplete` gives you a
+`CompletionException` with that error as its cause.
+
+## Without MCRealm
+
+`move` gives `false`, and the world stays a normal world. The provider is also missing when MCRealm could not reach its storage at start.
+
+## Verification
+
+1. Call `move` for a loaded world. `/mcrealm world list &lt;realm&gt; &lt;universe&gt;` shows it.
+2. Run `/mcrealm universe delete &lt;realm&gt; &lt;universe&gt;`. It is refused, because the universe has a world.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCRealm</a>
+      <a class="btn" href="../../">About MCRealm</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

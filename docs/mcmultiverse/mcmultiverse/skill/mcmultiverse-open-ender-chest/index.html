@@ -44,12 +44,12 @@ name: mcmultiverse-open-ender-chest
 description: Lets another Minecraft plugin open a shared ender chest page of a player, guild or clan through MCMultiverse, and keep working when it is not installed. Use it when your plugin needs a storage page that several players see live and that is kept in the database.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Open a Shared Ender Chest with MCMultiverse
 
-Shows one ender chest page of any account to an online player. MCMultiverse stores the items, and every viewer of a page sees the same live contents.
+Shows one ender chest page of any account to an online player. MCMultiverse stores the items, and every viewer of a page sees the same live contents. While a page is open, the account belongs to that server. On Folia a page has one viewer at a time.
 
 ## When to Use
 
@@ -60,7 +60,7 @@ Not for reading or filling a page without showing it.
 
 ## Prerequisites
 
-- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
 - `plugin.yml` of your plugin names both, so they start first:
 
 ```yaml
@@ -72,7 +72,7 @@ softdepend: [MCLibs, MCMultiverse]
 
 ```groovy
 repositories {
-    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+    ['MCMultiverse/mcmultiverse', 'MCEngine/mclibs'].each { repo -&gt;
         maven {
             url = uri("https://maven.pkg.github.com/${repo}")
             credentials {
@@ -84,9 +84,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcmultiverse:api:0.10.1'
-    compileOnly 'io.github.mcmultiverse:common:0.10.1'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:api:0.11.0'
+    compileOnly 'io.github.mcmultiverse:common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
 }
 ```
 
@@ -137,7 +137,7 @@ All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvi
 
 | Function | Result |
 |---|---|
-| `CompletableFuture&lt;Boolean&gt; openEnderChest(UUID viewer, Account key, int pageNumber)` | `true` when the page opened. `false` when the player is not online, the page is above the limit of the account, or the contents could not be read. MCMultiverse tells an online player the reason in chat. Pages start at 1. |
+| `CompletableFuture&lt;Boolean&gt; openEnderChest(UUID viewer, Account key, int pageNumber)` | `true` when the page opened. `false` when the player is not online, the page is above the limit of the account, another server has the account in use, or the contents could not be read. MCMultiverse tells an online player the reason in chat. Pages start at 1. |
 
 The types in them:
 
@@ -155,7 +155,7 @@ The types in them:
 
 ## Verification
 
-1. Open the chest as two members at once. An item that one puts in appears for the other.
+1. On Spigot or Paper, open the chest as two members at once. An item that one puts in appears for the other.
 2. Close it, restart the server and open it again. The item is still there.
 3. Open page 2 of a new guild. The result is `false`, and the player reads how many pages there are.
 </div>

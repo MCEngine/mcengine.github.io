@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Drop on Death with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin decide per world of MCMultiverse whether a player who dies drops every inventory page or keeps all items. Use it when your plugin makes an arena, a hardcore world, a war or a safe event world.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Set Drop on Death with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Set Drop on Death with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin decide per world of MCMultiverse whether a player who dies drops every inventory page or keeps all items. Use it when your plugin makes an arena, a hardcore world, a war or a safe event world.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-set-drop-on-death/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-set-drop-on-death/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-set-drop-on-death
+description: Lets another Minecraft plugin decide per world of MCMultiverse whether a player who dies drops every inventory page or keeps all items. Use it when your plugin makes an arena, a hardcore world, a war or a safe event world.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-25"
+---
+
+# Set Drop on Death with MCMultiverse
+
+Every world has one setting for death. With `true` a player drops the equipment and the items of every inventory page. With `false`, the default, nothing drops. The game rule `keepInventory` has no say.
+
+## When to Use
+
+- Your plugin starts a war, and players shall lose their items while it runs.
+- Your event world must never cost anyone an item.
+
+Not for graves or other ways to keep items. The ender chest never drops.
+
+## Prerequisites
+
+- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/mclibs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.11.0'
+    compileOnly 'io.github.mcmultiverse:common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.war;
+
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+
+import java.util.concurrent.CompletableFuture;
+
+/** Makes death cost the items of a player while a war runs, when the server has MCMultiverse. */
+public final class WarWorld {
+
+    /** Completes with true when the setting is stored. */
+    public CompletableFuture&lt;Boolean&gt; setDropOnDeath(String worldName, boolean drop) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.setDropOnDeath(worldName, drop).thenApply(world -&gt; world.dropOnDeath() == drop);
+    }
+}
+```
+
+2. Tell the players before you turn it on, and turn it off when the war ends:
+
+```java
+warWorld.setDropOnDeath("battlefield", true).whenComplete((stored, error) -&gt; {
+    if (error != null) {
+        getLogger().warning("Drop on death was not changed: " + error);
+    }
+});
+```
+
+   In your own `PlayerDeathEvent` listener, do not set `keepInventory`. MCMultiverse decides it from the setting of the world.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `boolean dropOnDeath(String name)` | The setting, from memory. `false` for a world that is not registered. |
+| `CompletableFuture&lt;WorldRecord&gt; setDropOnDeath(String name, boolean dropOnDeath)` | The stored world. It counts at once on this server. Another server that shares the database reads it when it starts. Fails when the world is not registered. |
+
+The types in them:
+
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status, boolean dropOnDeath)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: the owner of a world.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+
+## Without MCMultiverse
+
+`setDropOnDeath` completes with `false`. Set the game rule `keepInventory` of the world then.
+
+## Verification
+
+1. Fill two inventory pages, call `setDropOnDeath(worldName, true)` and die in that world. The items of both pages lie where you died.
+2. Call it with `false` and die again. You keep everything.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

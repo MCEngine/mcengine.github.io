@@ -44,7 +44,7 @@ name: mcmultiverse-restrict-world
 description: Lets another Minecraft plugin decide who may enter a world of MCMultiverse with require, allow and deny rules, and ask whether a player may enter. Use it when your plugin makes a members-only, private or guild world.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Restrict a World with MCMultiverse
@@ -60,7 +60,7 @@ Not for moving a player into a world.
 
 ## Prerequisites
 
-- MCMultiverse 0.5.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs.
+- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
 - `plugin.yml` of your plugin names both, so they start first:
 
 ```yaml
@@ -72,7 +72,7 @@ softdepend: [MCLibs, MCMultiverse]
 
 ```groovy
 repositories {
-    ['MCMultiverse/mcmultiverse', 'MCEngine/plugin-libs'].each { repo -&gt;
+    ['MCMultiverse/mcmultiverse', 'MCEngine/mclibs'].each { repo -&gt;
         maven {
             url = uri("https://maven.pkg.github.com/${repo}")
             credentials {
@@ -84,9 +84,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcmultiverse:api:0.10.1'
-    compileOnly 'io.github.mcmultiverse:common:0.10.1'
-    compileOnly 'io.github.mcengine:plugin-libs-api:0.5.0'
+    compileOnly 'io.github.mcmultiverse:api:0.11.0'
+    compileOnly 'io.github.mcmultiverse:common:0.11.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
 }
 ```
 
@@ -173,7 +173,7 @@ All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvi
 
 | Function | Result |
 |---|---|
-| `Optional&lt;WorldRecord&gt; world(String name)` | A registered world by its exact name, from memory. `world(UUID id)` finds it by id. |
+| `Optional&lt;WorldRecord&gt; world(String name)` | A registered world by its name, from memory. Upper and lower case count as the same. `world(UUID id)` finds it by id. |
 | `CompletableFuture&lt;List&lt;AccessRule&gt;&gt; accessRules(UUID worldId)` | Every rule of the world. Empty means open to everyone. |
 | `CompletableFuture&lt;List&lt;AccessRule&gt;&gt; replaceAccessRules(UUID worldId, List&lt;AccessRule&gt; rules)` | The stored rules. An empty list opens the world to everyone. |
 | `CompletableFuture&lt;Boolean&gt; addAccessRule(UUID worldId, AccessRule rule)` | `true` when added, `false` when the world had it. |
@@ -183,7 +183,7 @@ All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvi
 The types in them:
 
 - `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player. `type` is lower-case snake_case, starts with a letter and has at most 50 characters. Choose your own, such as `guild` or `clan`.
-- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status, boolean dropOnDeath)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
 - `io.github.mcengine.mclibs.api.access.AccessRule(AccessRuleKind kind, String membershipType, Account account)`: make one with `AccessRule.require(String membershipType)`, `AccessRule.allow(Account account)` or `AccessRule.deny(Account account)`. The kinds in `AccessRuleKind` are `REQUIRE`, `ALLOW` and `DENY`.
@@ -198,7 +198,7 @@ The types in them:
 4. With one or more require rules, the account needs an active membership of one of those types.
 5. Without a require rule everyone may enter. An allow rule alone does not close a world.
 
-The rules are checked when a player enters through MCMultiverse. A teleport by the server or by another plugin is stopped only when the world is closed. Changed rules do not move out the players who are inside. The functions that take a `worldId` fail when there is no such world.
+The rules are checked whenever a player gets into the world, also by a portal, a bed, a join or the teleport of another plugin. Whoever is refused is sent to the main world. Changed rules also count for players who are inside, with the next autosave. The main world keeps everyone, and so does the permission `mcmultiverse.mcmultiverse.world.rule`. The functions that take a `worldId` fail when there is no such world.
 
 ## Threads and Failures
 
