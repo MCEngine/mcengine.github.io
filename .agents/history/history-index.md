@@ -10,6 +10,7 @@ updated: 2026-12-26
 
 ## 2026
 
+- 2026-12-26: [[2026-12-26-mcagents-tab-completion|MCAgents Tab Completion]]
 - 2026-12-26: [[2026-12-26-settings-ask-and-mcparty|Settings, Ask and MCParty]]
 - 2026-12-26: [[2026-12-26-mclibs-and-security|MCLibs Name and Security Releases]]
 - 2026-12-25: [[2026-12-25-empty-first-inventory-pages|Empty First Inventory Pages]]
