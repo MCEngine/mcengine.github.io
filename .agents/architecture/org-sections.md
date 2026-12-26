@@ -15,13 +15,14 @@ source-paths:
   - docs/mcbelith/
   - docs/mcrealm/
   - docs/mcmultiverse/
+  - docs/mcbarbatos/
   - docs/mcseere/
   - docs/mcvassago/
   - docs/mcipos/
   - docs/mcnaberius/
   - docs/mcbelial/
   - docs/mcvalac/
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Org Sections
@@ -37,6 +38,7 @@ updated: 2026-12-24
 | `docs/mcbelith/` | `mcpass/` with modules and logs |
 | `docs/mcrealm/` | `mcrealm/` with `api/`, `common/`, `bukkit/`, `logs/` |
 | `docs/mcmultiverse/` | `mcmultiverse/` with `api/`, `common/`, `bukkit/`, `logs/` |
+| `docs/mcbarbatos/` | `mcparty/` with `api/`, `common/`, `bukkit/`, `logs/` |
 | `docs/mcseere/`, `docs/mcvassago/`, `docs/mcipos/`, `docs/mcnaberius/`, `docs/mcbelial/`, `docs/mcvalac/` | `mcpackage/`, `mclog/`, `mcstory/`, `mcmembership/`, `mcachievement/` and `mcbackpack/`: one page and logs each |
 | `docs/{org}/extension/` | Redirect stubs to the addresses the plugins have now |
 | `docs/github/`, `docs/gitlab/`, `docs/mcengine/{github,gitlab}/` | Redirect stubs to `/mcengine/mclibs/common/` and the MCLibs change log, because the libraries joined MCLibs 0.2.0 |

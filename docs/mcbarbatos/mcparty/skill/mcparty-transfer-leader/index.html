@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transfer the Party Leader — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin make another member the leader of a party in MCParty. Use it for a menu button or when a leader goes away. Only a member of the party can become the leader.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcbarbatos";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCParty</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Transfer the Party Leader</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCParty</span>
+      <h1>Transfer the Party Leader</h1>
+      <p class="lead">Lets another plugin make another member the leader of a party in MCParty. Use it for a menu button or when a leader goes away. Only a member of the party can become the leader.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcparty-transfer-leader/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcparty-transfer-leader/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcparty-transfer-leader
+description: Lets another plugin make another member the leader of a party in MCParty. Use it for a menu button or when a leader goes away. Only a member of the party can become the leader.
+metadata:
+  tags: agents/skill plugin/mcparty
+  updated: "2026-12-26"
+---
+
+# Transfer the Party Leader
+
+MCParty keeps groups of players with a leader. This skill hands over the lead.
+
+## When to Use
+
+- Your plugin has a button that makes a member the leader.
+- Your plugin replaces a leader who is away.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- MCLibs and MCParty on the server.
+- `plugin.yml` of your plugin. Use `depend` instead when your plugin is useless without MCParty.
+
+```yaml
+softdepend: [MCParty]
+```
+
+- `build.gradle` of your plugin. `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a GitHub account and a token with `read:packages`.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCBarbatos/mcparty'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcbarbatos:mcparty-api:0.1.0'
+    compileOnly 'io.github.mcbarbatos:mcparty-common:0.1.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class `PartyLead`. With `softdepend`, touch it only when `Bukkit.getPluginManager().isPluginEnabled("MCParty")` is true.
+
+```java
+package com.example.yourplugin;
+
+import io.github.mcbarbatos.mcparty.common.MCPartyProvider;
+import io.github.mcbarbatos.mcparty.common.PartyException;
+
+import java.util.concurrent.CompletionException;
+
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+/** Hands over the lead. */
+public final class PartyLead {
+
+    /** Makes a member the leader. */
+    public void handOver(Player leader, String memberName) {
+        provider().transferLeader(leader.getUniqueId(), memberName).whenComplete((member, error) -&gt; {
+            if (error == null) {
+                leader.sendMessage(member.name() + " leads the party now.");
+            } else {
+                refused(leader, error);
+            }
+        });
+    }
+
+    private static void refused(Player player, Throwable error) {
+        Throwable cause = error instanceof CompletionException &amp;&amp; error.getCause() != null ? error.getCause() : error;
+        player.sendMessage(cause instanceof PartyException ? cause.getMessage() : "That did not work.");
+    }
+
+    private static MCPartyProvider provider() {
+        MCPartyProvider provider = Bukkit.getServicesManager().load(MCPartyProvider.class);
+        if (provider == null) {
+            throw new IllegalStateException("MCParty is not running");
+        }
+        return provider;
+    }
+}
+```
+
+2. `CompletableFuture&lt;PartyMember&gt; transferLeader(UUID leader, String playerName)` answers with the new leader. `leader` must lead the
+   party now. `playerName` is the name of another member, upper or lower case, who may be offline. A player who is not in the party is
+   refused.
+3. The old leader stays a member. The other members get a message.
+4. Ask the player before you call it: only the new leader can give the lead back.
+
+Every function returns at once. The `CompletableFuture` completes on another thread, so go back to the thread of the player before you
+touch the world or an inventory. When a rule refuses the change, the future fails with
+`io.github.mcbarbatos.mcparty.common.PartyException`, wrapped in a `CompletionException` in a later stage. Its message is a sentence for
+the player.
+
+## Verification
+
+- Call `handOver` with a member. `/party info` shows them as the leader.
+- Call it with a player outside the party. The leader reads that they are not a member.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCParty</a>
+      <a class="btn" href="../../">About MCParty</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

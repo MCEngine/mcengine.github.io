@@ -6,7 +6,7 @@
 family org, served by GitHub Pages from `docs/`. It documents MCEngine's own tooling
 (MCLibs, the Gradle plugin and the central server) and the plugins of MCOriax,
 MCClauneck, MCPaimon, MCBelith, MCRealm, MCMultiverse, MCSeere, MCVassago, MCIpos,
-MCNaberius, MCBelial and MCValac.
+MCNaberius, MCBelial, MCValac and MCBarbatos.
 
 ## Functional
 

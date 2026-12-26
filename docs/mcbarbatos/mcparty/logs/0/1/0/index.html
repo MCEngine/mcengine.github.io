@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCParty change log 0.1.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in version 0.1.0 of MCParty.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcbarbatos";
+    window.PAGE_SECTION = "mcparty";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCParty</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.1.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.1.0</h1>
+      <p class="lead">The first version of MCParty.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.1.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-26</span>
+          </div>
+          <p>The first version of MCParty.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li>Parties with a leader: <code>/party create</code>, <code>invite</code>, <code>accept</code>, <code>leave</code>, <code>kick</code>, <code>info</code> and <code>list</code>.</li>
+              <li><code>/party transfer {member}</code> hands the lead to a member of the party.</li>
+              <li>Unique party names of <code>a-z</code>, <code>0-9</code> and <code>-</code>. <code>/party name</code> changes the name. A disbanded party frees its name at once.</li>
+              <li><code>/party inventory</code> and <code>/party enderchest</code>, shared by all members, when MCMultiverse 0.12.0 or MCRealm 0.12.0 is installed.</li>
+              <li><code>/party disband</code> gives every item to the leader: inventory, then ender chest, then on the ground. Items that cannot be given at once wait for the leader.</li>
+              <li><code>/party ask</code> and <code>/party chat</code>, and 11 AI tools, with MCAgents and MCAgentsChat.</li>
+              <li>Storage in SQLite, MySQL, MariaDB, PostgreSQL, MongoDB or on the MCEngine central server. MCLibs keeps the settings, so there is no <code>config.yml</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Install MCLibs 0.9.0 or newer first. A central server must be 1.2.0 or newer.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="./">0.1.0 <span class="logs-nav__pill">Latest</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
