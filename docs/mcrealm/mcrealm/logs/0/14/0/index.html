@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCRealm change log 0.14.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in version 0.14.0 of MCRealm.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "mcrealm";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.14.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.14.0</h1>
+      <p class="lead">On many servers, an old copy of a world never replaces a newer one again.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.14.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-26</span>
+          </div>
+          <p>On many servers, an old copy of a world never replaces a newer one again.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li>A server writes down which worlds it has. When it starts again after a crash or a failed upload, it finishes the upload and stores the chests it kept.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <ul>
+              <li>A server that was away from the storage for longer than <code>instance.lease_seconds</code> took its worlds back, also when another server had changed them meanwhile. It unloads them now, and the newer copy stays.</li>
+              <li>A server that started with a world already loaded could put its old copy over a newer one. It compares the two first, and its log says how to keep the old copy.</li>
+              <li>Chests a server could not store before a crash are stored only when no other server had the world since. Otherwise they are kept in the local database of MCLibs under <code>outdated-chests</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <ul>
+              <li>With <code>database.type: central</code>, update the central server to 1.4.0 first. MCRealm cannot renew its worlds on an older one.</li>
+              <li>Update every server of a network at the same time.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">0.14.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../0/13/2/">0.13.2</a></li>
+          <li><a href="../../../0/13/1/">0.13.1</a></li>
+          <li><a href="../../../0/13/0/">0.13.0</a></li>
+          <li><a href="../../../0/12/0/">0.12.0</a></li>
+          <li><a href="../../../0/11/1/">0.11.1</a></li>
+          <li><a href="../../../0/11/0/">0.11.0</a></li>
+          <li><a href="../../../0/10/2/">0.10.2</a></li>
+          <li><a href="../../../0/10/1/">0.10.1</a></li>
+          <li><a href="../../../0/10/0/">0.10.0</a></li>
+          <li><a href="../../../0/9/0/">0.9.0</a></li>
+          <li><a href="../../../0/8/0/">0.8.0</a></li>
+          <li><a href="../../../0/7/1/">0.7.1</a></li>
+          <li><a href="../../../0/7/0/">0.7.0</a></li>
+          <li><a href="../../../0/6/0/">0.6.0</a></li>
+          <li><a href="../../../0/5/0/">0.5.0</a></li>
+          <li><a href="../../../0/4/0/">0.4.0</a></li>
+          <li><a href="../../../0/3/0/">0.3.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

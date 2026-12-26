@@ -33,4 +33,4 @@ updated: 2026-12-26
 
 ## Last Change
 
-- [[2026-12-26-sqlite-folder-releases|SQLite Folder Releases]]
+- [[2026-12-26-world-owner-releases|World Owner Releases]]
