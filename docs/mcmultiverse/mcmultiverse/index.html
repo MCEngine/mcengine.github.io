@@ -30,11 +30,11 @@
       <h1>MCMultiverse</h1>
       <p class="lead">MCMultiverse makes one universe out of many worlds. An account's inventory pages, equipment and ender chest pages are the same in every world and on every server that shares the database.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.13.0</span>
+        <span class="badge">v0.13.1</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.12.0+</span>
+        <span class="badge">Needs MCLibs 0.13.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="https://github.com/MCMultiverse/mcmultiverse" target="_blank" rel="noopener">Source on GitHub</a>
@@ -118,17 +118,17 @@
           <tr><td><code>/mcmultiverse version check</code></td><td>Tells you whether a newer version exists.</td></tr>
         </tbody>
       </table>
-      <p>The version check needs <code>mcmultiverse.mcmultiverse.version.check</code>, for operators by default. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set <code>version_check.token</code> in the settings, or the environment variable <code>GITHUB_TOKEN</code>.</p>
+      <p>The version check needs <code>mcmultiverse.mcmultiverse.version.check</code>, for operators by default. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set it once for all plugins with <code>/mclibs token set github global</code>, or use the environment variable <code>GITHUB_TOKEN</code>.</p>
       <p><code>/multiverse</code> is an alias of <code>/mcmultiverse</code>. Every command and permission node is listed in the
         <a href="https://github.com/MCMultiverse/mcmultiverse/blob/master/wiki/commands.md" target="_blank" rel="noopener">commands reference</a>.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCMultiverse-0.13.0.jar</code> from the
+      <p>Download <code>MCMultiverse-0.13.1.jar</code> from the
         <a href="https://github.com/MCMultiverse/mcmultiverse/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0 or newer beside it and does not start without it.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.13.0 or newer beside it and does not start without it.
         Storage is SQLite by default; MySQL, PostgreSQL and the MCEngine central server are also
         supported. For the central server, set its address and API key in the central block of the
         settings or in the MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables;

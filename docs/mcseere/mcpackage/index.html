@@ -30,11 +30,11 @@
       <h1>MCPackage</h1>
       <p class="lead">MCPackage finds plugins, checks their versions, resolves what they depend on and downloads them, by command or through an AI agent.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.21.0</span>
+        <span class="badge">v0.22.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.12.0+</span>
+        <span class="badge">Needs MCLibs 0.13.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
@@ -49,7 +49,7 @@
       <ul>
         <li><strong>Five sources.</strong> GitHub, GitLab, Modrinth, Hangar and SpigotMC.</li>
         <li><strong>Safe downloads.</strong> A jar is compared with the checksum of its source before it reaches the server, when the source publishes one. A download never replaces a running plugin. Updates take effect at the next restart.</li>
-        <li><strong>Versions.</strong> Each server keeps the versions it runs in text files of its own, <code>plugins/MCPackage/installed/</code>. The shared database holds only the newest version of each plugin, so one server never hides that another is still old.</li>
+        <li><strong>Versions.</strong> Each server keeps the versions it runs in text files of its own, in the local database of MCLibs. <code>/mclibs files list MCPackage</code> shows them. The shared database holds only the newest version of each plugin, so one server never hides that another is still old.</li>
         <li><strong>AI tools.</strong> With <a href="../../mcpaimon/mcagents/">MCAgents</a> installed, an agent gets one tool for each source and operation. It installs nothing before you confirm it.</li>
       </ul>
     </section>
@@ -74,15 +74,16 @@
     <section class="panel" id="ask-the-ai">
       <h2 class="section-title">Ask the AI, and change the settings</h2>
       <p><code>/mcpackage ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/mcpackage chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCPackage that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 10.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.15.0, or newer.</p>
-      <p>Tell the AI which versions you run, such as &ldquo;we run MCEconomy 3.6.0&rdquo;, in <code>/package chat</code>. It writes one file for each plugin. The files need no fixed form, so you can also write one yourself, in any words. The next <code>/package update</code> reads them, and changes the file after an update that worked. The AI cannot make up a version: its answer counts only when the file says it.</p>
+      <p>Tell the AI which versions you run, such as &ldquo;we run MCEconomy 3.6.0&rdquo;, in <code>/package chat</code>. It writes one file for each plugin. The files need no fixed form. The next <code>/package update</code> reads them, and changes the file after an update that worked. The AI cannot make up a version: its answer counts only when the file says it.</p>
       <p>MCPackage has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcseere.mcpackage.settings</code>, tell the AI what to change, such as "show 10 search results". The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
+      <p>Tokens of GitHub, GitLab, Modrinth and Hangar are set once for all plugins with <code>/mclibs token set &lt;platform&gt; global</code>. A token for one project wins over the global one, and it counts without a restart.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCPackage-0.21.0.jar</code> from the
+      <p>Download <code>MCPackage-0.22.0.jar</code> from the
         <a href="https://github.com/MCSeere/mcpackage/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.13.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         Nothing has to be set up.</p>
     </section>
 
