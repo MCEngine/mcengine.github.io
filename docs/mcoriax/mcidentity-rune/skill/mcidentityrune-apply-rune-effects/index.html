@@ -89,9 +89,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.14.0'
-    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.14.0'
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.9.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.14.1'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.14.1'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.13.0'
 }
 ```
 
@@ -189,7 +189,7 @@ getServer().getPluginManager().registerEvents(new RuneEffects(this), this);
      profession `player`; if your effects should too, check the worn profession in MCIdentity.
    - To react faster to `/rune set` and `/rune clear`, also listen to
      `io.github.mcoriax.mcidentityrune.bukkit.event.MCIdentityRuneSetEvent` (artifact
-     `io.github.mcoriax:mcidentity-rune-bukkit:0.14.0`). It fires before the value is stored, so read again a few
+     `io.github.mcoriax:mcidentity-rune-bukkit:0.14.1`). It fires before the value is stored, so read again a few
      seconds later, not in the handler.
 
 ## Verification

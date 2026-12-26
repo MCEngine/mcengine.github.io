@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCRealm change log 0.13.1 — MCEngine docs</title>
+  <meta name="description" content="What changed in version 0.13.1 of MCRealm.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "mcrealm";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.13.1</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.13.1</h1>
+      <p class="lead">The version check uses the token that MCLibs keeps for all plugins. It needs MCLibs 0.13.0 or newer.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.13.1</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-26</span>
+          </div>
+          <p>The version check uses the token that MCLibs keeps for all plugins. It needs MCLibs 0.13.0 or newer.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>The version check takes its GitHub token from <code>/mclibs token set github global</code>, set once for every plugin.</li>
+              <li>World bundles are packed in <code>plugins/MCLibs/mcrealm/</code>. The old folder <code>plugins/MCRealm/bundles/</code> can go.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+            <ul>
+              <li>The setting <code>version_check.token</code>.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">0.13.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../0/13/0/">0.13.0</a></li>
+          <li><a href="../../../0/12/0/">0.12.0</a></li>
+          <li><a href="../../../0/11/1/">0.11.1</a></li>
+          <li><a href="../../../0/11/0/">0.11.0</a></li>
+          <li><a href="../../../0/10/2/">0.10.2</a></li>
+          <li><a href="../../../0/10/1/">0.10.1</a></li>
+          <li><a href="../../../0/10/0/">0.10.0</a></li>
+          <li><a href="../../../0/9/0/">0.9.0</a></li>
+          <li><a href="../../../0/8/0/">0.8.0</a></li>
+          <li><a href="../../../0/7/1/">0.7.1</a></li>
+          <li><a href="../../../0/7/0/">0.7.0</a></li>
+          <li><a href="../../../0/6/0/">0.6.0</a></li>
+          <li><a href="../../../0/5/0/">0.5.0</a></li>
+          <li><a href="../../../0/4/0/">0.4.0</a></li>
+          <li><a href="../../../0/3/0/">0.3.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

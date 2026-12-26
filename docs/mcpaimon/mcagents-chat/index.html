@@ -45,7 +45,7 @@
     <section>
       <div class="notice">
         MCAgentsChat <strong>requires <a href="../mcagents/">MCAgents</a> 10.1.0 and
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0</strong>, or newer. MCAgents
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.13.0</strong>, or newer. MCAgents
         is the core provider — it holds the API keys, the models, and the tools —
         and this plugin is the way a player reaches it. The server does not start it
         without both of them.
@@ -152,7 +152,7 @@
         </div>
         <div class="card">
           <h3>Your own scripts as tools</h3>
-          <p>A script and a Markdown file with the same name in <code>plugins/MCAgentsChat/tools/</code> become a tool of the AI. Name a permission in the Markdown file, because a tool without one is open to every player.</p>
+          <p>A script and a Markdown file with the same name in <code>plugins/MCLibs/tools/</code> become a tool of the AI. Name a permission in the Markdown file, because a tool without one is open to every player.</p>
         </div>
       </div>
     </section>
@@ -221,7 +221,7 @@
         </div>
         <div class="card">
           <h3>A newer version</h3>
-          <p>Operators see whether a newer version exists with <code>/mcagentschat version check</code>. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set <code>version_check.token</code> in the settings, or the environment variable <code>GITHUB_TOKEN</code>.</p>
+          <p>Operators see whether a newer version exists with <code>/mcagentschat version check</code>. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set it once for all plugins with <code>/mclibs token set github global</code>, or use the environment variable <code>GITHUB_TOKEN</code>.</p>
         </div>
         <div class="card">
           <h3>Hidden, not just blocked</h3>

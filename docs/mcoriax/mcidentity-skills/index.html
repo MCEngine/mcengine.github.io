@@ -35,7 +35,7 @@
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
         <span class="badge badge--accent">Own database</span>
-        <span class="badge">Requires MCLibs 0.10.0+ and MCIdentity 7.0.0+</span>
+        <span class="badge">Requires MCLibs 0.13.0+ and MCIdentity 7.0.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Agent skills</a>
@@ -267,7 +267,7 @@
           </tbody>
         </table>
       </div>
-      <p>The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set <code>version_check.token</code> in the settings, or the environment variable GITHUB_TOKEN.</p>
+      <p>The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set it once for all plugins with <code>/mclibs token set github global</code>, or use the environment variable GITHUB_TOKEN.</p>
 
       <h3>Permission nodes</h3>
       <div class="table-wrap">
@@ -311,7 +311,7 @@
           <tbody>
             <tr><td>Java 25 or newer</td><td>Matches the core plugin.</td></tr>
             <tr><td>SpigotMC, PaperMC, or Folia</td><td>Minecraft 26.3 or 26.4. Folia has no 26.4 version yet. One universal jar; the server type is detected at startup.</td></tr>
-            <tr><td><strong>MCLibs 0.10.0 or newer</strong></td><td>Hard dependency. It holds the code every plugin of the family shares.</td></tr>
+            <tr><td><strong>MCLibs 0.13.0 or newer</strong></td><td>Hard dependency. It holds the code every plugin of the family shares.</td></tr>
             <tr><td><strong>MCIdentity 7.0.0 or newer</strong></td><td>Hard dependency. It says which profession a player wears. On an older core the add-on logs an error and switches itself off.</td></tr>
             <tr><td>MythicMobs</td><td>Optional. It owns and runs every skill, so nothing can be cast without it.</td></tr>
             <tr><td>A database</td><td>Optional in practice: SQLite is the default and needs no setup.</td></tr>

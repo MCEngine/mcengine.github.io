@@ -36,7 +36,7 @@
           items into an in-game editor.</p>
         <div class="chip-row" style="margin-top:1.2rem">
           <span class="chip">Version 5.0.0</span>
-          <span class="chip">Requires MCLibs 0.12.0+ and MCEconomy</span>
+          <span class="chip">Requires MCLibs 0.13.0+ and MCEconomy</span>
           <span class="chip">Minecraft 26.3 and 26.4</span>
           <span class="chip">SpigotMC, PaperMC, FoliaMC</span>
         </div>
@@ -132,7 +132,7 @@
           <div class="deflist__row"><div class="deflist__term">Edit a market</div><div>The market command with the edit option, a market name, and optionally a page.</div></div>
           <div class="deflist__row"><div class="deflist__term">Admin permission</div><div>Creating and editing need the market admin permission. Browsing, buying, and selling need nothing.</div></div>
           <div class="deflist__row"><div class="deflist__term">Suggestions</div><div>While typing, the command suggests existing market names. Admins also see the create and edit options.</div></div>
-          <div class="deflist__row"><div class="deflist__term">Version check</div><div><code>/market version check</code> tells operators whether a newer version exists. It needs <code>mcclauneck.mceconomymarket.command.version</code>. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set <code>version_check.token</code> in the settings, or the environment variable <code>GITHUB_TOKEN</code>.</div></div>
+          <div class="deflist__row"><div class="deflist__term">Version check</div><div><code>/market version check</code> tells operators whether a newer version exists. It needs <code>mcclauneck.mceconomymarket.command.version</code>. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set it once for all plugins with <code>/mclibs token set github global</code>, or use the environment variable <code>GITHUB_TOKEN</code>.</div></div>
         </div>
       </section>
 
@@ -143,7 +143,7 @@
             The server loads both of them before MCEconomyMarket.</p>
         </div>
         <ol>
-          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0 or newer and <a href="../mceconomy/">MCEconomy</a> 3.0.0 or newer first.</li>
+          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.13.0 or newer and <a href="../mceconomy/">MCEconomy</a> 3.0.0 or newer first.</li>
           <li>Add the MCEconomyMarket plugin file and restart the server. It works right away and keeps its data in a local file.</li>
           <li>To use another storage, choose where market data is stored in the settings, then restart.</li>
         </ol>

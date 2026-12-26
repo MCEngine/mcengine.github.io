@@ -30,7 +30,7 @@
       <h1>MCLibs</h1>
       <p class="lead">MCLibs holds the code that MCEngine family plugins share, as one server plugin for SpigotMC, PaperMC and Folia. Install it once and every plugin that needs it uses the same copy.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.12.0</span>
+        <span class="badge">v0.13.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -55,12 +55,12 @@
     <section class="panel">
       <h2 class="section-title">Install</h2>
       <ol>
-        <li>Download <code>MCLibs-0.12.0.jar</code> from the
+        <li>Download <code>MCLibs-0.13.0.jar</code> from the
           <a href="https://github.com/MCEngine/mclibs/releases" target="_blank" rel="noopener">GitHub releases</a>.</li>
         <li>Put it in <code>plugins/</code>, beside the plugins that ask for it.</li>
         <li>Restart the server. The first start needs internet access, because the server downloads the libraries then.</li>
       </ol>
-      <p>A plugin that depends on MCLibs does not load without it. The newest plugins need 0.12.0 or newer. The release notes of each plugin name the oldest version it needs, and the newest MCLibs that your plugins support is the one to install.</p>
+      <p>A plugin that depends on MCLibs does not load without it. The newest plugins need 0.13.0 or newer. The release notes of each plugin name the oldest version it needs, and the newest MCLibs that your plugins support is the one to install.</p>
     </section>
 
     <section class="panel" id="settings">
@@ -71,9 +71,10 @@
         <li><strong>Passwords stay secret.</strong> The AI never gets a password, token or key. The game asks you for it in the chat, stores it encrypted with AES-256-GCM, which also holds against quantum computers, and tells the AI only whether it worked.</li>
         <li><strong>By hand.</strong> <code>/mclibs settings get</code>, <code>set</code>, <code>secret</code>, <code>reset</code> and <code>remove</code> change the settings of every plugin without an AI, in the game and in the console, with tab completion. They need <code>mcengine.mclibs.command.settings</code>, which operators have. A <code>config.yml</code> in the folder of a plugin is ignored.</li>
         <li><strong>A key or password by hand.</strong> <code>/mclibs settings secret &lt;plugin&gt; &lt;setting&gt;</code> asks for it. You type it as your next message, never in the command, and it is stored encrypted.</li>
-        <li><strong>Files.</strong> The plugins keep their data in memory and in the database. Operators, and players with the <code>files</code> node of a plugin, can let the AI read and change text files in the folder of that plugin, and nowhere else. A file without a named type is a Markdown file.</li>
+        <li><strong>Files.</strong> The plugins keep their data in memory and in the database. Operators, and players with the <code>files</code> node of a plugin, can let the AI keep text files for that plugin. These are in <code>plugins/MCLibs/local.db</code>, not on the disk. <code>/mclibs files list</code>, <code>read</code> and <code>delete</code> show and remove them, and need <code>mcengine.mclibs.command.files</code>, which operators have. A file without a named type is a Markdown file.</li>
+        <li><strong>Tokens for every plugin.</strong> <code>/mclibs token set &lt;platform&gt; global</code> saves the token of GitHub, GitLab, Modrinth or another platform once, and every plugin uses it. Write a project instead of <code>global</code>, such as <code>MCEngine/mclibs</code> or the project id of Modrinth, for a token that counts only there. The game asks for the token after the command and stores it encrypted. <code>/mclibs token list</code> never shows one. Both need <code>mcengine.mclibs.command.token</code>, which operators have.</li>
       </ul>
-      <p>The file <code>plugins/MCLibs/config.yml</code> is the only configuration file. It says which database to use, and holds the few settings that differ on each server, such as a public address. The file <code>settings.key</code> beside it holds the encryption key. MCLibs makes it when it is missing. Servers that share a database need the same key file, so copy it from the first server to the others, and keep a copy in a safe place. The file <code>local.db</code> holds what belongs to one server, such as items that wait for the database, so never copy it to another server.</p>
+      <p>Only <code>plugins/MCLibs/</code> holds files. A plugin that stores its data in SQLite has its <code>.db</code> file in a folder of its own, and nothing else. You can delete an old <code>config.yml</code> there. The file <code>plugins/MCLibs/config.yml</code> is the only configuration file. It says which database to use, and holds the few settings that differ on each server, such as a public address. The file <code>settings.key</code> beside it holds the encryption key. MCLibs makes it when it is missing. Servers that share a database need the same key file, so copy it from the first server to the others, and keep a copy in a safe place. The file <code>local.db</code> holds what belongs to one server, such as items that wait for the database, so never copy it to another server.</p>
       <p>A new shared database starts empty. Every plugin makes its tables there, and nothing is copied from SQLite. The <a href="https://github.com/MCEngine/mclibs/blob/master/wiki/guides/settings.md" target="_blank" rel="noopener">settings guide</a> has the details.</p>
     </section>
 
@@ -81,7 +82,7 @@
       <h2 class="section-title">Check for a newer version</h2>
       <p>Every plugin of the family tells you when a newer version of it exists. It looks at the tags of its own repository once after every server start and writes the result to the server log. A command ending in <code>version check</code>, such as <code>/mclibs version check</code>, makes the same check at any time.</p>
       <p>Each command has its own permission node, for operators by default. The one of MCLibs is <code>mcengine.mclibs.command.version</code>. Nothing is downloaded or installed: you update the plugin yourself.</p>
-      <p>A public repository needs no token. A plugin whose repository is private has the setting <code>version_check.token</code> in its settings, and uses the environment variable <code>GITHUB_TOKEN</code> when that is blank.</p>
+      <p>A public repository needs no token. For a private repository, set a token with <code>/mclibs token set github global</code>. Without one, the check uses the environment variable <code>GITHUB_TOKEN</code>, or <code>GITLAB_TOKEN</code> for GitLab.</p>
     </section>
 
     <section class="panel">
@@ -98,7 +99,7 @@
 
     <section class="panel">
       <h2 class="section-title">Compatibility</h2>
-      <p>MCLibs 0.12.0 supports Minecraft 26.3 and 26.4 on SpigotMC and PaperMC, and 26.3 on Folia, which has no 26.4 version yet.</p>
+      <p>MCLibs 0.13.0 supports Minecraft 26.3 and 26.4 on SpigotMC and PaperMC, and 26.3 on Folia, which has no 26.4 version yet.</p>
       <p>Many plugins share one MCLibs jar, so a public type or method is removed or changed only in a new major version. While the version starts with 0, a new minor version counts as major.</p>
     </section>
 

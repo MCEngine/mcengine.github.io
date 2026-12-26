@@ -36,35 +36,29 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.16.0</span>
+          <span class="log-entry__version">0.17.0</span>
           <span class="badge badge--ok">Latest</span>
           <span class="log-entry__date">2026-12-26</span>
         </div>
-        <p>The AI of the console works with the files of the server, and the key and the model of the server are set in one place.</p>
-        <section class="log-group">
-          <h3><span class="log-tag log-tag--new">Added</span></h3>
-          <ul>
-            <li><strong>Files of the server in the console.</strong> <code>/ask</code> and <code>/chat</code> in the console can read, search, edit, write and delete text files in every folder of the server, and nothing outside it. Each change asks you first, unless you choose another mode with <code>/agents mode</code>.</li>
-            <li>Passwords, tokens and keys in those files show as <code>[hidden]</code>. A key file such as <code>settings.key</code> cannot be opened, changed or deleted.</li>
-          </ul>
-        </section>
+        <p>MCAgentsChat has no files and no folder of its own any more. It needs MCLibs 0.13.0 or newer.</p>
         <section class="log-group">
           <h3><span class="log-tag log-tag--improve">Changed</span></h3>
           <ul>
-            <li><code>agents deny &lt;code&gt;</code> works while the console is in a chat.</li>
+            <li>The reports of <code>/mcagentschat tester</code> are in the database of MCLibs. <code>/mclibs files list MCAgentsChat</code> shows them.</li>
+            <li>Scripts that the AI may run are read from <code>plugins/MCLibs/tools/</code>.</li>
+            <li>Example scripts are in the wiki. They are no longer written at the first start.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--improve">Removed</span></h3>
           <ul>
-            <li>The settings <code>agents.*</code>. The console and the tests use the key and the model of the server in MCAgents.</li>
+            <li>The setting <code>version_check.token</code>. <code>/mclibs token set github global</code> sets the token for all plugins.</li>
           </ul>
         </section>
         <section class="log-group">
-          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+          <h3><span class="log-tag log-tag--note">After the update</span></h3>
           <ul>
-            <li>MCAgents 10.1.0 or newer is needed.</li>
-            <li>Set the key and the model of the server once with <code>/agents server token set</code> and <code>/agents server model set &lt;model&gt;</code>.</li>
+            <li>Move your own scripts from <code>plugins/MCAgentsChat/tools/</code> to <code>plugins/MCLibs/tools/</code>. Then delete the folder <code>plugins/MCAgentsChat/</code>.</li>
           </ul>
         </section>
       </article>

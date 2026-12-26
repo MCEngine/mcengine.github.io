@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.17.0 — MCAgentsChat | MCPaimon</title>
+  <meta name="description" content="What changed in version 0.17.0 of MCAgentsChat.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23767f8d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCAgentsChat</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>0.17.0</span>
+    </nav>
+
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change Log — 0.17.0</h1>
+      <p class="section-intro">Permalink for MCAgentsChat version 0.17.0.</p>
+    </section>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.17.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-26</span>
+        </div>
+        <p>MCAgentsChat has no files and no folder of its own any more. It needs MCLibs 0.13.0 or newer.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+          <ul>
+            <li>The reports of <code>/mcagentschat tester</code> are in the database of MCLibs. <code>/mclibs files list MCAgentsChat</code> shows them.</li>
+            <li>Scripts that the AI may run are read from <code>plugins/MCLibs/tools/</code>.</li>
+            <li>Example scripts are in the wiki. They are no longer written at the first start.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+          <ul>
+            <li>The setting <code>version_check.token</code>. <code>/mclibs token set github global</code> sets the token for all plugins.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">After the update</span></h3>
+          <ul>
+            <li>Move your own scripts from <code>plugins/MCAgentsChat/tools/</code> to <code>plugins/MCLibs/tools/</code>. Then delete the folder <code>plugins/MCAgentsChat/</code>.</li>
+          </ul>
+        </section>
+      </article>
+
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>

@@ -36,7 +36,7 @@
           reward floats above the kill so the player sees it straight away.</p>
         <div class="chip-row" style="margin-top:1.2rem">
           <span class="chip">Version 5.0.0</span>
-          <span class="chip">Requires MCLibs 0.12.0+ and MCEconomy</span>
+          <span class="chip">Requires MCLibs 0.13.0+ and MCEconomy</span>
           <span class="chip">Minecraft 26.3 and 26.4</span>
           <span class="chip">SpigotMC, PaperMC, FoliaMC</span>
         </div>
@@ -124,7 +124,7 @@
         <p>The command is for admins only and needs the slayer rewards admin permission. Players
           never need a command, because rewards are handed out automatically.</p>
         <p>Operators also have <code>/slayerrewards version check</code>, which tells whether a newer version exists. It needs
-          <code>mcclauneck.mceconomyslayerrewards.command.version</code>. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set <code>version_check.token</code> in the settings, or the environment variable <code>GITHUB_TOKEN</code>.</p>
+          <code>mcclauneck.mceconomyslayerrewards.command.version</code>. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set it once for all plugins with <code>/mclibs token set github global</code>, or use the environment variable <code>GITHUB_TOKEN</code>.</p>
       </section>
 
       <section class="section stack">
@@ -134,7 +134,7 @@
             MCEconomy. The server loads both of them before it.</p>
         </div>
         <ol>
-          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0 or newer and <a href="../mceconomy/">MCEconomy</a> 3.0.0 or newer first.</li>
+          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.13.0 or newer and <a href="../mceconomy/">MCEconomy</a> 3.0.0 or newer first.</li>
           <li>Add the MCEconomySlayerRewards plugin file and restart the server. It works right away and keeps its data in a local file.</li>
           <li>To use another storage, choose where the kill and reward history is stored in the settings, then restart.</li>
         </ol>

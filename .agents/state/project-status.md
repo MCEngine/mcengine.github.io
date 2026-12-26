@@ -33,4 +33,4 @@ updated: 2026-12-26
 
 ## Last Change
 
-- [[2026-12-26-license-pages-and-database-releases|License Pages and Database Releases]]
+- [[2026-12-26-files-and-tokens-in-mclibs|Files and Tokens in MCLibs]]
