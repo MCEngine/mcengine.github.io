@@ -30,7 +30,7 @@
       <h1>MCRealm</h1>
       <p class="lead">MCRealm splits a network into isolated realms. A realm holds universes, a universe holds worlds, and a player's inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.13.2</span>
+        <span class="badge">v0.14.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -117,7 +117,8 @@
         packet of Minecraft 1.21 and arrive straight in that world, with no proxy in between.</p>
       <p>Servers on different machines do not share world folders, so the shared storage keeps the
         latest copy of each world. A server downloads it before loading the world and uploads it again
-        when it lets the world go. Servers that receive players must accept transfers in their server
+        when it lets the world go. A server that was away checks first whether another one had the world
+        since, so an old copy never replaces a newer one. Servers that receive players must accept transfers in their server
         properties.</p>
     </section>
 
@@ -151,7 +152,7 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCRealm-0.13.2.jar</code> from the
+      <p>Download <code>MCRealm-0.14.0.jar</code> from the
         <a href="https://github.com/MCRealm/mcrealm/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. It needs
         <a href="../../mcengine/mclibs/">MCLibs</a> 0.13.0 or newer beside it and does not start without it.
@@ -159,7 +160,7 @@
       <ul>
         <li><strong>SQLite</strong> is the default: a file in the folder of the plugin, with nothing to set up. It is for one
           server. The servers of a network all use one of the others, the same one.</li>
-        <li><strong>The <a href="../../mcengine/server-axum/">MCEngine central server</a></strong>, 1.2.0 or newer. Set its address
+        <li><strong>The <a href="../../mcengine/server-axum/">MCEngine central server</a></strong>, 1.4.0 or newer. Set its address
           and API key in the central block of the settings, or leave them blank and set the
           MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables. Issued keys sign every
           request with ML-DSA-65, a post-quantum signature, so the key itself never travels.</li>
