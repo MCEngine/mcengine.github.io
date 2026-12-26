@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcclauneck:mceconomy-market-api:4.5.0'
-    compileOnly 'io.github.mcclauneck:mceconomy-market-common:4.5.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-api:5.0.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-common:5.0.0'
 }
 ```
 
@@ -134,7 +134,7 @@ public final class ShopAdmin {
    - `page` starts at 1. A number outside 1 to 100000 is moved into that range.
 
 Call it on the thread that owns the player: the main thread on SpigotMC and PaperMC, the entity scheduler on
-Folia. It reads the market files on that thread.
+Folia.
 
 It opens the menu for whoever you name, so check the permission first. The editor itself lets only a player
 with the create, edit or admin permission of MCEconomyMarket change anything, and saves a page when it closes.

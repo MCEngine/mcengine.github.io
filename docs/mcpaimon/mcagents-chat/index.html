@@ -33,6 +33,7 @@
         <a class="btn btn--primary" href="https://github.com/MCPaimon/mcagents-chat" target="_blank" rel="noopener">View on GitHub</a>
         <a class="btn" href="skills/">Skills</a>
         <a class="btn" href="logs/">Release notes</a>
+        <a class="btn" href="LICENSE/">License</a>
       </div>
       <div class="platforms" aria-label="Supported platforms">
         <span>PaperMC</span>
@@ -43,8 +44,8 @@
 
     <section>
       <div class="notice">
-        MCAgentsChat <strong>requires <a href="../mcagents/">MCAgents</a> 9.0.0 and
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0</strong>, or newer. MCAgents
+        MCAgentsChat <strong>requires <a href="../mcagents/">MCAgents</a> 10.1.0 and
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0</strong>, or newer. MCAgents
         is the core provider — it holds the API keys, the models, and the tools —
         and this plugin is the way a player reaches it. The server does not start it
         without both of them.
@@ -64,7 +65,7 @@
         </li>
         <li>
           <h3>Your message is claimed, not broadcast</h3>
-          <p>While a session is open your messages go to the agent instead of to public chat, so a conversation never leaks into the server chat around you. The console works the same way: every line typed there goes to the agent until the session ends.</p>
+          <p>While a session is open your messages go to the agent instead of to public chat, so a conversation never leaks into the server chat around you. The console works the same way: every line typed there goes to the agent until the session ends. A message you send while the AI works joins what it is doing, and one answer covers both.</p>
         </li>
         <li>
           <h3>MCAgents answers it</h3>
@@ -102,7 +103,7 @@
         </div>
         <div class="card">
           <h3>One request at a time</h3>
-          <p>A player waits for their answer before sending again, in whatever plugin they asked, so nobody can queue up a dozen requests — and a dozen charges — at once. A hung request releases itself after a countdown.</p>
+          <p>A player has one request at a time, in whatever plugin they asked, so nobody can queue up a dozen requests — and a dozen charges — at once. In a conversation, a new message joins the request that is running. A hung request releases itself after a countdown.</p>
         </div>
       </div>
     </section>
@@ -117,15 +118,41 @@
       <div class="card-grid">
         <div class="card">
           <h3>A player spends their own</h3>
-          <p>Your conversation runs on the API key you registered with MCAgents. An operator is still a player here: holding a permission node does not start spending the server's key.</p>
+          <p>Your conversation runs on the API key you registered with MCAgents. Every normal player pays for themselves, whatever permissions they hold.</p>
         </div>
         <div class="card">
-          <h3>The console spends the server's</h3>
-          <p>A conversation started at the console runs as the server, on the key the server configured. So does every automated test run, whoever typed the command.</p>
+          <h3>The console and operators spend the server's</h3>
+          <p>The console and every operator use the key and the model that were set once with <code>/agents server token set</code> and <code>/agents server model set</code>. All servers that share the database use the same ones. So does every automated test run, whoever typed the command.</p>
         </div>
         <div class="card">
           <h3>Nothing to configure here</h3>
-          <p>Keys and models are set with MCAgents' own command. This plugin's own settings say which key and models the server's conversations use, and where open sessions are kept.</p>
+          <p>Keys and models are set with MCAgents' own command. This plugin's own settings say where open sessions are kept, and hold the tests.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="console-files">
+      <h2>Files of the server, from the console</h2>
+      <p class="section-intro">
+        In the console, <code>/ask</code> and <code>/chat</code> can read, search, edit, write and
+        delete text files in every folder of the server, and nothing outside it.
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Only the console</h3>
+          <p>A player in the game never gets these tools, not even an operator. Neither do command blocks and remote consoles. Whoever can type in the console can already change the files of the server.</p>
+        </div>
+        <div class="card">
+          <h3>It asks before a change</h3>
+          <p>Reading and searching run at once. Each edit, new file and deletion waits for your yes, unless you choose another mode with <code>/agents mode</code>. A file without a named type is a Markdown file.</p>
+        </div>
+        <div class="card">
+          <h3>Secrets stay hidden</h3>
+          <p>Passwords, tokens and keys in those files show as <code>[hidden]</code>, and a key file such as <code>settings.key</code> cannot be opened at all. The filter goes by names and shapes, so do not let the AI read a file with a secret that looks like normal text.</p>
+        </div>
+        <div class="card">
+          <h3>Your own scripts as tools</h3>
+          <p>A script and a Markdown file with the same name in <code>plugins/MCAgentsChat/tools/</code> become a tool of the AI. Name a permission in the Markdown file, because a tool without one is open to every player.</p>
         </div>
       </div>
     </section>
@@ -141,7 +168,7 @@
       <div class="card-grid">
         <div class="card">
           <h3>A shared test registry</h3>
-          <p>Tests live in one file, grouped by plugin, so MCAgents and every plugin built on it keep their regression prompts in one place. Each test can pin the agent to a fixed set of tools or let it run the full workflow.</p>
+          <p>Tests live in the settings, in the database of MCLibs, grouped by plugin, so MCAgents and every plugin built on it keep their regression prompts in one place. Each test can pin the agent to a fixed set of tools or let it run the full workflow.</p>
         </div>
         <div class="card">
           <h3>Always run as the server</h3>

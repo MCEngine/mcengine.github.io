@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-api:4.5.0'
-    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-common:4.5.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-api:5.0.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-common:5.0.0'
 }
 ```
 
@@ -127,11 +127,11 @@ public final class MobPay {
 
    `CompletableFuture&lt;Optional&lt;MobRewardInfo&gt;&gt; getMobReward(String mobType)`
 
-   - `mobType` is the entity type name in any case, such as `ZOMBIE`. Empty when the mob has no reward, its
-     file cannot be read, or the name is `null` or not 1 to 64 letters, digits and `_`.
+   - `mobType` is the entity type name in any case, such as `ZOMBIE`. Empty when the mob has no reward
+     or the name is `null` or not 1 to 64 letters, digits and `_`.
    - `io.github.mcclauneck.mceconomyslayerrewards.api.MobRewardInfo(String mobType, String amount, int minAmount,
      int maxAmount, String currencyCode, String currencyName, boolean cancelDefaultDrops, List&lt;ItemDropInfo&gt; drops)`
-     - `mobType` is lower case, such as `zombie`. `amount` is the text of the file, such as `25` or `10-50`.
+     - `mobType` is lower case, such as `zombie`. `amount` is the text of the setting, such as `25` or `10-50`.
      - `minAmount` and `maxAmount` are the least and most money of one kill, both 0 when it pays none.
      - `currencyCode` is the MCEconomy currency. `currencyName` is its display name, or `null` when unknown.
      - `cancelDefaultDrops` says whether the vanilla drops are removed. `paysMoney()` is `maxAmount &gt; 0`.
@@ -139,10 +139,9 @@ public final class MobPay {
      double chance)`: the material name such as `DIAMOND`, the custom name or `null`, the stack size and the
      chance in percent.
 
-It may be called on any thread and reads the files off the game threads. The future completes on another
-thread: do not touch a player or a world there, and on Folia go back through the entity scheduler. Never call
-`join()` or `get()` on a game thread. It checks no permission. The future fails with an `IllegalStateException`
-when MCEconomySlayerRewards is disabled. MCEconomySlayerRewards offers no function that pays a reward.
+It reads memory and may be called on any thread. Do not rely on the thread that completes the future: do not
+touch a player or a world there, and on Folia go back through the entity scheduler. It checks no permission.
+MCEconomySlayerRewards offers no function that pays a reward.
 
 ## Without the Plugin
 

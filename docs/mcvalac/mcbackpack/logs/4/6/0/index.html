@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCBackpack change log 4.6.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCBackpack.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcvalac";
+    window.PAGE_SECTION = "mcbackpack";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCBackpack</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">4.6.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 4.6.0</h1>
+      <p class="lead">Contents of a backpack that wait for the storage are kept in the local database of MCLibs, so MCBackpack writes no files for them any more.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">4.6.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-26</span>
+          </div>
+          <p>Contents of a backpack that wait for the storage are kept in the local database of MCLibs, so MCBackpack writes no files for them any more.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li>With the permission <code>mcbackpack.files</code>, which operators have, the AI can read and change text files in the folder of MCBackpack for you, in <code>/bp ask</code> and <code>/bp chat</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>Contents the storage did not take wait in <code>plugins/MCLibs/local.db</code>. They are stored as soon as the storage is back, also after a restart, as before.</li>
+              <li>Contents that came too late, because another server opened the backpack since, stay in that database under a key that begins with <code>replaced-</code>. The console names the key.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+            <ul>
+              <li>The folder <code>plugins/MCBackpack/unsaved</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <ul>
+              <li>Look into <code>plugins/MCBackpack/unsaved</code> before you update. If it holds <code>.txt</code> files, start the server once more with your old version while the database is reachable: it stores them and deletes the files. <strong>Version 4.6.0 does not read this folder.</strong></li>
+              <li>Update MCLibs to 0.12.0 first. Stop the server, replace the jars and start it. Never copy <code>plugins/MCLibs/local.db</code> to another server.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">4.6.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../4/5/0/">4.5.0</a></li>
+          <li><a href="../../../4/4/0/">4.4.0</a></li>
+          <li><a href="../../../4/3/0/">4.3.0</a></li>
+          <li><a href="../../../4/2/1/">4.2.1</a></li>
+          <li><a href="../../../4/2/0/">4.2.0</a></li>
+          <li><a href="../../../4/1/0/">4.1.0</a></li>
+          <li><a href="../../../4/0/0/">4.0.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

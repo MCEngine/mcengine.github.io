@@ -30,23 +30,24 @@
       <h1>MCBackpack</h1>
       <p class="lead">MCBackpack gives players backpacks: items that hold other items, keep them on every server that shares the storage, and can be locked with a password.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v4.5.0</span>
+        <span class="badge">v4.6.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.9.0+</span>
+        <span class="badge">Needs MCLibs 0.12.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
         <a class="btn" href="logs/">Change log</a>
         <a class="btn" href="https://github.com/MCValac/mcbackpack" target="_blank" rel="noopener">Source on GitHub</a>
+        <a class="btn" href="LICENSE/">License</a>
       </div>
     </section>
 
     <section class="panel">
       <h2 class="section-title">What it does</h2>
       <ul>
-        <li><strong>Safe storage.</strong> A backpack is locked on every server while it is open, and its contents are kept until they are stored. It opens only while you hold it in your hand.</li>
+        <li><strong>Safe storage.</strong> A backpack is locked on every server while it is open, and its contents are kept in the local database of MCLibs until they are stored. It opens only while you hold it in your hand.</li>
         <li><strong>Passwords.</strong> The owner can set, change and remove one. MCBackpack asks for it in chat, where nobody else sees it, and only a hash of it is stored. Wrong passwords are slowed down.</li>
         <li><strong>Looks.</strong> A backpack can have its own head texture or model data.</li>
         <li><strong>Storage.</strong> SQLite, MySQL, PostgreSQL, MongoDB, or the <a href="../../mcengine/server-axum/">central server</a> 1.1.0 or newer.</li>
@@ -71,15 +72,15 @@
 
     <section class="panel" id="ask-the-ai">
       <h2 class="section-title">Ask the AI, and change the settings</h2>
-      <p><code>/bp ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/bp chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCBackpack that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
+      <p><code>/bp ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/bp chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCBackpack that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 10.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.15.0, or newer.</p>
       <p>MCBackpack has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcbackpack.settings</code>, tell the AI what to change, such as "keep the backpacks in PostgreSQL". The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCBackpack-4.5.0.jar</code> from the
+      <p>Download <code>MCBackpack-4.6.0.jar</code> from the
         <a href="https://github.com/MCValac/mcbackpack/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         MCBackpack uses SQLite, a file in its own folder, so nothing has to be set up.</p>
     </section>
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Configure a Profession — MCEngine docs</title>
-  <meta name="description" content="Shows how to write a MCIdentity profession in a .yml file, with working examples of everything it can do, such as levels, stats, skins, EXP for 73 actions and effects. Use it when a server or a plugin needs a new profession or a change to one.">
+  <meta name="description" content="Shows how to write a MCIdentity profession in the settings of the server, with working examples of everything it can do, such as levels, stats, skins, EXP for 73 actions and effects. Use it when a server or a plugin needs a new profession or a change to one.">
   <script>
     window.SITE_ROOT = "../../../../";
     window.PAGE_SCOPE = "mcoriax/mcidentity";
@@ -31,7 +31,7 @@
     <section class="hero">
       <span class="eyebrow">Skill · MCIdentity</span>
       <h1>Configure a Profession</h1>
-      <p class="lead">Shows how to write a MCIdentity profession in a .yml file, with working examples of everything it can do, such as levels, stats, skins, EXP for 73 actions and effects. Use it when a server or a plugin needs a new profession or a change to one.</p>
+      <p class="lead">Shows how to write a MCIdentity profession in the settings of the server, with working examples of everything it can do, such as levels, stats, skins, EXP for 73 actions and effects. Use it when a server or a plugin needs a new profession or a change to one.</p>
       <p>This skill has 10 files. Start with SKILL.md; it says when each of the others is needed.</p>
       <div class="chip-row">
         <a class="chip" href="#file-skill">SKILL.md</a>
@@ -57,22 +57,22 @@
       </div>
       <div class="skill" id="file-skill-text" data-path="skills/profession-configure/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
 name: profession-configure
-description: Shows how to write a MCIdentity profession in a .yml file, with working examples of everything it can do, such as levels, stats, skins, EXP for 73 actions and effects. Use it when a server or a plugin needs a new profession or a change to one.
+description: Shows how to write a MCIdentity profession in the settings of the server, with working examples of everything it can do, such as levels, stats, skins, EXP for 73 actions and effects. Use it when a server or a plugin needs a new profession or a change to one.
 metadata:
   tags: agents/skill plugin/mcidentity
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Configure a Profession
 
-A profession is one `.yml` file. MCIdentity reads it when the server starts, and players can then wear the profession, earn EXP in it and level up.
+A profession is a block of settings in the database of MCLibs. MCIdentity reads it when the server starts, and players can then wear the profession, earn EXP in it and level up.
 
 This folder is complete. Nothing outside it is needed.
 
 | File | What it holds |
 |---|---|
 | `SKILL.md` | A first profession, step by step |
-| `fields.md` | Every key of the file, its default and its limits |
+| `fields.md` | Every key of a profession, its default and its limits |
 | `levels.md` | Levels, EXP per level and what a level gives |
 | `stats.md` | `stats` and `stats_random` |
 | `skins.md` | The head in the menu |
@@ -86,21 +86,20 @@ This folder is complete. Nothing outside it is needed.
 
 - A server wants a profession of its own, such as a miner who earns EXP with ores.
 - A profession gives too much or too little EXP.
-- A plugin ships professions as files.
+- A plugin ships professions.
 
 ## Prerequisites
 
-- MCIdentity 7.0.0 or newer and its required plugin MCLibs are in the `plugins` folder.
+- MCIdentity 8.0.0 or newer and its required plugin MCLibs are in the `plugins` folder.
 - You can restart the server.
 
 ## Steps
 
-1. Create the file `plugins/MCIdentity/professions/miner.yml`. The name must end with `.yml` in lower case. Files in folders inside `professions` are not read.
+1. Choose a code, such as `miner`. MCIdentity stores the progress of the players under it. Choose it once: when you change it, players keep their progress under the old code and start the new one at level 1.
 
-2. Write the profession:
+2. Write the profession. This is how the parts belong together:
 
    ```yaml
-   system_code: miner
    display_name: "Miner"
 
    level:
@@ -114,22 +113,41 @@ This folder is complete. Nothing outside it is needed.
    smelt_furnace: 3
    ```
 
-   - `system_code` is the name that MCIdentity stores. Choose it once: when you change it, players keep their progress under the old code and start the new one at level 1.
    - `display_name` is what players see.
    - A miner needs 500 EXP for each level and stops at level 50.
    - `break_ore` gives EXP per ore, and nothing for an ore that is not in the list. `diamond_ore` gives a random amount from 20 to 30.
    - `smelt_furnace` gives 3 EXP for whatever is smelted.
 
-3. Restart the server. There is no command that reloads professions, and a changed file also needs a restart.
+3. Save it as the setting `professions.miner`. The part behind the dot is the code. Use one of these ways:
 
-4. Allow players to wear it. A player needs one of these permissions:
+   - **In the console, as one line.** A block is in `{ }`, a list in `[ ]`, and a comma is between two entries:
+
+     ```text
+     mclibs settings set MCIdentity professions.miner {display_name: Miner, level: {max: 50, exp_up: 500}, break_ore: {coal_ore: 2, iron_ore: 4, diamond_ore: 20~30}, smelt_furnace: 3}
+     ```
+
+   - **Part by part**, also in the chat, where a line is short:
+
+     ```text
+     /mclibs settings set MCIdentity professions.miner.display_name Miner
+     /mclibs settings set MCIdentity professions.miner.level.max 50
+     /mclibs settings set MCIdentity professions.miner.break_ore.coal_ore 2
+     ```
+
+   - **With the AI**, when MCAgents and MCAgentsChat are installed: `/identity chat`, then say what the profession does.
+
+   The commands need the permission `mcengine.mclibs.command.settings`, which operators have. MCLibs keeps the setting in its database, and every server that shares this database gets the profession.
+
+4. Restart the server. There is no command that reloads professions, and a change also needs a restart.
+
+5. Allow players to wear it. A player needs one of these permissions:
 
    | Permission | Allows |
    |---|---|
    | `mcoriax.mcidentity.profession.miner` | The profession with the code `miner` |
    | `mcoriax.mcidentity.profession.*` | Every profession |
 
-5. Wear it with `/identity wear miner`, or choose it in the menu of `/identity`.
+6. Wear it with `/identity wear miner`, or choose it in the menu of `/identity`.
 
 ## Verification
 
@@ -142,18 +160,29 @@ This folder is complete. Nothing outside it is needed.
 2. `/identity wear miner` answers `You are now wearing Miner.`
 3. Break a coal ore, then run `/identity check`. The `Exp` line shows `2`.
 
+## Change or Remove One
+
+```text
+/mclibs settings get MCIdentity professions.miner
+/mclibs settings set MCIdentity professions.miner.level.max 60
+/mclibs settings remove MCIdentity professions.miner
+```
+
+The first line shows it, the second changes one part, the third removes the profession after the next restart. The progress of the players stays stored under its code.
+
 ## From a Plugin
 
-A plugin can ship files in the same format. It hands their folder to MCIdentity in its `onEnable`:
+A plugin can bring professions in the same form, in a block of its own settings:
 
 ```java
 MCIdentityProvider provider = getServer().getServicesManager().load(MCIdentityProvider.class);
-if (provider != null) {
-    provider.registerProfessions(new File(getDataFolder(), "professions"));
+ConfigurationSection professions = getConfig().getConfigurationSection("professions");
+if (provider != null &amp;&amp; professions != null) {
+    provider.registerProfessions(professions.getValues(false));
 }
 ```
 
-When two professions have the same code, the first one is kept. MCIdentity reads its own `professions` folder before any plugin, so the file of the server owner wins.
+When two professions have the same code, the first one is kept. MCIdentity reads its own settings before any plugin, so the profession of the server owner wins.
 </div>
     </section>
 
@@ -164,7 +193,7 @@ When two professions have the same code, the first one is kept. MCIdentity reads
       </div>
       <div class="skill" id="file-effects-text" data-path="skills/profession-configure/effects.md" role="region" aria-label="The text of effects.md" tabindex="0"># Effects
 
-An effect is something that runs as long as a player wears the profession, such as night vision or more health. MCIdentity has none built in: a plugin registers them, and the file names them.
+An effect is something that runs as long as a player wears the profession, such as night vision or more health. MCIdentity has none built in: a plugin registers them, and the profession names them.
 
 ```yaml
 system_code: cave_dweller
@@ -190,7 +219,7 @@ effects:
 
 ## A Plugin With an Effect
 
-This is a whole plugin. It has `depend: [MCIdentity]` in its `plugin.yml`, and compiles with `compileOnly` against `io.github.mcoriax:mcidentity-api:7.5.0` and `io.github.mcoriax:mcidentity-common:7.5.0` from `https://maven.pkg.github.com/MCOriax/mcidentity`. That address needs a GitHub user name and a token with `read:packages`.
+This is a whole plugin. It has `depend: [MCIdentity]` in its `plugin.yml`, and compiles with `compileOnly` against `io.github.mcoriax:mcidentity-api:8.0.0` and `io.github.mcoriax:mcidentity-common:8.0.0` from `https://maven.pkg.github.com/MCOriax/mcidentity`. That address needs a GitHub user name and a token with `read:packages`.
 
 ```java
 package com.example.myplugin;
@@ -250,7 +279,13 @@ public final class MyPlugin extends JavaPlugin {
       </div>
       <div class="skill" id="file-examples-text" data-path="skills/profession-configure/examples.md" role="region" aria-label="The text of examples.md" tabindex="0"># Examples
 
-Each block is a complete file. Copy one, change the code and the name, and change the numbers.
+Each block is a complete profession. Copy one, change the code and the name, and change the numbers. Save it as the setting `professions.{code}`, in one line. The gatherer below is:
+
+```text
+mclibs settings set MCIdentity professions.lumberjack {display_name: Lumberjack, level: {max: 50, exp_up: 500}, chop_tree: {oak_log: 2, birch_log: 2}}
+```
+
+A block goes into `{ }`, a list into `[ ]`. `system_code` can be left out when it is the name of the setting.
 
 ## Gatherer
 
@@ -629,7 +664,7 @@ clean_armor_trim:
       </div>
       <div class="skill" id="file-exp-actions-text" data-path="skills/profession-configure/exp-actions.md" role="region" aria-label="The text of exp-actions.md" tabindex="0"># EXP Actions
 
-These are all 73 actions that MCIdentity knows. Each key is a top-level key of the profession file. "Rewarded by" says what the action tells MCIdentity:
+These are all 73 actions that MCIdentity knows. Each key is a top-level key of the profession. "Rewarded by" says what the action tells MCIdentity:
 
 - **nothing**: only one value works, such as `use_totem: 50`. A map gives no EXP.
 - **amount**: one value for every amount, or a map of amount ranges, such as `"1-10": 5`.
@@ -1174,13 +1209,13 @@ deal_damage:
 
 - `"1-5"` and `"1~5"` mean the same. Both ends belong to the range.
 - Amounts can lie between whole numbers, such as 10.5 damage. Let the next range start where the last one ends, as above. With `"0-10"` and `"11-50"`, 10.5 damage gives nothing.
-- When two ranges hold the amount, the first in the file counts: 10 damage gives 5 EXP above.
-- Use whole numbers in the keys. The dot in a key such as `"1.5~3"` means something else in this file format, and the range does not work.
+- When two ranges hold the amount, the first one counts: 10 damage gives 5 EXP above.
+- Use whole numbers in the keys. The dot in a key such as `"1.5~3"` means something else in a setting, and the range does not work.
 - One number, such as `"7"`, holds only exactly 7.
 
 ## Together
 
-Every action has its own form, and a file can mix them.
+Every action has its own form, and a profession can mix them.
 
 ```yaml
 system_code: values_mixed
@@ -1206,7 +1241,7 @@ survive_explosion:
 | A map for an action that is rewarded by nothing, such as `use_totem` | No EXP |
 | Targets for an action with an amount, or ranges for one with a target | No EXP |
 | A map inside a map, such as levels inside targets | A warning, and no EXP. A map has one level. |
-| A different reward at a higher profession level | Not possible in a file |
+| A different reward at a higher profession level | Not possible in a setting |
 </div>
     </section>
 
@@ -1217,11 +1252,11 @@ survive_explosion:
       </div>
       <div class="skill" id="file-fields-text" data-path="skills/profession-configure/fields.md" role="region" aria-label="The text of fields.md" tabindex="0"># Fields
 
-Every key is optional. A file can be empty: it then is a profession with the name of the file and the defaults.
+Every key is optional. A profession can be the empty block `{}`: it then has the name of its setting and the defaults.
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
-| `system_code` | text | the file name without `.yml` | The unique code. It is stored in lower case. |
+| `system_code` | text | the name of the setting behind `professions.` | The unique code. It is stored in lower case. |
 | `display_name` | text | the code with a capital first letter | The name players see. It cannot be blank. |
 | `level.max` | whole number | `100` | The highest level, at least 1. |
 | `level.exp_up` | whole number | `10000` | The EXP one level costs, at least 0. |
@@ -1231,7 +1266,7 @@ Every key is optional. A file can be empty: it then is a profession with the nam
 | `effects` | list of text | none | Effects of other plugins that run while the profession is worn. |
 | any other key | an EXP reward | none | An action that gives EXP. |
 
-A file with every field:
+A profession with every field, as the setting `professions.ranger`:
 
 ```yaml
 system_code: ranger
@@ -1257,8 +1292,9 @@ kill_mob: 10
 
 ## Rules
 
-- The code `player` belongs to MCIdentity. A file with it is skipped.
-- Each code exists once. MCIdentity reads the files by name, and the first file with a code is kept.
+- The code `player` belongs to MCIdentity. A profession with it is skipped.
+- Each code exists once. MCIdentity reads the professions by the name of their setting, and the first one with a code is kept.
+- A name of a setting cannot have a dot.
 - A code is easiest to use without spaces: `/identity wear` takes one word, and the permission is `mcoriax.mcidentity.profession.` with the code behind it. Use letters, digits and `_`.
 - The display name is shown as it is written. Color codes such as `&amp;a` are not translated.
 - Write the keys of this table in lower case. `Level:` is not `level:`; it is read as an action and does nothing.
@@ -1290,7 +1326,7 @@ level:
 
 ## What a Level Gives
 
-Every level of every profession gives the player 100 stat points. The player spends them with `/identity stats add strength 10`. The points and stats belong to the player and stay when they change profession. A profession file cannot change the number of points.
+Every level of every profession gives the player 100 stat points. The player spends them with `/identity stats add strength 10`. The points and stats belong to the player and stay when they change profession. A profession cannot change the number of points.
 
 ## Choosing Numbers
 
@@ -1320,7 +1356,7 @@ effects:
 
 ## The Base Profession
 
-`player` is what a player wears when they wear nothing else. MCIdentity has it built in: 1 EXP for each second online, whatever is worn, and 86400 EXP per level without a maximum. A file cannot change it.
+`player` is what a player wears when they wear nothing else. MCIdentity has it built in: 1 EXP for each second online, whatever is worn, and 86400 EXP per level without a maximum. No setting changes it.
 </div>
     </section>
 
@@ -1418,23 +1454,23 @@ Use an effect, see `effects.md`. A small plugin registers it, and it can read th
 
 | Line | Reason | What to do |
 |---|---|---|
-| `Loaded profession config for: Miner (miner)` | The file works. | Nothing |
-| `Skipped ...: the profession miner already exists.` | Another file or plugin has the same `system_code`, or the code is `player`. | Use another code, or remove one of the two. |
-| `Skipped ...: while parsing a block mapping ...`, or a similar text with a line number | The file is not valid YAML. The most common reasons are a tab, a missing quote and a wrong number of spaces. | Fix the line that the text names. Use spaces, never tabs. |
-| `Skipped ...: the code is blank` | `system_code` or an entry of `effects` is empty. | Fill it in or remove it. |
-| `Skipped ...: the display name of miner is blank` | `display_name` is `""`. | Fill it in or remove it. |
-| `Skipped ...: the maximum level of miner is below 1: 0` | `level.max` is too low. | Use 1 or more. |
-| `Skipped ...: the EXP per level of miner is below 0: -1` | `level.exp_up` is negative. | Use 0 or more. |
+| `Loaded profession config for: Miner (miner)` | The profession works. | Nothing |
+| `Skipped the profession 'x': the profession miner already exists.` | Another profession has the same `system_code`, or the code is `player`. | Use another code, or remove one of the two. |
+| `Skipped the profession 'x': it is no block of settings` | The value is a text or a number, often because the `{ }` around it are missing. | Save it again, as `{display_name: Miner}`. |
+| `Skipped the profession 'x': the code is blank` | `system_code` or an entry of `effects` is empty. | Fill it in or remove it. |
+| `Skipped the profession 'x': the display name of miner is blank` | `display_name` is `""`. | Fill it in or remove it. |
+| `Skipped the profession 'x': the maximum level of miner is below 1: 0` | `level.max` is too low. | Use 1 or more. |
+| `Skipped the profession 'x': the EXP per level of miner is below 0: -1` | `level.exp_up` is negative. | Use 0 or more. |
 | `Invalid EXP configuration value: 10-15` | A player did the action, and its reward is not a whole number or a range with `~`. | Write `10~15`. |
 | `A profession names the effect x, but no plugin registered it.` | The plugin with the effect is missing or disabled, or the id has a typing error. | Install the plugin, or remove the id from `effects`. |
 | `The profession effect x failed` | The code of the effect has a bug. The text below it shows where. | Tell the author of that plugin. |
-| `No professions are configured. ...` | The folder `professions` is empty, and no plugin brings professions. | Add a file. |
+| `No professions are configured. ...` | The setting `professions` is empty, and no plugin brings professions. | Add a profession. |
 
-## No Line for the File
+## No Line for the Profession
 
-- The file is not in `plugins/MCIdentity/professions/`, or it is in a folder inside it.
-- The name does not end with `.yml`. `.yaml` and `.YML` are not read.
+- The setting is not under `professions.`. Look at it with `/mclibs settings get MCIdentity professions.miner`.
 - The server was not restarted.
+- The server uses another database of MCLibs than the server where you saved the setting.
 
 ## The Player Cannot Wear It
 

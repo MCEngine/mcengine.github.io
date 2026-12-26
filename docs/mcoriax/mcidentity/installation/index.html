@@ -27,20 +27,20 @@
     <section class="section">
       <h2>Steps</h2>
       <ol class="steps">
-        <li><p>Place the plugin jar and the <a href="../../../mcengine/mclibs/">MCLibs</a> jar, version 0.9.0 or newer, in your server's plugins folder. MCIdentity does not start without MCLibs.</p></li>
+        <li><p>Place the plugin jar and the <a href="../../../mcengine/mclibs/">MCLibs</a> jar, version 0.10.0 or newer, in your server's plugins folder. MCIdentity does not start without MCLibs.</p></li>
         <li><p>Restart the server. The plugin works right away with its default settings.</p></li>
         <li>
           <p>If you want another storage, choose where the data is stored (see <a href="../storage/">Data Storage</a>). The default is <strong>SQLite</strong>, a local file that needs no setup at all, so most servers can skip this step.</p>
           <p>MySQL, PostgreSQL, and MongoDB each have their own connection section in the settings: fill in the host, database name, and login for the one you pick. To share data across a whole network through the <a href="../server/">central server</a> instead, switch the storage type to the central server and give the plugin two things: the address of your deployment and the API token that deployment was started with. An optional timeout controls how long the plugin waits for an answer.</p>
         </li>
         <li><p>Restart the server after a change of the configuration. The plugin connects to the selected storage on startup and logs a clear error if it cannot reach it. A mistake in the storage settings, such as an unknown storage type, switches the plugin off with a message.</p></li>
-        <li><p>Add professions. A new server has only the base Player profession. Install <a href="../extension/mcidentity-profession-examples/">MCIdentityProfessionExamples</a> for 21 ready-made ones, or <a href="../profession/#custom">write your own files</a>.</p></li>
+        <li><p>Add professions. A new server has only the base Player profession. Install <a href="../extension/mcidentity-profession-examples/">MCIdentityProfessionExamples</a> for 21 ready-made ones, or <a href="../profession/#custom">add your own</a>.</p></li>
       </ol>
     </section>
 
     <section class="section">
       <h2>Death behaviour</h2>
-      <p>A player keeps the profession they wear when they die. MCIdentity never drops, saves or swaps items, so the inventory and ender chest follow the server's own rules.</p>
+      <p>A player keeps the profession they wear when they die. The profession never changes the inventory or the ender chest of the player.</p>
       <div class="callout callout--info">
         <span class="callout__icon" aria-hidden="true">🌐</span>
         <div class="callout__body">
@@ -54,7 +54,7 @@
       <ul>
         <li><strong>Java 25</strong> or newer on the server.</li>
         <li>A <strong>SpigotMC</strong>, <strong>PaperMC</strong>, or <strong>Folia</strong> server for Minecraft 26.3 or 26.4. Folia has no 26.4 version yet.</li>
-        <li><a href="../../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer. <a href="../../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 or newer is optional and adds the AI tools.</li>
+        <li><a href="../../../mcengine/mclibs/">MCLibs</a> 0.10.0 or newer. <a href="../../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 or newer is optional and adds the AI tools.</li>
         <li>No external database by default. MySQL, PostgreSQL, MongoDB, or a reachable central server are needed only when you choose them as the backend. Their drivers come with MCLibs, so the first start needs internet access.</li>
       </ul>
     </section>

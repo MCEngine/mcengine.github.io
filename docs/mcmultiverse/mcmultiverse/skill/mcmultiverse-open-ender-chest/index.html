@@ -44,7 +44,7 @@ name: mcmultiverse-open-ender-chest
 description: Lets another Minecraft plugin open a shared ender chest page of a player, guild or clan through MCMultiverse, and keep working when it is not installed. Use it when your plugin needs a storage page that several players see live and that is kept in the database.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-25"
+  updated: "2026-12-26"
 ---
 
 # Open a Shared Ender Chest with MCMultiverse
@@ -60,7 +60,7 @@ Not for reading or filling a page without showing it.
 
 ## Prerequisites
 
-- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
+- MCMultiverse 0.12.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.12.0 or newer.
 - `plugin.yml` of your plugin names both, so they start first:
 
 ```yaml
@@ -84,9 +84,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcmultiverse:api:0.11.0'
-    compileOnly 'io.github.mcmultiverse:common:0.11.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcmultiverse:api:0.12.0'
+    compileOnly 'io.github.mcmultiverse:common:0.12.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.12.0'
 }
 ```
 

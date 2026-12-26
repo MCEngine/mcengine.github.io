@@ -6,9 +6,9 @@ It writes the "Professions & EXP" page of the core plugin, the page of the
 add-on that brings the 21 example professions, one page per profession, and a
 redirect at the address each profession page had when the core shipped them.
 The profession data below is a normalised copy of the add-on's
-``professions/*.yml`` files. The EXP action reference comes from the catalog in
+``settings.yml``. The EXP action reference comes from the catalog in
 ``exp_actions.py``. Re-run the script whenever either changes. The pages
-contain no code: profession-file examples are rendered as plain tables.
+contain no code: the examples of EXP rules are rendered as plain tables.
 
 
     python3 scripts/mcoriax/generate_professions.py
@@ -23,7 +23,7 @@ ORG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
                    "docs", "mcoriax")
 CORE = os.path.join(ORG, "mcidentity", "profession")
 ADDON = os.path.join(ORG, "mcidentity", "extension", "mcidentity-profession-examples")
-VERSION = "0.5.0"
+VERSION = "0.7.0"
 SCOPE = "mcoriax/mcidentity"
 STAT_ORDER = ["energy", "health", "food", "strength", "defense",
               "wisdom", "luck", "agility", "resilience"]
@@ -105,7 +105,7 @@ TRIGGERS = {
     "shield_block": "Block incoming damage with a shield",
 }
 
-# Normalised profession data (from platforms/*/src/main/resources/professions/*.yml).
+# Normalised profession data (from bukkit/src/main/resources/settings.yml).
 # actions: list of (action_key, value) where value is a string (simple/range or
 # numeric-condition) or a list of (subkey, value) tuples for keyed variants.
 PROFESSIONS = {
@@ -540,7 +540,7 @@ def detail_page(code, p):
     body.append('      <h2>How to level up</h2>')
     body.append('      <p>Every level takes <strong>%s EXP</strong>, and the class '
                 'caps at <strong>level %d</strong>. Earn experience by performing the '
-                'actions below, each set in this profession\'s file. Where the EXP is '
+                'actions below, each set in this profession. Where the EXP is '
                 'a range, such as 60 to 100, a random amount in that range is awarded '
                 'each time. Where an action lists ranges of its own, such as 1 to 5, the '
                 'reward depends on the amount involved, for example the damage dealt or '
@@ -555,8 +555,8 @@ def detail_page(code, p):
     body.append('        </table>')
     body.append('      </div>')
     body.append('      <div class="callout callout--info"><span class="callout__icon" aria-hidden="true">\U0001F4A1</span>'
-                '<div class="callout__body"><p>These values come from the %s file that '
-                'ships with MCIdentityProfessionExamples. Server owners can edit them or '
+                '<div class="callout__body"><p>These are the values of the %s profession that '
+                'MCIdentityProfessionExamples brings. Server owners can change them or '
                 'add entirely new professions — see <a href="../../../profession/#custom">Professions &amp; EXP</a>.</p></div></div>'
                 % esc(p["name"]))
     body.append('    </section>')
@@ -564,7 +564,7 @@ def detail_page(code, p):
     # Starting stats
     body.append('    <section class="section">')
     body.append('      <h2>Starting stats</h2>')
-    body.append('      <p>These are the values in the %s file. Stats belong to the player, not to '
+    body.append('      <p>These are the values of the %s profession. Stats belong to the player, not to '
                 'the profession, so wearing it does not change yours. You raise them with stat '
                 'points, and get 100 for every level.</p>' % esc(p["name"]))
     body.append(stat_bars(p["stats"]))
@@ -590,32 +590,31 @@ def core_page():
     body.append('    <h1>Professions &amp; EXP</h1>')
     body.append('    <p class="lead">A player wears one profession at a time, and each profession keeps '
                 'its own level and EXP. MCIdentity holds the system. The professions themselves come '
-                'from files: yours, or those of an add-on.</p>')
+                'from the settings: yours, or those of an add-on.</p>')
     body.append('    <section class="section panel" id="get">')
     body.append('      <h2>Where professions come from</h2>')
     body.append('      <ul>'
                 '<li><strong>Ready-made.</strong> <a href="../extension/mcidentity-profession-examples/">'
                 'MCIdentityProfessionExamples</a> brings %d professions, such as miner, farmer and archer.</li>'
-                '<li><strong>Your own.</strong> Put a file for each one in the professions folder of MCIdentity. The '
-                '<a href="../skill/profession-configure/">profession-configure</a> skill has examples of everything a file can do.</li>'
+                '<li><strong>Your own.</strong> Tell the AI with <code>/identity chat</code>, or save it with <code>/mclibs settings set MCIdentity</code> as one of the <code>professions</code>. The '
+                '<a href="../skill/profession-configure/">profession-configure</a> skill has examples of everything a profession can do.</li>'
                 '<li><strong>From a jar.</strong> A plugin can bring professions, effects and EXP actions of its own. '
                 'See <a href="../extensions/">Extensions</a>.</li>'
-                '<li><strong>Both.</strong> When two files use the same unique name, the one in the folder of '
+                '<li><strong>Both.</strong> When two professions use the same unique name, the one in the settings of '
                 'MCIdentity wins.</li>'
                 '</ul>' % len(ORDER))
-    body.append('      <p>The base Player profession always exists and needs no file. Before version 6.1.0 the '
-                '%d professions were part of MCIdentity. A server that already has those files keeps them.</p>'
-                % len(ORDER))
+    body.append('      <p>The base Player profession always exists and needs no setting. Since version 8.0.0 '
+                'professions are in the database, and the files of older versions are not read. Save your own '
+                'professions as settings before you update.</p>')
     body.append('    </section>')
 
     # How EXP works (custom-exp.md intro)
     body.append('    <section class="section panel" id="custom">')
     body.append('      <h2>How profession EXP works</h2>')
-    body.append('      <p>Every profession is described by its own file in a '
-                'professions folder. Server owners can change how any profession levels by '
-                'editing its file, or create a new profession by adding one. New professions '
-                'are registered automatically the next time the server starts.</p>')
-    body.append('      <h3>What a profession file sets</h3>')
+    body.append('      <p>Every profession is one block in the settings, which are in a database that all '
+                'servers of a network can share. Server owners can change how any profession levels, or '
+                'add a new one. A change counts after a restart.</p>')
+    body.append('      <h3>What a profession sets</h3>')
     body.append('      <ul>'
                 '<li><strong>A unique name</strong>, written in lower case, that identifies the profession.</li>'
                 '<li><strong>A display name</strong> that players see.</li>'
@@ -638,7 +637,7 @@ def core_page():
                 'triggers it, how its reward can vary, and worked examples. A reward is either '
                 'a fixed amount, such as 10 EXP, or a range, such as 10 to 20 EXP, which awards '
                 'a fresh random amount between the two every time. The small name beside each '
-                'title is the name the action goes by in a profession file. All '
+                'title is the name the action goes by in the settings. All '
                 '<strong>%d actions</strong> are listed.</p>'
                 % len(exp_actions.ACTIONS))
     body.append(action_accordions())
@@ -689,13 +688,14 @@ def addon_page():
     body.append('        <a class="btn" href="https://github.com/MCOriax/mcidentity-profession-examples" target="_blank" rel="noopener">Source on GitHub</a>')
     body.append('        <a class="btn" href="skills/">Skills</a>')
     body.append('        <a class="btn" href="logs/">Change log</a>')
+    body.append('        <a class="btn" href="LICENSE/">License</a>')
     body.append('      </div>')
     body.append('      <div class="btn-row" style="margin-top:1rem">')
     body.append('        <span class="badge badge--accent">v%s</span>' % VERSION)
     body.append('        <span class="badge badge--ok">SpigotMC</span>')
     body.append('        <span class="badge badge--ok">PaperMC</span>')
     body.append('        <span class="badge badge--ok">Folia</span>')
-    body.append('        <span class="badge">Requires MCLibs 0.5.0+ and MCIdentity 7.0.0+</span>')
+    body.append('        <span class="badge">Requires MCLibs 0.10.0+ and MCIdentity 8.0.0+</span>')
     body.append('      </div>')
     body.append('    </section>')
     body.append('    <section class="section">')
@@ -705,27 +705,31 @@ def addon_page():
     body.append("\n".join(cards))
     body.append('    </div>')
     body.append('    </section>')
+    body.append('    <section class="panel" id="ask-the-ai">')
+    body.append('      <h2 class="section-title">Ask the AI</h2>')
+    body.append('      <p><code>/mcidentityprofessionexamples ask &lt;text&gt;</code> asks the AI one question, and <code>/mcidentityprofessionexamples chat</code> starts a conversation that you end with <code>exit</code>. Both need <a href="../../../../mcpaimon/mcagents/">MCAgents</a> and <a href="../../../../mcpaimon/mcagents-chat/">MCAgentsChat</a>. The AI can change the professions of the add-on for operators.</p>')
+    body.append('    </section>')
     body.append('    <section class="section panel" id="install">')
     body.append('      <h2>Install</h2>')
     body.append('      <ol>'
-                '<li>Put <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.5.0 or newer, <a href="../../installation/">MCIdentity</a> '
-                '7.0.0 or newer and this jar in the plugins folder of your server.</li>'
+                '<li>Put <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.10.0 or newer, <a href="../../installation/">MCIdentity</a> '
+                '8.0.0 or newer and this jar in the plugins folder of your server.</li>'
                 '<li>Restart the server. The profession list of MCIdentity now shows all of them.</li>'
                 '</ol>')
     body.append('    </section>')
     body.append('    <section class="section panel" id="change">')
     body.append('      <h2>Change them</h2>')
-    body.append('      <p>The add-on writes one file per profession into a professions folder of its own, the first '
-                'time it runs. After that the files are yours, and an update never overwrites them. Restart the '
-                'server after a change.</p>')
+    body.append('      <p>The professions are settings of the add-on, in the database of <a href="../../../../mcengine/mclibs/#settings">'
+                'MCLibs</a>. An update never overwrites what you changed. Restart the server after a change.</p>')
     body.append('      <ul>'
-                '<li><strong>Change one:</strong> edit its file.</li>'
-                '<li><strong>Remove one:</strong> delete its file. It does not come back.</li>'
-                '<li><strong>Get all of them back:</strong> delete the whole folder.</li>'
-                '<li><strong>Add your own:</strong> put its file in the professions folder of MCIdentity. A file there '
-                'also replaces an example with the same unique name.</li>'
+                '<li><strong>With the AI:</strong> tell it what to change with <code>/mcidentityprofessionexamples chat</code>.</li>'
+                '<li><strong>Change one:</strong> <code>/mclibs settings set MCIdentityProfessionExamples professions.miner.level.max 60</code>.</li>'
+                '<li><strong>Remove one:</strong> <code>/mclibs settings remove MCIdentityProfessionExamples professions.miner</code>.</li>'
+                '<li><strong>Get it back as it was:</strong> <code>/mclibs settings reset MCIdentityProfessionExamples professions.miner</code>.</li>'
+                '<li><strong>Add your own:</strong> save it in the settings of MCIdentity. It also replaces an example with the same '
+                'unique name.</li>'
                 '</ul>')
-    body.append('      <p>What a file can hold is on <a href="../../profession/#custom">Professions &amp; EXP</a>.</p>')
+    body.append('      <p>What a profession can hold is on <a href="../../profession/#custom">Professions &amp; EXP</a>.</p>')
     body.append('    </section>')
     body.append('    <section class="section panel" id="version">')
     body.append('      <h2>Check for a newer version</h2>')
@@ -735,9 +739,9 @@ def addon_page():
                 'check once after every server start and writes the result to the server log.</p>')
     body.append('    </section>')
     body.append('    <section class="section panel" id="upgrade">')
-    body.append('      <h2>Coming from MCIdentity 6.0.0 or older</h2>')
-    body.append('      <p>Those versions wrote the same files into the folder of MCIdentity. They stay there and keep '
-                'working, so an existing server does not need this add-on.</p>')
+    body.append('      <h2>Coming from an older version</h2>')
+    body.append('      <p>Profession files are not read any more, neither the ones of this add-on nor the ones in the '
+                'folder of MCIdentity. Make your changes again as settings. Players keep their level and EXP.</p>')
     body.append('    </section>')
     body.append('    <section class="section">')
     body.append('      <h2>All professions compared</h2>')

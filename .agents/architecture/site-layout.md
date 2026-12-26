@@ -11,7 +11,7 @@ related:
   - "[[0007-every-plugin-below-its-org]]"
 source-paths:
   - docs/
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Site Layout
@@ -31,6 +31,7 @@ updated: 2026-12-24
 | `/{org}/{plugin}/logs/` and `logs/{major}/{minor}/{patch}/` | Change log: latest, and one permalink per version |
 | `/{org}/{plugin}/skills/` | The list of the plugin's skills |
 | `/{org}/{plugin}/skill/{skill-id}/` | One skill, with each of its files in a block to copy |
+| `/{org}/{plugin}/LICENSE/` | The full license text of the plugin, in one block |
 | `/{org}/{plugin}/extensions/` | The extensions of a plugin that has some, such as `/mcoriax/mcidentity/extensions/` |
 | `/{org}/{plugin}/extension/{extension-id}/**` | An extension: a jar that only adds content to that plugin. Same subpages as a plugin |
 
@@ -53,8 +54,10 @@ Redirect stubs stay at every address that was published before: `/github/`, `/gi
 | `docs/partials/{scope}/` | `header.html`, `footer.html` and `logs-nav.html` where a family shares one version list; scope is an org or org/plugin |
 | `docs/{org}/` | Org pages: [[org-sections]] |
 | `docs/styles/`, `docs/scripts/` | Legacy single-file theme: [[legacy-shared-assets]] |
-| `docs/css/skill/skill.css`, `docs/js/copy.js` | Style and copy buttons of the skill pages |
+| `docs/css/skill/skill.css`, `docs/js/copy.js` | Style of the skill and license pages, and the copy buttons |
 | `scripts/{org}/` | Page generators: [[profession-generator]] |
+| `scripts/plugin_pages.py` | The plugins of the site and the page template that the two copy scripts share |
+| `scripts/license/copy_licenses.py` | Writes the license pages: [Copy the Licenses](../skills/copy-the-licenses/SKILL.md) |
 | `scripts/skills/copy_skills.py` | Writes the skill pages: [Copy the Skills](../skills/copy-the-skills/SKILL.md) |
 | `scripts/check_links.py` | Checks every link and page depth |
 | `DESIGN.md` | Silver Glass design system, the source of truth for tokens and components |

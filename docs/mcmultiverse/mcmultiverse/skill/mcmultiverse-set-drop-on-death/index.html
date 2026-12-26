@@ -44,7 +44,7 @@ name: mcmultiverse-set-drop-on-death
 description: Lets another Minecraft plugin decide per world of MCMultiverse whether a player who dies drops every inventory page or keeps all items. Use it when your plugin makes an arena, a hardcore world, a war or a safe event world.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-25"
+  updated: "2026-12-26"
 ---
 
 # Set Drop on Death with MCMultiverse
@@ -60,7 +60,7 @@ Not for graves or other ways to keep items. The ender chest never drops.
 
 ## Prerequisites
 
-- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
+- MCMultiverse 0.12.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.12.0 or newer.
 - `plugin.yml` of your plugin names both, so they start first:
 
 ```yaml
@@ -84,9 +84,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcmultiverse:api:0.11.0'
-    compileOnly 'io.github.mcmultiverse:common:0.11.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcmultiverse:api:0.12.0'
+    compileOnly 'io.github.mcmultiverse:common:0.12.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.12.0'
 }
 ```
 

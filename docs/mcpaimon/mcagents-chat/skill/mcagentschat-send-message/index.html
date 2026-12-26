@@ -90,9 +90,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.14.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.9.0'
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.9.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.16.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.12.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.12.0'
 }
 ```
 
@@ -172,6 +172,9 @@ public final class AiTalk {
    - The AI gets the tools of the plugin the session is about that the caller may use.
    - Without a session use `ask(ToolCaller caller, String plugin, String prompt, Consumer&lt;String&gt; progress)`. It sends one prompt
      with the tools of that plugin and remembers nothing.
+   - While a player waits, `boolean addMessage(ToolCaller caller, String message)` adds a line to the running `sendMessage`. The reply
+     of that call answers both. It returns `false` when the AI takes none: it did not start yet, writes its answer already, or
+     only an `ask` runs.
 3. `io.github.mcengine.mclibs.api.agent.AgentReply(String content, int promptTokens, int completionTokens, int totalTokens)`
    is the reply.
 4. | The future fails with | When |

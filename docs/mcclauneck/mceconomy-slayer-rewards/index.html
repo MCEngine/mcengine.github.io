@@ -35,8 +35,8 @@
           much money a kill is worth, which currency it pays in, and which extra items drop. The
           reward floats above the kill so the player sees it straight away.</p>
         <div class="chip-row" style="margin-top:1.2rem">
-          <span class="chip">Version 4.5.0</span>
-          <span class="chip">Requires MCLibs 0.9.0+ and MCEconomy</span>
+          <span class="chip">Version 5.0.0</span>
+          <span class="chip">Requires MCLibs 0.12.0+ and MCEconomy</span>
           <span class="chip">Minecraft 26.3 and 26.4</span>
           <span class="chip">SpigotMC, PaperMC, FoliaMC</span>
         </div>
@@ -44,6 +44,7 @@
           <a class="btn btn--primary" href="logs/">Change log</a>
           <a class="btn" href="skills/">Skills</a>
           <a class="btn" href="https://github.com/MCClauneck/mceconomy-slayer-rewards">Repository ↗</a>
+          <a class="btn" href="LICENSE/">License</a>
         </div>
       </section>
 
@@ -119,8 +120,7 @@
           </table>
         </div>
         <p>Each page holds 45 drops. Chances above 100 or below 0 are capped to fit, and a chance
-          that is not a number cancels the change. Each mob's rewards are saved in their own file,
-          named after the mob, so you can also edit them by hand.</p>
+          that is not a number cancels the change. The rewards are settings in the database of MCLibs, so servers that share it pay the same. The money, the currency and the vanilla drops can also be changed with <code>/mclibs settings</code> or by asking the AI. Mob files of versions before 5.0.0 are not read.</p>
         <p>The command is for admins only and needs the slayer rewards admin permission. Players
           never need a command, because rewards are handed out automatically.</p>
         <p>Operators also have <code>/slayerrewards version check</code>, which tells whether a newer version exists. It needs
@@ -134,9 +134,9 @@
             MCEconomy. The server loads both of them before it.</p>
         </div>
         <ol>
-          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer and <a href="../mceconomy/">MCEconomy</a> 3.0.0 or newer first.</li>
+          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0 or newer and <a href="../mceconomy/">MCEconomy</a> 3.0.0 or newer first.</li>
           <li>Add the MCEconomySlayerRewards plugin file and restart the server. It works right away and keeps its data in a local file.</li>
-          <li>To use another storage, choose where the kill and reward history is stored in the settings file, then restart.</li>
+          <li>To use another storage, choose where the kill and reward history is stored in the settings, then restart.</li>
         </ol>
         <div class="accordion">
           <details class="acc" open>
@@ -158,7 +158,7 @@
 
     <section class="panel" id="ask-the-ai">
       <h2 class="section-title">Ask the AI, and change the settings</h2>
-      <p><code>/slayerrewards ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/slayerrewards chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCEconomySlayerRewards that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
+      <p><code>/slayerrewards ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/slayerrewards chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCEconomySlayerRewards that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 10.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.15.0, or newer.</p>
       <p>MCEconomySlayerRewards has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcclauneck.mceconomyslayerrewards.command.settings</code>, tell the AI what to change, such as "pay at most 30 kills a minute". The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 

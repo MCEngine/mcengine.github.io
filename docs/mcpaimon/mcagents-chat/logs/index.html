@@ -36,36 +36,35 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.14.0</span>
+          <span class="log-entry__version">0.16.0</span>
           <span class="badge badge--ok">Latest</span>
           <span class="log-entry__date">2026-12-26</span>
         </div>
-        <p>Every plugin gets its own <code>ask</code> and <code>chat</code>, and the AI gets only the tools of the plugin you talk about, so an answer costs fewer tokens.</p>
+        <p>The AI of the console works with the files of the server, and the key and the model of the server are set in one place.</p>
         <section class="log-group">
           <h3><span class="log-tag log-tag--new">Added</span></h3>
           <ul>
-            <li><code>/ask &lt;text&gt;</code> for one question. <code>/chat [text]</code> for a conversation, which you end with <code>exit</code>.</li>
-            <li><code>ask</code> and <code>chat</code> in the command of every plugin of the family, such as <code>/mcrealm ask &lt;text&gt;</code> or <code>/agents chat</code>. The AI gets only the tools of that plugin that you may use.</li>
-            <li><code>/mcagentschat ask</code> and <code>chat</code>, and the node <code>mcpaimon.mcagentschat.command.settings</code> that lets the AI change the settings for you.</li>
-            <li>For developers: <code>ask</code> in <code>MCAgentsChatProvider</code>, one prompt with the tools of one plugin.</li>
+            <li><strong>Files of the server in the console.</strong> <code>/ask</code> and <code>/chat</code> in the console can read, search, edit, write and delete text files in every folder of the server, and nothing outside it. Each change asks you first, unless you choose another mode with <code>/agents mode</code>.</li>
+            <li>Passwords, tokens and keys in those files show as <code>[hidden]</code>. A key file such as <code>settings.key</code> cannot be opened, changed or deleted.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--improve">Changed</span></h3>
           <ul>
-            <li><code>/ask</code> and <code>/chat</code> give the AI only the tools of MCAgentsChat, not those of every plugin. For a realm, use <code>/mcrealm ask</code>.</li>
-            <li>The subcommands of <code>/chat</code> moved to <code>/mcagentschat</code>: <code>prompt</code>, <code>reload</code>, <code>tester</code>, <code>version check</code> and <code>help</code>. A text after <code>/chat</code> is always for the AI.</li>
-            <li>The ask mode of <code>/chat ask</code>, which answered every line alone, is gone. Use <code>/ask &lt;text&gt;</code>.</li>
-            <li>One question at a time counts over all plugins: wait for the answer before you send the next.</li>
-            <li>There is no <code>config.yml</code> any more. MCLibs keeps the settings in a database, so servers that share it share the settings.</li>
-            <li>For developers: <code>openSession</code> takes the name of a plugin, <code>mode</code> became <code>plugin</code>, <code>restoreSession</code> gives the plugin, and <code>sendMessage</code> needs an open session.</li>
+            <li><code>agents deny &lt;code&gt;</code> works while the console is in a chat.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+          <ul>
+            <li>The settings <code>agents.*</code>. The console and the tests use the key and the model of the server in MCAgents.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
           <ul>
-            <li>Install MCLibs 0.9.0 and MCAgents 9.0.0 first. With <code>database.type: central</code>, the central server has to be 1.2.0 or newer.</li>
-            <li>An existing <code>config.yml</code> moves into the database at the first start and is renamed to <code>config.yml.moved</code>.</li>
+            <li>MCAgents 10.1.0 or newer is needed.</li>
+            <li>Set the key and the model of the server once with <code>/agents server token set</code> and <code>/agents server model set &lt;model&gt;</code>.</li>
           </ul>
         </section>
       </article>

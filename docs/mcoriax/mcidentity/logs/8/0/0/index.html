@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 8.0.0 — MCIdentity</title>
+  <meta name="description" content="What changed in version 8.0.0 of MCIdentity.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">Home</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>8.0.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes</span>
+    <h1>Change Log — 8.0.0</h1>
+    <p class="lead">Professions are in the database now, and every identity can own an inventory and an ender chest.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">8.0.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-26</span>
+        </div>
+        <p>Professions are in the database now, and every identity can own an inventory and an ender chest.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--new">Added</span></h3>
+          <ul>
+            <li>Every identity can own an inventory and an ender chest, apart from what the player carries. Both are off at first. <code>/identity inventory set &lt;true|false&gt;</code> and <code>/identity enderchest set &lt;true|false&gt;</code> switch them, each on its own, and the choice is saved in the database.</li>
+            <li><code>/identity inventory [page]</code> and <code>/identity enderchest [page]</code> open them. MCMultiverse or MCRealm keeps the items, so one of the two must be installed.</li>
+            <li>For developers: <code>isStorageEnabled</code>, <code>setStorageEnabled</code> and <code>openStorage</code> in <code>MCIdentityProvider</code>.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+          <ul>
+            <li>Professions are settings, not files. Add one in the console with <code>mclibs settings set MCIdentity professions.miner {display_name: Miner, level: {max: 50, exp_up: 500}, break_ore: {coal_ore: 2}}</code>, or tell the AI with <code>/identity chat</code>.</li>
+            <li>The texture of the back button is the setting <code>textures.back_button</code>.</li>
+            <li>For developers: <code>registerProfessions</code> takes the values of a settings block instead of a folder.</li>
+            <li>The jar contains the license.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+          <ul>
+            <li><code>/identity wiki</code>.</li>
+            <li>The folder <code>professions/</code> and the file <code>textures.yml</code> are not read any more.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+          <ul>
+            <li>Update MCLibs to 0.10.0 first, and MCIdentityProfessionExamples to 0.7.0 if you use it. Your own professions do not move by themselves: save each one as a setting before you restart. Players keep their level and EXP, as long as the code of the profession stays the same.</li>
+            <li>The nodes <code>mcoriax.mcidentity.command.inventory</code> and <code>mcoriax.mcidentity.command.enderchest</code> belong to everyone, and the same nodes with <code>.set</code> belong to operators.</li>
+          </ul>
+        </section>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>

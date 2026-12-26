@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change log 0.10.0 — MCLibs</title>
+  <meta name="description" content="What changed in version 0.10.0 of MCLibs.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "mclibs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../">MCEngine</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../../">MCLibs</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.10.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.10.0</h1>
+      <p class="lead">Changes the settings of every plugin with a command, and gives plugins a database for everything they kept in files.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.10.0</span>
+            <span class="log-entry__date">2026-12-26</span>
+          </div>
+          <p>Changes the settings of every plugin with a command, and gives plugins a database for everything they kept in files.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>/mclibs settings get</code>, <code>set</code>, <code>secret</code>, <code>reset</code> and <code>remove</code> for the settings of every plugin, in the game and in the console, with tab completion. It needs <code>mcengine.mclibs.command.settings</code>, which operators have.</li>
+              <li><code>/mclibs settings secret &lt;plugin&gt; &lt;setting&gt;</code> asks for a password, token or key. You type it as your next message, and it is stored encrypted.</li>
+              <li><code>plugins/MCLibs/local.db</code> holds what belongs to one server, such as items that wait until the shared database is back.</li>
+              <li>For developers: <code>PluginSettings.change</code> changes a setting at once and saves it in the background, <code>PluginSettings.remove</code> removes an entry, <code>LocalData</code> keeps data on one server, and <code>DiskAccess</code> opens the folder of a plugin, for plugins that need files. <code>FollowUps</code> adds messages to an AI request that is still running.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>The AI tool that shows settings only names long blocks, such as many professions, until someone asks for them. This saves tokens.</li>
+              <li>The jar contains the license.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+            <ul>
+              <li>A <code>config.yml</code> in the folder of a plugin is ignored. Use the command.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a href="../../../">0.12.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../0/11/0/">0.11.0</a></li>
+          <li><a class="is-current" href="./">0.10.0</a></li>
+          <li><a href="../../../0/9/0/">0.9.0</a></li>
+          <li><a href="../../../0/8/2/">0.8.2</a></li>
+          <li><a href="../../../0/8/1/">0.8.1</a></li>
+          <li><a href="../../../0/8/0/">0.8.0</a></li>
+          <li><a href="../../../0/7/0/">0.7.0</a></li>
+          <li><a href="../../../0/6/0/">0.6.0</a></li>
+          <li><a href="../../../0/5/1/">0.5.1</a></li>
+          <li><a href="../../../0/5/0/">0.5.0</a></li>
+          <li><a href="../../../0/4/0/">0.4.0</a></li>
+          <li><a href="../../../0/3/0/">0.3.0</a></li>
+          <li><a href="../../../0/2/0/">0.2.0</a></li>
+          <li><a href="../../../0/1/0/">0.1.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Use Files in Your Own Folder — MCEngine docs</title>
+  <meta name="description" content="Lets another plugin read, write, list and delete text files in its own folder in plugins/ through the DiskAccess service, which no path can leave. Use it when your plugin needs a file that a person edits, and not for settings or data.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcengine";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCLibs</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Use Files in Your Own Folder</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCLibs</span>
+      <h1>Use Files in Your Own Folder</h1>
+      <p class="lead">Lets another plugin read, write, list and delete text files in its own folder in plugins/ through the DiskAccess service, which no path can leave. Use it when your plugin needs a file that a person edits, and not for settings or data.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mclibs-use-files/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mclibs-use-files/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mclibs-use-files
+description: Lets another plugin read, write, list and delete text files in its own folder in plugins/ through the DiskAccess service, which no path can leave. Use it when your plugin needs a file that a person edits, and not for settings or data.
+metadata:
+  tags: agents/skill plugin/mclibs
+  updated: "2026-12-26"
+---
+
+# Use Files in Your Own Folder
+
+`DiskAccess` opens the folder `plugins/{your plugin}/` for the plugin that asks. A path that leads out of it, also through a link, is refused.
+
+## When to Use
+
+- A person has to edit a text file of your plugin on the disk.
+- Not for settings, player data or credentials: those belong in the database of MCLibs.
+
+## Prerequisites
+
+- Java 25. MCLibs 0.11.0 and MCAgents 10.0.0 or newer are server plugins that must be installed beside yours. MCAgents provides the service.
+- `plugin.yml` of your plugin has `depend: [MCLibs, MCAgents]`.
+- `build.gradle`. GitHub Packages needs a login: the environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` (scope `read:packages`). Your project already compiles against the Spigot, Paper or Folia API.
+
+```groovy
+version = '1.0.0'
+
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.12.0'
+}
+```
+- Never shade MCLibs into your jar.
+
+## Steps
+
+1. Take the service from the services manager, and call `open` from a class of your own plugin. That class decides which folder you get:
+
+```java
+import io.github.mcengine.mclibs.api.disk.DiskAccess;
+import io.github.mcengine.mclibs.api.disk.DiskFolder;
+
+DiskFolder folder = getServer().getServicesManager().load(DiskAccess.class).open();
+```
+
+2. Use it off the game threads, because every function waits for the disk:
+
+```java
+getServer().getScheduler().runTaskAsynchronously(this, () -&gt; {
+    folder.write("notes/rules.txt", "Be kind.");
+    getLogger().info(folder.read("notes/rules.txt").orElse("no rules"));
+    folder.list("notes").forEach(getLogger()::info);
+    folder.delete("notes/rules.txt");
+});
+```
+
+On Folia use its async scheduler instead.
+
+Rules:
+
+- `load` gives null while MCAgents is not running.
+- A path is relative, with `/` between its parts. `list` gives the files of one folder and `folders` its folders, both as paths you can use again.
+- A path out of the folder throws `SecurityException`. A disk that fails throws `UncheckedIOException`.
+
+## Verification
+
+1. Start the server with the code of step 2. The log shows `Be kind.` and `notes/rules.txt`.
+2. `folder.read("../MCLibs/config.yml")` throws a `SecurityException`.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCLibs</a>
+      <a class="btn" href="../../">About MCLibs</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

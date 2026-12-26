@@ -35,8 +35,8 @@
           with a click, paying in any MCEconomy currency, and admins build each shop by dragging
           items into an in-game editor.</p>
         <div class="chip-row" style="margin-top:1.2rem">
-          <span class="chip">Version 4.5.0</span>
-          <span class="chip">Requires MCLibs 0.9.0+ and MCEconomy</span>
+          <span class="chip">Version 5.0.0</span>
+          <span class="chip">Requires MCLibs 0.12.0+ and MCEconomy</span>
           <span class="chip">Minecraft 26.3 and 26.4</span>
           <span class="chip">SpigotMC, PaperMC, FoliaMC</span>
         </div>
@@ -44,6 +44,7 @@
           <a class="btn btn--primary" href="logs/">Change log</a>
           <a class="btn" href="skills/">Skills</a>
           <a class="btn" href="https://github.com/MCClauneck/mceconomy-market">Repository ↗</a>
+          <a class="btn" href="LICENSE/">License</a>
         </div>
       </section>
 
@@ -51,7 +52,7 @@
         <div class="section__head"><h2>Highlights</h2></div>
         <div class="feature-list">
           <div class="feature-list__row"><span class="ic" aria-hidden="true">🛒</span><div><b>As many markets as you want.</b> Make one for ores, one for food, one for blocks. Each market can hold any number of pages.</div></div>
-          <div class="feature-list__row"><span class="ic" aria-hidden="true">🖱️</span><div><b>Built in game.</b> Drag items into the editor and set prices from chat. No settings file needs to be touched.</div></div>
+          <div class="feature-list__row"><span class="ic" aria-hidden="true">🖱️</span><div><b>Built in game.</b> Drag items into the editor and set prices from chat. No file needs to be touched.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">🪙</span><div><b>Any currency, per item.</b> Every item chooses its own MCEconomy currency, so one market can mix coins and tokens.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">🧬</span><div><b>Items stay exactly as made.</b> Enchantments, custom names, durability, and every other detail are saved with the item.</div></div>
           <div class="feature-list__row"><span class="ic" aria-hidden="true">⚡</span><div><b>No lag.</b> Money and database work happen in the background, away from the game itself.</div></div>
@@ -119,9 +120,8 @@
           that side off, so an item can be buy only or sell only. Closing the editor also saves
           your changes. Every item in the editor shows its current prices and currency, plus a
           reminder of these controls.</p>
-        <p>Each market is saved as its own file in the plugin's folder, named after the market. On
-          first start MCEconomyMarket creates an example Ore Market so you can see how one looks. The
-          files can be edited by hand if you prefer, but the editor is the intended way.</p>
+        <p>Each market is saved in the database, and there are no market files. Files of versions before 5.0.0 are not read: build those markets again in the editor. On
+          first start MCEconomyMarket creates an example Ore Market so you can see how one looks. Change it or empty it in the editor.</p>
       </section>
 
       <section class="section stack">
@@ -139,13 +139,13 @@
       <section class="section stack">
         <div class="section__head">
           <h2>Setup and storage</h2>
-          <p class="lead">The market files in the plugin's folder are what the shop reads. The storage below only receives a copy of every listing. MCEconomyMarket is a normal plugin that runs next to MCLibs and MCEconomy.
+          <p class="lead">The markets are in the storage you choose below, and the shop reads them once at the start. Servers that share it have the same markets, and see a change after their next start. MCEconomyMarket is a normal plugin that runs next to MCLibs and MCEconomy.
             The server loads both of them before MCEconomyMarket.</p>
         </div>
         <ol>
-          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer and <a href="../mceconomy/">MCEconomy</a> 3.0.0 or newer first.</li>
+          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0 or newer and <a href="../mceconomy/">MCEconomy</a> 3.0.0 or newer first.</li>
           <li>Add the MCEconomyMarket plugin file and restart the server. It works right away and keeps its data in a local file.</li>
-          <li>To use another storage, choose where market data is stored in the settings file, then restart.</li>
+          <li>To use another storage, choose where market data is stored in the settings, then restart.</li>
         </ol>
         <div class="accordion">
           <details class="acc" open>
@@ -158,7 +158,7 @@
           </details>
           <details class="acc">
             <summary>Central server</summary>
-            <div class="acc__body"><p>Every saved market is also copied to the MCEngine central server, so your network has one record of every shop. If the central server's address is left empty, MCEconomyMarket warns you and keeps markets on this server only.</p></div>
+            <div class="acc__body"><p>The markets are kept on the MCEngine central server, so every server of your network has the same shops. Without the address of the central server, MCEconomyMarket switches itself off with a message.</p></div>
           </details>
         </div>
         <p>The server does not start MCEconomyMarket when MCLibs or MCEconomy is missing. The server
@@ -167,7 +167,7 @@
 
     <section class="panel" id="ask-the-ai">
       <h2 class="section-title">Ask the AI, and change the settings</h2>
-      <p><code>/market ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/market chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCEconomyMarket that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
+      <p><code>/market ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/market chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCEconomyMarket that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 10.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.15.0, or newer.</p>
       <p>MCEconomyMarket has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcclauneck.mceconomymarket.command.settings</code>, tell the AI what to change, such as "let players in creative mode trade". The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 

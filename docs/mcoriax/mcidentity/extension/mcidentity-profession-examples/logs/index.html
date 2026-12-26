@@ -29,20 +29,31 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.6.0</span>
+          <span class="log-entry__version">0.7.0</span>
           <span class="badge badge--ok">Latest</span>
           <span class="log-entry__date">2026-12-26</span>
         </div>
-        <p>You can talk to the AI from the command of this add-on.</p>
+        <p>The 21 professions are settings in the database now, not files.</p>
         <section class="log-group">
-          <h3><span class="log-tag log-tag--new">Added</span></h3>
+          <h3><span class="log-tag log-tag--improve">Changed</span></h3>
           <ul>
-            <li><code>/mcidentityprofessionexamples ask &lt;text&gt;</code> asks the AI one question, and <code>/mcidentityprofessionexamples chat [text]</code> starts a conversation. They need MCAgents and MCAgentsChat. Everyone may use them.</li>
+            <li>Change a profession with a command, such as <code>/mclibs settings set MCIdentityProfessionExamples professions.miner.level.max 60</code>, or tell the AI with <code>/mcidentityprofessionexamples chat</code>.</li>
+            <li>Remove a profession with <code>/mclibs settings remove</code>, and get it back with <code>/mclibs settings reset</code>.</li>
+            <li>The jar contains the license, the MCOriax Open Core License.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+          <ul>
+            <li>The folder <code>plugins/MCIdentityProfessionExamples/professions/</code> is not read any more.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-          <p>Update MCLibs to 0.9.0 first. Stop the server, replace the jar and start it.</p>
+          <ul>
+            <li>Update MCLibs to 0.10.0 and MCIdentity to 8.0.0 first. If you changed the old files, make the same changes with the command. Players keep their level and EXP.</li>
+            <li>The node <code>mcoriax.mcidentityprofessionexamples.command.settings</code> belongs to operators.</li>
+          </ul>
         </section>
       </article>
 

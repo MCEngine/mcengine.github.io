@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.18.0 — MCIdentitySkills</title>
+  <meta name="description" content="What changed in version 0.18.0 of MCIdentitySkills.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../mcidentity/">Home</a><span class="sep">/</span>
+      <a href="../../../../../mcidentity/logs/">Change Logs</a><span class="sep">/</span>
+      <a href="../../../">MCIdentitySkills</a><span class="sep">/</span><span>0.18.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentitySkills</span>
+    <h1>Change Log — MCIdentitySkills 0.18.0</h1>
+    <p class="lead">The key of the skill items is kept in the settings, so the plugin writes no file any more.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.18.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-26</span>
+        </div>
+        <p>The key of the skill items is kept in the settings, so the plugin writes no file any more.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+          <ul>
+            <li><strong>Key of the skill items:</strong> without a key of your own, the plugin makes one on the first start and saves it in the database of MCLibs, encrypted. Servers that share that database have the same key without any setup.</li>
+            <li>MCLibs 0.10.0 or newer is required.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+          <ul>
+            <li>The file <code>plugins/MCIdentitySkills/item.key</code>.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+          <ul>
+            <li>1. Before the first start, open the old <code>item.key</code> and copy its text. 2. Type <code>/mclibs settings secret MCIdentitySkills skill_items.key</code>, then type the key when it asks. Restart. 3. Without this step a new key is made, and older skill items stop working. 4. Delete the old file.</li>
+          </ul>
+        </section>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>
