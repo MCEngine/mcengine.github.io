@@ -36,40 +36,29 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.21.0</span>
+            <span class="log-entry__version">0.22.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-26</span>
           </div>
-          <p>Each server knows its own plugin versions, and the shared database knows the newest ones.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
-            <ul>
-              <li><strong>Tell the AI your versions:</strong> write "we run MCEconomy 3.6.0" in <code>/package chat</code> or <code>/package ask</code>. The AI saves one text file per plugin in <code>plugins/MCPackage/installed/</code>.</li>
-              <li>The files need no fixed form. When you write one yourself, in any words, the AI reads it at the next <code>/package update</code>.</li>
-              <li>For developers: <code>MCPackageProvider.saveVersions</code>, with a skill.</li>
-            </ul>
-          </section>
+          <p>MCPackage has no folder of its own any more, and it uses the tokens that MCLibs keeps for all plugins. It needs MCLibs 0.13.0 or newer.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li><strong>One server never hides the old version of another.</strong> The shared database holds only the newest version of each plugin. What a server runs is in its own files.</li>
-              <li><code>/package update</code> reads the files, saves the newest versions in the database, compares both, and updates the file after an update that worked.</li>
-              <li>The AI cannot make up a version or a project: its answer counts only when the file says it.</li>
-              <li>When one server knows where a plugin comes from, the next server needs only the version.</li>
-              <li>The report names the plugins whose version or project is still missing.</li>
+              <li>Tokens of GitHub, GitLab, Modrinth and Hangar come from <code>/mclibs token set &lt;platform&gt; &lt;global|project&gt;</code>. A token for one project wins over the global one, and it counts at once.</li>
+              <li>The text files with the versions of this server are in the database of MCLibs on that server. <code>/mclibs files list MCPackage</code> shows them.</li>
+              <li>Jars that wait for the next start are in <code>plugins/MCLibs/mcpackage/</code>.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Removed</span></h3>
             <ul>
-              <li>The files <code>github.json</code>, <code>gitlab.json</code>, <code>modrinth.json</code>, <code>papermc.json</code>, <code>spigotmc.json</code> and <code>server-id.txt</code>, and the settings <code>database</code> and <code>central_server</code>.</li>
+              <li>The settings <code>platforms.{id}.token</code>. Set the tokens again with <code>/mclibs token set</code>.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <h3><span class="log-tag log-tag--note">After the update</span></h3>
             <ul>
-              <li>MCLibs 0.12.0 or newer is needed.</li>
-              <li>The old JSON files are not read. Tell the AI your versions once in <code>/package chat</code>.</li>
+              <li>Tell the AI in <code>/package chat</code> once more which versions this server runs. The old folder <code>plugins/MCPackage/</code> can go after the first start.</li>
             </ul>
           </section>
         </article>
@@ -77,7 +66,8 @@
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.21.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.22.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/21/0/">0.21.0</a></li>
           <li><a href="0/20/0/">0.20.0</a></li>
           <li><a href="0/19/0/">0.19.0</a></li>
           <li><a href="0/18/0/">0.18.0</a></li>

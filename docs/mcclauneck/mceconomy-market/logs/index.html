@@ -43,39 +43,21 @@
         <div class="logs-main">
           <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">5.0.0</span>
+              <span class="log-entry__version">5.0.1</span>
               <span class="badge badge--ok">Latest</span>
               <span class="log-entry__date">2026-12-26</span>
             </div>
-            <p>Markets are kept in the database, and there are no market files any more.</p>
-            <section class="log-group">
-              <h3><span class="log-tag log-tag--new">Added</span></h3>
-              <ul>
-                <li>Servers that share a database have the same markets. A change shows on the other servers after their next start.</li>
-                <li>The editor tells you when a change could not be stored. Saving again tries it again.</li>
-                <li><code>mcclauneck.mceconomymarket.command.files</code> lets the AI read and change the text files in the folder of the plugin for you. Operators have it.</li>
-              </ul>
-            </section>
+            <p>The version check uses the token that MCLibs keeps for all plugins. It needs MCLibs 0.13.0 or newer.</p>
             <section class="log-group">
               <h3><span class="log-tag log-tag--improve">Changed</span></h3>
               <ul>
-                <li>MCEconomyMarket needs MCLibs 0.12.0 or newer.</li>
-                <li>The plugin stops at the start when its database cannot be read or <code>database.type</code> is unknown. Before, it went on without the database.</li>
-                <li>A listing whose item cannot be read is not for sale and stays in the database. Before, it became stone.</li>
-                <li>For developers: <code>IMarketDatabase</code> has the new function <code>loadItems</code>.</li>
+                <li>The version check takes its GitHub token from <code>/mclibs token set github global</code>, set once for every plugin.</li>
               </ul>
             </section>
             <section class="log-group">
               <h3><span class="log-tag log-tag--improve">Removed</span></h3>
               <ul>
-                <li>The files <code>plugins/MCEconomyMarket/&lt;market&gt;.yml</code>.</li>
-              </ul>
-            </section>
-            <section class="log-group">
-              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-              <ul>
-                <li>Old market files are not read. Build those markets again with <code>/market create</code> and <code>/market edit</code>. Markets that you saved in the editor of an older version are already in the database and appear by themselves.</li>
-                <li>On MySQL, a table of an older version cannot hold very large items, such as a filled shulker box. Run <code>ALTER TABLE market_item MODIFY metadata MEDIUMTEXT</code> once if you sell such items.</li>
+                <li>The setting <code>version_check.token</code>.</li>
               </ul>
             </section>
           </article>
@@ -84,7 +66,8 @@
         <aside class="logs-nav" aria-label="Versions">
           <h2>Versions</h2>
           <ul>
-            <li class="is-current"><a href="./">5.0.0 <span class="pill">Latest</span></a></li>
+            <li class="is-current"><a href="./">5.0.1 <span class="pill">Latest</span></a></li>
+            <li><a href="5/0/0/">5.0.0</a></li>
             <li><a href="4/5/0/">4.5.0</a></li>
             <li><a href="4/4/1/">4.4.1</a></li>
             <li><a href="4/4/0/">4.4.0</a></li>
