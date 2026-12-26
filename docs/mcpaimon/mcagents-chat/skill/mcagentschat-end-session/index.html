@@ -44,7 +44,7 @@ name: mcagentschat-end-session
 description: Lets another plugin end an AI chat session of MCAgentsChat and save its transcript. Use it when your plugin must give a player their public chat back, such as when a fight or a minigame starts.
 metadata:
   tags: agents/skill plugin/mcagentschat
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # End a Chat Session of MCAgentsChat
@@ -89,8 +89,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.13.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.14.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.9.0'
 }
 ```
 
@@ -137,7 +137,7 @@ public final class AiQuiet {
 2. The function is `void endSession(ToolCaller caller)`. It may be called on any thread and does nothing when no session
    is open. `io.github.mcengine.mclibs.api.agent.ToolCaller` is who the session runs as: `ToolCaller.player(UUID)` or
    `ToolCaller.SERVER`.
-3. A chat mode session that said something writes one chat log entry. A failed write is only logged by MCAgentsChat.
+3. A session that said something writes one chat log entry. A failed write is only logged by MCAgentsChat.
 4. An answer still in flight arrives later and is logged alone. `/chat` itself refuses to end while a player waits.
    To do the same, return early when `boolean isAwaitingReply(UUID sessionId)` is true.
 

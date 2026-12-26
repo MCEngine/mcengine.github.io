@@ -30,11 +30,11 @@
       <h1>MCRealm</h1>
       <p class="lead">MCRealm splits a network into isolated realms. A realm holds universes, a universe holds worlds, and a player's inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.11.0</span>
+        <span class="badge">v0.12.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.8.1+</span>
+        <span class="badge">Needs MCLibs 0.9.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="https://github.com/MCRealm/mcrealm" target="_blank" rel="noopener">Source on GitHub</a>
@@ -53,7 +53,7 @@
       <ul>
         <li>A <strong>realm type</strong> classifies realms, such as <code>global</code>,
           <code>personal</code> or <code>cyberpunk</code>. Types are seeded from
-          <code>realm_types</code> in <code>config.yml</code>.</li>
+          <code>realm_types</code> in the settings.</li>
         <li>A <strong>universe</strong> groups worlds inside a realm. Every realm starts with the universe
           <code>main</code>. The name of a world is unique only inside its universe, so two universes can both
           have a world named <code>farm</code>. Items stay bound to the realm, not to the universe.</li>
@@ -63,6 +63,16 @@
           everything under the old realm and loads the new one.</li>
         <li><code>/mcrealm personal</code> gives each player a personal realm of their own. It is
           private, and its owner chooses who may enter.</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="accounts">
+      <h2 class="section-title">Clans, parties and other groups</h2>
+      <p>An inventory and an ender chest belong to an account: a type, such as <code>player</code>, <code>clan</code>, <code>guild</code> or <code>party</code>, and an id. So a group can own both in every realm, and its members open them together.</p>
+      <ul>
+        <li><strong>Found by name.</strong> Each account has a unique name of <code>a-z</code>, <code>0-9</code> and <code>-</code>, such as <code>red-wolves</code>. The name is only for the search. The items stay with the type and the id, so a new name moves nothing.</li>
+        <li><strong>Nothing is lost at the end.</strong> When a clan closes or a player is banned, the account can be deleted and a player gets its items: first into the inventory, then into the ender chest, and the rest drops where they stand.</li>
+        <li><strong>Ready for other plugins.</strong> <a href="../../mcbarbatos/mcparty/">MCParty</a> uses it for the items of a party. A plugin written for MCRealm also works with MCMultiverse.</li>
       </ul>
     </section>
 
@@ -127,27 +137,29 @@
           <tr><td><code>/mcrealm join &lt;realm&gt;</code></td><td>Takes you to a realm, on whichever server holds it.</td></tr>
           <tr><td><code>/mcrealm personal</code></td><td>Creates your personal realm on first use and takes you there.</td></tr>
           <tr><td><code>/mcrealm instance list</code></td><td>Lists the servers in the network.</td></tr>
+          <tr><td><code>/mcrealm inventory|enderchest &lt;realm&gt; &lt;type&gt; &lt;name&gt;</code></td><td>Opens the items of a clan, a party or another account.</td></tr>
+          <tr><td><code>/mcrealm account find|delete ...</code></td><td>Finds accounts by name, or deletes one and gives its items to a player.</td></tr>
           <tr><td><code>/enderchest [page]</code></td><td>Opens your ender chest pages in your current realm.</td></tr>
           <tr><td><code>/mcrealm version check</code></td><td>Tells you whether a newer version exists.</td></tr>
         </tbody>
       </table>
-      <p>The version check needs <code>mcrealm.mcrealm.version.check</code>, for operators by default. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set <code>version_check.token</code> in <code>config.yml</code>, or the environment variable <code>GITHUB_TOKEN</code>.</p>
+      <p>The version check needs <code>mcrealm.mcrealm.version.check</code>, for operators by default. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set <code>version_check.token</code> in the settings, or the environment variable <code>GITHUB_TOKEN</code>.</p>
       <p><code>/realm</code> is an alias of <code>/mcrealm</code>. Every command and permission node is listed in the
         <a href="https://github.com/MCRealm/mcrealm/blob/master/wiki/commands.md" target="_blank" rel="noopener">commands reference</a>.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCRealm-0.11.0.jar</code> from the
+      <p>Download <code>MCRealm-0.12.0.jar</code> from the
         <a href="https://github.com/MCRealm/mcrealm/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.8.1 or newer beside it and does not start without it.
-        <code>database.type</code> in its config chooses where the data lives.</p>
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer beside it and does not start without it.
+        <code>database.type</code> chooses where the data lives. Without it, MCRealm uses the shared database of MCLibs.</p>
       <ul>
         <li><strong>SQLite</strong> is the default: a file in the folder of the plugin, with nothing to set up. It is for one
           server. The servers of a network all use one of the others, the same one.</li>
-        <li><strong>The <a href="../../mcengine/server-axum/">MCEngine central server</a></strong>, 1.1.0 or newer. Set its address
-          and API key in the central block of the config, or leave them blank and set the
+        <li><strong>The <a href="../../mcengine/server-axum/">MCEngine central server</a></strong>, 1.2.0 or newer. Set its address
+          and API key in the central block of the settings, or leave them blank and set the
           MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables. Issued keys sign every
           request with ML-DSA-65, a post-quantum signature, so the key itself never travels.</li>
         <li><strong>PostgreSQL, or MySQL and MariaDB.</strong> MCRealm connects to the database directly. It can
@@ -172,6 +184,12 @@
         Accounts are the <code>Account</code> type of the MCLibs <a href="../../mcengine/mclibs/api/">API module</a>, so compile
         against that too.</p>
       <p>The dependency coordinates are on the <a href="api/">API module</a> page.</p>
+    </section>
+
+    <section class="panel" id="ask-the-ai">
+      <h2 class="section-title">Ask the AI, and change the settings</h2>
+      <p><code>/mcrealm ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/mcrealm chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCRealm that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
+      <p>MCRealm has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcrealm.mcrealm.settings</code>, tell the AI what to change. The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 
     <section class="panel" id="modules">

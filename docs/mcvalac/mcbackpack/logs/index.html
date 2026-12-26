@@ -36,42 +36,36 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">4.4.0</span>
+            <span class="log-entry__version">4.5.0</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-25</span>
+            <span class="log-entry__date">2026-12-26</span>
           </div>
-          <p>Fixes from a security check of the plugin. Items can no longer be doubled or lost between servers, and passwords stay out of the log.</p>
+          <p>You can ask an AI about backpacks, and MCLibs keeps the settings in a database that all your servers can share.</p>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
             <ul>
-              <li>A backpack with too much data was not saved and gave its old contents again. What does not fit now goes back to the player.</li>
-              <li>Two servers could open one backpack and overwrite each other. An open backpack is now locked in the database. After a crash it is free again within 2 minutes.</li>
-              <li>When a save fails, the contents are kept in the folder <code>unsaved</code> and saved again later.</li>
-              <li>A password question works only for the backpack in your hand, for 60 seconds. It could open another one before.</li>
-              <li>Wrong passwords: after 5 tries a player waits, from 30 seconds up to 1 hour.</li>
-              <li>A backpack inside a bundle or shulker box is refused.</li>
-              <li>The AI shows only backpacks the player carries.</li>
+              <li><code>/bp ask &lt;text&gt;</code> asks the AI one question, and <code>/bp chat [text]</code> starts a conversation until you type <code>exit</code>. The AI gets only the tools of MCBackpack you may use yourself, so an answer costs few tokens. They need MCAgents and MCAgentsChat.</li>
+              <li>The AI can change the settings of MCBackpack for you, if you have <code>mcbackpack.settings</code>. It never gets a password, token or key: you type it in the chat when you are asked, and it is stored encrypted.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li><code>/bp setpwd</code>, <code>/bp changepwd</code> and <code>/bp deletepwd</code> take no password any more. The plugin asks for it in chat, where only you see it, because a server writes every command to its log.</li>
-              <li>MySQL and PostgreSQL connections are encrypted when the database can do it. The new key <code>ssl: true</code> also checks the certificate.</li>
-              <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
-              <li>For other plugins: <code>save</code> is now <code>edit(uuid, change)</code>.</li>
+              <li>There is no <code>config.yml</code> any more. MCLibs keeps the settings in a database, so servers that share it have the same settings. Your old file moves there by itself at the next start.</li>
+              <li>When MCLibs uses a shared database that MCBackpack supports, MCBackpack keeps its data there too, unless you set <code>database.type</code>.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Needs MCLibs 0.8.0 or newer. Update MCLibs first. Delete the old backpack database, because its format changed, then replace the jar and restart. With the central server, update it to 1.1.0 too.</p>
+            <p>Update MCLibs to 0.9.0 first, and MCAgents to 9.0.0 and MCAgentsChat to 0.14.0 if you use them. Stop the server, replace the jars and start it. The nodes <code>mcbackpack.ask</code> and <code>mcbackpack.chat</code> belong to everyone, and <code>mcbackpack.settings</code> belongs to operators.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">4.4.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">4.5.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="4/4/0/">4.4.0</a></li>
           <li><a href="4/3/0/">4.3.0</a></li>
           <li><a href="4/2/1/">4.2.1</a></li>
           <li><a href="4/2/0/">4.2.0</a></li>

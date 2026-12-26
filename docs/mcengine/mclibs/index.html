@@ -30,7 +30,7 @@
       <h1>MCLibs</h1>
       <p class="lead">MCLibs holds the code that MCEngine family plugins share, as one server plugin for SpigotMC, PaperMC and Folia. Install it once and every plugin that needs it uses the same copy.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.8.1</span>
+        <span class="badge">v0.9.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -46,7 +46,7 @@
 
     <section class="panel">
       <h2 class="section-title">What it is</h2>
-      <p>MCLibs is a normal server plugin with no configuration and no storage. Its only command is <code>/mclibs version check</code>. The scheduler, the player heads, the chat messages, the account key and the link to the AI provider used to be copied into every plugin jar. They now live here once, so a fix reaches every plugin with one file.</p>
+      <p>MCLibs is a normal server plugin. It keeps the settings of every plugin of the family, and needs no setup itself. Its only command is <code>/mclibs version check</code>. The scheduler, the player heads, the chat messages, the account key and the link to the AI provider used to be copied into every plugin jar. They now live here once, so a fix reaches every plugin with one file.</p>
       <p>MCLibs also brings the libraries the plugins run on: the database drivers for SQLite, MySQL, PostgreSQL and MongoDB, the HikariCP connection pool, and BouncyCastle, which signs requests to the central server. The server downloads them once, on the first start, and every plugin that depends on MCLibs uses them from there. No other plugin of the family downloads a library.</p>
       <p>Since 0.2.0 it also holds the clients for GitHub, GitLab and Discord, which were libraries of their own.</p>
     </section>
@@ -54,19 +54,31 @@
     <section class="panel">
       <h2 class="section-title">Install</h2>
       <ol>
-        <li>Download <code>MCLibs-0.8.1.jar</code> from the
+        <li>Download <code>MCLibs-0.9.0.jar</code> from the
           <a href="https://github.com/MCEngine/mclibs/releases" target="_blank" rel="noopener">GitHub releases</a>.</li>
         <li>Put it in <code>plugins/</code>, beside the plugins that ask for it.</li>
         <li>Restart the server. The first start needs internet access, because the server downloads the libraries then.</li>
       </ol>
-      <p>A plugin that depends on MCLibs does not load without it. The current plugins need 0.8.1 or newer. The release notes of each plugin name the oldest version it needs, and the newest MCLibs that your plugins support is the one to install.</p>
+      <p>A plugin that depends on MCLibs does not load without it. The current plugins need 0.9.0 or newer. The release notes of each plugin name the oldest version it needs, and the newest MCLibs that your plugins support is the one to install.</p>
+    </section>
+
+    <section class="panel" id="settings">
+      <h2 class="section-title">The settings of every plugin</h2>
+      <p>The plugins have no configuration file. MCLibs keeps their settings in one database: a SQLite file without any setup, or MySQL, MariaDB, PostgreSQL, MongoDB or the <a href="../server-axum/">central server</a> for a whole network. Servers that share this database have the same settings, and the plugins keep their data in it too.</p>
+      <ul>
+        <li><strong>Ask the AI.</strong> Tell it what to change, for example with <code>/mcrealm chat</code>. It explains the setting and asks before it saves. The change counts after a restart. Operators may do it, and players with the <code>settings</code> node of that plugin.</li>
+        <li><strong>Passwords stay secret.</strong> The AI never gets a password, token or key. The game asks you for it in the chat, stores it encrypted with AES-256-GCM, which also holds against quantum computers, and tells the AI only whether it worked.</li>
+        <li><strong>By hand.</strong> Write only what you want to change into <code>plugins/{Plugin}/config.yml</code> and restart. The plugin moves it into the database. An older file moves the same way.</li>
+      </ul>
+      <p>The file <code>plugins/MCLibs/config.yml</code> is the only configuration file. It says which database to use, and holds the few settings that differ on each server, such as a public address. The file <code>settings.key</code> beside it holds the encryption key. MCLibs makes it when it is missing. Servers that share a database need the same file, so copy it from the first server to the others, and keep a copy in a safe place.</p>
+      <p>A new shared database starts empty. Every plugin makes its tables there, and nothing is copied from SQLite. The <a href="https://github.com/MCEngine/mclibs/blob/master/wiki/guides/settings.md" target="_blank" rel="noopener">settings guide</a> has the details.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Check for a newer version</h2>
       <p>Every plugin of the family tells you when a newer version of it exists. It looks at the tags of its own repository once after every server start and writes the result to the server log. A command ending in <code>version check</code>, such as <code>/mclibs version check</code>, makes the same check at any time.</p>
       <p>Each command has its own permission node, for operators by default. The one of MCLibs is <code>mcengine.mclibs.command.version</code>. Nothing is downloaded or installed: you update the plugin yourself.</p>
-      <p>A public repository needs no token. A plugin whose repository is private has the setting <code>version_check.token</code> in its <code>config.yml</code>, and uses the environment variable <code>GITHUB_TOKEN</code> when that is blank.</p>
+      <p>A public repository needs no token. A plugin whose repository is private has the setting <code>version_check.token</code> in its settings, and uses the environment variable <code>GITHUB_TOKEN</code> when that is blank.</p>
     </section>
 
     <section class="panel">
@@ -76,13 +88,14 @@
         <li><strong>Scheduling.</strong> Create the platform scheduler once when your plugin enables and keep it. The same calls run on the right thread of Spigot, Paper and Folia.</li>
         <li><strong>AI tools.</strong> Hand your tools to <code>AgentServices</code>. Without <a href="../../mcpaimon/mcagents/">MCAgents</a> this logs one line and does nothing.</li>
         <li><strong>Asking an agent.</strong> Look the agent service up each time you use it. It is missing while MCAgents is not installed, not running or reloading.</li>
+        <li><strong>Settings, ask and chat.</strong> Two calls keep your settings in the shared database and add <code>ask</code> and <code>chat</code> to your command. The <a href="skills/">skills</a> show how.</li>
         <li><strong>Version check.</strong> One call to <code>PluginVersions</code> gives your plugin the check and the command, for a repository on GitHub or GitLab. A <a href="skill/mclibs-check-version/">skill</a> shows how.</li>
       </ul>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Compatibility</h2>
-      <p>MCLibs 0.8.1 supports Minecraft 26.3 and 26.4 on SpigotMC and PaperMC, and 26.3 on Folia, which has no 26.4 version yet.</p>
+      <p>MCLibs 0.9.0 supports Minecraft 26.3 and 26.4 on SpigotMC and PaperMC, and 26.3 on Folia, which has no 26.4 version yet.</p>
       <p>Many plugins share one MCLibs jar, so a public type or method is removed or changed only in a new major version. While the version starts with 0, a new minor version counts as major.</p>
     </section>
 

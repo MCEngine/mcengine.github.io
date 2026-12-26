@@ -44,7 +44,7 @@ name: mcagentschat-open-session
 description: Lets another plugin open an AI chat session for a player in MCAgentsChat, such as when they talk to a helper NPC. Use it when the next chat lines of a player should go to the AI without them typing /chat.
 metadata:
   tags: agents/skill plugin/mcagentschat
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Open a Chat Session of MCAgentsChat
@@ -90,8 +90,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.13.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.14.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.9.0'
 }
 ```
 
@@ -104,7 +104,6 @@ dependencies {
 ```java
 package com.example.yourplugin;
 
-import io.github.mcpaimon.mcagentschat.common.ChatSessions;
 import io.github.mcpaimon.mcagentschat.common.MCAgentsChatProvider;
 
 import org.bukkit.Bukkit;
@@ -119,7 +118,7 @@ public final class AiHelper {
         if (chat == null || chat.isOpen(player.getUniqueId())) {
             return false;
         }
-        chat.openSession(player.getUniqueId(), ChatSessions.Mode.CHAT);
+        chat.openSession(player.getUniqueId(), "YourPlugin");
         player.sendMessage("The AI now reads your chat. Type quit to stop.");
         return true;
     }
@@ -135,15 +134,14 @@ public final class AiHelper {
    Keep every MCAgentsChat type inside this class. The rest of your plugin calls it with plain types, so it also loads on
    a server without MCAgentsChat.
 
-2. The function is `void openSession(UUID sessionId, ChatSessions.Mode mode)`. It may be called on any thread.
-   `ChatSessions` is `io.github.mcpaimon.mcagentschat.common.ChatSessions`, and `Mode` is:
-   - `CHAT`: the AI gets the earlier messages of the session with every new one.
-   - `ASK`: every message is answered on its own.
+2. The function is `void openSession(UUID sessionId, String plugin)`. It may be called on any thread. `plugin` is the name in the
+   `plugin.yml` of the plugin the conversation is about. The AI gets only the tools that plugin registered with
+   `AgentServices.register(plugin, tools)` of MCLibs, and of those only the ones the player may use.
+   That plugin must have `ask` and `chat` in its command, which `AgentCommands.enable` of MCLibs adds.
 3. Tell the player yourself. MCAgentsChat prints nothing when you open a session. The player ends it by typing `quit` or `exit`.
 4. Check the permission of the player. At their next chat line MCAgentsChat ends the session unless they have
-   `mcpaimon.mcagentschat.command` and, for the mode, `mcpaimon.mcagentschat.command.chat` or
-   `mcpaimon.mcagentschat.command.ask`. All three are given to everyone by default.
-5. Opening a session that is already open changes its mode and keeps its memory.
+   the `chat` node of that plugin, the `permissionPrefix` it gave `AgentCommands.enable` plus `.chat`.
+5. Opening a session that is already open changes its plugin and keeps its memory.
 
 A session id is the player's UUID. The server's own session, which the console uses, has the id
 `UUID.fromString(ToolCaller.SERVER.accountUuid())`.

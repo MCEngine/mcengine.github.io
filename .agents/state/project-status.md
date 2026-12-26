@@ -9,11 +9,11 @@ updated: 2026-12-26
 # Project Status
 
 > [!abstract] Snapshot
-> The site documents thirteen org sections from one `docs/` tree with a shared theme. It has no build step, no tests, no CI workflow and no git tags.
+> The site documents fourteen org sections from one `docs/` tree with a shared theme. It has no build step, no tests, no CI workflow and no git tags.
 
 ## Implemented Capabilities
 
-- Hub, important notices and thirteen org sections: complete, see [[org-sections]]
+- Hub, important notices and fourteen org sections: complete, see [[org-sections]]
 - Shared Silver Glass theme, runtime header and footer, versioned change logs: complete, see [[site-layout]]
 - MCIdentity profession page generator: complete, see [[profession-generator]]
 - Skill pages copied from the plugin repositories: complete, see [Copy the Skills](../skills/copy-the-skills/SKILL.md)
@@ -33,4 +33,4 @@ updated: 2026-12-26
 
 ## Last Change
 
-- [[2026-12-26-mclibs-and-security|MCLibs Name and Security Releases]]
+- [[2026-12-26-settings-ask-and-mcparty|Settings, Ask and MCParty]]

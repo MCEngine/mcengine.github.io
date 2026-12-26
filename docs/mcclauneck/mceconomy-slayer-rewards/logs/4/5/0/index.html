@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCEconomySlayerRewards 4.5.0 — change log — MCClauneck</title>
+  <meta name="description" content="What changed in version 4.5.0 of MCEconomySlayerRewards.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "slayerrewards";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcclauneck/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcclauneck/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="container stack">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../../../../">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../../">MCEconomySlayerRewards</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../">Change log</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">4.5.0</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">MCEconomySlayerRewards · permalink</span>
+        <h1>Version 4.5.0</h1>
+        <p class="lead">You can ask an AI about mob rewards, and MCLibs keeps the settings in a database that all your servers can share.</p>
+      </section>
+
+      <div class="logs-layout">
+        <div class="logs-main">
+          <article class="log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">4.5.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2026-12-26</span>
+            </div>
+            <p>You can ask an AI about mob rewards, and MCLibs keeps the settings in a database that all your servers can share.</p>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <ul>
+                <li><code>/slayerrewards ask &lt;text&gt;</code> asks the AI one question, and <code>/slayerrewards chat [text]</code> starts a conversation until you type <code>exit</code>. The AI gets only the tools of MCEconomySlayerRewards you may use yourself, so an answer costs few tokens. They need MCAgents and MCAgentsChat.</li>
+                <li>The AI can change the settings of MCEconomySlayerRewards for you, if you have <code>mcclauneck.mceconomyslayerrewards.command.settings</code>. It never gets a password, token or key: you type it in the chat when you are asked, and it is stored encrypted.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul>
+                <li>There is no <code>config.yml</code> any more. MCLibs keeps the settings in a database, so servers that share it have the same settings. Your old file moves there by itself at the next start.</li>
+                <li>When MCLibs uses a shared database that MCEconomySlayerRewards supports, MCEconomySlayerRewards keeps its data there too, unless you set <code>database.type</code>.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <p>Update MCLibs to 0.9.0 first, and MCAgents to 9.0.0 and MCAgentsChat to 0.14.0 if you use them. Stop the server, replace the jars and start it. The nodes <code>mcclauneck.mceconomyslayerrewards.command.ask</code> and <code>mcclauneck.mceconomyslayerrewards.command.chat</code> belong to everyone, and <code>mcclauneck.mceconomyslayerrewards.command.settings</code> belongs to operators.</p>
+            </section>
+          </article>
+        </div>
+
+        <aside class="logs-nav" aria-label="Versions">
+          <h2>Versions</h2>
+          <ul>
+            <li class="is-current"><a href="./">4.5.0 <span class="pill">Latest</span></a></li>
+            <li><a href="../../../4/4/1/">4.4.1</a></li>
+            <li><a href="../../../4/4/0/">4.4.0</a></li>
+            <li><a href="../../../4/3/0/">4.3.0</a></li>
+            <li><a href="../../../4/2/1/">4.2.1</a></li>
+            <li><a href="../../../4/2/0/">4.2.0</a></li>
+            <li><a href="../../../4/1/0/">4.1.0</a></li>
+            <li><a href="../../../4/0/0/">4.0.0</a></li>
+            <li><a href="../../../3/0/1/">3.0.1</a></li>
+            <li><a href="../../../3/0/0/">3.0.0</a></li>
+            <li><a href="../../../1/3/0/">1.3.0</a></li>
+            <li><a href="../../../1/2/0/">1.2.0</a></li>
+            <li><a href="../../../1/1/1/">1.1.1</a></li>
+            <li><a href="../../../1/1/0/">1.1.0</a></li>
+            <li><a href="../../../1/0/1/">1.0.1</a></li>
+            <li><a href="../../../1/0/0/">1.0.0</a></li>
+          </ul>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

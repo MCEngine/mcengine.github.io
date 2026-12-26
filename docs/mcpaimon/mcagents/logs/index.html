@@ -36,43 +36,40 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">8.4.0</span>
+          <span class="log-entry__version">9.0.0</span>
           <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2026-12-25</span>
+          <span class="log-entry__date">2026-12-26</span>
         </div>
-        <p>Fixes from a security check of the plugin. The AI asks before it changes something, and keys stay out of the log.</p>
+        <p>Every player chooses how freely the AI may act, operators can add more AI providers, and the AI can set MCAgents up for you.</p>
         <section class="log-group">
           <h3><span class="log-tag log-tag--new">Added</span></h3>
           <ul>
-            <li><code>/agents confirm &lt;code&gt;</code>: when the AI wants to use a tool that changes something, you see the tool and all its values first. It runs only after you type this, once, within 2 minutes.</li>
-          </ul>
-        </section>
-        <section class="log-group">
-          <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
-          <ul>
-            <li>A text of a player could make the AI change keys, models or prompts.</li>
-            <li>Every player could read the log of the whole network through <code>ask_global</code>. Now only the server and holders of <code>mcvassago.mclog.search</code> can.</li>
-            <li>Stored API keys use strong encryption now (AES-256-GCM), and a key works only for the account it belongs to.</li>
-            <li><code>/agents token set</code> takes no key any more. It asks for it in chat, where only you see it, because a server writes every command to its log.</li>
-            <li>An AI call ends after 120 seconds. One request starts at most 10 agents, and an agent that ran out of time stops spending.</li>
-            <li>On Windows, a value could run as a command in a script tool.</li>
-            <li>A tool whose permission node nobody declared was open to everyone. It is now for operators only.</li>
-            <li>A database that was down at the start is tried again.</li>
-            <li>A player has at most 50 saved prompts of 4000 characters.</li>
+            <li><code>/agents mode &lt;agentic|filter|manual&gt;</code>: <code>agentic</code> never asks you before the AI uses a tool, <code>filter</code> asks before a dangerous tool and is the default, <code>manual</code> asks before every tool. Each player has their own mode, and it counts in every plugin that uses MCAgents.</li>
+            <li><code>/agents deny &lt;code&gt;</code> refuses a tool call that waits for you.</li>
+            <li>More AI providers: <code>/agents provider add &lt;name&gt; &lt;url&gt;</code> adds a service that speaks chat completions as OpenAI does, and <code>/agents model add &lt;provider&gt;:&lt;model&gt;</code> one of its models. Each player stores a key with <code>/agents token set &lt;provider&gt;</code>. <code>/agents provider list</code> shows them.</li>
+            <li><code>/agents ask &lt;text&gt;</code> and <code>/agents chat [text]</code> let the AI change your mode, model, key and, for operators, providers and settings. They need MCAgentsChat and send only the tools of MCAgents.</li>
+            <li>AI tools <code>get_ai_settings</code>, <code>set_agent_mode</code>, <code>select_model</code> and <code>add_provider</code>.</li>
+            <li><code>/agents token set</code> in the console stores the key of the server.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--improve">Changed</span></h3>
           <ul>
-            <li>MySQL and PostgreSQL connections are encrypted when the database can do it. The new key <code>ssl: true</code> also checks the certificate.</li>
-            <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
-            <li>Script tools read their values as JSON from standard input. They have 30 seconds.</li>
-            <li>For other plugins: <code>askGlobalAgent</code> has a third value, whether the log may be read.</li>
+            <li>The AI waits while you decide about a tool call, up to two minutes, and goes on with the result. Before, it only heard that the call waits.</li>
+            <li>The AI never gets an API key: <code>set_token</code> and <code>change_token</code> have the game ask you for it.</li>
+            <li>There is no <code>config.yml</code> any more. MCLibs keeps the settings in a database, so servers that share it share the settings.</li>
+            <li>With a shared database in MCLibs, MCAgents keeps its data there by default.</li>
+            <li><code>worker_timeout</code> is 300 seconds by default, because the time you need to confirm a tool counts.</li>
+            <li>For developers: <code>saveKey</code> and <code>hasKey</code> of <code>MCAgentsProvider</code> take the name of the provider, blank for OpenRouter. <code>SetTokenEvent</code> and <code>ChangeTokenEvent</code> hold no key any more.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-          <p>Needs MCLibs 0.8.0 or newer. Update MCLibs first, then replace the jar and restart. Every player must store their API key again. Change your own script tools to read standard input.</p>
+          <ul>
+            <li>Install MCLibs 0.9.0 first. With <code>database.type: central</code>, the central server has to be 1.2.0 or newer.</li>
+            <li>An existing <code>config.yml</code> moves into the database at the first start and is renamed to <code>config.yml.moved</code>.</li>
+            <li>The file <code>secret.key</code> is no longer read. Put its content into <code>token.secret</code> of the <code>config.yml</code> before the first start, or players have to store their keys again.</li>
+          </ul>
         </section>
       </article>
 

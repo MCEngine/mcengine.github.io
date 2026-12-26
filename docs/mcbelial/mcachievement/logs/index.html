@@ -36,27 +36,36 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.11.1</span>
+            <span class="log-entry__version">0.12.0</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-25</span>
+            <span class="log-entry__date">2026-12-26</span>
           </div>
-          <p>The plugin works as before. It is built with MCLibs 0.8.0, whose repository is now named <code>mclibs</code>.</p>
+          <p>You can ask an AI about achievements, and MCLibs keeps the settings in a database that all your servers can share.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>/mcachievement ask &lt;text&gt;</code> asks the AI one question, and <code>/mcachievement chat [text]</code> starts a conversation until you type <code>exit</code>. The AI gets only the tools of MCAchievement you may use yourself, so an answer costs few tokens. They need MCAgents and MCAgentsChat.</li>
+              <li>The AI can change the settings of MCAchievement for you, if you have <code>mcbelial.mcachievement.command.settings</code>. It never gets a password, token or key: you type it in the chat when you are asked, and it is stored encrypted.</li>
+            </ul>
+          </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>Needs MCLibs 0.8.0 or newer.</li>
+              <li>There is no <code>config.yml</code> any more. MCLibs keeps the settings in a database, so servers that share it have the same settings. Your old file moves there by itself at the next start.</li>
+              <li>When MCLibs uses a shared database that MCAchievement supports, MCAchievement keeps its data there too, unless you set <code>database.type</code>.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Update MCLibs first, then replace the jar and restart. Data, configuration, commands and permissions did not change.</p>
+            <p>Update MCLibs to 0.9.0 first, and MCAgents to 9.0.0 and MCAgentsChat to 0.14.0 if you use them. Stop the server, replace the jars and start it. The nodes <code>mcbelial.mcachievement.command.ask</code> and <code>mcbelial.mcachievement.command.chat</code> belong to everyone, and <code>mcbelial.mcachievement.command.settings</code> belongs to operators.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.11.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.12.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/11/1/">0.11.1</a></li>
           <li><a href="0/11/0/">0.11.0</a></li>
           <li><a href="0/10/0/">0.10.0</a></li>
           <li><a href="0/9/1/">0.9.1</a></li>

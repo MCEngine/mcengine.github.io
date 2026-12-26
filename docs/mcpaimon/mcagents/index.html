@@ -28,7 +28,7 @@
         MCAgents is the MCPaimon core plugin. It gives a server one way to reach an AI
         provider, one registry of safe, permission-aware tools, and one place API keys
         live — then hands all of that to the plugins built on top of it. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.8.0 or newer on the same server.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer on the same server.
       </p>
       <div class="btn-row">
         <a class="btn btn--primary" href="https://github.com/MCPaimon/mcagents" target="_blank" rel="noopener">View on GitHub</a>
@@ -51,7 +51,7 @@
       <div class="card-grid">
         <a class="card" href="../mcagents-chat/">
           <h3>MCAgentsChat</h3>
-          <p>The chatting interface. One command opens a conversation with an agent, and every tool registered here is available while you talk.</p>
+          <p>The chatting interface. One command opens a conversation with an agent, and each plugin brings its own tools to it.</p>
           <span class="more">How MCAgentsChat works &rarr;</span>
         </a>
         <a class="card" href="../mcagents-npc/">
@@ -75,7 +75,7 @@
       <ol class="steps">
         <li>
           <h3>One connection to the AI provider</h3>
-          <p>MCAgents talks to OpenRouter, and its endpoint is built in. A server picks which models it offers; a plugin asking for an answer never chooses a provider or holds a connection.</p>
+          <p>MCAgents talks to OpenRouter out of the box. Operators can add other services that speak chat completions as OpenAI does, and choose which models the server offers. A plugin asking for an answer never holds a connection.</p>
         </li>
         <li>
           <h3>One rule for whose key is spent</h3>
@@ -83,7 +83,7 @@
         </li>
         <li>
           <h3>One registry of tools</h3>
-          <p>Built-in tools, external scripts, and tools contributed by other plugins all live in one place, so an agent reached through any plugin can call all of them — inside the permission rules of each tool. A tool that changes something waits until you confirm it with the code MCAgents shows you, because the AI also reads text that other players wrote.</p>
+          <p>Built-in tools, external scripts, and tools contributed by other plugins all live in one place, and each keeps its own permission rules. A plugin's <code>ask</code> and <code>chat</code> send only the tools of that plugin, so nobody pays for tools they do not need. Your agent mode decides which tool calls wait for your yes.</p>
         </li>
         <li>
           <h3>One staged workflow, with caching</h3>
@@ -129,7 +129,7 @@
       <div class="card-grid">
         <a class="card" href="../mcagents-chat/">
           <h3>What it does</h3>
-          <p>One command opens a conversation, two modes decide whether the agent remembers it, and saved prompts run by id.</p>
+          <p>One command asks a question, another opens a conversation, and saved prompts run by id.</p>
           <span class="more">How MCAgentsChat works &rarr;</span>
         </a>
         <div class="card">
@@ -169,21 +169,29 @@
     <section>
       <h2>Everyday commands</h2>
       <p class="section-intro">
-        The core's own command holds two settings, the confirmation of a tool call and the version check. Everything a player does
+        The core's own command holds your key, your model, your agent mode, the providers and the version check. Everything a player does
         with an agent is a command in the plugin that owns that feature.
       </p>
       <div class="card-grid">
         <div class="card">
           <h3>Your key</h3>
-          <p>Register the OpenRouter key your requests spend. The command asks for it, and your next chat message is taken as the key without reaching the chat or the log. It is encrypted before it is stored, with a secret only this server knows, and it is yours alone &mdash; no plugin built on the core ever sees it.</p>
+          <p>Register the API key your requests spend, one for each provider. The command asks for it, and your next chat message is taken as the key without reaching the chat or the log. It is encrypted before it is stored, with a secret only this server knows, and it is yours alone &mdash; no plugin built on the core ever sees it.</p>
         </div>
         <div class="card">
           <h3>Your model</h3>
           <p>Choose which of the server's models answers you. Skip it and your requests run on the server default.</p>
         </div>
         <div class="card">
+          <h3>Your agent mode</h3>
+          <p><code>/agents mode</code> decides how freely the AI may act for you, in every plugin. <code>agentic</code> never asks, <code>filter</code> asks before a dangerous tool and is the default, and <code>manual</code> asks before every tool. The AI waits for your answer and goes on with the result.</p>
+        </div>
+        <div class="card">
+          <h3>More providers</h3>
+          <p>Operators add an AI service and its models with <code>/agents provider add</code> and <code>/agents model add</code>, or let the AI do it with <code>/agents chat</code>. OpenRouter is always there.</p>
+        </div>
+        <div class="card">
           <h3>The server's key</h3>
-          <p>Set once in the configuration, and spent by anything acting for the server &mdash; the console, an administrative action, an automated test run. A player is never charged to it.</p>
+          <p>Set once by an operator, and spent by anything acting for the server &mdash; the console, an administrative action, an automated test run. A player is never charged to it.</p>
         </div>
         <div class="card">
           <h3>A newer version</h3>
@@ -191,7 +199,7 @@
         </div>
         <div class="card">
           <h3>Everything else lives elsewhere</h3>
-          <p>Conversations are <a href="../mcagents-chat/">MCAgentsChat</a>, NPCs are <a href="../mcagents-npc/">MCAgentsNPC</a>, and your own features are your own plugin. The core keeps no command for talking to an agent.</p>
+          <p>Conversations are <a href="../mcagents-chat/">MCAgentsChat</a>, NPCs are <a href="../mcagents-npc/">MCAgentsNPC</a>, and your own features are your own plugin. <code>/agents ask</code> and <code>/agents chat</code> are only for the settings of the core itself.</p>
         </div>
       </div>
     </section>
@@ -234,7 +242,7 @@
       <div class="card-grid">
         <div class="card">
           <h3>Open to players by default</h3>
-          <p>Storing a key, choosing a model, and talking to an agent are allowed out of the box, because a request spends the player's own OpenRouter key.</p>
+          <p>Storing a key, choosing a model, and talking to an agent are allowed out of the box, because a request spends the player's own API key.</p>
         </div>
         <div class="card">
           <h3>Operators by default</h3>
@@ -257,6 +265,12 @@
         references, and source code live in the repositories on
         <a href="https://github.com/MCPaimon" target="_blank" rel="noopener">GitHub</a>.
       </div>
+    </section>
+
+    <section class="panel" id="ask-the-ai">
+      <h2 class="section-title">Ask the AI, and change the settings</h2>
+      <p><code>/agents ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/agents chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCAgents that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
+      <p>MCAgents has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcpaimon.mcagents.command.settings</code>, tell the AI what to change. The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 
     <section class="panel" id="modules">

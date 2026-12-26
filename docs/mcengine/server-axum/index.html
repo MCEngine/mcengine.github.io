@@ -32,7 +32,7 @@
         servers store their data here instead of in their own database, so every server sees the same
         accounts, worlds and rules.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v1.1.0</span>
+        <span class="badge">v1.2.0</span>
         <span class="badge badge--ok">SQLite</span>
         <span class="badge badge--ok">PostgreSQL</span>
         <span class="badge badge--ok">MySQL</span>
@@ -47,7 +47,7 @@
 
     <section class="panel">
       <h2 class="section-title">What it stores</h2>
-      <p>Every MCEngine plugin that stores data can keep it here, now also
+      <p>Every MCEngine plugin that stores data can keep it here, also
         <a href="../../mcbelith/mcpass/">MCPass</a>, <a href="../../mcvalac/mcbackpack/">MCBackpack</a> and
         <a href="../../mcbelial/mcachievement/">MCAchievement</a>. The server itself keeps the data in
         SQLite, PostgreSQL, MySQL or MariaDB.</p>
@@ -67,9 +67,10 @@
         <li>Each issued key is limited to the plugins it was issued for.</li>
         <li>The master key, <code>MCCENTRAL_SERVER_API_KEY</code>, opens the routes of every plugin and travels with each request. It is optional: use one issued key for each Minecraft server instead. The plugins refuse an address without HTTPS, unless the server runs on the same machine.</li>
       </ul>
-      <p>Each plugin reads the server address and key from its config. MCRealm and MCMultiverse also read
-        the MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables when the config leaves
-        them blank.</p>
+      <p>The address and the key are set once in <a href="../mclibs/#settings">MCLibs</a>, and every plugin that supports the central server
+        uses them. The settings of all plugins are then on the server too, and passwords arrive there already
+        encrypted. Since 1.2.0 the server also keeps the unique names of accounts and the parties of
+        <a href="../../mcbarbatos/mcparty/">MCParty</a>.</p>
     </section>
 
     <section class="panel">

@@ -36,8 +36,8 @@
           define. A player may own many passes, keeps exactly one active, and can buy its levels
           with a currency from MCEconomy.</p>
         <div class="chip-row" style="margin-top:1.2rem">
-          <span class="chip">Version 0.16.0</span>
-          <span class="chip">Requires MCLibs 0.8.0 or newer</span>
+          <span class="chip">Version 0.17.0</span>
+          <span class="chip">Requires MCLibs 0.9.0 or newer</span>
           <span class="chip">SpigotMC, PaperMC, Folia</span>
           <span class="chip">Minecraft 26.3 and 26.4</span>
           <span class="chip">Java 25</span>
@@ -119,7 +119,7 @@
             <div class="tier__label">Unavailable</div>
             <p>Ended passes, each labelled <span class="badge badge--ok">Succeeded</span> or
               <span class="badge badge--warn">Expired</span>. A pass succeeded when it reached the
-              points set in the configuration, 100 by default.</p>
+              points set in the settings, 100 by default.</p>
           </div>
         </div>
       </section>
@@ -170,7 +170,7 @@
       <section id="storage" class="section doc-section">
         <h2>Setup and storage</h2>
         <ol>
-          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.8.0 or newer, and MCEconomy if passes should sell levels.</li>
+          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer, and MCEconomy if passes should sell levels.</li>
           <li>Add the MCPass file and restart the server. It works right away and keeps its data in a local file.</li>
           <li>To use another storage, choose where passes are stored in the settings file, then restart.</li>
         </ol>
@@ -203,6 +203,12 @@
           thread before touching the game. The active pass of an online player can also be read at
           once from memory.</p>
       </section>
+
+    <section class="panel" id="ask-the-ai">
+      <h2 class="section-title">Ask the AI, and change the settings</h2>
+      <p><code>/mcpass ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/mcpass chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCPass that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
+      <p>MCPass has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcpass.settings</code>, tell the AI what to change, such as "a pass needs 200 points to succeed". The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
+    </section>
 
     <section class="panel" id="modules">
       <h2 class="section-title">Modules</h2>

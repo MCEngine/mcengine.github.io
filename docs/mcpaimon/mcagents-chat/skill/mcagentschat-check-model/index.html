@@ -44,7 +44,7 @@ name: mcagentschat-check-model
 description: Lets another plugin ask MCAgentsChat which AI model a player or the server runs on and whether an API key is stored. Use it before your plugin offers an AI button or command.
 metadata:
   tags: agents/skill plugin/mcagentschat
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Check the AI Model With MCAgentsChat
@@ -89,8 +89,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.13.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.14.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.9.0'
 }
 ```
 
@@ -139,10 +139,10 @@ public final class AiReady {
 
 2. The function is `CompletableFuture&lt;Optional&lt;AgentCredential&gt;&gt; credential(ToolCaller caller)`.
    - `ToolCaller.player(UUID)` answers with the model and key the player stored with MCAgents.
-   - `ToolCaller.SERVER` answers for the server, where the `agents` block of the MCAgentsChat config comes first.
+   - `ToolCaller.SERVER` answers for the server, where the `agents` block in the settings of MCAgentsChat comes first.
 3. `io.github.mcengine.mclibs.api.agent.AgentCredential(String model, boolean hasKey)`. The result is empty when there
    is no model. The key itself is never returned.
-4. A player sets them with `/agents model set &lt;openrouter model&gt;` and `/agents token set`.
+4. A player sets them with `/agents model set &lt;model&gt;` and `/agents token set`.
 5. The future fails when MCAgents is off. It may be called on any thread and completes on a thread of MCAgents, so on
    Folia schedule through the entity scheduler before you touch a player.
 

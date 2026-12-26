@@ -33,12 +33,20 @@
 
     <ul class="skills">
       <li>
+        <h2><a href="../skill/mclibs-add-ask-and-chat/">Add Ask and Chat to a Command</a></h2>
+        <p>Adds ask and chat subcommands to the command of a plugin, where the AI gets only the tools of that plugin. Use it when players or administrators should talk to an AI about your plugin without sending it the tools of every other one.</p>
+      </li>
+      <li>
         <h2><a href="../skill/mclibs-ask-agent-service/">Ask the AI Agent Service</a></h2>
         <p>Lets another plugin send a prompt to the AI provider of the server through the AgentService contract of MCLibs, and keep working without one. Use it when your plugin needs an answer from an AI model.</p>
       </li>
       <li>
+        <h2><a href="../skill/mclibs-ask-for-secret/">Ask a Person for a Secret</a></h2>
+        <p>Lets a plugin or an AI tool ask a person for a password, token or key in the chat, without any AI, log or other player seeing the answer. Use it when a tool needs a credential, because an AI must never receive one.</p>
+      </li>
+      <li>
         <h2><a href="../skill/mclibs-call-central-server/">Call the MCEngine Central Server</a></h2>
-        <p>Lets another plugin read and write JSON on a MCEngine central server with MCLibs, from the address and key in config.yml or the environment. Use it when your plugin stores data on the central server.</p>
+        <p>Lets another plugin read and write JSON on a MCEngine central server with MCLibs, from the address and key in the settings or the environment. Use it when your plugin stores data on the central server.</p>
       </li>
       <li>
         <h2><a href="../skill/mclibs-call-github/">Call GitHub</a></h2>
@@ -65,8 +73,12 @@
         <p>Lets another plugin compute the SHA-256 of bytes or of a file in lower-case hex with MCLibs. Use it when your plugin verifies a download or compares files.</p>
       </li>
       <li>
+        <h2><a href="../skill/mclibs-keep-settings/">Keep Settings in the Database</a></h2>
+        <p>Lets a plugin keep its settings in the database that MCEngine plugins share instead of a config.yml, with encrypted passwords and AI tools to change them. Use it when your plugin has settings, or when all servers of a network must have the same ones.</p>
+      </li>
+      <li>
         <h2><a href="../skill/mclibs-read-agent-settings/">Read the Agent Settings of a Plugin</a></h2>
-        <p>Lets another plugin read its own agents block in config.yml, with a key and a model per kind of AI work, the way MCEngine plugins do. Use it when your plugin lets the administrator choose the AI model or key.</p>
+        <p>Lets another plugin read its own agents block in the settings, with a key and a model per kind of AI work, the way MCEngine plugins do. Use it when your plugin lets the administrator choose the AI model or key.</p>
       </li>
       <li>
         <h2><a href="../skill/mclibs-read-json/">Read and Write JSON</a></h2>
@@ -115,6 +127,10 @@
       <li>
         <h2><a href="../skill/mclibs-unload-worlds/">Unload Empty Worlds</a></h2>
         <p>Lets another plugin unload worlds nobody is in, and bring a player back to the place they left, with MCLibs. Use it when your plugin loads worlds of its own.</p>
+      </li>
+      <li>
+        <h2><a href="../skill/mclibs-use-account-inventories/">Give an Account an Inventory</a></h2>
+        <p>Gives a clan, guild, party or any other account a shared inventory and ender chest, finds accounts by unique name, and deletes them with their items. Use it when your plugin has groups of players that should own items together, on MCMultiverse or MCRealm.</p>
       </li>
       <li>
         <h2><a href="../skill/mclibs-use-runtime-libraries/">Use a Database Driver Without Listing It</a></h2>
