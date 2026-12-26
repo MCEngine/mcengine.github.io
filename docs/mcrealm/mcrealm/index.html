@@ -30,7 +30,7 @@
       <h1>MCRealm</h1>
       <p class="lead">MCRealm splits a network into isolated realms. A realm holds universes, a universe holds worlds, and a player's inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.14.0</span>
+        <span class="badge">v0.15.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -72,7 +72,7 @@
       <p>An inventory and an ender chest belong to an account: a type, such as <code>player</code>, <code>clan</code>, <code>guild</code> or <code>party</code>, and an id. So a group can own both in every realm, and its members open them together.</p>
       <ul>
         <li><strong>Found by name.</strong> Each account has a unique name of <code>a-z</code>, <code>0-9</code> and <code>-</code>, such as <code>red-wolves</code>. The name is only for the search. The items stay with the type and the id, so a new name moves nothing.</li>
-        <li><strong>Nothing is lost at the end.</strong> When a clan closes or a player is banned, the account can be deleted and a player gets its items: first into the inventory, then into the ender chest, and the rest drops where they stand.</li>
+        <li><strong>Nothing is lost at the end.</strong> When a clan closes or a player is banned, the account can be deleted and a player gets its items: first into the inventory, then into the ender chest, and the rest drops where they stand. A player who is not there gets them at the next join in that realm.</li>
         <li><strong>Ready for other plugins.</strong> <a href="../../mcbarbatos/mcparty/">MCParty</a> uses it for the items of a party. A plugin written for MCRealm also works with MCMultiverse.</li>
       </ul>
     </section>
@@ -85,7 +85,9 @@
       <p>Each realm and world can carry access rules: let in holders of a membership type, such as
         premium, always let one player in, or never let one in. The shared storage decides every
         entry from these rules and the player's membership, so no membership plugin is needed and
-        every server in the network gives the same answer.</p>
+        every server in the network gives the same answer. A player who may not enter is stopped before the
+        teleport, also when another plugin sends them. A change made on another server counts within 30
+        seconds.</p>
       <p>Every action also has a permission node, from <code>mcrealm.mcrealm.realm.create</code> to
         <code>mcrealm.mcrealm.world.access</code>. A node can be granted for one realm, universe or world by its
         name, and <code>mcrealm.mcrealm.*</code> grants everything. Opening, closing, creating and
@@ -107,6 +109,9 @@
       <p>Each world has the setting <code>drop_on_death</code>. It is off by default, so nobody loses items. When it
         is on, a death in that world drops the items of all inventory pages. The ender chest never drops.
         This setting decides, not the game rule <code>keepInventory</code>.</p>
+      <p>The items fall a moment after the death, once the storage has them, so a server that stops in
+        between gives them neither twice nor never. While the storage does not answer they wait, and fall when it
+        works again.</p>
     </section>
 
     <section class="panel">
@@ -152,7 +157,7 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCRealm-0.14.0.jar</code> from the
+      <p>Download <code>MCRealm-0.15.0.jar</code> from the
         <a href="https://github.com/MCRealm/mcrealm/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. It needs
         <a href="../../mcengine/mclibs/">MCLibs</a> 0.13.0 or newer beside it and does not start without it.
@@ -160,7 +165,7 @@
       <ul>
         <li><strong>SQLite</strong> is the default: a file in the folder of the plugin, with nothing to set up. It is for one
           server. The servers of a network all use one of the others, the same one.</li>
-        <li><strong>The <a href="../../mcengine/server-axum/">MCEngine central server</a></strong>, 1.4.0 or newer. Set its address
+        <li><strong>The <a href="../../mcengine/server-axum/">MCEngine central server</a></strong>, 1.5.0 or newer. Set its address
           and API key in the central block of the settings, or leave them blank and set the
           MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables. Issued keys sign every
           request with ML-DSA-65, a post-quantum signature, so the key itself never travels.</li>

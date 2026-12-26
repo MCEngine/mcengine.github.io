@@ -10,6 +10,7 @@ updated: 2026-12-26
 
 ## 2026
 
+- 2026-12-26: [[2026-12-26-data-integrity-releases|Data Integrity Releases]]
 - 2026-12-26: [[2026-12-26-world-owner-releases|World Owner Releases]]
 - 2026-12-26: [[2026-12-26-sqlite-folder-releases|SQLite Folder Releases]]
 - 2026-12-26: [[2026-12-26-open-core-add-ons|Open Core Add-ons]]

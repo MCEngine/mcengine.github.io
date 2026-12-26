@@ -198,7 +198,7 @@ The types in them:
 4. With one or more require rules, the account needs an active membership of one of those types.
 5. Without a require rule everyone may enter. An allow rule alone does not close a world.
 
-The rules are checked whenever a player gets into the world, also by a portal, a bed, a join or the teleport of another plugin. Whoever is refused is sent to the main world. Changed rules also count for players who are inside, with the next autosave. The main world keeps everyone, and so does the permission `mcmultiverse.mcmultiverse.world.rule`. The functions that take a `worldId` fail when there is no such world.
+The rules count for every way into the world, also a portal, a bed or the teleport of another plugin, which is cancelled. Whoever is inside when the rules change is sent to the main world. A change counts at once on this server and within 30 seconds on the others that share the database. The main world lets everyone in, and so does the permission `mcmultiverse.mcmultiverse.world.rule`. The functions that take a `worldId` fail when there is no such world.
 
 ## Threads and Failures
 

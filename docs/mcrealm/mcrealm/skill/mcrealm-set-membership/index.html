@@ -89,8 +89,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.14.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.14.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.15.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.15.0'
     compileOnly 'io.github.mcengine:mclibs-api:0.13.0'
 }
 ```
@@ -162,7 +162,8 @@ public final class PremiumRank {
   is a player. A type of your own, such as `clan`, is lower-case letters, digits and `_`, starts with a letter
   and has at most 50 characters. Any other type throws an `IllegalArgumentException`.
 
-4. A player who is inside a realm stays there when the membership ends. The rules are checked at the next entry.
+4. A player who is inside a realm has to leave within a second when the membership ends. A membership changed on another
+   server counts here at the next autosave, after 5 minutes by default.
 
 These functions may be called on any thread and never block. Their futures complete on a thread of an HTTP client:
 do not touch a player, a world or an inventory there. Go back to the thread of the player first, on Folia with the

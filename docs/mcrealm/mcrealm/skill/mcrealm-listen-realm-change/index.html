@@ -88,8 +88,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.14.0'
-    compileOnly 'io.github.mcrealm:mcrealm-bukkit:0.14.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.15.0'
+    compileOnly 'io.github.mcrealm:mcrealm-bukkit:0.15.0'
     compileOnly 'io.github.mcengine:mclibs-api:0.13.0'
 }
 ```
@@ -131,8 +131,9 @@ if (getServer().getPluginManager().isPluginEnabled("MCRealm")) {
    - After a world change, a respawn, or when the world itself moves to another realm.
    - Only when the realm differs. Going to another world of the same realm fires nothing.
    - Not when a player joins. Handle `PlayerJoinEvent` too when you need the first realm.
-   - Also for a player who may not enter. MCRealm checks access after the event and sends a refused player to the
-     global realm, which fires the event again.
+   - Not for a player who may not enter, because their teleport is stopped before. Only a way in that no event reports,
+     or a realm that the world moved to, can be refused after the event. The player is then sent to the global realm,
+     which fires the event again.
    - On the thread of the player, so you may use the player there, on Folia too. Do not block it.
 
 4. Do not read or change the inventory in the handler. MCRealm saves the old items and loads the new ones after the

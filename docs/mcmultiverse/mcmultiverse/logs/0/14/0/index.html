@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCMultiverse change log 0.14.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in version 0.14.0 of MCMultiverse.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "mcmultiverse";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.14.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.14.0</h1>
+      <p class="lead">Items are no longer lost, doubled or overwritten when a server crashes or is cut off at a bad moment, and nobody gets into a world whose rules refuse them.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.14.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-26</span>
+          </div>
+          <p>Items are no longer lost, doubled or overwritten when a server crashes or is cut off at a bad moment, and nobody gets into a world whose rules refuse them.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li>Items on their way, from a death to the ground or from a deleted account to its heir, are kept in the database until they arrived.</li>
+              <li>A transaction that loses a race with another server is repeated up to six times.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>Items of a death fall a moment after it, once the storage has them. While the storage does not answer they wait, and fall when it works again.</li>
+              <li>A death costs nothing while this server does not hold the world.</li>
+              <li>An heir who leaves during <code>/mcmultiverse account delete</code>, or has no room, gets the items at the next join.</li>
+              <li>A refused player is stopped before a teleport, a portal or a command of another plugin brings them into a world. Before, they were in the world for a moment.</li>
+              <li>Worlds, rules, owners and <code>drop_on_death</code> changed on another server count within 30 seconds, without a restart.</li>
+              <li>Everyone may be teleported to the main world, because whoever has to leave a world goes there.</li>
+              <li><strong>For developers:</strong> <code>MultiverseStorage.saveChest</code>, <code>deleteChest</code> and <code>deleteAccount</code> have new parameters, and <code>allAccessRules</code> and the functions for parcels are new. <code>MCMultiverseProvider</code> did not change its functions.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <ul>
+              <li>A server that was cut off longer than <code>session.stale_seconds</code> could overwrite newer chests.</li>
+              <li>Setting the first membership of an account on two servers at once could fail.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <ul>
+              <li>With <code>database.type: central</code>, update the central server to 1.5.0 first.</li>
+              <li>Update every server of a network at the same time.</li>
+              <li>The table <code>item_parcel</code> is made at the start. No other table changes.</li>
+              <li>To go back, start 0.13.2 on the same database. Items that wait in <code>item_parcel</code> then wait until 0.14.0 runs again. With <code>central</code>, go back to 1.4.0 there too.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">0.14.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../0/13/2/">0.13.2</a></li>
+          <li><a href="../../../0/13/1/">0.13.1</a></li>
+          <li><a href="../../../0/13/0/">0.13.0</a></li>
+          <li><a href="../../../0/12/0/">0.12.0</a></li>
+          <li><a href="../../../0/11/1/">0.11.1</a></li>
+          <li><a href="../../../0/11/0/">0.11.0</a></li>
+          <li><a href="../../../0/10/2/">0.10.2</a></li>
+          <li><a href="../../../0/10/1/">0.10.1</a></li>
+          <li><a href="../../../0/10/0/">0.10.0</a></li>
+          <li><a href="../../../0/9/0/">0.9.0</a></li>
+          <li><a href="../../../0/8/0/">0.8.0</a></li>
+          <li><a href="../../../0/7/1/">0.7.1</a></li>
+          <li><a href="../../../0/7/0/">0.7.0</a></li>
+          <li><a href="../../../0/6/0/">0.6.0</a></li>
+          <li><a href="../../../0/5/0/">0.5.0</a></li>
+          <li><a href="../../../0/4/0/">0.4.0</a></li>
+          <li><a href="../../../0/3/0/">0.3.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

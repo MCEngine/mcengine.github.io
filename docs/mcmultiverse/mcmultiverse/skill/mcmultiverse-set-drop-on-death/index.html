@@ -139,7 +139,7 @@ All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvi
 | Function | Result |
 |---|---|
 | `boolean dropOnDeath(String name)` | The setting, from memory. `false` for a world that is not registered. |
-| `CompletableFuture&lt;WorldRecord&gt; setDropOnDeath(String name, boolean dropOnDeath)` | The stored world. It counts at once on this server. Another server that shares the database reads it when it starts. Fails when the world is not registered. |
+| `CompletableFuture&lt;WorldRecord&gt; setDropOnDeath(String name, boolean dropOnDeath)` | The stored world. It counts at once on this server. Another server that shares the database has it within 30 seconds. Fails when the world is not registered. |
 
 The types in them:
 
