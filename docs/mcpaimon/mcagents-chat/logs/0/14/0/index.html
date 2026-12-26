@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.14.0 — MCAgentsChat | MCPaimon</title>
+  <meta name="description" content="What changed in version 0.14.0 of MCAgentsChat.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23767f8d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCAgentsChat</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>0.14.0</span>
+    </nav>
+
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change Log — 0.14.0</h1>
+      <p class="section-intro">Permalink for MCAgentsChat version 0.14.0.</p>
+    </section>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.14.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-26</span>
+        </div>
+        <p>Every plugin gets its own <code>ask</code> and <code>chat</code>, and the AI gets only the tools of the plugin you talk about, so an answer costs fewer tokens.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--new">Added</span></h3>
+          <ul>
+            <li><code>/ask &lt;text&gt;</code> for one question. <code>/chat [text]</code> for a conversation, which you end with <code>exit</code>.</li>
+            <li><code>ask</code> and <code>chat</code> in the command of every plugin of the family, such as <code>/mcrealm ask &lt;text&gt;</code> or <code>/agents chat</code>. The AI gets only the tools of that plugin that you may use.</li>
+            <li><code>/mcagentschat ask</code> and <code>chat</code>, and the node <code>mcpaimon.mcagentschat.command.settings</code> that lets the AI change the settings for you.</li>
+            <li>For developers: <code>ask</code> in <code>MCAgentsChatProvider</code>, one prompt with the tools of one plugin.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+          <ul>
+            <li><code>/ask</code> and <code>/chat</code> give the AI only the tools of MCAgentsChat, not those of every plugin. For a realm, use <code>/mcrealm ask</code>.</li>
+            <li>The subcommands of <code>/chat</code> moved to <code>/mcagentschat</code>: <code>prompt</code>, <code>reload</code>, <code>tester</code>, <code>version check</code> and <code>help</code>. A text after <code>/chat</code> is always for the AI.</li>
+            <li>The ask mode of <code>/chat ask</code>, which answered every line alone, is gone. Use <code>/ask &lt;text&gt;</code>.</li>
+            <li>One question at a time counts over all plugins: wait for the answer before you send the next.</li>
+            <li>There is no <code>config.yml</code> any more. MCLibs keeps the settings in a database, so servers that share it share the settings.</li>
+            <li>For developers: <code>openSession</code> takes the name of a plugin, <code>mode</code> became <code>plugin</code>, <code>restoreSession</code> gives the plugin, and <code>sendMessage</code> needs an open session.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+          <ul>
+            <li>Install MCLibs 0.9.0 and MCAgents 9.0.0 first. With <code>database.type: central</code>, the central server has to be 1.2.0 or newer.</li>
+            <li>An existing <code>config.yml</code> moves into the database at the first start and is renamed to <code>config.yml.moved</code>.</li>
+          </ul>
+        </section>
+      </article>
+
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>

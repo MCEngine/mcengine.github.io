@@ -44,7 +44,7 @@ name: mcagentschat-hand-over-session
 description: Lets another plugin move an AI chat session of MCAgentsChat between servers that share the central server. Use it when your network plugin moves a player without them leaving or joining in the usual way.
 metadata:
   tags: agents/skill plugin/mcagentschat
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Hand Over a Chat Session of MCAgentsChat
@@ -90,8 +90,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.13.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.14.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.9.0'
 }
 ```
 
@@ -128,7 +128,7 @@ public final class AiHandOver {
         if (chat == null) {
             return CompletableFuture.completedFuture(false);
         }
-        return chat.restoreSession(playerId).thenApply(mode -&gt; mode.isPresent());
+        return chat.restoreSession(playerId).thenApply(plugin -&gt; plugin.isPresent());
     }
 
     /** The API of MCAgentsChat, or null on a server without it. Looked up at every call. */
@@ -146,8 +146,8 @@ public final class AiHandOver {
    - `boolean isShared()`: true with `database.type: central`.
    - `void releaseSession(UUID sessionId)`: drops the session from this server without ending it. Without the central
      server the session is lost and no chat log is written, so check `isShared()` first.
-   - `CompletableFuture&lt;Optional&lt;ChatSessions.Mode&gt;&gt; restoreSession(UUID sessionId)`: opens here the stored session and
-     holds its mode, `CHAT` or `ASK`. Empty when nothing is stored, a session is already open here or sessions are not shared. It does not fail: a
+   - `CompletableFuture&lt;Optional&lt;String&gt;&gt; restoreSession(UUID sessionId)`: opens here the stored session and
+     holds the name of the plugin it is about. Empty when nothing is stored, a session is already open here or sessions are not shared. It does not fail: a
      failing central server gives empty and MCAgentsChat logs it. It completes on a thread of the central client.
 3. A session is stored when it opens and after each remembered answer. The server's own session is never shared.
 4. If the player may have left while you waited, call `releaseSession` again when the future answers `true`.

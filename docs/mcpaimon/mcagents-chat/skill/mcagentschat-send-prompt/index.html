@@ -44,7 +44,7 @@ name: mcagentschat-send-prompt
 description: Lets another plugin run one prompt through MCAgentsChat outside the chat memory, limited to chosen AI tools. Use it when a button or command of your plugin should ask the AI one fixed thing.
 metadata:
   tags: agents/skill plugin/mcagentschat
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Run a Prompt Through MCAgentsChat
@@ -91,9 +91,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.13.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.14.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.9.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.9.0'
 }
 ```
 
@@ -157,8 +157,10 @@ public final class AiPrompt {
    - `caller`: `ToolCaller.player(UUID)` spends the API key the player stored with MCAgents. `ToolCaller.SERVER` spends the
      key of the server, so never send text of a player as the server.
    - `toolNames`: the only AI tools the request may use, such as `get_chat_session`. Never `null`. An empty list means no
-     limit. A name that no plugin registered makes the request fail with an `IllegalArgumentException`.
+     limit, which costs more tokens. A name that no plugin registered makes the request fail with an `IllegalArgumentException`.
    - `progress` receives short lines while the AI works, on any thread.
+   - To give the AI all tools of one plugin instead, call `ask(ToolCaller caller, String plugin, String prompt, Consumer&lt;String&gt; progress)`
+     with the name of the plugin, such as `MCRealm`.
 3. The exchange is written to the chat log of MCAgents. A session of the player does not see it.
 4. `io.github.mcengine.mclibs.api.agent.AgentReply(String content, int promptTokens, int completionTokens, int totalTokens)`
    is the reply.

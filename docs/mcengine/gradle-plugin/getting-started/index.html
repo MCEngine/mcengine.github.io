@@ -58,7 +58,7 @@
 
     <section class="panel">
       <h2 class="section-title">3. Lay out the modules</h2>
-      <p>List the modules in <code>settings.gradle</code>: usually <code>api</code>, <code>common</code> and <code>bukkit</code>, plus <code>tools</code> when the plugin offers AI tools. <code>bukkit</code> holds <code>plugin.yml</code> and <code>config.yml</code>, and builds the server jar.</p>
+      <p>List the modules in <code>settings.gradle</code>: usually <code>api</code>, <code>common</code> and <code>bukkit</code>, plus <code>tools</code> when the plugin offers AI tools. <code>bukkit</code> holds <code>plugin.yml</code> and <code>settings.yml</code>, and builds the server jar.</p>
       <p>A module build keeps only what is its own, such as a library it needs. The server API, JUnit, the dependencies between <code>bukkit</code> and the other modules, the jar names and the shaded jar come from the plugin. A module with nothing of its own to declare needs no <code>build.gradle</code>.</p>
     </section>
 

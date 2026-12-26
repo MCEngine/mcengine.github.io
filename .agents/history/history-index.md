@@ -3,13 +3,14 @@ name: History Index
 description: Reverse-chronological index of all change records for this repository.
 tags:
   - agents/history
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # History Index
 
 ## 2026
 
+- 2026-12-26: [[2026-12-26-settings-ask-and-mcparty|Settings, Ask and MCParty]]
 - 2026-12-26: [[2026-12-26-mclibs-and-security|MCLibs Name and Security Releases]]
 - 2026-12-25: [[2026-12-25-empty-first-inventory-pages|Empty First Inventory Pages]]
 - 2026-12-24: [[2026-12-24-first-join-import-pages|First Join Import Pages]]

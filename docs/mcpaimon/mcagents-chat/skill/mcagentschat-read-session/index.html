@@ -44,7 +44,7 @@ name: mcagentschat-read-session
 description: Lets another plugin see whether a player is in an AI chat of MCAgentsChat, in which mode, what was said and whether an answer is pending. Use it when your plugin formats chat, shows a status or must not interrupt an AI conversation.
 metadata:
   tags: agents/skill plugin/mcagentschat
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Read a Chat Session of MCAgentsChat
@@ -89,8 +89,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.13.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.14.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.9.0'
 }
 ```
 
@@ -104,7 +104,6 @@ dependencies {
 package com.example.yourplugin;
 
 import io.github.mcengine.mclibs.api.agent.ChatTurn;
-import io.github.mcpaimon.mcagentschat.common.ChatSessions;
 import io.github.mcpaimon.mcagentschat.common.MCAgentsChatProvider;
 
 import org.bukkit.Bukkit;
@@ -115,16 +114,16 @@ import java.util.UUID;
 /** The only class of this plugin that reads AI chats. */
 public final class AiStatus {
 
-    /** @return a short status such as "AI Chat Mode, 2 remembered answers", or "" without a session */
+    /** @return a short status such as "Chat about MCRealm, 2 remembered answers", or "" without a session */
     public String status(UUID playerId) {
         MCAgentsChatProvider chat = chat();
         if (chat == null || !chat.isOpen(playerId)) {
             return "";
         }
-        String mode = chat.mode(playerId).map(ChatSessions.Mode::displayName).orElse("");
+        String about = chat.plugin(playerId).orElse("");
         List&lt;ChatTurn&gt; turns = chat.history(playerId);
         String waiting = chat.isAwaitingReply(playerId) ? ", waiting" : "";
-        return mode + ", " + turns.size() / 2 + " remembered answers" + waiting;
+        return "Chat about " + about + ", " + turns.size() / 2 + " remembered answers" + waiting;
     }
 
     /** The API of MCAgentsChat, or null on a server without it. Looked up at every call. */
@@ -142,13 +141,13 @@ public final class AiStatus {
 
 | Function of `MCAgentsChatProvider` | Returns |
 |---|---|
-| `boolean isOpen(UUID sessionId)` | True while a session is open in either mode |
-| `Optional&lt;ChatSessions.Mode&gt; mode(UUID sessionId)` | `CHAT` or `ASK`, empty without a session. `displayName()` of a mode is `AI Chat Mode` or `AI Ask Mode` |
-| `List&lt;ChatTurn&gt; history(UUID sessionId)` | An unchangeable copy, oldest first, of the last 20 exchanges or 32,000 characters. Empty in `ASK` mode |
+| `boolean isOpen(UUID sessionId)` | True while a session is open |
+| `Optional&lt;String&gt; plugin(UUID sessionId)` | The name of the plugin the session is about, empty without a session |
+| `List&lt;ChatTurn&gt; history(UUID sessionId)` | An unchangeable copy, oldest first, of the last 20 exchanges or 32,000 characters. Empty without a session |
 | `boolean isAwaitingReply(UUID sessionId)` | True while a player waits for an answer. Always false for the server |
 
-3. The types: `io.github.mcengine.mclibs.api.agent.ChatTurn(String role, String content)` with the role `user` or
-   `assistant`, and `io.github.mcpaimon.mcagentschat.common.ChatSessions.Mode`.
+3. The type `io.github.mcengine.mclibs.api.agent.ChatTurn(String role, String content)` has the role `user` or
+   `assistant`.
 4. What a player said is private. Do not show `history` to other players or write it anywhere.
 
 A session id is the player's UUID. The server's own session, which the console uses, has the id
@@ -161,7 +160,7 @@ A session id is the player's UUID. The server's own session, which the console u
 ## Verification
 
 1. Without a session `status` is empty.
-2. Type `/chat` and send a line. After the answer `status` is `AI Chat Mode, 1 remembered answers`.
+2. Type `/chat` and send a line. After the answer `status` is `Chat about MCAgentsChat, 1 remembered answers`.
 3. Remove MCAgentsChat and start again. Your plugin starts with no error.
 </div>
     </section>

@@ -22,7 +22,7 @@
 
     <span class="eyebrow">Configuration</span>
     <h1>Data Storage</h1>
-    <p class="lead">MCIdentity can keep its data in five places: <strong>SQLite</strong> (the default), <strong>MySQL</strong>, <strong>PostgreSQL</strong>, <strong>MongoDB</strong>, or the <strong>central server</strong>. You pick one in the plugin's configuration file.</p>
+    <p class="lead">MCIdentity can keep its data in five places: <strong>SQLite</strong> (the default), <strong>MySQL</strong>, <strong>PostgreSQL</strong>, <strong>MongoDB</strong>, or the <strong>central server</strong>. You pick one in the settings of the plugin.</p>
     <p>A single server can run entirely on the zero-configuration SQLite file. A network can share one MySQL, PostgreSQL, or MongoDB database, or point every game server at the central server so none of them touches a database directly.</p>
 
     <section class="section">
@@ -49,7 +49,7 @@
           <p>The <a href="../server/">central server</a>. Best for whole networks that want one authenticated service to own all the data.</p>
         </div>
       </div>
-      <p>Each database backend has its own connection section in the configuration file, where you enter the host, port, database name, and login (or, for MongoDB, a connection address). The connection to MySQL and PostgreSQL is encrypted when the database can do it, and the setting ssl also checks its certificate. The central server needs only its address, a key and an optional timeout.</p>
+      <p>Each database backend has its own connection section in the settings, where you enter the host, port, database name, and login (or, for MongoDB, a connection address). The connection to MySQL and PostgreSQL is encrypted when the database can do it, and the setting ssl also checks its certificate. The central server needs only its address, a key and an optional timeout.</p>
     </section>
 
     <section class="section">

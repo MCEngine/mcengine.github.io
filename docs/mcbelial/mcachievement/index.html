@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MCAchievement — MCEngine docs</title>
-  <meta name="description" content="MCAchievement keeps the achievements of your server. You define them in the config, and other plugins or an AI agent award them.">
+  <meta name="description" content="MCAchievement keeps the achievements of your server. You define them in the settings, and other plugins or an AI agent award them.">
   <script>
     window.SITE_ROOT = "../../";
     window.PAGE_SCOPE = "mcbelial";
@@ -28,13 +28,13 @@
     <section class="hero">
       <span class="eyebrow">Plugin · MCBelial</span>
       <h1>MCAchievement</h1>
-      <p class="lead">MCAchievement keeps the achievements of your server. You define them in the config, and other plugins or an AI agent award them.</p>
+      <p class="lead">MCAchievement keeps the achievements of your server. You define them in the settings, and other plugins or an AI agent award them.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.11.1</span>
+        <span class="badge">v0.12.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.5.0+</span>
+        <span class="badge">Needs MCLibs 0.9.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
@@ -46,7 +46,7 @@
     <section class="panel">
       <h2 class="section-title">What it does</h2>
       <ul>
-        <li><strong>Define.</strong> Achievements are written in <code>config.yml</code>.</li>
+        <li><strong>Define.</strong> Achievements are written in the settings.</li>
         <li><strong>Award.</strong> Another plugin awards one, or an agent of <a href="../../mcpaimon/mcagents/">MCAgents</a> does.</li>
         <li><strong>Keep.</strong> Progress belongs to the player account and stays in SQLite, or on the <a href="../../mcengine/server-axum/">central server</a> 1.1.0 or newer, which every server of a network can share.</li>
       </ul>
@@ -55,14 +55,20 @@
     <section class="panel">
       <h2 class="section-title">Commands</h2>
       <p><code>/mcachievement version check</code> tells operators whether a newer version exists. It needs <code>mcbelial.mcachievement.command.version</code>. The plugin makes the same check once after every server start and writes the result to the server log.</p>
-      <p>There is no command for players, and playing alone awards nothing yet: something has to award each achievement.</p>
+      <p>There is no command for achievements, and playing alone awards nothing yet: something has to award each achievement.</p>
+    </section>
+
+    <section class="panel" id="ask-the-ai">
+      <h2 class="section-title">Ask the AI, and change the settings</h2>
+      <p><code>/mcachievement ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/mcachievement chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCAchievement that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
+      <p>MCAchievement has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcbelial.mcachievement.command.settings</code>, tell the AI what to change, such as "give the explorer achievement 20 points". The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCAchievement-0.11.1.jar</code> from the
+      <p>Download <code>MCAchievement-0.12.0.jar</code> from the
         <a href="https://github.com/MCBelial/mcachievement/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.8.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         MCAchievement uses SQLite, a file in its own folder, so nothing has to be set up.</p>
     </section>
 

@@ -29,38 +29,28 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.16.0</span>
+          <span class="log-entry__version">0.17.0</span>
           <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2026-12-25</span>
+          <span class="log-entry__date">2026-12-26</span>
         </div>
-        <p>Fixes from a security check of the plugin. A skill item now works only when this server made it.</p>
+        <p>You can ask an AI about skills, and MCLibs keeps the settings in a database that all your servers can share.</p>
         <section class="log-group">
           <h3><span class="log-tag log-tag--new">Added</span></h3>
           <ul>
-            <li>Every skill item has a seal that only your server can make. The key is <code>skill_items.key</code> in <code>config.yml</code>, or the environment variable <code>MCIDENTITY_SKILLS_ITEM_KEY</code>. Without them the plugin makes a key in the file <code>item.key</code>.</li>
-          </ul>
-        </section>
-        <section class="log-group">
-          <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
-          <ul>
-            <li>A player in creative mode could make a skill item with any skill. An item without a valid seal does nothing now.</li>
-            <li>The same skill could be in two slots, and an item could be stored twice, when two servers acted at once.</li>
-            <li>An item was given back although it was stored.</li>
-            <li>An item given to a dead player was lost. It now drops at their feet.</li>
-            <li>A right click in the air did not cast a skill.</li>
-            <li>Leaving and joining again ended every cooldown.</li>
+            <li><code>/skill ask &lt;text&gt;</code> asks the AI one question, and <code>/skill chat [text]</code> starts a conversation until you type <code>exit</code>. The AI gets only the tools of MCIdentitySkills you may use yourself, so an answer costs few tokens. They need MCAgents and MCAgentsChat.</li>
+            <li>The AI can change the settings of MCIdentitySkills for you, if you have <code>mcoriax.mcidentity.skill.command.settings</code>. It never gets a password, token or key: you type it in the chat when you are asked, and it is stored encrypted.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--improve">Changed</span></h3>
           <ul>
-            <li>MySQL and PostgreSQL connections are encrypted when the database can do it. The new key <code>ssl: true</code> also checks the certificate.</li>
-            <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+            <li>There is no <code>config.yml</code> any more. MCLibs keeps the settings in a database, so servers that share it have the same settings. Your old file moves there by itself at the next start.</li>
+            <li>When MCLibs uses a shared database that MCIdentitySkills supports, MCIdentitySkills keeps its data there too, unless you set <code>database.type</code>.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-          <p>Needs MCLibs 0.8.0 and MCIdentity 7.0.0 or newer. Update them first. Skill items made before stop working. Drop the skill tables of a test server once, because they have new rules. On a network, give every server the same <code>skill_items.key</code> and keep a copy: without it every skill item is useless.</p>
+          <p>Update MCLibs to 0.9.0 first, and MCAgents to 9.0.0 and MCAgentsChat to 0.14.0 if you use them. Stop the server, replace the jars and start it. The nodes <code>mcoriax.mcidentity.skill.command.ask</code> and <code>mcoriax.mcidentity.skill.command.chat</code> belong to everyone, and <code>mcoriax.mcidentity.skill.command.settings</code> belongs to operators.</p>
         </section>
       </article>
 

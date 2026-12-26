@@ -36,32 +36,37 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.13.0</span>
+          <span class="log-entry__version">0.14.0</span>
           <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2026-12-25</span>
+          <span class="log-entry__date">2026-12-26</span>
         </div>
-        <p>Fixes from a security check of the plugin. Keys and passwords typed in chat no longer reach the AI log.</p>
+        <p>Every plugin gets its own <code>ask</code> and <code>chat</code>, and the AI gets only the tools of the plugin you talk about, so an answer costs fewer tokens.</p>
         <section class="log-group">
-          <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+          <h3><span class="log-tag log-tag--new">Added</span></h3>
           <ul>
-            <li>A wrong tool name in a tool limit allowed every tool. The request now fails and names the tool.</li>
-            <li>An open chat session sent the answer to a password or key question of another plugin to the AI.</li>
-            <li>API keys typed in a conversation are hidden in memory, on the central server and in the chat log.</li>
-            <li>The AI test run could use every tool of the server. It now has none for its judgement.</li>
-            <li>A conversation keeps the last 20 exchanges or 32,000 characters. Older ones go to the chat log.</li>
-            <li>Open conversations are saved to the chat log when the server stops.</li>
-            <li><code>agents confirm &lt;code&gt;</code> works in the console while a session is open.</li>
+            <li><code>/ask &lt;text&gt;</code> for one question. <code>/chat [text]</code> for a conversation, which you end with <code>exit</code>.</li>
+            <li><code>ask</code> and <code>chat</code> in the command of every plugin of the family, such as <code>/mcrealm ask &lt;text&gt;</code> or <code>/agents chat</code>. The AI gets only the tools of that plugin that you may use.</li>
+            <li><code>/mcagentschat ask</code> and <code>chat</code>, and the node <code>mcpaimon.mcagentschat.command.settings</code> that lets the AI change the settings for you.</li>
+            <li>For developers: <code>ask</code> in <code>MCAgentsChatProvider</code>, one prompt with the tools of one plugin.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--improve">Changed</span></h3>
           <ul>
-            <li>The central server must have an <code>https</code> address, unless it runs on the same machine. An issued key (<code>mcc_...</code>) signs each request and is never sent.</li>
+            <li><code>/ask</code> and <code>/chat</code> give the AI only the tools of MCAgentsChat, not those of every plugin. For a realm, use <code>/mcrealm ask</code>.</li>
+            <li>The subcommands of <code>/chat</code> moved to <code>/mcagentschat</code>: <code>prompt</code>, <code>reload</code>, <code>tester</code>, <code>version check</code> and <code>help</code>. A text after <code>/chat</code> is always for the AI.</li>
+            <li>The ask mode of <code>/chat ask</code>, which answered every line alone, is gone. Use <code>/ask &lt;text&gt;</code>.</li>
+            <li>One question at a time counts over all plugins: wait for the answer before you send the next.</li>
+            <li>There is no <code>config.yml</code> any more. MCLibs keeps the settings in a database, so servers that share it share the settings.</li>
+            <li>For developers: <code>openSession</code> takes the name of a plugin, <code>mode</code> became <code>plugin</code>, <code>restoreSession</code> gives the plugin, and <code>sendMessage</code> needs an open session.</li>
           </ul>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-          <p>Needs MCLibs 0.8.0 and MCAgents 8.4.0 or newer. Update them first, then replace the jar and restart.</p>
+          <ul>
+            <li>Install MCLibs 0.9.0 and MCAgents 9.0.0 first. With <code>database.type: central</code>, the central server has to be 1.2.0 or newer.</li>
+            <li>An existing <code>config.yml</code> moves into the database at the first start and is renamed to <code>config.yml.moved</code>.</li>
+          </ul>
         </section>
       </article>
 

@@ -26,8 +26,8 @@
       <h1>Talk to your <span class="metallic">agents</span><br>in game</h1>
       <p class="lead">
         MCAgentsChat is where a conversation happens. One command opens it, your
-        chat messages carry it, and the agent answers with every tool MCAgents
-        has been given — while you keep talking as yourself.
+        chat messages carry it, and the agent answers with the tools of the plugin you
+        ask — while you keep talking as yourself.
       </p>
       <div class="btn-row">
         <a class="btn btn--primary" href="https://github.com/MCPaimon/mcagents-chat" target="_blank" rel="noopener">View on GitHub</a>
@@ -43,8 +43,8 @@
 
     <section>
       <div class="notice">
-        MCAgentsChat <strong>requires <a href="../mcagents/">MCAgents</a> 7.0.0 and
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.5.0</strong>, or newer. MCAgents
+        MCAgentsChat <strong>requires <a href="../mcagents/">MCAgents</a> 9.0.0 and
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0</strong>, or newer. MCAgents
         is the core provider — it holds the API keys, the models, and the tools —
         and this plugin is the way a player reaches it. The server does not start it
         without both of them.
@@ -59,8 +59,8 @@
       </p>
       <ol class="steps">
         <li>
-          <h3>You open a session</h3>
-          <p><code>/chat</code> starts a conversation the agent remembers; <code>/chat ask</code> starts one where every message is answered on its own. Either way, your ordinary chat messages become the conversation until you type <code>quit</code> or <code>exit</code>.</p>
+          <h3>You ask, or open a conversation</h3>
+          <p><code>/ask</code> asks one question. <code>/chat</code> starts a conversation the agent remembers: your ordinary chat messages become the conversation until you type <code>exit</code>. Every other plugin has both in its own command, such as <code>/mcrealm ask</code> or <code>/party chat</code>.</p>
         </li>
         <li>
           <h3>Your message is claimed, not broadcast</h3>
@@ -68,7 +68,7 @@
         </li>
         <li>
           <h3>MCAgents answers it</h3>
-          <p>The message is handed to MCAgents with the conversation so far. It resolves the model and the key, runs the staged tool workflow, and returns the reply — so an agent you talk to here can call every tool any plugin has registered there.</p>
+          <p>The message is handed to MCAgents with the conversation so far. It resolves the model and the key, runs the staged tool workflow, and returns the reply — with only the tools that fit your question.</p>
         </li>
         <li>
           <h3>The transcript is filed when you leave</h3>
@@ -80,17 +80,21 @@
     <section>
       <h2>Two ways to talk</h2>
       <p class="section-intro">
-        Both modes can call tools. The difference is whether the agent remembers
-        what you already said.
+        Both can call tools. The difference is whether the agent remembers what
+        you already said.
       </p>
       <div class="card-grid">
         <div class="card">
-          <h3>Chat mode</h3>
+          <h3>Ask</h3>
+          <p>One question or one task, answered with no memory of the last. Best for unrelated questions, and cheaper, because nothing is replayed.</p>
+        </div>
+        <div class="card">
+          <h3>Chat</h3>
           <p>The prior turns travel with every message, so "keep going" and "do that again for the other one" mean something. Best for working through a problem.</p>
         </div>
         <div class="card">
-          <h3>Ask mode</h3>
-          <p>Each message is answered on its own with no memory of the last. Best for a string of unrelated questions, and cheaper, because nothing is replayed.</p>
+          <h3>Only the tools you need</h3>
+          <p>The AI gets the tools of the plugin you ask, and only those you may use yourself. <code>/mcrealm ask</code> sends the tools of MCRealm, and <code>/ask</code> and <code>/chat</code> only the ones of MCAgentsChat. So a question never pays for the tools of every plugin.</p>
         </div>
         <div class="card">
           <h3>Saved prompts</h3>
@@ -98,7 +102,7 @@
         </div>
         <div class="card">
           <h3>One request at a time</h3>
-          <p>A player waits for their answer before sending again, so nobody can queue up a dozen requests — and a dozen charges — at once. A hung request releases itself after a countdown.</p>
+          <p>A player waits for their answer before sending again, in whatever plugin they asked, so nobody can queue up a dozen requests — and a dozen charges — at once. A hung request releases itself after a countdown.</p>
         </div>
       </div>
     </section>
@@ -113,7 +117,7 @@
       <div class="card-grid">
         <div class="card">
           <h3>A player spends their own</h3>
-          <p>Your conversation runs on the OpenRouter key you registered with MCAgents. An operator is still a player here: holding a permission node does not start spending the server's key.</p>
+          <p>Your conversation runs on the API key you registered with MCAgents. An operator is still a player here: holding a permission node does not start spending the server's key.</p>
         </div>
         <div class="card">
           <h3>The console spends the server's</h3>
@@ -121,7 +125,7 @@
         </div>
         <div class="card">
           <h3>Nothing to configure here</h3>
-          <p>Keys and models are set with MCAgents' own command. This plugin's own settings say whether it is on, which key and models the server's conversations use, and where open sessions are kept.</p>
+          <p>Keys and models are set with MCAgents' own command. This plugin's own settings say which key and models the server's conversations use, and where open sessions are kept.</p>
         </div>
       </div>
     </section>
@@ -130,7 +134,7 @@
       <h2>Testing the agents</h2>
       <p class="section-intro">
         Operators can exercise the whole agent workflow without playing through it
-        by hand. <code>/chat tester</code> replays saved prompts and grades the
+        by hand. <code>/mcagentschat tester</code> replays saved prompts and grades the
         results, so commands, workflow logic, and tools stay reliable as the
         ecosystem grows.
       </p>
@@ -175,14 +179,14 @@
     <section>
       <h2>Who may do what</h2>
       <p class="section-intro">
-        Every <code>/chat</code> subcommand carries its own permission node under
+        Every subcommand of <code>/mcagentschat</code> carries its own permission node under
         the <code>mcpaimon.mcagentschat.</code> prefix, so access is set per
         command rather than by operator status alone.
       </p>
       <div class="card-grid">
         <div class="card">
           <h3>Open to players by default</h3>
-          <p>Both conversation modes and running a saved prompt are allowed out of the box, because a message spends the player's own key.</p>
+          <p>Asking, chatting and running a saved prompt are allowed out of the box, because a message spends the player's own key.</p>
         </div>
         <div class="card">
           <h3>Operators by default</h3>
@@ -190,7 +194,7 @@
         </div>
         <div class="card">
           <h3>A newer version</h3>
-          <p>Operators see whether a newer version exists with <code>/chat version check</code>. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set <code>version_check.token</code> in <code>config.yml</code>, or the environment variable <code>GITHUB_TOKEN</code>.</p>
+          <p>Operators see whether a newer version exists with <code>/mcagentschat version check</code>. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set <code>version_check.token</code> in the settings, or the environment variable <code>GITHUB_TOKEN</code>.</p>
         </div>
         <div class="card">
           <h3>Hidden, not just blocked</h3>
@@ -208,13 +212,18 @@
       </div>
     </section>
 
+    <section class="panel" id="settings">
+      <h2 class="section-title">Change the settings</h2>
+      <p>MCAgentsChat has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database. Operators, and players with <code>mcpaimon.mcagentschat.command.settings</code>, tell the AI what to change with <code>/mcagentschat ask</code> or <code>/mcagentschat chat</code>. The AI never sees a password, token or key.</p>
+    </section>
+
     <section class="panel" id="modules">
       <h2 class="section-title">Modules</h2>
       <p>MCAgentsChat is built from these modules. Each page says what the module holds and, for a
         published one, how to depend on it.</p>
       <ul>
           <li><a href="common/">Common</a> &mdash; Sessions and conversation memory.</li>
-          <li><a href="bukkit/">Bukkit</a> &mdash; The plugin on every server: the <code>/chat</code> command, the chat listeners and the calls to MCAgents.</li>
+          <li><a href="bukkit/">Bukkit</a> &mdash; The plugin on every server: the <code>/ask</code> and <code>/chat</code> commands, the chat listeners and the calls to MCAgents.</li>
           <li><a href="tools/">Tools</a> &mdash; Read only AI tools, bundled into the jar.</li>
       </ul>
     </section>

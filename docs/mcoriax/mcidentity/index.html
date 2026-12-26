@@ -178,7 +178,7 @@
         default, which needs no setup), MySQL, PostgreSQL or MongoDB, or on the central server. It
         is kept in memory while in use and saved in the background, so the game does not wait.
       </p>
-      <p>The current version is <strong>7.4.2</strong>. It needs <a href="../../mcengine/mclibs/">MCLibs</a> 0.8.0 or newer.</p>
+      <p>The current version is <strong>7.5.0</strong>. It needs <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer.</p>
     </section>
 
     <!-- The projects -->
@@ -200,6 +200,12 @@
         </table>
       </div>
       <p>An add-on that stores data stores it for the player, so changing profession never moves it.</p>
+    </section>
+
+    <section class="panel" id="ask-the-ai">
+      <h2 class="section-title">Ask the AI, and change the settings</h2>
+      <p><code>/identity ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/identity chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCIdentity that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
+      <p>MCIdentity has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcoriax.mcidentity.command.settings</code>, tell the AI what to change, such as "let players change their profession every 10 minutes". The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 
     <section class="panel" id="modules">

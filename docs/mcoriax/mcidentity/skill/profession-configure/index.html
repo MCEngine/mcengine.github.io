@@ -190,7 +190,7 @@ effects:
 
 ## A Plugin With an Effect
 
-This is a whole plugin. It has `depend: [MCIdentity]` in its `plugin.yml`, and compiles with `compileOnly` against `io.github.mcoriax:mcidentity-api:7.4.2` and `io.github.mcoriax:mcidentity-common:7.4.2` from `https://maven.pkg.github.com/MCOriax/mcidentity`. That address needs a GitHub user name and a token with `read:packages`.
+This is a whole plugin. It has `depend: [MCIdentity]` in its `plugin.yml`, and compiles with `compileOnly` against `io.github.mcoriax:mcidentity-api:7.5.0` and `io.github.mcoriax:mcidentity-common:7.5.0` from `https://maven.pkg.github.com/MCOriax/mcidentity`. That address needs a GitHub user name and a token with `read:packages`.
 
 ```java
 package com.example.myplugin;
@@ -1442,7 +1442,7 @@ Use an effect, see `effects.md`. A small plugin registers it, and it can read th
 |---|---|
 | `Error: Profession 'x' does not exist!` | Use the `system_code`, not the display name. |
 | `You do not have permission to wear that profession!` | Give the player `mcoriax.mcidentity.profession.x`. |
-| `You must wait ... before changing profession!` | Wait, or lower `profession_swap_cooldown` in `config.yml`. |
+| `You must wait ... before changing profession!` | Wait, or lower `profession_swap_cooldown` in the settings. |
 
 ## An Action Gives No EXP
 

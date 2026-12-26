@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Call the MCEngine Central Server — MCEngine docs</title>
-  <meta name="description" content="Lets another plugin read and write JSON on a MCEngine central server with MCLibs, from the address and key in config.yml or the environment. Use it when your plugin stores data on the central server.">
+  <meta name="description" content="Lets another plugin read and write JSON on a MCEngine central server with MCLibs, from the address and key in the settings or the environment. Use it when your plugin stores data on the central server.">
   <script>
     window.SITE_ROOT = "../../../../";
     window.PAGE_SCOPE = "mcengine";
@@ -31,7 +31,7 @@
     <section class="hero">
       <span class="eyebrow">Skill · MCLibs</span>
       <h1>Call the MCEngine Central Server</h1>
-      <p class="lead">Lets another plugin read and write JSON on a MCEngine central server with MCLibs, from the address and key in config.yml or the environment. Use it when your plugin stores data on the central server.</p>
+      <p class="lead">Lets another plugin read and write JSON on a MCEngine central server with MCLibs, from the address and key in the settings or the environment. Use it when your plugin stores data on the central server.</p>
     </section>
 
     <section class="skill-file" id="file-skill">
@@ -41,7 +41,7 @@
       </div>
       <div class="skill" id="file-skill-text" data-path="skills/mclibs-call-central-server/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
 name: mclibs-call-central-server
-description: Lets another plugin read and write JSON on a MCEngine central server with MCLibs, from the address and key in config.yml or the environment. Use it when your plugin stores data on the central server.
+description: Lets another plugin read and write JSON on a MCEngine central server with MCLibs, from the address and key in the settings or the environment. Use it when your plugin stores data on the central server.
 metadata:
   tags: agents/skill plugin/mclibs
   updated: "2026-12-24"
@@ -79,7 +79,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.1'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.9.0'
 }
 ```
 
@@ -144,7 +144,7 @@ public final class Central implements AutoCloseable {
 
 2. Use these rules and signatures:
 
-The `config.yml` block that `CentralSettings.read` understands. A blank value is read from the environment variable of the same name. The timeout defaults to 10 seconds.
+The settings block that `CentralSettings.read` understands. A blank value is read from the environment variable of the same name. The timeout defaults to 10 seconds.
 
 ```yaml
 central:

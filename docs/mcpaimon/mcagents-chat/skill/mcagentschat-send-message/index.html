@@ -44,7 +44,7 @@ name: mcagentschat-send-message
 description: Lets another plugin send a chat message to the AI for a player through MCAgentsChat and get the reply, following the memory of their session. Use it when your own command, sign or NPC should talk to the AI.
 metadata:
   tags: agents/skill plugin/mcagentschat
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Send a Message Through MCAgentsChat
@@ -90,9 +90,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.13.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.14.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.9.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.9.0'
 }
 ```
 
@@ -130,9 +130,14 @@ public final class AiTalk {
             player.sendMessage("The AI is not available.");
             return;
         }
+        ToolCaller caller = ToolCaller.player(player.getUniqueId());
+        if (!chat.isOpen(player.getUniqueId())) {
+            player.sendMessage("Start a conversation with /chat first.");
+            return;
+        }
         // Built here, so this class loads on a server without MCLibs.
         PlatformScheduler scheduler = PlatformSchedulers.create(this.plugin);
-        chat.sendMessage(ToolCaller.player(player.getUniqueId()), text, line -&gt; { })
+        chat.sendMessage(caller, text, line -&gt; { })
                 .whenComplete((reply, error) -&gt; {
                     String answer;
                     if (error == null) {
@@ -162,16 +167,18 @@ public final class AiTalk {
    - `caller`: `ToolCaller.player(UUID)` spends the API key the player stored with MCAgents. `ToolCaller.SERVER` spends the
      key of the server, so never send text of a player as the server.
    - `progress` receives short lines while the AI works, on any thread. Pass `line -&gt; { }` to ignore them.
-   - With a `CHAT` session open, the earlier turns go with the message and the exchange is remembered. In `ASK` mode or
-     with no session, the message goes alone and is written to the chat log.
-   - The AI may use every tool the caller may use.
+   - A session must be open: check `boolean isOpen(UUID sessionId)`, or open one with `openSession(UUID sessionId, String plugin)`.
+     The earlier turns go with the message, and the exchange is remembered.
+   - The AI gets the tools of the plugin the session is about that the caller may use.
+   - Without a session use `ask(ToolCaller caller, String plugin, String prompt, Consumer&lt;String&gt; progress)`. It sends one prompt
+     with the tools of that plugin and remembers nothing.
 3. `io.github.mcengine.mclibs.api.agent.AgentReply(String content, int promptTokens, int completionTokens, int totalTokens)`
    is the reply.
 4. | The future fails with | When |
 |---|---|
 | `IllegalArgumentException` | The text is `null` or blank |
 | `io.github.mcpaimon.mcagentschat.common.MissingCredentialException` | The caller has no model or no API key. Its message says what to set and may be shown to them |
-| `IllegalStateException` | The player still waits for an earlier answer, or MCAgents is off |
+| `IllegalStateException` | No session is open, the player still waits for an earlier answer, or MCAgents is off |
 | anything else | The AI request failed |
 
    A failure may be wrapped in a `CompletionException`, so look at its cause.
@@ -184,7 +191,7 @@ public final class AiTalk {
 
 ## Verification
 
-1. Call `say` with a player who stored a model and key with `/agents`. They get a reply.
+1. Call `say` with a player who stored a key with `/agents token set` and typed `/chat`. They get a reply.
 2. Call it with a player without a key. They get the line that says how to store one.
 3. Remove MCAgentsChat and start again. Your plugin starts with no error.
 </div>

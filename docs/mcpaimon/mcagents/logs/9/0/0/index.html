@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 9.0.0 — MCAgents | MCPaimon</title>
+  <meta name="description" content="What changed in version 9.0.0 of MCAgents.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23767f8d'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcpaimon/mcagents";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcpaimon/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCAgents</a><span class="sep">/</span>
+      <a href="../../../">Change Logs</a><span class="sep">/</span><span>9.0.0</span>
+    </nav>
+
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change Log — 9.0.0</h1>
+      <p class="section-intro">Permalink for version 9.0.0.</p>
+    </section>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">9.0.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2026-12-26</span>
+        </div>
+        <p>Every player chooses how freely the AI may act, operators can add more AI providers, and the AI can set MCAgents up for you.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--new">Added</span></h3>
+          <ul>
+            <li><code>/agents mode &lt;agentic|filter|manual&gt;</code>: <code>agentic</code> never asks you before the AI uses a tool, <code>filter</code> asks before a dangerous tool and is the default, <code>manual</code> asks before every tool. Each player has their own mode, and it counts in every plugin that uses MCAgents.</li>
+            <li><code>/agents deny &lt;code&gt;</code> refuses a tool call that waits for you.</li>
+            <li>More AI providers: <code>/agents provider add &lt;name&gt; &lt;url&gt;</code> adds a service that speaks chat completions as OpenAI does, and <code>/agents model add &lt;provider&gt;:&lt;model&gt;</code> one of its models. Each player stores a key with <code>/agents token set &lt;provider&gt;</code>. <code>/agents provider list</code> shows them.</li>
+            <li><code>/agents ask &lt;text&gt;</code> and <code>/agents chat [text]</code> let the AI change your mode, model, key and, for operators, providers and settings. They need MCAgentsChat and send only the tools of MCAgents.</li>
+            <li>AI tools <code>get_ai_settings</code>, <code>set_agent_mode</code>, <code>select_model</code> and <code>add_provider</code>.</li>
+            <li><code>/agents token set</code> in the console stores the key of the server.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+          <ul>
+            <li>The AI waits while you decide about a tool call, up to two minutes, and goes on with the result. Before, it only heard that the call waits.</li>
+            <li>The AI never gets an API key: <code>set_token</code> and <code>change_token</code> have the game ask you for it.</li>
+            <li>There is no <code>config.yml</code> any more. MCLibs keeps the settings in a database, so servers that share it share the settings.</li>
+            <li>With a shared database in MCLibs, MCAgents keeps its data there by default.</li>
+            <li><code>worker_timeout</code> is 300 seconds by default, because the time you need to confirm a tool counts.</li>
+            <li>For developers: <code>saveKey</code> and <code>hasKey</code> of <code>MCAgentsProvider</code> take the name of the provider, blank for OpenRouter. <code>SetTokenEvent</code> and <code>ChangeTokenEvent</code> hold no key any more.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+          <ul>
+            <li>Install MCLibs 0.9.0 first. With <code>database.type: central</code>, the central server has to be 1.2.0 or newer.</li>
+            <li>An existing <code>config.yml</code> moves into the database at the first start and is renamed to <code>config.yml.moved</code>.</li>
+            <li>The file <code>secret.key</code> is no longer read. Put its content into <code>token.secret</code> of the <code>config.yml</code> before the first start, or players have to store their keys again.</li>
+          </ul>
+        </section>
+      </article>
+
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>
