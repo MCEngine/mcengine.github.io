@@ -33,4 +33,4 @@ updated: 2026-12-26
 
 ## Last Change
 
-- [[2026-12-26-open-core-add-ons|Open Core Add-ons]]
+- [[2026-12-26-sqlite-folder-releases|SQLite Folder Releases]]

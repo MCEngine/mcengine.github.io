@@ -36,22 +36,15 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.13.1</span>
+            <span class="log-entry__version">0.13.2</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-26</span>
           </div>
-          <p>The version check uses the token that MCLibs keeps for all plugins. It needs MCLibs 0.13.0 or newer.</p>
+          <p>MCRealm starts on a new server again.</p>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
             <ul>
-              <li>The version check takes its GitHub token from <code>/mclibs token set github global</code>, set once for every plugin.</li>
-              <li>World bundles are packed in <code>plugins/MCLibs/mcrealm/</code>. The old folder <code>plugins/MCRealm/bundles/</code> can go.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Removed</span></h3>
-            <ul>
-              <li>The setting <code>version_check.token</code>.</li>
+              <li>With SQLite, the default storage, MCRealm stopped at the first start because the folder <code>plugins/MCRealm/</code> did not exist. MCRealm creates the folder now.</li>
             </ul>
           </section>
         </article>
@@ -59,7 +52,8 @@
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.13.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.13.2 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/13/1/">0.13.1</a></li>
           <li><a href="0/13/0/">0.13.0</a></li>
           <li><a href="0/12/0/">0.12.0</a></li>
           <li><a href="0/11/1/">0.11.1</a></li>
