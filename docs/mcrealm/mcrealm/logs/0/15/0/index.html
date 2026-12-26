@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCRealm change log 0.15.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in version 0.15.0 of MCRealm.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "mcrealm";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.15.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.15.0</h1>
+      <p class="lead">Items and worlds are no longer lost, doubled or overwritten when a server crashes or is cut off at a bad moment, and nobody gets into a realm whose rules refuse them.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.15.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-26</span>
+          </div>
+          <p>Items and worlds are no longer lost, doubled or overwritten when a server crashes or is cut off at a bad moment, and nobody gets into a realm whose rules refuse them.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li>Items on their way, from a death to the ground or from a deleted account to its heir, are kept in the database until they arrived.</li>
+              <li><code>instance.world_bundle_max_mb</code> and <code>instance.world_bundle_max_files</code> limit how large a world may be that moves between servers.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>Items of a death fall a moment after it, once the storage has them. While the storage does not answer they wait, and fall when it works again.</li>
+              <li>In a network a death costs nothing while this server does not hold the world.</li>
+              <li>An heir who leaves during <code>/mcrealm account delete</code>, or has no room, gets the items when they are in that realm again.</li>
+              <li>A refused player is stopped before a teleport, a portal or a command of another plugin brings them into a realm or world. Before, they were there for a moment.</li>
+              <li>Rules changed on another server count within 30 seconds, and a player who may not stay leaves within a second. Before it was a minute.</li>
+              <li>An outage of the storage no longer sends players away who change the world. The last known rules count.</li>
+              <li>Packing worlds has two threads of its own, so it does not slow down other plugins.</li>
+              <li><strong>For developers:</strong> <code>IRealmDatabase.deleteAccount</code> has new parameters, <code>putChest</code> and <code>deleteChest</code> take no server id without instances, <code>AccountSnapshot</code> has two new fields, and <code>allAccessRules</code> and the functions for parcels are new. <code>MCRealmProvider</code> did not change its functions.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <ul>
+              <li>A copy of a world that was cut off, or a download over an older and longer file, is noticed and never used.</li>
+              <li>A server whose lease had ended could still write chests of the world.</li>
+              <li>The memory of a server grew with every account it had ever seen.</li>
+              <li>Transactions that lose a race with another server are repeated in more cases.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <ul>
+              <li>With <code>database.type: central</code>, update the central server to 1.5.0 first.</li>
+              <li>Update every server of a network at the same time.</li>
+              <li>The table or collection <code>realm_item_parcel</code> is made at the start. No other table changes.</li>
+              <li>To go back, start 0.14.0 on the same database. Items that wait in <code>realm_item_parcel</code> then wait until 0.15.0 runs again. With <code>central</code>, go back to 1.4.0 there too.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">0.15.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../0/14/0/">0.14.0</a></li>
+          <li><a href="../../../0/13/2/">0.13.2</a></li>
+          <li><a href="../../../0/13/1/">0.13.1</a></li>
+          <li><a href="../../../0/13/0/">0.13.0</a></li>
+          <li><a href="../../../0/12/0/">0.12.0</a></li>
+          <li><a href="../../../0/11/1/">0.11.1</a></li>
+          <li><a href="../../../0/11/0/">0.11.0</a></li>
+          <li><a href="../../../0/10/2/">0.10.2</a></li>
+          <li><a href="../../../0/10/1/">0.10.1</a></li>
+          <li><a href="../../../0/10/0/">0.10.0</a></li>
+          <li><a href="../../../0/9/0/">0.9.0</a></li>
+          <li><a href="../../../0/8/0/">0.8.0</a></li>
+          <li><a href="../../../0/7/1/">0.7.1</a></li>
+          <li><a href="../../../0/7/0/">0.7.0</a></li>
+          <li><a href="../../../0/6/0/">0.6.0</a></li>
+          <li><a href="../../../0/5/0/">0.5.0</a></li>
+          <li><a href="../../../0/4/0/">0.4.0</a></li>
+          <li><a href="../../../0/3/0/">0.3.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
