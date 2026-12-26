@@ -3,7 +3,7 @@ name: Agent Entry File
 description: Entry point for AI agents working in the mcengine.github.io repository. Summarizes the repository and links to detailed docs, skills, current state, and history.
 tags:
   - agents/entry
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Agent Entry File
@@ -17,7 +17,7 @@ updated: 2026-12-24
 
 - Plain HTML, CSS and one JavaScript loader (`docs/js/site.js`); no build step, no package manager, no external assets
 - Silver Glass design system in `DESIGN.md` and `docs/css/shared/`
-- Python 3 scripts in `scripts/mcoriax/` generate the profession pages, and `scripts/skills/` copies the skills of the plugins
+- Python 3 scripts in `scripts/mcoriax/` generate the profession pages, and `scripts/skills/` and `scripts/license/` copy the skills and licenses of the plugins
 
 ## Repository Map
 
@@ -26,7 +26,7 @@ updated: 2026-12-24
 | `docs/` | The served site: hub, `important/`, `license/`, org sections |
 | `docs/css/`, `docs/js/`, `docs/partials/` | Theme, loader and shared header and footer |
 | `docs/styles/`, `docs/scripts/` | Legacy assets imported by external sites |
-| `scripts/mcoriax/`, `scripts/skills/` | Generators of the profession pages and the skill pages |
+| `scripts/mcoriax/`, `scripts/skills/`, `scripts/license/` | Generators of the profession, skill and license pages |
 | `scripts/check_links.py` | Link checker |
 | `wiki/` | Human docs: requirements, API, environment, system |
 | `DESIGN.md` | Design system source of truth |
@@ -57,6 +57,7 @@ updated: 2026-12-24
 - [Add Plugin Pages](.agents/skills/add-plugin-pages/SKILL.md): document a plugin, extension or org
 - [Add a Change Log Entry](.agents/skills/add-changelog-entry/SKILL.md): new version log
 - [Copy the Skills](.agents/skills/copy-the-skills/SKILL.md): write the skill pages from the repositories
+- [Copy the Licenses](.agents/skills/copy-the-licenses/SKILL.md): write the license pages from the repositories
 - [Preview the Site](.agents/skills/preview-the-site/SKILL.md): serve and check pages
 - [Regenerate Profession Pages](.agents/skills/regenerate-profession-pages/SKILL.md): run the generator
 - [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current

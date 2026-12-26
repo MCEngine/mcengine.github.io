@@ -44,7 +44,7 @@ name: mcrealm-list-instances
 description: Lets another plugin list the servers of a network that run MCRealm, with their address and how many worlds each holds. Use it when your plugin shows the state of the network or picks a server.
 metadata:
   tags: agents/skill plugin/mcrealm
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # List the Servers of MCRealm
@@ -88,9 +88,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.11.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.11.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.1'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.13.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.13.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.12.0'
 }
 ```
 
@@ -141,7 +141,7 @@ public final class RealmServers {
   `alive` is `false` for a server that stopped sending its sign of life, for example after a crash.
 - `io.github.mcrealm.mcrealm.api.models.InstanceRegistration(String name, String host, int port, int maxWorlds)`
 
-4. A server is in the list only when its administrator set `instance.public_host` in `plugins/MCRealm/config.yml`. A
+4. A server is in the list only when its administrator set `instance.public_host` in the settings of the server. A
    server that runs alone is not in it, so the list can be empty while MCRealm works.
 
 The function may be called on any thread and never blocks. The future completes on a thread of an HTTP client:

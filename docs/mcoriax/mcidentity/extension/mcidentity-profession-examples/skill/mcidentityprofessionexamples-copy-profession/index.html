@@ -44,12 +44,12 @@ name: mcidentityprofessionexamples-copy-profession
 description: Lets a server owner start a new MCIdentity profession from one of the 21 example professions of MCIdentityProfessionExamples. Use it when a server needs its own profession that resembles an example, with or without the add-on installed.
 metadata:
   tags: agents/skill plugin/mcidentityprofessionexamples
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Copy an Example Profession
 
-Makes one new profession of your server from one example file.
+Makes one new profession of your server from one example.
 
 ## When to Use
 
@@ -59,23 +59,27 @@ The examples are: acrobat, archaeologist, archer, builder, chef, crafter, enchan
 
 ## Prerequisites
 
-- MCIdentity 7.0.0 or newer and its required plugin MCLibs in `plugins/`.
+- MCIdentity 8.0.0 or newer and its required plugin MCLibs in `plugins/`.
 - You can restart the server.
 
 ## Steps
 
-1. Get the example file `miner.yml` (or another one):
-   - With MCIdentityProfessionExamples installed and enabled: take it from `plugins/MCIdentityProfessionExamples/professions/`.
-   - Without it: download `MCIdentityProfessionExamples-&lt;version&gt;.jar` from the releases of `MCOriax/mcidentity-profession-examples` on GitHub and run `unzip -j MCIdentityProfessionExamples-&lt;version&gt;.jar professions/miner.yml`.
-2. Copy it to `plugins/MCIdentity/professions/gem_miner.yml`. The name ends with `.yml` in lower case.
-3. In the copy, set `system_code: gem_miner` and `display_name: "Gem Miner"`. With the old code the copy would replace the example `miner` instead of adding a profession.
-4. Change the rewards you want, then restart the server.
+1. Read the example. With the add-on installed, run `/mclibs settings get MCIdentityProfessionExamples professions.miner`. Without it, look at `bukkit/src/main/resources/settings.yml` of `MCOriax/mcidentity-profession-examples` on GitHub.
+2. Choose a new code, such as `gem_miner`. With the old code your profession would replace the example `miner` instead of adding one.
+3. Save the copy as the setting `professions.gem_miner` of MCIdentity, in one line in the console. A block goes into `{ }`, a list into `[ ]`:
 
-## The File
+   ```text
+   mclibs settings set MCIdentity professions.gem_miner {display_name: Gem Miner, level: {max: 50, exp_up: 500}, break_ore: {diamond_ore: 20~30, emerald_ore: 25}}
+   ```
+
+   Or save it part by part, such as `/mclibs settings set MCIdentity professions.gem_miner.level.max 50`. The command needs the permission `mcengine.mclibs.command.settings`, which operators have.
+
+4. Restart the server.
+
+## The Keys
 
 | Key | Meaning |
 |---|---|
-| `system_code` | The unique code, lowercase letters, digits and `_`. Player progress is stored under it. |
 | `display_name` | The name players see. |
 | `level.max` | The highest level, at least 1. |
 | `level.exp_up` | The EXP that each level costs, at least 0. With 0 nobody levels up. |
@@ -83,7 +87,7 @@ The examples are: acrobat, archaeologist, archer, builder, chef, crafter, enchan
 | `skins` | List of Base64 head textures. The menu shows the first. |
 | any other key | An action that gives EXP while the profession is worn. |
 
-An EXP reward is a number (`20`), a random range with `~` (`10~15`), or a map by target such as `zombie: 20`. A target that is not in the map gives nothing. Actions that are counted in an amount, such as damage, take quoted ranges as keys: `"1-5": 10`. Write `10~15`, never `10-15`, for a random reward. Indent with spaces, never tabs.
+An EXP reward is a number (`20`), a random range with `~` (`10~15`), or a map by target such as `zombie: 20`. A target that is not in the map gives nothing. Actions that are counted in an amount, such as damage, take ranges as keys: `1-5: 10`. Write `10~15`, never `10-15`, for a random reward.
 
 The examples use action keys such as `break_ore`, `kill_mob`, `harvest_crop`, `fish_caught`, `craft_item` and `deal_damage`. Keep a key as the example spells it: a misspelled key is read as an unknown action and gives nothing.
 

@@ -28,19 +28,20 @@
     <section class="hero">
       <span class="eyebrow">Plugin · MCBarbatos</span>
       <h1>MCParty</h1>
-      <p class="lead">MCParty lets players form parties. A party has a leader, members, and an inventory and ender chest that all members share.</p>
+      <p class="lead">MCParty lets players form parties. A party has a leader and members, and can have an inventory and an ender chest that all members share.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.1.0</span>
+        <span class="badge">v0.2.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.9.0+</span>
+        <span class="badge">Needs MCLibs 0.12.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="https://github.com/MCBarbatos/mcparty" target="_blank" rel="noopener">Source on GitHub</a>
         <a class="btn" href="skills/">Skills</a>
         <a class="btn" href="api/">Developer API</a>
         <a class="btn" href="logs/">Change log</a>
+        <a class="btn" href="LICENSE/">License</a>
       </div>
     </section>
 
@@ -61,7 +62,7 @@
 
     <section class="panel">
       <h2 class="section-title">Shared items</h2>
-      <p><a href="../../mcmultiverse/mcmultiverse/">MCMultiverse</a> or <a href="../../mcrealm/mcrealm/">MCRealm</a>, 0.12.0 or newer, keeps the inventory and the ender chest of each party. Both are optional: without them everything else works. With MCRealm a party has its own items in each realm.</p>
+      <p><a href="../../mcmultiverse/mcmultiverse/">MCMultiverse</a> or <a href="../../mcrealm/mcrealm/">MCRealm</a>, 0.12.0 or newer, keeps the inventory and the ender chest of each party. Both are optional: without them everything else works. The two are off at first. An operator switches each on its own with <code>/party inventory set true</code> and <code>/party enderchest set true</code>, and the choice is saved in the database. Switching one off keeps the items stored. With MCRealm a party has its own items in each realm.</p>
       <p>No item is lost when a party ends. They go to the leader: first into the inventory, then into the ender chest, and the rest drops where the leader stands. When the leader is offline, the items wait until they join.</p>
     </section>
 
@@ -82,24 +83,25 @@
           <tr><td><code>/party list [text]</code></td><td>Lists the parties, or finds one by its name.</td></tr>
           <tr><td><code>/party inventory [page]</code></td><td>Opens the inventory of your party.</td></tr>
           <tr><td><code>/party enderchest [page]</code></td><td>Opens the ender chest of your party.</td></tr>
+          <tr><td><code>/party inventory|enderchest set &lt;true|false&gt;</code></td><td>Switches the inventories or the ender chests of parties on or off. For operators.</td></tr>
           <tr><td><code>/party version check</code></td><td>Tells operators whether a newer version exists.</td></tr>
         </tbody>
       </table>
-      <p><code>/party</code> is short for <code>/mcparty</code>. Everyone may use the commands, except the version check. Every permission node is listed in the
+      <p><code>/party</code> is short for <code>/mcparty</code>. Everyone may use the commands, except the two <code>set</code> commands and the version check. Every permission node is listed in the
         <a href="https://github.com/MCBarbatos/mcparty/blob/master/wiki/information/commands.md" target="_blank" rel="noopener">commands reference</a>.</p>
     </section>
 
     <section class="panel" id="ask-the-ai">
       <h2 class="section-title">Ask the AI, and change the settings</h2>
-      <p><code>/party ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/party chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCParty that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
+      <p><code>/party ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/party chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCParty that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 10.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.15.0, or newer.</p>
       <p>MCParty has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcbarbatos.mcparty.settings</code>, tell the AI what to change. The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCParty-0.1.0.jar</code> from the
+      <p>Download <code>MCParty-0.2.0.jar</code> from the
         <a href="https://github.com/MCBarbatos/mcparty/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         MCParty uses SQLite, a file in its own folder, so nothing has to be set up. The servers of a network can share the parties in MySQL, MariaDB, PostgreSQL, MongoDB or on the <a href="../../mcengine/server-axum/">central server</a> 1.2.0 or newer.</p>
     </section>
 

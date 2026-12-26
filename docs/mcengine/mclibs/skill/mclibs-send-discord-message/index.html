@@ -79,7 +79,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcengine:mclibs-common:0.9.0'
+    compileOnly 'io.github.mcengine:mclibs-common:0.12.0'
     compileOnly 'com.google.code.gson:gson:2.15.0'
 }
 ```
@@ -153,7 +153,7 @@ Rules:
 - A full queue drops the oldest message, which reports `DROPPED`. Rate limits are waited out.
 - `send` after `close` throws `IllegalStateException`.
 - A wrong id or a blank token or content throws `IllegalArgumentException`.
-- Never write the token into code, logs or a public file. Read it from your `config.yml`.
+- Never write the token into code, logs or a public file. Keep it as a setting named `token`, which MCLibs stores encrypted.
 
 ## Verification
 

@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-api:4.5.0'
-    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-common:4.5.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-api:5.0.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-slayer-rewards-common:5.0.0'
 }
 ```
 
@@ -127,14 +127,14 @@ public final class RewardAdmin {
    `boolean openDropEditor(UUID playerUuid, String mobType, int page)`
 
    - `true` when the editor opened. `false` when the player is not online on this server, the name is not
-     1 to 64 letters, digits and `_` (or is `null`), another administrator edits this mob, or the
-     reward file cannot be read. In the last two cases the player gets a message that says so.
-   - `mobType` is used in any case and names the file `plugins/MCEconomySlayerRewards/mobs/{mob}.yml`. A missing
-     file is created with amount 0.
+     1 to 64 letters, digits and `_` (or is `null`), or another administrator edits this mob. In
+     the last case the player gets a message that says so.
+   - `mobType` is used in any case. The reward is the setting `mobs.{mob}` of MCEconomySlayerRewards. A mob without
+     one opens empty, and nothing is stored until something changes.
    - `page` starts at 1. A number outside 1 to 1000 is moved into that range.
 
 Call it on the thread that owns the player: the main thread on SpigotMC and PaperMC, the entity scheduler on
-Folia. It reads the mob file on that thread.
+Folia.
 
 It opens the menu for whoever you name, so check the permission first. The editor itself lets only a player
 with `mcclauneck.mceconomyslayerrewards.command.edit` change anything.
@@ -146,7 +146,7 @@ The player is told that the editor could not be opened.
 ## Verification
 
 1. As an operator, run your code for `zombie`. The drop editor opens.
-2. Close it. `plugins/MCEconomySlayerRewards/mobs/zombie.yml` exists.
+2. Put an item in it and close it. `/mclibs settings get MCEconomySlayerRewards mobs.zombie` shows the item.
 </div>
     </section>
 

@@ -47,5 +47,6 @@ updated: 2026-12-26
 ## Rules and Invariants
 
 - Every plugin with a repository that has `skills/` also has `skills/` and `skill/{skill-id}/` pages, written by a script: [Copy the Skills](../skills/copy-the-skills/SKILL.md).
+- Every plugin with a repository also has a `LICENSE/` page, written by a script and linked from the buttons of its page: [Copy the Licenses](../skills/copy-the-licenses/SKILL.md).
 - Each org also has styles in `docs/css/{org}/` and partials in `docs/partials/{org}/` where it needs them: [[site-layout]].
 - Add a plugin or org with [Add Plugin Pages](../skills/add-plugin-pages/SKILL.md).

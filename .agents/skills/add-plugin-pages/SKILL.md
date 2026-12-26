@@ -4,7 +4,7 @@ description: Adds the pages of a new plugin, extension or org to the documentati
 metadata:
   tags: agents/skill area/site
   related: "site-layout page-template public-contract-only"
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Add Plugin Pages
@@ -21,7 +21,7 @@ Outcome: the plugin is reachable from its org page, with one page per module and
 2. Add a card on `docs/{org}/index.html`. A new org also gets a card on `docs/index.html`, and `docs/partials/{org}/header.html` and `footer.html`.
 3. Add one page per module the plugin has, at `{plugin}/{module}/`: what it holds, and for a published module its coordinates and Gradle `compileOnly` block. List them in a Modules section on the plugin page.
 4. Build every page from [[page-template]] and keep to [[public-contract-only]].
-5. Add the plugin to `PLUGINS` in `scripts/skills/copy_skills.py`, copy its skills with [Copy the Skills](../copy-the-skills/SKILL.md), and link `skills/` from its page.
+5. Add the plugin to `PLUGINS` in `scripts/plugin_pages.py`, copy its skills with [Copy the Skills](../copy-the-skills/SKILL.md), and link `skills/` from its page. Write and link its `LICENSE/` page with [Copy the Licenses](../copy-the-licenses/SKILL.md), and add it to `docs/license/index.html`.
 6. Add the first change log entry: [Add a Change Log Entry](../add-changelog-entry/SKILL.md).
 
 ## Verification

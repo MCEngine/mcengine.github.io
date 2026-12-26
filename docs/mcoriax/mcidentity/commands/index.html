@@ -36,10 +36,6 @@
           <p>Show the commands you may use.</p>
         </div>
         <div class="cmd">
-          <div class="cmd__sig">/identity wiki</div>
-          <p>Send clickable links to the project wiki.</p>
-        </div>
-        <div class="cmd">
           <div class="cmd__sig">/identity check</div>
           <p>Show the worn profession, its level and EXP, your stat points and all nine stats.</p>
         </div>
@@ -60,6 +56,22 @@
           <p>Spend stat points on energy, health, food, strength, defense, wisdom, luck, agility or resilience. For example, /identity stats add food 5 spends five points on food.</p>
         </div>
         <div class="cmd">
+          <div class="cmd__sig">/identity inventory [page]</div>
+          <p>Open the inventory of your identity, when the server has it switched on.</p>
+        </div>
+        <div class="cmd">
+          <div class="cmd__sig">/identity enderchest [page]</div>
+          <p>Open the ender chest of your identity, when the server has it switched on.</p>
+        </div>
+        <div class="cmd">
+          <div class="cmd__sig">/identity inventory set &lt;true|false&gt;</div>
+          <p>Switch the inventories of identities on or off. They are off at first. The choice is saved in the database.</p>
+        </div>
+        <div class="cmd">
+          <div class="cmd__sig">/identity enderchest set &lt;true|false&gt;</div>
+          <p>Switch the ender chests of identities on or off, apart from the inventories. They are off at first.</p>
+        </div>
+        <div class="cmd">
           <div class="cmd__sig">/identity version check</div>
           <p>Tells you whether a newer version of MCIdentity exists. MCIdentity makes the same check once after every server start and writes the result to the server log.</p>
         </div>
@@ -68,18 +80,21 @@
 
     <section class="section">
       <h2>Permissions</h2>
-      <p>Every command has its own permission node. Everyone has them by default, except the one for the version check. A player who lacks one does not see that command in the help or in tab completion.</p>
+      <p>Every command has its own permission node. Everyone has them by default, except the ones that change the server. A player who lacks one does not see that command in the help or in tab completion.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Permission</th><th>Allows</th><th>Default</th></tr></thead>
           <tbody>
             <tr><td>mcoriax.mcidentity.command.use</td><td>Opening the menu with /identity</td><td>Everyone</td></tr>
             <tr><td>mcoriax.mcidentity.command.help</td><td>/identity help</td><td>Everyone</td></tr>
-            <tr><td>mcoriax.mcidentity.command.wiki</td><td>/identity wiki</td><td>Everyone</td></tr>
             <tr><td>mcoriax.mcidentity.command.check</td><td>/identity check</td><td>Everyone</td></tr>
             <tr><td>mcoriax.mcidentity.command.stats</td><td>Viewing and spending stat points</td><td>Everyone</td></tr>
             <tr><td>mcoriax.mcidentity.command.wear</td><td>/identity wear, and wearing from the menu</td><td>Everyone</td></tr>
             <tr><td>mcoriax.mcidentity.command.unwear</td><td>/identity unwear, and taking off from the menu</td><td>Everyone</td></tr>
+            <tr><td>mcoriax.mcidentity.command.inventory</td><td>/identity inventory</td><td>Everyone</td></tr>
+            <tr><td>mcoriax.mcidentity.command.enderchest</td><td>/identity enderchest</td><td>Everyone</td></tr>
+            <tr><td>mcoriax.mcidentity.command.inventory.set</td><td>/identity inventory set</td><td>Operators</td></tr>
+            <tr><td>mcoriax.mcidentity.command.enderchest.set</td><td>/identity enderchest set</td><td>Operators</td></tr>
             <tr><td>mcoriax.mcidentity.command.version</td><td>/identity version check</td><td>Operators</td></tr>
             <tr><td>mcoriax.mcidentity.*</td><td>Every command, AI tool and profession</td><td>Operators</td></tr>
           </tbody>

@@ -11,7 +11,7 @@ source-paths:
   - scripts/mcoriax/
   - docs/mcoriax/mcidentity/profession/
   - docs/mcoriax/mcidentity/extension/mcidentity-profession-examples/
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Profession Generator
@@ -25,6 +25,6 @@ updated: 2026-12-24
 
 ## Rules and Invariants
 
-- The profession data inside the generator is a normalised copy of the `professions/*.yml` files in `MCOriax/mcidentity-profession-examples`. Its `VERSION` is the add-on version on the page. Re-run it when those professions or the action catalog change: [Regenerate Profession Pages](../skills/regenerate-profession-pages/SKILL.md).
+- The profession data inside the generator is a normalised copy of the professions in the `settings.yml` of `MCOriax/mcidentity-profession-examples`. Its `VERSION` is the add-on version on the page. Re-run it when those professions or the action catalog change: [Regenerate Profession Pages](../skills/regenerate-profession-pages/SKILL.md).
 - Generated pages contain no code; profession file examples are plain tables: [[public-contract-only]].
 - Edit the scripts, not the generated pages.

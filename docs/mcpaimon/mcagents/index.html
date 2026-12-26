@@ -28,12 +28,13 @@
         MCAgents is the MCPaimon core plugin. It gives a server one way to reach an AI
         provider, one registry of safe, permission-aware tools, and one place API keys
         live — then hands all of that to the plugins built on top of it. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer on the same server.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0 or newer on the same server.
       </p>
       <div class="btn-row">
         <a class="btn btn--primary" href="https://github.com/MCPaimon/mcagents" target="_blank" rel="noopener">View on GitHub</a>
         <a class="btn" href="skills/">Skills</a>
         <a class="btn" href="../mcagents-chat/">Meet MCAgentsChat</a>
+        <a class="btn" href="LICENSE/">License</a>
       </div>
       <div class="platforms" aria-label="Supported platforms">
         <span>PaperMC</span>
@@ -83,7 +84,7 @@
         </li>
         <li>
           <h3>One registry of tools</h3>
-          <p>Built-in tools, external scripts, and tools contributed by other plugins all live in one place, and each keeps its own permission rules. A plugin's <code>ask</code> and <code>chat</code> send only the tools of that plugin, so nobody pays for tools they do not need. Your agent mode decides which tool calls wait for your yes.</p>
+          <p>Built-in tools and tools contributed by other plugins all live in one place, and each keeps its own permission rules. A plugin's <code>ask</code> and <code>chat</code> send only the tools of that plugin, so nobody pays for tools they do not need. Your agent mode decides which tool calls wait for your yes.</p>
         </li>
         <li>
           <h3>One staged workflow, with caching</h3>
@@ -147,13 +148,13 @@
       <h2>Extending the agent</h2>
       <p class="section-intro">
         The core ships the tools that manage the core itself: keys, models, and
-        saved prompts. Everything beyond that is added from outside — by your own
-        scripts, or by another plugin that registers tools of its own.
+        saved prompts. Everything beyond that is added from outside: by your own
+        scripts in MCAgentsChat, or by another plugin that registers tools of its own.
       </p>
       <div class="card-grid">
         <div class="card">
           <h3>Your own scripts as tools</h3>
-          <p>Point the plugin at a script and describe it in Markdown, and the agent can call it like any built-in tool — no Java, no rebuild.</p>
+          <p>Put a script into the tools folder of <a href="../mcagents-chat/">MCAgentsChat</a> and describe it in Markdown, and the agent can call it like any built-in tool — no Java, no rebuild.</p>
         </div>
         <div class="card">
           <h3>Tools from another plugin</h3>
@@ -183,15 +184,23 @@
         </div>
         <div class="card">
           <h3>Your agent mode</h3>
-          <p><code>/agents mode</code> decides how freely the AI may act for you, in every plugin. <code>agentic</code> never asks, <code>filter</code> asks before a dangerous tool and is the default, and <code>manual</code> asks before every tool. The AI waits for your answer and goes on with the result.</p>
+          <p><code>/agents mode</code> decides how freely the AI may act for you, in every plugin. <code>agentic</code> never asks, <code>filter</code> asks before a dangerous tool and is the default, and <code>manual</code> asks before every tool. The AI waits for your answer and goes on with the result. The console has a mode too, set with the same command there, and <code>filter</code> until you choose another. It also counts for plugins that use the AI in the background.</p>
         </div>
         <div class="card">
           <h3>More providers</h3>
           <p>Operators add an AI service and its models with <code>/agents provider add</code> and <code>/agents model add</code>, or let the AI do it with <code>/agents chat</code>. OpenRouter is always there.</p>
         </div>
         <div class="card">
-          <h3>The server's key</h3>
-          <p>Set once by an operator, and spent by anything acting for the server &mdash; the console, an administrative action, an automated test run. A player is never charged to it.</p>
+          <h3>The server's key and model</h3>
+          <p>An operator types <code>/agents server token set</code>, and the game asks for the key. <code>/agents server model set</code> chooses the model. Every operator, the console and the work in the background use them, in every plugin. Both are in the database, encrypted, so all servers that share it use the same ones without a restart. Every other player uses only their own key.</p>
+        </div>
+        <div class="card">
+          <h3>A master and its slaves</h3>
+          <p>The master talks to you. With <code>/agents slave set 0</code>, the default, it does the work itself. With 1 or more it gives the work to slaves, each with a scope of its own, and uses only as many as the task needs. <code>/agents set unlimit</code> removes the limit, and warns you that a big task can use up your tokens.</p>
+        </div>
+        <div class="card">
+          <h3>How many rounds</h3>
+          <p><code>/agents iterations set</code> says how many rounds an agent may take for one message: 5 by default, a number up to 100, or <code>unlimit</code>. An agent stops by itself when its work is done, and one that repeats itself is stopped.</p>
         </div>
         <div class="card">
           <h3>A newer version</h3>
@@ -219,7 +228,7 @@
         </div>
         <div class="card">
           <h3>A shared test registry</h3>
-          <p>Tests live in one file, grouped by plugin, so the core and every plugin built on it keep their regression prompts in one place. Each test can pin the agent to a fixed set of tools or let it run the full workflow.</p>
+          <p>Tests live in the settings, grouped by plugin, so the core and every plugin built on it keep their regression prompts in one place. Each test can pin the agent to a fixed set of tools or let it run the full workflow.</p>
         </div>
         <div class="card">
           <h3>Always the server's key</h3>
@@ -269,7 +278,7 @@
 
     <section class="panel" id="ask-the-ai">
       <h2 class="section-title">Ask the AI, and change the settings</h2>
-      <p><code>/agents ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/agents chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCAgents that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
+      <p><code>/agents ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/agents chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCAgents that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.16.0, or newer.</p>
       <p>MCAgents has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcpaimon.mcagents.command.settings</code>, tell the AI what to change. The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 

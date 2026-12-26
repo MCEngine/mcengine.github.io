@@ -37,38 +37,33 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.9.0</span>
+            <span class="log-entry__version">0.12.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-26</span>
           </div>
-          <p>Keeps the settings of every plugin in one database, adds an AI chat to the command of every plugin, and lets clans, parties and other groups own an inventory.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
-            <ul>
-              <li>The settings of every plugin are in one database: SQLite without any setup, or MySQL, MariaDB, PostgreSQL, MongoDB or the central server for a whole network. The plugins have no <code>config.yml</code> anymore. Read Settings of every plugin.</li>
-              <li>An AI agent can read and change settings for you, and asks before it saves. It never sees a password, token or key: you type it in the chat, it is stored encrypted with AES-256-GCM, and the AI only hears whether it worked.</li>
-              <li><code>settings.key</code> in the folder of MCLibs encrypts these values. MCLibs makes it when it is missing. Servers that share a database need the same file.</li>
-              <li><code>ask</code> and <code>chat</code> for the command of every plugin, such as <code>/mcrealm ask &lt;text&gt;</code>. The AI gets only the tools of that plugin the player may use. It needs MCAgentsChat.</li>
-              <li>For developers: <code>AccountInventories</code> gives any kind of account an inventory and an ender chest, with a unique name to find it by.</li>
-            </ul>
-          </section>
+          <p>Files the AI writes are Markdown when nobody names a type, and each holds one subject.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>MCLibs has a <code>config.yml</code> now, the only one of all plugins. It says where the database is.</li>
-              <li>A plugin uses the shared database of MCLibs for its own data too, unless you chose another one for it.</li>
+              <li>When a player asks the AI to write a file without naming its type, the file ends in <code>.md</code>.</li>
+              <li>The AI keeps one subject in each file, such as one plugin or one player. This counts for the file tools of every plugin.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Replace the jar and restart. Plugins built for older versions keep working. For servers that share a database, start one first and copy its <code>settings.key</code> to the others. The central server must be 1.2.0 or newer.</p>
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li>For developers: <code>PluginSettings.saved</code> reads the settings from the database again, with what another server changed.</li>
+            </ul>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.9.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.12.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/11/0/">0.11.0</a></li>
+          <li><a href="0/10/0/">0.10.0</a></li>
+          <li><a href="0/9/0/">0.9.0</a></li>
           <li><a href="0/8/2/">0.8.2</a></li>
           <li><a href="0/8/1/">0.8.1</a></li>
           <li><a href="0/8/0/">0.8.0</a></li>

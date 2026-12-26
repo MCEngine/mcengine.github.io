@@ -89,8 +89,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.14.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.9.0'
+    compileOnly 'io.github.mcpaimon:mcagents-chat-common:0.16.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.12.0'
 }
 ```
 
@@ -139,7 +139,7 @@ public final class AiReady {
 
 2. The function is `CompletableFuture&lt;Optional&lt;AgentCredential&gt;&gt; credential(ToolCaller caller)`.
    - `ToolCaller.player(UUID)` answers with the model and key the player stored with MCAgents.
-   - `ToolCaller.SERVER` answers for the server, where the `agents` block in the settings of MCAgentsChat comes first.
+   - `ToolCaller.SERVER` answers for the server. An online operator gets the same answer.
 3. `io.github.mcengine.mclibs.api.agent.AgentCredential(String model, boolean hasKey)`. The result is empty when there
    is no model. The key itself is never returned.
 4. A player sets them with `/agents model set &lt;model&gt;` and `/agents token set`.

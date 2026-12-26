@@ -18,13 +18,13 @@ updated: 2026-12-26
 - MCIdentity profession page generator: complete, see [[profession-generator]]
 - Skill pages copied from the plugin repositories: complete, see [Copy the Skills](../skills/copy-the-skills/SKILL.md)
 - Redirect stubs at every former address: complete, see [[site-layout]]
-- License page at `/license/`: complete, see [[site-layout]]
+- License page at `/license/`, and one page with the text for every plugin: complete, see [[site-layout]]
 
 ## Build and Test Health
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Local preview | `python3 -m http.server 8000 --directory docs` | pages load, no console error | 2026-12-24 |
+| Local preview | `python3 -m http.server 8000 --directory docs` | pages load, no console error | 2026-12-26 |
 | Links | `python3 scripts/check_links.py` | 0 problems | 2026-12-26 |
 
 ## Versions and Environment
@@ -33,4 +33,4 @@ updated: 2026-12-26
 
 ## Last Change
 
-- [[2026-12-26-mcagents-tab-completion|MCAgents Tab Completion]]
+- [[2026-12-26-license-pages-and-database-releases|License Pages and Database Releases]]

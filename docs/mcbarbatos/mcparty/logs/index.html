@@ -36,33 +36,39 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.1.0</span>
+            <span class="log-entry__version">0.2.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-26</span>
           </div>
-          <p>The first version of MCParty.</p>
+          <p>A server now decides whether parties have an inventory, an ender chest, both or neither.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--new">Added</span></h3>
             <ul>
-              <li>Parties with a leader: <code>/party create</code>, <code>invite</code>, <code>accept</code>, <code>leave</code>, <code>kick</code>, <code>info</code> and <code>list</code>.</li>
-              <li><code>/party transfer {member}</code> hands the lead to a member of the party.</li>
-              <li>Unique party names of <code>a-z</code>, <code>0-9</code> and <code>-</code>. <code>/party name</code> changes the name. A disbanded party frees its name at once.</li>
-              <li><code>/party inventory</code> and <code>/party enderchest</code>, shared by all members, when MCMultiverse 0.12.0 or MCRealm 0.12.0 is installed.</li>
-              <li><code>/party disband</code> gives every item to the leader: inventory, then ender chest, then on the ground. Items that cannot be given at once wait for the leader.</li>
-              <li><code>/party ask</code> and <code>/party chat</code>, and 11 AI tools, with MCAgents and MCAgentsChat.</li>
-              <li>Storage in SQLite, MySQL, MariaDB, PostgreSQL, MongoDB or on the MCEngine central server. MCLibs keeps the settings, so there is no <code>config.yml</code>.</li>
+              <li><code>/party inventory set &lt;true|false&gt;</code> and <code>/party enderchest set &lt;true|false&gt;</code> for operators and the console. They count at once and are saved in the database.</li>
+              <li>The permissions <code>mcbarbatos.mcparty.inventory.set</code>, <code>mcbarbatos.mcparty.enderchest.set</code> and <code>mcbarbatos.mcparty.files</code>. The last one lets the AI read and change text files in the folder of MCParty for you.</li>
+              <li>For developers: <code>isStorageEnabled</code> and <code>setStorageEnabled</code> in <code>MCPartyProvider</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>The inventory and the ender chest of a party are off until you switch them on.</li>
+              <li>MCParty needs MCLibs 0.12.0 or newer.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Install MCLibs 0.9.0 or newer first. A central server must be 1.2.0 or newer.</p>
+            <ul>
+              <li>1. Update MCLibs to 0.12.0 or newer. 2. In 0.1.0 parties always had both. Run <code>/party inventory set true</code> and <code>/party enderchest set true</code> to have them back. The items stay stored until then. Restart the other servers that share the settings.</li>
+            </ul>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.1.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.2.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/1/0/">0.1.0</a></li>
         </ul>
       </aside>
     </div>

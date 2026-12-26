@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcclauneck:mceconomy-market-api:4.5.0'
-    compileOnly 'io.github.mcclauneck:mceconomy-market-common:4.5.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-api:5.0.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-common:5.0.0'
 }
 ```
 
@@ -127,15 +127,15 @@ public final class ShopSetup {
 
    `MarketCreation createMarket(String name)`
 
-   - `name` must not be `null`. It is 1 to 64 letters, digits, `_` or `-`, and not `config`, `create` or `edit`.
-     The market is stored in lower case as `plugins/MCEconomyMarket/{name}.yml`.
-   - `io.github.mcclauneck.mceconomymarket.api.MarketCreation`: `CREATED`, `EXISTS` (a market has this name,
-     or the file could not be written, which the console shows) or `INVALID_NAME`.
+   - `name` must not be `null`. It is 1 to 64 letters, digits, `_` or `-`, and not `create` or `edit`.
+     The market is stored in the database under its name in lower case.
+   - `io.github.mcclauneck.mceconomymarket.api.MarketCreation`: `CREATED`, `EXISTS` (a market has this name)
+     or `INVALID_NAME`.
 
    `Optional&lt;MarketContents&gt; getMarket(String marketId)` finds a market, ignoring case.
 
-It reads and writes files on the calling thread and then reads all markets again. It may be called on any
-thread, but do not call it often on a game thread. It checks no permission.
+The market is there at once and is written to the database a moment later. When that fails, the console says so,
+and the market is gone after a restart. It may be called on any thread. It checks no permission.
 
 ## Without the Plugin
 
@@ -143,7 +143,7 @@ thread, but do not call it often on a game thread. It checks no permission.
 
 ## Verification
 
-1. `ensure("food")` returns `true`, and `plugins/MCEconomyMarket/food.yml` exists.
+1. `ensure("food")` returns `true`, and still does after a restart.
 2. `/market food` opens the empty shop without a restart.
 3. `ensure("edit")` returns `false`.
 </div>

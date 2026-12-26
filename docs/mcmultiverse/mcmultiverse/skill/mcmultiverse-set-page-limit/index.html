@@ -44,7 +44,7 @@ name: mcmultiverse-set-page-limit
 description: Lets another Minecraft plugin read and change how many inventory or ender chest pages an account has in MCMultiverse. Use it when your plugin sells, rewards or unlocks extra storage pages for players, guilds or clans.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-25"
+  updated: "2026-12-26"
 ---
 
 # Set a Page Limit with MCMultiverse
@@ -60,7 +60,7 @@ Not for changing what lies in a page.
 
 ## Prerequisites
 
-- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
+- MCMultiverse 0.12.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.12.0 or newer.
 - `plugin.yml` of your plugin names both, so they start first:
 
 ```yaml
@@ -84,9 +84,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcmultiverse:api:0.11.0'
-    compileOnly 'io.github.mcmultiverse:common:0.11.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcmultiverse:api:0.12.0'
+    compileOnly 'io.github.mcmultiverse:common:0.12.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.12.0'
 }
 ```
 

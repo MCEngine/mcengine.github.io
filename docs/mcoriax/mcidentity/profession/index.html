@@ -20,22 +20,22 @@
     </nav>
     <span class="eyebrow">Classes &amp; leveling</span>
     <h1>Professions &amp; EXP</h1>
-    <p class="lead">A player wears one profession at a time, and each profession keeps its own level and EXP. MCIdentity holds the system. The professions themselves come from files: yours, or those of an add-on.</p>
+    <p class="lead">A player wears one profession at a time, and each profession keeps its own level and EXP. MCIdentity holds the system. The professions themselves come from the settings: yours, or those of an add-on.</p>
     <section class="section panel" id="get">
       <h2>Where professions come from</h2>
-      <ul><li><strong>Ready-made.</strong> <a href="../extension/mcidentity-profession-examples/">MCIdentityProfessionExamples</a> brings 21 professions, such as miner, farmer and archer.</li><li><strong>Your own.</strong> Put a file for each one in the professions folder of MCIdentity. The <a href="../skill/profession-configure/">profession-configure</a> skill has examples of everything a file can do.</li><li><strong>From a jar.</strong> A plugin can bring professions, effects and EXP actions of its own. See <a href="../extensions/">Extensions</a>.</li><li><strong>Both.</strong> When two files use the same unique name, the one in the folder of MCIdentity wins.</li></ul>
-      <p>The base Player profession always exists and needs no file. Before version 6.1.0 the 21 professions were part of MCIdentity. A server that already has those files keeps them.</p>
+      <ul><li><strong>Ready-made.</strong> <a href="../extension/mcidentity-profession-examples/">MCIdentityProfessionExamples</a> brings 21 professions, such as miner, farmer and archer.</li><li><strong>Your own.</strong> Tell the AI with <code>/identity chat</code>, or save it with <code>/mclibs settings set MCIdentity</code> as one of the <code>professions</code>. The <a href="../skill/profession-configure/">profession-configure</a> skill has examples of everything a profession can do.</li><li><strong>From a jar.</strong> A plugin can bring professions, effects and EXP actions of its own. See <a href="../extensions/">Extensions</a>.</li><li><strong>Both.</strong> When two professions use the same unique name, the one in the settings of MCIdentity wins.</li></ul>
+      <p>The base Player profession always exists and needs no setting. Since version 8.0.0 professions are in the database, and the files of older versions are not read. Save your own professions as settings before you update.</p>
     </section>
     <section class="section panel" id="custom">
       <h2>How profession EXP works</h2>
-      <p>Every profession is described by its own file in a professions folder. Server owners can change how any profession levels by editing its file, or create a new profession by adding one. New professions are registered automatically the next time the server starts.</p>
-      <h3>What a profession file sets</h3>
+      <p>Every profession is one block in the settings, which are in a database that all servers of a network can share. Server owners can change how any profession levels, or add a new one. A change counts after a restart.</p>
+      <h3>What a profession sets</h3>
       <ul><li><strong>A unique name</strong>, written in lower case, that identifies the profession.</li><li><strong>A display name</strong> that players see.</li><li><strong>The maximum level</strong> and <strong>the EXP needed per level</strong>.</li><li><strong>Starting stats</strong> for all nine attributes. Stats belong to the player, not to the profession, so MCIdentity does not apply these when the profession is worn. Other plugins can read them.</li><li><strong>Bonus points</strong>, which other plugins can read in the same way.</li><li><strong>Skins</strong>, the first of which is the head shown in the profession list.</li><li><strong>EXP rules</strong>: which of the actions below earn experience, and how much.</li><li><strong>Effects</strong>: names of effects that other plugins add, which run while the profession is worn.</li></ul>
       <div class="callout"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><p>Keep the unique name of a profession that players already wear. Their level and EXP are stored under it.</p></div></div>
     </section>
     <section class="section" id="actions">
       <h2>EXP gain actions</h2>
-      <p>These are the actions a profession can reward. Open one to see what triggers it, how its reward can vary, and worked examples. A reward is either a fixed amount, such as 10 EXP, or a range, such as 10 to 20 EXP, which awards a fresh random amount between the two every time. The small name beside each title is the name the action goes by in a profession file. All <strong>73 actions</strong> are listed.</p>
+      <p>These are the actions a profession can reward. Open one to see what triggers it, how its reward can vary, and worked examples. A reward is either a fixed amount, such as 10 EXP, or a range, such as 10 to 20 EXP, which awards a fresh random amount between the two every time. The small name beside each title is the name the action goes by in the settings. All <strong>73 actions</strong> are listed.</p>
       <h3>Combat</h3>
       <div class="accordion">
         <details class="acc"><summary>Deal melee damage <span class="action-name">deal_damage</span></summary>

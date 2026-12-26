@@ -36,35 +36,44 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">4.5.0</span>
+            <span class="log-entry__version">4.6.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-26</span>
           </div>
-          <p>You can ask an AI about backpacks, and MCLibs keeps the settings in a database that all your servers can share.</p>
+          <p>Contents of a backpack that wait for the storage are kept in the local database of MCLibs, so MCBackpack writes no files for them any more.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--new">Added</span></h3>
             <ul>
-              <li><code>/bp ask &lt;text&gt;</code> asks the AI one question, and <code>/bp chat [text]</code> starts a conversation until you type <code>exit</code>. The AI gets only the tools of MCBackpack you may use yourself, so an answer costs few tokens. They need MCAgents and MCAgentsChat.</li>
-              <li>The AI can change the settings of MCBackpack for you, if you have <code>mcbackpack.settings</code>. It never gets a password, token or key: you type it in the chat when you are asked, and it is stored encrypted.</li>
+              <li>With the permission <code>mcbackpack.files</code>, which operators have, the AI can read and change text files in the folder of MCBackpack for you, in <code>/bp ask</code> and <code>/bp chat</code>.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>There is no <code>config.yml</code> any more. MCLibs keeps the settings in a database, so servers that share it have the same settings. Your old file moves there by itself at the next start.</li>
-              <li>When MCLibs uses a shared database that MCBackpack supports, MCBackpack keeps its data there too, unless you set <code>database.type</code>.</li>
+              <li>Contents the storage did not take wait in <code>plugins/MCLibs/local.db</code>. They are stored as soon as the storage is back, also after a restart, as before.</li>
+              <li>Contents that came too late, because another server opened the backpack since, stay in that database under a key that begins with <code>replaced-</code>. The console names the key.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+            <ul>
+              <li>The folder <code>plugins/MCBackpack/unsaved</code>.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Update MCLibs to 0.9.0 first, and MCAgents to 9.0.0 and MCAgentsChat to 0.14.0 if you use them. Stop the server, replace the jars and start it. The nodes <code>mcbackpack.ask</code> and <code>mcbackpack.chat</code> belong to everyone, and <code>mcbackpack.settings</code> belongs to operators.</p>
+            <ul>
+              <li>Look into <code>plugins/MCBackpack/unsaved</code> before you update. If it holds <code>.txt</code> files, start the server once more with your old version while the database is reachable: it stores them and deletes the files. <strong>Version 4.6.0 does not read this folder.</strong></li>
+              <li>Update MCLibs to 0.12.0 first. Stop the server, replace the jars and start it. Never copy <code>plugins/MCLibs/local.db</code> to another server.</li>
+            </ul>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">4.5.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">4.6.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="4/5/0/">4.5.0</a></li>
           <li><a href="4/4/0/">4.4.0</a></li>
           <li><a href="4/3/0/">4.3.0</a></li>
           <li><a href="4/2/1/">4.2.1</a></li>

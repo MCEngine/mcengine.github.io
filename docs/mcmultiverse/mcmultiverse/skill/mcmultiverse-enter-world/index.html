@@ -44,7 +44,7 @@ name: mcmultiverse-enter-world
 description: Lets another Minecraft plugin list the worlds of MCMultiverse and send a player into one, with its access rules checked. Use it when your plugin has a world menu, a portal, a lobby item or a quest that takes players to a world.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-25"
+  updated: "2026-12-26"
 ---
 
 # Send a Player to a World with MCMultiverse
@@ -60,7 +60,7 @@ Not for changing the rules of a world.
 
 ## Prerequisites
 
-- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
+- MCMultiverse 0.12.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.12.0 or newer.
 - `plugin.yml` of your plugin names both, so they start first:
 
 ```yaml
@@ -84,9 +84,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcmultiverse:api:0.11.0'
-    compileOnly 'io.github.mcmultiverse:common:0.11.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcmultiverse:api:0.12.0'
+    compileOnly 'io.github.mcmultiverse:common:0.12.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.12.0'
 }
 ```
 

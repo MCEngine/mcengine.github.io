@@ -44,7 +44,7 @@ name: mcmultiverse-create-world
 description: Lets another Minecraft plugin create a world or register a loaded one with MCMultiverse and set its owner, on Spigot, Paper and Folia. Use it when your plugin makes a world for a player, a guild or an event.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-25"
+  updated: "2026-12-26"
 ---
 
 # Create a World with MCMultiverse
@@ -60,7 +60,7 @@ Not for opening, closing or loading a world that is registered, and not for a fo
 
 ## Prerequisites
 
-- MCMultiverse 0.11.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.8.0 or newer.
+- MCMultiverse 0.12.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.12.0 or newer.
 - `plugin.yml` of your plugin names both, so they start first:
 
 ```yaml
@@ -84,9 +84,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcmultiverse:api:0.11.0'
-    compileOnly 'io.github.mcmultiverse:common:0.11.0'
-    compileOnly 'io.github.mcengine:mclibs-api:0.8.0'
+    compileOnly 'io.github.mcmultiverse:api:0.12.0'
+    compileOnly 'io.github.mcmultiverse:common:0.12.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.12.0'
 }
 ```
 

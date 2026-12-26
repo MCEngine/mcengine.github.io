@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCParty change log 0.2.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in version 0.2.0 of MCParty.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcbarbatos";
+    window.PAGE_SECTION = "mcparty";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCParty</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.2.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.2.0</h1>
+      <p class="lead">A server now decides whether parties have an inventory, an ender chest, both or neither.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.2.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-26</span>
+          </div>
+          <p>A server now decides whether parties have an inventory, an ender chest, both or neither.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>/party inventory set &lt;true|false&gt;</code> and <code>/party enderchest set &lt;true|false&gt;</code> for operators and the console. They count at once and are saved in the database.</li>
+              <li>The permissions <code>mcbarbatos.mcparty.inventory.set</code>, <code>mcbarbatos.mcparty.enderchest.set</code> and <code>mcbarbatos.mcparty.files</code>. The last one lets the AI read and change text files in the folder of MCParty for you.</li>
+              <li>For developers: <code>isStorageEnabled</code> and <code>setStorageEnabled</code> in <code>MCPartyProvider</code>.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <ul>
+              <li>The inventory and the ender chest of a party are off until you switch them on.</li>
+              <li>MCParty needs MCLibs 0.12.0 or newer.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <ul>
+              <li>1. Update MCLibs to 0.12.0 or newer. 2. In 0.1.0 parties always had both. Run <code>/party inventory set true</code> and <code>/party enderchest set true</code> to have them back. The items stay stored until then. Restart the other servers that share the settings.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">0.2.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../0/1/0/">0.1.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

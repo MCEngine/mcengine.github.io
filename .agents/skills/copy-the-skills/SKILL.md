@@ -4,7 +4,7 @@ description: Writes the skill pages of the site from the skills/ folders of the 
 metadata:
   tags: agents/skill area/site
   related: "site-layout public-contract-only"
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Copy the Skills
@@ -18,7 +18,7 @@ Outcome: `/{org}/{plugin}/skills/` lists every skill of the plugin, and each ski
 ## Prerequisites
 
 - The plugin repositories checked out side by side in one folder, each at its released state.
-- The plugin is in `PLUGINS` in `scripts/skills/copy_skills.py`, and its page on the site exists.
+- The plugin is in `PLUGINS` in `scripts/plugin_pages.py`, and its page on the site exists.
 
 ## Steps
 

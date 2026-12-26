@@ -30,17 +30,18 @@
       <h1>MCMultiverse</h1>
       <p class="lead">MCMultiverse makes one universe out of many worlds. An account's inventory pages, equipment and ender chest pages are the same in every world and on every server that shares the database.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.12.0</span>
+        <span class="badge">v0.13.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.9.0+</span>
+        <span class="badge">Needs MCLibs 0.12.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="https://github.com/MCMultiverse/mcmultiverse" target="_blank" rel="noopener">Source on GitHub</a>
         <a class="btn" href="skills/">Skills</a>
         <a class="btn" href="api/">Developer API</a>
         <a class="btn" href="logs/">Change log</a>
+        <a class="btn" href="LICENSE/">License</a>
       </div>
     </section>
 
@@ -124,10 +125,10 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCMultiverse-0.12.0.jar</code> from the
+      <p>Download <code>MCMultiverse-0.13.0.jar</code> from the
         <a href="https://github.com/MCMultiverse/mcmultiverse/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer beside it and does not start without it.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0 or newer beside it and does not start without it.
         Storage is SQLite by default; MySQL, PostgreSQL and the MCEngine central server are also
         supported. For the central server, set its address and API key in the central block of the
         settings or in the MCCENTRAL_SERVER_URL and MCCENTRAL_SERVER_API_KEY environment variables;
@@ -138,7 +139,7 @@
         <div class="callout__body">
           <p>MCMultiverse and <a href="../../mcrealm/mcrealm/">MCRealm</a> share their tables by name, so a server runs one of the two, never both. MCMultiverse disables itself when MCRealm is enabled.</p>
           <p><strong>On a world that players already use:</strong> MCMultiverse keeps the items itself and never uses the normal inventory. A player without stored items starts with an empty inventory, so the first join after the install deletes what a player carries. Let players put their items in chests before the install.</p>
-          <p>MCMultiverse cannot read a database from before 0.11.0. Use an empty database. Servers that share one database need different values of <code>level-name</code>.</p>
+          <p>MCMultiverse cannot read a database from before 0.11.0. Use an empty database. Items that wait for the storage are in <code>plugins/MCLibs/local.db</code>. Never delete that file, and never copy it to another server. When you update from 0.12.0 or older, start the old version once more if <code>plugins/MCMultiverse/unsaved</code> holds files. Servers that share one database need different values of <code>level-name</code>.</p>
           <p>While the items load, black glass panes fill the inventory and the player cannot pick up or use an item. An item on the ground stays there until the load ends.</p>
         </div>
       </div>
@@ -155,7 +156,7 @@
 
     <section class="panel" id="ask-the-ai">
       <h2 class="section-title">Ask the AI, and change the settings</h2>
-      <p><code>/mcmultiverse ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/mcmultiverse chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCMultiverse that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
+      <p><code>/mcmultiverse ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/mcmultiverse chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCMultiverse that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 10.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.15.0, or newer.</p>
       <p>MCMultiverse has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcmultiverse.mcmultiverse.settings</code>, tell the AI what to change. The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 

@@ -36,41 +36,44 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.12.0</span>
+            <span class="log-entry__version">0.13.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-26</span>
           </div>
-          <p>Clans, guilds, parties and other groups can own an inventory and an ender chest, accounts are found by name, and you can talk to an AI that manages worlds, accounts and settings.</p>
+          <p>Items and chests that wait for the storage are kept in the local database of MCLibs, so MCMultiverse writes no files for them any more.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--new">Added</span></h3>
             <ul>
-              <li>An inventory for every account that is no player, such as a clan, guild or party: <code>/mcmultiverse inventory &lt;type&gt; &lt;name&gt; [page]</code>, and <code>openInventory</code> for other plugins. Its members open it together, like an ender chest.</li>
-              <li>A unique name for each account, such as <code>red-wolves</code>. Players get theirs when they join. It only serves to find an account: items belong to the account's type and UUID.</li>
-              <li><code>/mcmultiverse account find &lt;type&gt; [text]</code> lists accounts.</li>
-              <li><code>/mcmultiverse account delete &lt;type&gt; &lt;name&gt; &lt;player&gt;|none</code> deletes an account, such as a closed clan or a banned player. A player you name gets the items: first into the inventory, then into the ender chest, and the rest drops where they stand.</li>
-              <li><code>/mcmultiverse ask &lt;text&gt;</code> and <code>/mcmultiverse chat [text]</code> talk to the AI. It gets only the tools of MCMultiverse you may use yourself. They need MCAgents and MCAgentsChat.</li>
-              <li>12 AI tools for worlds, access rules, page limits and accounts, each with its own permission node.</li>
-              <li>The interface <code>AccountInventories</code> of MCLibs, so a clan or party plugin works with MCMultiverse and MCRealm alike.</li>
+              <li>With the permission <code>mcmultiverse.mcmultiverse.files</code>, which operators have, the AI can read and change text files in the folder of MCMultiverse for you, in <code>/mcmultiverse ask</code> and <code>/mcmultiverse chat</code>.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Changed</span></h3>
             <ul>
-              <li>There is no <code>config.yml</code> any more. MCLibs keeps the settings in a database, so servers that share it have the same settings. Your old file moves there by itself at the next start.</li>
-              <li>When MCLibs uses a shared database, MCMultiverse keeps its data there too, unless you set <code>database.type</code>.</li>
-              <li>Commands take names instead of UUIDs: <code>enderchest &lt;type&gt; &lt;name&gt;</code>, <code>world owner &lt;name&gt; &lt;type&gt; &lt;account name&gt;</code>, <code>membership</code> and <code>pages</code>.</li>
+              <li>Items and chests the storage did not take wait in <code>plugins/MCLibs/local.db</code>. They are stored as soon as the storage is back, also after a restart, as before.</li>
+              <li>Items that came too late, because another server stored newer ones, stay in that database under a key that begins with <code>old-</code>. The console names the key.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+            <ul>
+              <li>The folder <code>plugins/MCMultiverse/unsaved</code>.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Update MCLibs to 0.9.0 first. Stop the server, replace both jars and start it. With <code>database.type: central</code> update the central server to 1.2.0. A player is found by name after they joined once with this version. The new nodes <code>inventory.others</code>, <code>account.manage</code> and <code>settings</code> belong to operators; <code>ask</code> and <code>chat</code> belong to everyone.</p>
+            <ul>
+              <li>Look into <code>plugins/MCMultiverse/unsaved</code> before you update. If its folders hold <code>.json</code> files, start the server once more with your old version while the database is reachable: it stores them and deletes the files. <strong>Version 0.13.0 does not read this folder.</strong></li>
+              <li>Update MCLibs to 0.12.0 first. Stop the server, replace the jars and start it. Never copy <code>plugins/MCLibs/local.db</code> to another server.</li>
+            </ul>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.12.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.13.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/12/0/">0.12.0</a></li>
           <li><a href="0/11/1/">0.11.1</a></li>
           <li><a href="0/11/0/">0.11.0</a></li>
           <li><a href="0/10/2/">0.10.2</a></li>
