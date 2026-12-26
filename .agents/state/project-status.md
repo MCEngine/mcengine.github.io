@@ -33,4 +33,4 @@ updated: 2026-12-26
 
 ## Last Change
 
-- [[2026-12-26-settings-ask-and-mcparty|Settings, Ask and MCParty]]
+- [[2026-12-26-mcagents-tab-completion|MCAgents Tab Completion]]
