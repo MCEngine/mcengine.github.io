@@ -33,4 +33,4 @@ updated: 2026-12-26
 
 ## Last Change
 
-- [[2026-12-26-files-and-tokens-in-mclibs|Files and Tokens in MCLibs]]
+- [[2026-12-26-open-core-add-ons|Open Core Add-ons]]

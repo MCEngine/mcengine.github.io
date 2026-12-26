@@ -10,6 +10,7 @@ updated: 2026-12-26
 
 ## 2026
 
+- 2026-12-26: [[2026-12-26-open-core-add-ons|Open Core Add-ons]]
 - 2026-12-26: [[2026-12-26-files-and-tokens-in-mclibs|Files and Tokens in MCLibs]]
 - 2026-12-26: [[2026-12-26-license-pages-and-database-releases|License Pages and Database Releases]]
 - 2026-12-26: [[2026-12-26-mcagents-tab-completion|MCAgents Tab Completion]]
