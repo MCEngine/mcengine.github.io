@@ -44,7 +44,7 @@ name: mcmultiverse-close-world
 description: Lets another Minecraft plugin close a world of MCMultiverse for players and open it again without losing its data. Use it when your plugin runs events, seasons, resets or maintenance in a world.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-26"
+  updated: "2026-12-27"
 ---
 
 # Close and Open a World with MCMultiverse
@@ -147,7 +147,7 @@ All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvi
 The types in them:
 
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status, boolean dropOnDeath)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
-- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`, and since 0.15.0 `VOID`, a world without terrain.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
 - `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: the owner of a world.
 

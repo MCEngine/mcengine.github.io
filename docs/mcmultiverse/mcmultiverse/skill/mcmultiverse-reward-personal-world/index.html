@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reward a Personal World with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin read and raise how many personal worlds a player may have in MCMultiverse. Use it when your plugin sells, rewards or unlocks another personal world for a player.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Reward a Personal World with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Reward a Personal World with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin read and raise how many personal worlds a player may have in MCMultiverse. Use it when your plugin sells, rewards or unlocks another personal world for a player.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-reward-personal-world/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-reward-personal-world/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-reward-personal-world
+description: Lets another Minecraft plugin read and raise how many personal worlds a player may have in MCMultiverse. Use it when your plugin sells, rewards or unlocks another personal world for a player.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-27"
+---
+
+# Reward a Personal World with MCMultiverse
+
+Raises how many personal worlds a player may create. Everyone may have one until it is changed.
+
+## When to Use
+
+- Your quest, level or shop plugin gives a player the right to one more personal world.
+- Your plugin shows how many personal worlds a player may have.
+
+Not for creating the world: the player does that with `/mcmultiverse personal create &lt;name&gt;`.
+
+## Prerequisites
+
+- MCMultiverse 0.15.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.13.0 or newer.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/mclibs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.15.0'
+    compileOnly 'io.github.mcmultiverse:common:0.15.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.13.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.rewards;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Lets a player have more personal worlds when the server has MCMultiverse. */
+public final class PersonalWorldReward {
+
+    /** Completes with how many worlds the player may have now, or 0 without MCMultiverse. */
+    public CompletableFuture&lt;Integer&gt; give(UUID playerId, int worlds) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCMultiverse")) {
+            return CompletableFuture.completedFuture(0);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.addPersonalWorldLimit(Account.player(playerId), worlds);
+    }
+}
+```
+
+2. Call it one time for each reward, and answer when the future is done:
+
+```java
+reward.give(player.getUniqueId(), 1).whenComplete((limit, error) -&gt; {
+    if (error == null &amp;&amp; limit &gt; 0) {
+        player.sendMessage("You may have " + limit + " personal worlds now.");
+    }
+});
+```
+
+   After a failure, check `personalWorldLimit` before you give the reward again: the first call may have arrived.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `CompletableFuture&lt;Integer&gt; addPersonalWorldLimit(Account account, int amount)` | The new limit. `amount` is 1 to 1000, and the limit never goes above 1000. Two calls at the same time both count. Creates the account when it is missing. |
+| `CompletableFuture&lt;Integer&gt; personalWorldLimit(Account account)` | The limit, 1 when nobody changed it. |
+| `CompletableFuture&lt;Integer&gt; setPersonalWorldLimit(Account account, int limit)` | The stored limit, 0 to 1000. A lower limit deletes no world. |
+| `List&lt;WorldRecord&gt; personalWorlds(Account owner)` | The worlds the account has, from memory. |
+
+A number outside the range fails with `IllegalArgumentException`.
+
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCMultiverse
+
+`give` completes with `0`. Do not take money or a quest item when the result is `0`.
+
+## Verification
+
+1. Run `/mcmultiverse personal limit &lt;player&gt;`, call `give(playerId, 1)` and run the command again. The number is one higher.
+2. Let the player run `/mcmultiverse personal list`. It shows the same limit.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

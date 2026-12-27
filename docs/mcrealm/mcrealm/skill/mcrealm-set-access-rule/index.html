@@ -44,7 +44,7 @@ name: mcrealm-set-access-rule
 description: Lets another plugin change who may enter a realm or a world of MCRealm, by requiring a membership or by letting in or keeping out one account. Use it when your plugin sells or controls entry to a realm.
 metadata:
   tags: agents/skill plugin/mcrealm
-  updated: "2026-12-26"
+  updated: "2026-12-27"
 ---
 
 # Set an Access Rule of MCRealm
@@ -87,8 +87,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.15.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.15.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.16.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.16.0'
     compileOnly 'io.github.mcengine:mclibs-api:0.13.0'
 }
 ```
@@ -169,8 +169,8 @@ public final class RealmTickets {
 5. A new rule applies to the next entry, and within a second to players who are already inside: who may not be there any
    more has to leave. A rule changed on another server counts here within 30 seconds. Rules of the global realm are never checked.
 
-6. A personal realm is private. Its owner may enter, and everyone else needs an `allow` rule or a type that a `require`
-   rule names.
+6. No rule keeps the owner out of a personal realm. Everyone else may visit it until a rule refuses them. For the members
+   and guests of a personal world use `addWorldMember`, `removeWorldMember` and `setGuestsAllowed` instead of rules.
 
 - `io.github.mcrealm.mcrealm.api.models.AccessSubject`: the place. `AccessSubject.realm(realm.id())` or
   `AccessSubject.world(world.id())`.

@@ -44,7 +44,7 @@ name: mcrealm-find-realm
 description: Lets another plugin find realms, realm types and worlds of MCRealm, such as the realm a player stands in, and keep working without MCRealm. Use it when your plugin needs a realm id or must act differently in each realm.
 metadata:
   tags: agents/skill plugin/mcrealm
-  updated: "2026-12-26"
+  updated: "2026-12-27"
 ---
 
 # Find a Realm of MCRealm
@@ -89,8 +89,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.15.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.15.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.16.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.16.0'
     compileOnly 'io.github.mcengine:mclibs-api:0.13.0'
 }
 ```
@@ -175,7 +175,7 @@ public final class Realms {
   The id is the UID of the Bukkit world. `worldName` is what the server calls the world, such as
   `realms_season_1/main/arena`. Never show it or cut it in pieces: use `worldPath`. `owner` may be `null`. `isOpen()`
   works as for a realm.
-- `WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
+- `WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`, and `VOID` for a world without terrain.
 - `Account` is `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`.
 
 ## Without MCRealm

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read Events of MCRealm — MCEngine docs</title>
+  <meta name="description" content="Reads the event log and the audit log of MCRealm, such as who was refused, who visited or who changed a world. Use it when your Minecraft plugin shows, forwards or checks what happened on the network.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Read Events of MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCRealm</span>
+      <h1>Read Events of MCRealm</h1>
+      <p class="lead">Reads the event log and the audit log of MCRealm, such as who was refused, who visited or who changed a world. Use it when your Minecraft plugin shows, forwards or checks what happened on the network.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcrealm-read-events/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcrealm-read-events/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcrealm-read-events
+description: Reads the event log and the audit log of MCRealm, such as who was refused, who visited or who changed a world. Use it when your Minecraft plugin shows, forwards or checks what happened on the network.
+metadata:
+  tags: agents/skill plugin/mcrealm
+  updated: "2026-12-27"
+---
+
+# Read Events of MCRealm
+
+Reads single things that happened, the newest first, one page at a time.
+
+## When to Use
+
+- Your staff plugin shows what a player did, or who changed a world.
+- Your plugin forwards new audit entries to another place.
+
+Not for counting players: use `activityReport`. Not for reacting at once: events are stored every few seconds, so listen to the events of the server for that.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin. MCRealm needs MCLibs, and you use types of both:
+
+```yaml
+softdepend: [MCLibs, MCRealm]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. MCRealm is private, so the account needs access to it.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCRealm/mcrealm'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.16.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.16.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.13.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class to your plugin.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use an MCRealm type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCRealm.
+
+```java
+package com.example.staff;
+
+import io.github.mcrealm.mcrealm.api.activity.Cursor;
+import io.github.mcrealm.mcrealm.api.activity.EventQuery;
+import io.github.mcrealm.mcrealm.api.activity.Place;
+import io.github.mcrealm.mcrealm.common.MCRealmProvider;
+import org.bukkit.Bukkit;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
+/** Reads what MCRealm recorded. */
+public final class ChangeLog {
+
+    /** Completes with one line for each change since a time, the newest first, 20 at most. Empty without MCRealm. */
+    public CompletableFuture&lt;List&lt;String&gt;&gt; changesSince(Instant since) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCRealm")) {
+            return CompletableFuture.completedFuture(List.of());
+        }
+        MCRealmProvider realms = Bukkit.getServicesManager().load(MCRealmProvider.class);
+        Cursor firstPage = null;
+        EventQuery query = new EventQuery(true, since.toEpochMilli(), System.currentTimeMillis() + 1, null, null, null, Place.NOWHERE, firstPage, 20);
+        return realms.activityEvents(query).thenApply(events -&gt; {
+            List&lt;String&gt; lines = new ArrayList&lt;&gt;();
+            events.forEach(event -&gt; lines.add(Instant.ofEpochMilli(event.occurredAt()) + " " + event.type() + " " + event.attributes()));
+            return lines;
+        });
+    }
+}
+```
+
+2. For the next page make the same query with `new Cursor(last.occurredAt(), last.id())` of the last event you got. An empty page is the end.
+3. Check a permission of your own before you show the lines to a player.
+
+## Functions
+
+All of them are on `io.github.mcrealm.mcrealm.common.MCRealmProvider`, which you get with `Bukkit.getServicesManager().load(MCRealmProvider.class)`. The result is `null` while MCRealm is not enabled.
+
+The records are in `io.github.mcrealm.mcrealm.api.activity`.
+
+| Function | Result |
+|---|---|
+| `CompletableFuture&lt;List&lt;ActivityEvent&gt;&gt; activityEvents(EventQuery query)` | At most `EventQuery.MAX_ROWS` (500) events, the newest first. |
+
+`EventQuery(isAudit, from, to, type, playerId, serverId, place, before, limit)`: `isAudit` chooses the audit log, times are milliseconds since 1970, and a condition that is `null` or `Place.NOWHERE` matches everything.
+
+| Type | When |
+|---|---|
+| `player.joined`, `player.left`, `player.kicked`, `player.died` | A player on a server. |
+| `player.entry_refused` | A world did not let a player in. |
+| `personal_world.guest_visited` | A guest left a personal world. |
+| `world.closed`, `access.rule_added`, `membership.set`, `account.deleted` | Audit entries, with the actor and the result in `attributes`. |
+
+Other types can be added in a newer version, so ignore a type you do not know.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+- An event can arrive minutes late when its server could not reach the storage. When you read again and again, begin a little before the last time and skip the ids you know.
+
+## Without MCRealm
+
+`changesSince` completes with an empty list.
+
+## Verification
+
+1. Close a world with `/mcrealm world close &lt;realm&gt; &lt;universe&gt; &lt;world&gt;` and wait ten seconds.
+2. `changesSince(Instant.now().minusSeconds(60))` has a line with `world.closed`, the same as `/mcrealm analytics audit 24h`.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCRealm</a>
+      <a class="btn" href="../../">About MCRealm</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

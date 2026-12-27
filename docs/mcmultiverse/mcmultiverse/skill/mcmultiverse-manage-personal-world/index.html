@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage a Personal World with MCMultiverse — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin create a personal void world for a player in MCMultiverse, change its members and guests, and ask whether a player is only a guest. Use it when your plugin has a menu for personal worlds or friends, or must not let guests act.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Manage a Personal World with MCMultiverse</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCMultiverse</span>
+      <h1>Manage a Personal World with MCMultiverse</h1>
+      <p class="lead">Lets another Minecraft plugin create a personal void world for a player in MCMultiverse, change its members and guests, and ask whether a player is only a guest. Use it when your plugin has a menu for personal worlds or friends, or must not let guests act.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcmultiverse-manage-personal-world/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcmultiverse-manage-personal-world/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcmultiverse-manage-personal-world
+description: Lets another Minecraft plugin create a personal void world for a player in MCMultiverse, change its members and guests, and ask whether a player is only a guest. Use it when your plugin has a menu for personal worlds or friends, or must not let guests act.
+metadata:
+  tags: agents/skill plugin/mcmultiverse
+  updated: "2026-12-27"
+---
+
+# Manage a Personal World with MCMultiverse
+
+Creates a personal world, adds and removes members, turns guests on or off, and tells whether a player is a guest.
+
+## When to Use
+
+- Your menu plugin lets a player create a world and choose who may build there.
+- Your friends or party plugin makes friends members of a world.
+- Your plugin acts on a click or a command, and must not do that for a guest.
+
+Not for worlds of the server, and not for how many worlds a player may have.
+
+## Prerequisites
+
+- MCMultiverse 0.15.0 or newer on the server. It runs on Spigot, Paper and Folia, and needs the plugin MCLibs 0.13.0 or newer.
+- `plugin.yml` of your plugin names both, so they start first:
+
+```yaml
+softdepend: [MCLibs, MCMultiverse]
+```
+
+  Write `depend` instead when your plugin is useless without them.
+- Java 25 and Gradle. MCMultiverse is private, so the account in `GITHUB_ACTOR` needs read access to its packages, and `GITHUB_TOKEN` holds a token of that account with `read:packages`. Never write the token into a file.
+
+```groovy
+repositories {
+    ['MCMultiverse/mcmultiverse', 'MCEngine/mclibs'].each { repo -&gt;
+        maven {
+            url = uri("https://maven.pkg.github.com/${repo}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR')
+                password = System.getenv('GITHUB_TOKEN')
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcmultiverse:api:0.15.0'
+    compileOnly 'io.github.mcmultiverse:common:0.15.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.13.0'
+}
+```
+
+  Your Spigot or Paper API dependency stays as it is. Keep all three `compileOnly`: never shade them.
+
+## Steps
+
+1. Add this class to your plugin.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use a MCMultiverse type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCMultiverse.
+
+```java
+package com.example.homes;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** The personal worlds of players when the server has MCMultiverse. */
+public final class PersonalHomes {
+
+    private static boolean isMissing() {
+        return !Bukkit.getPluginManager().isPluginEnabled("MCMultiverse");
+    }
+
+    /** Creates the world and lets a friend build there. Completes with false without MCMultiverse. */
+    public CompletableFuture&lt;Boolean&gt; createFor(UUID ownerId, String name, UUID friendId) {
+        if (isMissing()) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.createPersonalWorld(Account.player(ownerId), name)
+                .thenCompose(world -&gt; multiverse.addWorldMember(world.id(), Account.player(friendId)));
+    }
+
+    /** Whether the player may only look around where they are now. */
+    public boolean isGuest(Player player) {
+        if (isMissing()) {
+            return false;
+        }
+        MCMultiverseProvider multiverse = Bukkit.getServicesManager().load(MCMultiverseProvider.class);
+        return multiverse.isGuest(player.getWorld().getName(), Account.player(player.getUniqueId()));
+    }
+}
+```
+
+2. Ask `isGuest` before your plugin changes something for a player in a world. Block, item and damage events of a guest are cancelled by MCMultiverse already, so a listener with `ignoreCancelled = true` never sees them.
+
+## Functions
+
+All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvider`, which you get with `Bukkit.getServicesManager().load(MCMultiverseProvider.class)`. The result is `null` while MCMultiverse is not enabled.
+
+| Function | Result |
+|---|---|
+| `CompletableFuture&lt;WorldRecord&gt; createPersonalWorld(Account owner, String name)` | The new void world. Fails when the owner has as many as they may, when the name is not 1 to 16 lowercase letters, digits, `_` or `-`, when they have a world with it, and on Folia. The main thread waits a moment. |
+| `Optional&lt;WorldRecord&gt; personalWorld(Account owner, String name)` | The world with the name the owner chose, from memory. |
+| `CompletableFuture&lt;List&lt;Account&gt;&gt; worldMembers(UUID worldId)` | The members, without the owner. |
+| `CompletableFuture&lt;Boolean&gt; addWorldMember(UUID worldId, Account member)` | `false` when they were one already or are the owner. A personal world has at most 100. |
+| `CompletableFuture&lt;Boolean&gt; removeWorldMember(UUID worldId, Account member)` | `false` when they were no member or are the owner. |
+| `CompletableFuture&lt;Boolean&gt; guestsAllowed(UUID worldId)` | Whether anyone may visit. |
+| `CompletableFuture&lt;Void&gt; setGuestsAllowed(UUID worldId, boolean allowed)` | Fails for a world that is no personal world. Guests inside leave when it is turned off. |
+| `boolean isGuest(String world, Account account)` | From memory, so you may ask it in an event. It knows no permission nodes. |
+| `CompletableFuture&lt;WorldEntry&gt; enterWorld(UUID player, String world)` | Sends an online player to the world, by the name in its `WorldRecord`. |
+
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord`: a stored world with `id()`, `name()` and `owner()`. `io.github.mcmultiverse.mcmultiverse.common.world.PersonalWorldNames.shown(name)` turns the name into the one the owner chose.
+
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCMultiverse
+
+`createFor` completes with `false`, and `isGuest` is `false`.
+
+## Verification
+
+1. Call `createFor` for a player without a world, and run `/mcmultiverse personal member list &lt;name&gt;` as that player. It names the friend.
+2. Let a third player run `/mcmultiverse personal visit &lt;owner&gt;` and break a block. The block stays, and `isGuest` is `true` for them.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCMultiverse</a>
+      <a class="btn" href="../../">About MCMultiverse</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
