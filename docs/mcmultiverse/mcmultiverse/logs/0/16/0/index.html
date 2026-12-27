@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCMultiverse change log 0.16.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in version 0.16.0 of MCMultiverse.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcmultiverse";
+    window.PAGE_SECTION = "mcmultiverse";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCMultiverse</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.16.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.16.0</h1>
+      <p class="lead">The analytics now show which server software the network runs, such as Spigot, Paper or Folia, and how much players play on each.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">0.16.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-27</span>
+          </div>
+          <p>The analytics now show which server software the network runs, such as Spigot, Paper or Folia, and how much players play on each.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>/mcmultiverse analytics servertypes [range]</code>: for each server type its servers, players, visits, most players at once and time played, the most played first. It needs the permission <code>mcmultiverse.mcmultiverse.analytics.view</code>, like the other reports.</li>
+              <li>The setting <code>analytics.server_type</code> gives a server a type of your own. Left empty, the server uses the name its software gives itself, so other software shows up without an update.</li>
+              <li><strong>For developers:</strong> <code>serverTypes</code> of <code>MCMultiverseProvider</code> returns the same report.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <ul>
+              <li>With <code>database.type: central</code>, update the central server to 1.7.0 first.</li>
+              <li>One new table is made at the start, <code>multiverse_activity_server_type</code>. Visits from before the update count for the type a server has at its first start with this version.</li>
+              <li>To go back, start 0.15.0 on the same database. It ignores the new table.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">0.16.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../0/15/0/">0.15.0</a></li>
+          <li><a href="../../../0/14/0/">0.14.0</a></li>
+          <li><a href="../../../0/13/2/">0.13.2</a></li>
+          <li><a href="../../../0/13/1/">0.13.1</a></li>
+          <li><a href="../../../0/13/0/">0.13.0</a></li>
+          <li><a href="../../../0/12/0/">0.12.0</a></li>
+          <li><a href="../../../0/11/1/">0.11.1</a></li>
+          <li><a href="../../../0/11/0/">0.11.0</a></li>
+          <li><a href="../../../0/10/2/">0.10.2</a></li>
+          <li><a href="../../../0/10/1/">0.10.1</a></li>
+          <li><a href="../../../0/10/0/">0.10.0</a></li>
+          <li><a href="../../../0/9/0/">0.9.0</a></li>
+          <li><a href="../../../0/8/0/">0.8.0</a></li>
+          <li><a href="../../../0/7/1/">0.7.1</a></li>
+          <li><a href="../../../0/7/0/">0.7.0</a></li>
+          <li><a href="../../../0/6/0/">0.6.0</a></li>
+          <li><a href="../../../0/5/0/">0.5.0</a></li>
+          <li><a href="../../../0/4/0/">0.4.0</a></li>
+          <li><a href="../../../0/3/0/">0.3.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
