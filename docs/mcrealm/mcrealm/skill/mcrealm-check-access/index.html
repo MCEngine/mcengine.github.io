@@ -44,7 +44,7 @@ name: mcrealm-check-access
 description: Lets another plugin ask MCRealm whether a player may enter a realm or a world, and why not. Use it when your plugin teleports players or shows a menu of places to go.
 metadata:
   tags: agents/skill plugin/mcrealm
-  updated: "2026-12-26"
+  updated: "2026-12-27"
 ---
 
 # Check Access with MCRealm
@@ -89,8 +89,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.15.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.15.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.16.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.16.0'
     compileOnly 'io.github.mcengine:mclibs-api:0.13.0'
 }
 ```
@@ -137,12 +137,10 @@ public final class RealmAccess {
                         .thenApply(decision -&gt; decision.allowed()));
     }
 
-    /** A personal realm is private: others than the owner need a rule that lets them in. */
+    /** No rule keeps the owner out of a personal realm; only closing it does. */
     private static boolean allowed(Realm realm, Account player, AccessDecision decision) {
-        if (!realm.realmType().equals("personal") || player.equals(realm.owner())) {
-            return decision.allowed();
-        }
-        return decision.outcome() == AccessOutcome.ALLOWED || decision.outcome() == AccessOutcome.MEMBERSHIP;
+        return decision.allowed() || realm.realmType().equals("personal") &amp;&amp; player.equals(realm.owner())
+                &amp;&amp; decision.outcome() != AccessOutcome.CLOSED;
     }
 
     /** The API of MCRealm, or null on a server without it. Looked up at every call. */
@@ -160,9 +158,9 @@ public final class RealmAccess {
    - The answer for a world does not include its realm, so ask for both.
    - The global realm is never closed and MCRealm checks no rule for it.
    - A closed place refuses everyone. A `deny` rule beats every other rule, and an `allow` rule beats a `require` rule.
-   - A personal realm, with the type `personal`, is private: MCRealm lets others than its owner in only with the outcome
-     `ALLOWED` or `MEMBERSHIP`. `checkAccess` answers `OPEN` for them when no rule exists, so look at the owner yourself,
-     as the class above does.
+   - `checkAccess` does not know the owner of a personal realm, which has the type `personal`. MCRealm lets them in
+     whatever the rules say, except when it is closed, so look at the owner yourself, as the class above does.
+   - Whoever may enter a personal world can still be a guest there, who may only look: ask `isGuest`.
    - Permissions are not looked at. MCRealm lets a player in without asking when they have
      `mcrealm.mcrealm.realm.open` for a realm or `mcrealm.mcrealm.world.open` for a world.
 

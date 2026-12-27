@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage a Personal World with MCRealm — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin create a personal void world for a player in MCRealm, change its members and guests, and ask whether a player is only a guest. Use it when your plugin has a menu for personal worlds or friends, or must not let guests act.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Manage a Personal World with MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCRealm</span>
+      <h1>Manage a Personal World with MCRealm</h1>
+      <p class="lead">Lets another Minecraft plugin create a personal void world for a player in MCRealm, change its members and guests, and ask whether a player is only a guest. Use it when your plugin has a menu for personal worlds or friends, or must not let guests act.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcrealm-manage-personal-world/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcrealm-manage-personal-world/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcrealm-manage-personal-world
+description: Lets another Minecraft plugin create a personal void world for a player in MCRealm, change its members and guests, and ask whether a player is only a guest. Use it when your plugin has a menu for personal worlds or friends, or must not let guests act.
+metadata:
+  tags: agents/skill plugin/mcrealm
+  updated: "2026-12-27"
+---
+
+# Manage a Personal World with MCRealm
+
+Creates a personal world, adds and removes members, turns guests on or off, and tells whether a player is a guest.
+
+## When to Use
+
+- Your menu plugin lets a player create a world and choose who may build there.
+- Your friends or party plugin makes friends members of a world.
+- Your plugin acts on a click or a command, and must not do that for a guest.
+
+Not for worlds of the server, and not for how many worlds a player may have.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin. MCRealm needs MCLibs, and you use types of both:
+
+```yaml
+softdepend: [MCLibs, MCRealm]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. MCRealm is private, so the account needs access to it.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCRealm/mcrealm'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.16.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.16.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.13.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class to your plugin.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use an MCRealm type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCRealm.
+
+```java
+package com.example.homes;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcrealm.mcrealm.common.MCRealmProvider;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** The personal worlds of players when the server has MCRealm. */
+public final class PersonalHomes {
+
+    private static boolean isMissing() {
+        return !Bukkit.getPluginManager().isPluginEnabled("MCRealm");
+    }
+
+    /** Creates the world and lets a friend build there. Completes with false without MCRealm. */
+    public CompletableFuture&lt;Boolean&gt; createFor(UUID ownerId, String name, UUID friendId) {
+        if (isMissing()) {
+            return CompletableFuture.completedFuture(false);
+        }
+        MCRealmProvider realms = Bukkit.getServicesManager().load(MCRealmProvider.class);
+        return realms.createPersonalWorld(Account.player(ownerId), name)
+                .thenCompose(world -&gt; realms.addWorldMember(world.id(), Account.player(friendId)));
+    }
+
+    /** Whether the player may only look around where they are now. */
+    public boolean isGuest(Player player) {
+        if (isMissing()) {
+            return false;
+        }
+        MCRealmProvider realms = Bukkit.getServicesManager().load(MCRealmProvider.class);
+        return realms.isGuest(player.getWorld().getName(), Account.player(player.getUniqueId()));
+    }
+}
+```
+
+2. Ask `isGuest` before your plugin changes something for a player in a world. Block, item and damage events of a guest are cancelled by MCRealm already, so a listener with `ignoreCancelled = true` never sees them.
+
+## Functions
+
+All of them are on `io.github.mcrealm.mcrealm.common.MCRealmProvider`, which you get with `Bukkit.getServicesManager().load(MCRealmProvider.class)`. The result is `null` while MCRealm is not enabled.
+
+| Function | Result |
+|---|---|
+| `CompletableFuture&lt;WorldRecord&gt; createPersonalWorld(Account owner, String name)` | The new void world. Fails when the owner has as many as they may, when the name is not 1 to 16 lowercase letters, digits, `_` or `-`, when they have a world with it, and on Folia. The main thread waits a moment. |
+| `Optional&lt;WorldRecord&gt; personalWorld(Account owner, String name)` | The world with the name the owner chose, from memory. |
+| `CompletableFuture&lt;List&lt;Account&gt;&gt; worldMembers(UUID worldId)` | The members, without the owner. |
+| `CompletableFuture&lt;Boolean&gt; addWorldMember(UUID worldId, Account member)` | `false` when they were one already or are the owner. A personal world has at most 100. |
+| `CompletableFuture&lt;Boolean&gt; removeWorldMember(UUID worldId, Account member)` | `false` when they were no member or are the owner. |
+| `CompletableFuture&lt;Boolean&gt; guestsAllowed(UUID worldId)` | Whether anyone may visit. |
+| `CompletableFuture&lt;Void&gt; setGuestsAllowed(UUID worldId, boolean allowed)` | Fails for a world that is no personal world. Guests inside leave when it is turned off. |
+| `boolean isGuest(String world, Account account)` | From memory, so you may ask it in an event. It knows no permission nodes. |
+| `CompletableFuture&lt;Optional&lt;String&gt;&gt; enterWorld(UUID player, UUID worldId)` | Sends an online player to the world, by the `id()` of its `WorldRecord`. Empty when the player is on the way, else the reason they may not enter. |
+| `String worldName(WorldRecord world)` | The name the owner chose. |
+
+- `io.github.mcrealm.mcrealm.api.models.WorldRecord`: a stored world with `id()`, `worldName()`, the name on the server, and `owner()`.
+
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCRealm
+
+`createFor` completes with `false`, and `isGuest` is `false`.
+
+## Verification
+
+1. Call `createFor` for a player without a world, and run `/mcrealm personal member list &lt;name&gt;` as that player. It names the friend.
+2. Let a third player run `/mcrealm personal visit &lt;owner&gt;` and break a block. The block stays, and `isGuest` is `true` for them.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCRealm</a>
+      <a class="btn" href="../../">About MCRealm</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

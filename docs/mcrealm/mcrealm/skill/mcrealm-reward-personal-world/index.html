@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reward a Personal World with MCRealm — MCEngine docs</title>
+  <meta name="description" content="Lets another Minecraft plugin read and raise how many personal worlds a player may have in MCRealm. Use it when your plugin sells, rewards or unlocks another personal world for a player.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcrealm";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCRealm</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Reward a Personal World with MCRealm</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCRealm</span>
+      <h1>Reward a Personal World with MCRealm</h1>
+      <p class="lead">Lets another Minecraft plugin read and raise how many personal worlds a player may have in MCRealm. Use it when your plugin sells, rewards or unlocks another personal world for a player.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcrealm-reward-personal-world/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcrealm-reward-personal-world/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcrealm-reward-personal-world
+description: Lets another Minecraft plugin read and raise how many personal worlds a player may have in MCRealm. Use it when your plugin sells, rewards or unlocks another personal world for a player.
+metadata:
+  tags: agents/skill plugin/mcrealm
+  updated: "2026-12-27"
+---
+
+# Reward a Personal World with MCRealm
+
+Raises how many personal worlds a player may create. Everyone may have one until it is changed.
+
+## When to Use
+
+- Your quest, level or shop plugin gives a player the right to one more personal world.
+- Your plugin shows how many personal worlds a player may have.
+
+Not for creating the world: the player does that with `/mcrealm personal create &lt;name&gt;`.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia.
+- `plugin.yml` of your plugin. MCRealm needs MCLibs, and you use types of both:
+
+```yaml
+softdepend: [MCLibs, MCRealm]
+```
+
+- `build.gradle` of your plugin. The environment variables `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a
+  GitHub account and a token that can read packages. MCRealm is private, so the account needs access to it.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCRealm/mcrealm'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+    maven {
+        url = 'https://maven.pkg.github.com/MCEngine/mclibs'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.16.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.16.0'
+    compileOnly 'io.github.mcengine:mclibs-api:0.13.0'
+}
+```
+
+- Never shade these libraries into your jar. The server already runs them.
+
+## Steps
+
+1. Add this class to your plugin.
+
+   Keep the `isPluginEnabled` check first in every public method, and never use an MCRealm type in the signature of a public method, a field or a listener class. Then your plugin also loads on a server without MCRealm.
+
+```java
+package com.example.rewards;
+
+import io.github.mcengine.mclibs.api.account.Account;
+import io.github.mcrealm.mcrealm.common.MCRealmProvider;
+import org.bukkit.Bukkit;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+/** Lets a player have more personal worlds when the server has MCRealm. */
+public final class PersonalWorldReward {
+
+    /** Completes with how many worlds the player may have now, or 0 without MCRealm. */
+    public CompletableFuture&lt;Integer&gt; give(UUID playerId, int worlds) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("MCRealm")) {
+            return CompletableFuture.completedFuture(0);
+        }
+        MCRealmProvider realms = Bukkit.getServicesManager().load(MCRealmProvider.class);
+        return realms.addPersonalWorldLimit(Account.player(playerId), worlds);
+    }
+}
+```
+
+2. Call it one time for each reward, and answer when the future is done:
+
+```java
+reward.give(player.getUniqueId(), 1).whenComplete((limit, error) -&gt; {
+    if (error == null &amp;&amp; limit &gt; 0) {
+        player.sendMessage("You may have " + limit + " personal worlds now.");
+    }
+});
+```
+
+   After a failure, check `personalWorldLimit` before you give the reward again: the first call may have arrived.
+
+## Functions
+
+All of them are on `io.github.mcrealm.mcrealm.common.MCRealmProvider`, which you get with `Bukkit.getServicesManager().load(MCRealmProvider.class)`. The result is `null` while MCRealm is not enabled.
+
+| Function | Result |
+|---|---|
+| `CompletableFuture&lt;Integer&gt; addPersonalWorldLimit(Account account, int amount)` | The new limit. `amount` is 1 to 1000, and the limit never goes above 1000. Two calls at the same time both count. Creates the account when it is missing. |
+| `CompletableFuture&lt;Integer&gt; personalWorldLimit(Account account)` | The limit, 1 when nobody changed it. |
+| `CompletableFuture&lt;Integer&gt; setPersonalWorldLimit(Account account, int limit)` | The stored limit, 0 to 1000. A lower limit deletes no world. |
+| `List&lt;WorldRecord&gt; personalWorlds(Account owner)` | The worlds the account has, from memory. |
+
+A number outside the range fails with `IllegalArgumentException`.
+
+- `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player.
+
+## Threads and Failures
+
+- No function blocks. You may call these functions from any thread.
+- A future completes on a thread of the storage or the server, not on the thread you called from. Before you touch a player, a block or a world, go back: `Bukkit.getScheduler().runTask(plugin, task)` on Spigot and Paper, `player.getScheduler().run(plugin, t -&gt; task.run(), null)` on Folia. Never call `join()` or `get()` on a game thread.
+- When the storage cannot be reached, the future fails. The reason is in `error.getCause()` when the error is a `CompletionException`.
+
+## Without MCRealm
+
+`give` completes with `0`. Do not take money or a quest item when the result is `0`.
+
+## Verification
+
+1. Run `/mcrealm personal limit &lt;player&gt;`, call `give(playerId, 1)` and run the command again. The number is one higher.
+2. Let the player run `/mcrealm personal list`. It shows the same limit.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCRealm</a>
+      <a class="btn" href="../../">About MCRealm</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -44,7 +44,7 @@ name: mcmultiverse-load-world
 description: Lets another Minecraft plugin load and unload a world of MCMultiverse by name on Spigot and Paper. Use it when your plugin needs a world ready before players arrive, works on blocks of a world nobody is in, or wants its memory back after an event.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-26"
+  updated: "2026-12-27"
 ---
 
 # Load and Unload a World with MCMultiverse
@@ -158,7 +158,7 @@ All of them are on `io.github.mcmultiverse.mcmultiverse.common.MCMultiverseProvi
 The types in them:
 
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status, boolean dropOnDeath)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
-- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`, and since 0.15.0 `VOID`, a world without terrain.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
 - `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: the owner of a world.
 

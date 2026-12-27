@@ -44,7 +44,7 @@ name: mcmultiverse-create-world
 description: Lets another Minecraft plugin create a world or register a loaded one with MCMultiverse and set its owner, on Spigot, Paper and Folia. Use it when your plugin makes a world for a player, a guild or an event.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-26"
+  updated: "2026-12-27"
 ---
 
 # Create a World with MCMultiverse
@@ -161,7 +161,7 @@ The types in them:
 
 - `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player. `type` is lower-case snake_case, starts with a letter and has at most 50 characters. Choose your own, such as `guild` or `clan`.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status, boolean dropOnDeath)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
-- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`, and since 0.15.0 `VOID`, a world without terrain.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
 
 ## Threads and Failures

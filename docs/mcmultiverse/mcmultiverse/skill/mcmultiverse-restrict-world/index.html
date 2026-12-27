@@ -44,7 +44,7 @@ name: mcmultiverse-restrict-world
 description: Lets another Minecraft plugin decide who may enter a world of MCMultiverse with require, allow and deny rules, and ask whether a player may enter. Use it when your plugin makes a members-only, private or guild world.
 metadata:
   tags: agents/skill plugin/mcmultiverse
-  updated: "2026-12-26"
+  updated: "2026-12-27"
 ---
 
 # Restrict a World with MCMultiverse
@@ -184,7 +184,7 @@ The types in them:
 
 - `io.github.mcengine.mclibs.api.account.Account(String type, UUID uuid)`: who owns data. `Account.player(uuid)` makes the account of a player. `type` is lower-case snake_case, starts with a letter and has at most 50 characters. Choose your own, such as `guild` or `clan`.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldRecord(UUID id, String name, WorldEnvironment environment, Account owner, WorldStatus status, boolean dropOnDeath)`: a registered world. `owner` is `null` for a world of the server. `isOpen()` tells whether players may enter.
-- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`.
+- `io.github.mcmultiverse.mcmultiverse.api.model.WorldEnvironment`: `NORMAL`, `NETHER`, `THE_END`, and since 0.15.0 `VOID`, a world without terrain.
 - `io.github.mcmultiverse.mcmultiverse.api.model.WorldStatus`: `OPEN`, `CLOSED`.
 - `io.github.mcengine.mclibs.api.access.AccessRule(AccessRuleKind kind, String membershipType, Account account)`: make one with `AccessRule.require(String membershipType)`, `AccessRule.allow(Account account)` or `AccessRule.deny(Account account)`. The kinds in `AccessRuleKind` are `REQUIRE`, `ALLOW` and `DENY`.
 - `io.github.mcengine.mclibs.api.access.AccessDecision(AccessOutcome outcome, List&lt;String&gt; requiredMemberships)`: `allowed()` is the answer.
