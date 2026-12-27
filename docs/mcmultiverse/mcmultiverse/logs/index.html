@@ -36,44 +36,25 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.15.0</span>
+            <span class="log-entry__version">0.16.0</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-26</span>
+            <span class="log-entry__date">2026-12-27</span>
           </div>
-          <p>MCMultiverse now records what happens on the network and shows it in reports, players can own several void worlds with members and guests, and every storage block a player opens like a chest keeps its items in the database.</p>
+          <p>The analytics now show which server software the network runs, such as Spigot, Paper or Folia, and how much players play on each.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--new">Added</span></h3>
             <ul>
-              <li>Analytics: visits of players, an event log, an audit log of who changed what, and measurements of each server. <code>/mcmultiverse analytics</code> shows reports for the network, a server, a world or a player, rankings, how many new players came again, single events, and alerts. <code>export</code> writes them as CSV or JSON.</li>
-              <li>Personal worlds: a player may have one void world, or more when an operator or another plugin raises the limit. The owner chooses members, who can build, and guests, who can only look. <code>/mcmultiverse personal visitors</code> shows who came.</li>
-              <li>Barrels, copper chests and shulker boxes keep their items in the database, like chests.</li>
-              <li>The world type <code>void</code>, which has no terrain.</li>
-              <li>The settings block <code>analytics</code>. The defaults need no change, except <code>analytics.time_zone</code> when your days do not begin at midnight UTC.</li>
-              <li><strong>For developers:</strong> <code>MCMultiverseProvider</code> reads the reports, events and measurements, and creates and rewards personal worlds. Four new skills explain it.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
-            <ul>
-              <li>Only whoever has <code>mcmultiverse.mcmultiverse.world.terrain</code>, which operators have, creates a world with terrain. For everyone else a new world is void.</li>
-              <li><code>/mcmultiverse world list</code> leaves personal worlds out.</li>
-              <li><strong>For developers:</strong> <code>MultiverseStorage</code> has new functions for activity and personal world limits, and <code>WorldEnvironment</code> has the new value <code>VOID</code>.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
-            <ul>
-              <li>A naturally generated chest whose loot was not made yet opened empty. It now makes its loot as usual, and is stored when it is opened again.</li>
+              <li><code>/mcmultiverse analytics servertypes [range]</code>: for each server type its servers, players, visits, most players at once and time played, the most played first. It needs the permission <code>mcmultiverse.mcmultiverse.analytics.view</code>, like the other reports.</li>
+              <li>The setting <code>analytics.server_type</code> gives a server a type of your own. Left empty, the server uses the name its software gives itself, so other software shows up without an update.</li>
+              <li><strong>For developers:</strong> <code>serverTypes</code> of <code>MCMultiverseProvider</code> returns the same report.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
             <ul>
-              <li>With <code>database.type: central</code>, update the central server to 1.6.0 first.</li>
-              <li>Update every server of a network at the same time.</li>
-              <li>The items of a placed box, barrel or copper chest move into the database when it is opened for the first time.</li>
-              <li>New tables are made at the start: <code>account_personal_world</code>, and seven that begin with <code>multiverse_activity_</code>. No other table changes.</li>
-              <li>To go back, close the void worlds with <code>/mcmultiverse world close</code> and start 0.14.0 on the same database. It ignores the new tables, but it takes a void world for a normal one and would generate terrain in it. It does not read the items of barrels, copper chests and shulker boxes, which stay in the database until 0.15.0 runs again.</li>
+              <li>With <code>database.type: central</code>, update the central server to 1.7.0 first.</li>
+              <li>One new table is made at the start, <code>multiverse_activity_server_type</code>. Visits from before the update count for the type a server has at its first start with this version.</li>
+              <li>To go back, start 0.15.0 on the same database. It ignores the new table.</li>
             </ul>
           </section>
         </article>
@@ -81,7 +62,8 @@
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.15.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.16.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/15/0/">0.15.0</a></li>
           <li><a href="0/14/0/">0.14.0</a></li>
           <li><a href="0/13/2/">0.13.2</a></li>
           <li><a href="0/13/1/">0.13.1</a></li>

@@ -89,8 +89,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcrealm:mcrealm-api:0.16.0'
-    compileOnly 'io.github.mcrealm:mcrealm-common:0.16.0'
+    compileOnly 'io.github.mcrealm:mcrealm-api:0.17.0'
+    compileOnly 'io.github.mcrealm:mcrealm-common:0.17.0'
     compileOnly 'io.github.mcengine:mclibs-api:0.13.0'
 }
 ```
@@ -150,6 +150,7 @@ The records are in `io.github.mcrealm.mcrealm.api.activity`.
 | `CompletableFuture&lt;ActivityReport&gt; activityReport(Scope scope, TimeRange range)` | `players`, `newPlayers`, `sessions`, `playMillis`, `peakPlayers`, `averageSession` and more. |
 | `CompletableFuture&lt;ReportComparison&gt; compareActivity(Scope scope, TimeRange range)` | The same, with the range of the same length before it. |
 | `CompletableFuture&lt;List&lt;ActivityReport&gt;&gt; topActivity(ScopeKind kind, ReportMetric metric, TimeRange range, int limit)` | The first of a ranking. |
+| `CompletableFuture&lt;List&lt;ServerTypeReport&gt;&gt; serverTypes(TimeRange range)` | `serverType`, `players`, `sessions`, `playMillis`, `peakPlayers` and `playByServer` for each server software, the most played first. The type is free text, so expect names you do not know. |
 | `CompletableFuture&lt;ActivePlayers&gt; activePlayers(Scope scope)` | The different players of the last day, week and month. |
 | `CompletableFuture&lt;List&lt;RetentionReport&gt;&gt; retention(TimeRange cohort)` | How many new players came again. |
 | `CompletableFuture&lt;PlayerReport&gt; playerActivity(UUID player, TimeRange range)` | What one player did. |
