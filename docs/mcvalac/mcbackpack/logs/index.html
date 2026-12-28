@@ -36,35 +36,42 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">4.7.0</span>
+            <span class="log-entry__version">4.8.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-28</span>
           </div>
-          <p>Players are told only about the commands they may use.</p>
+          <p>MCBackpack keeps an event log and an audit log.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--new">Added</span></h3>
             <ul>
-              <li>The password commands have permissions: <code>mcbackpack.setpwd</code>, <code>mcbackpack.changepwd</code> and <code>mcbackpack.deletepwd</code>. Everyone has them, so nothing changes until you take one away.</li>
+              <li><code>/bp log events</code> shows what happened, and <code>/bp log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcbackpack.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/bp ask</code>.</li>
+              <li>Entries of MCBackpack itself:
+                <ul>
+                  <li><code>backpack.created</code>: A backpack was made: its id, size and owner.</li>
+                  <li><code>backpack.claimed</code>: A player took over a backpack without an owner.</li>
+                  <li><code>backpack.opened</code>: A backpack was opened, or was open on another server.</li>
+                  <li><code>backpack.stored</code>: The items were stored. Which items is never written.</li>
+                  <li><code>backpack.texture_changed</code>: A backpack got another texture.</li>
+                  <li><code>backpack.password_set</code>: A backpack got a password. The password is never written.</li>
+                  <li><code>backpack.password_tried</code>: Someone typed a password, and whether it was right.</li>
+                  <li><code>backpack.password_removed</code>: The password was removed.</li>
+                </ul>
+              </li>
+              <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
             </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
-            <ul>
-              <li>The server no longer prints the operator commands of MCBackpack to every player: the usage line of <code>/bp</code> only points to <code>/bp help</code>, which lists what the reader may use.</li>
-              <li>The server hides <code>/bp</code> from a player who has none of its permissions.</li>
-              <li>Tab completion offers no arguments of a subcommand the player may not use, and <code>/bp setpwd</code> suggests <code>changepwd</code> and <code>deletepwd</code> only to someone who may use them.</li>
-            </ul>
+            <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Stop the server, replace the jar and start it. Permissions you set stay as they are. Update MCLibs to 0.13.1 too, which answers <code>help</code> for commands that have no help of their own.</p>
+            <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">4.7.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">4.8.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="4/7/0/">4.7.0</a></li>
           <li><a href="4/6/0/">4.6.0</a></li>
           <li><a href="4/5/0/">4.5.0</a></li>
           <li><a href="4/4/0/">4.4.0</a></li>

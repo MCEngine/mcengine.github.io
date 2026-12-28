@@ -43,21 +43,31 @@
         <div class="logs-main">
           <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">5.0.2</span>
+              <span class="log-entry__version">5.1.0</span>
               <span class="badge badge--ok">Latest</span>
               <span class="log-entry__date">2026-12-28</span>
             </div>
-            <p>Players are told only about the commands they may use.</p>
+            <p>MCEconomyMarket keeps an event log and an audit log.</p>
             <section class="log-group">
-              <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
               <ul>
-                <li>The server no longer prints the operator commands of MCEconomyMarket to every player: the usage line of <code>/market</code> only points to <code>/market help</code>, which lists what the reader may use.</li>
-                <li><code>/market help</code> lists the commands you may use. A new market cannot be called <code>help</code>.</li>
+                <li><code>/market log events</code> shows what happened, and <code>/market log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcclauneck.mceconomymarket.command.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/market ask</code>.</li>
+                <li>Entries of MCEconomyMarket itself:
+                  <ul>
+                    <li><code>item.bought</code>: A player bought an item: the market, the item, the amount, the price, the currency and whether it worked.</li>
+                    <li><code>item.sold</code>: The same for a sale.</li>
+                    <li><code>market.created</code>: A market was created.</li>
+                    <li><code>item.listed</code>: An item was put into a market or changed: the slot, the amount and both prices.</li>
+                    <li><code>item.removed</code>: An item was taken out of a market.</li>
+                  </ul>
+                </li>
+                <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
               </ul>
+              <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
             </section>
             <section class="log-group">
               <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-              <p>Stop the server, replace the jar and start it. Permissions you set stay as they are. Update MCLibs to 0.13.1 too, which answers <code>help</code> for commands that have no help of their own.</p>
+              <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
             </section>
           </article>
         </div>
@@ -65,7 +75,8 @@
         <aside class="logs-nav" aria-label="Versions">
           <h2>Versions</h2>
           <ul>
-            <li class="is-current"><a href="./">5.0.2 <span class="pill">Latest</span></a></li>
+            <li class="is-current"><a href="./">5.1.0 <span class="pill">Latest</span></a></li>
+            <li><a href="5/0/2/">5.0.2</a></li>
             <li><a href="5/0/1/">5.0.1</a></li>
             <li><a href="5/0/0/">5.0.0</a></li>
             <li><a href="4/5/0/">4.5.0</a></li>

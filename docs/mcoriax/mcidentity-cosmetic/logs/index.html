@@ -29,21 +29,30 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.13.3</span>
+          <span class="log-entry__version">0.14.0</span>
           <span class="badge badge--ok">Latest</span>
           <span class="log-entry__date">2026-12-28</span>
         </div>
-        <p>Players are told only about the commands they may use.</p>
+        <p>MCIdentityCosmetic keeps an event log and an audit log.</p>
         <section class="log-group">
-          <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+          <h3><span class="log-tag log-tag--new">Added</span></h3>
           <ul>
-            <li>The server no longer prints the operator commands of MCIdentityCosmetic to every player: the usage line of <code>/cosmetic</code> only points to <code>/cosmetic help</code>, which lists what the reader may use.</li>
-            <li>The server hides <code>/cosmetic</code> from a player who has none of its permissions.</li>
+            <li><code>/cosmetic log events</code> shows what happened, and <code>/cosmetic log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcoriax.mcidentity.cosmetic.command.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/cosmetic ask</code>.</li>
+            <li>Entries of MCIdentityCosmetic itself:
+              <ul>
+                <li><code>skin.changed</code>: A player put a skin on. The texture itself is not written.</li>
+                <li><code>skin.removed</code>: A player took the skin off.</li>
+                <li><code>aura.changed</code>: A player put an aura on, and which one.</li>
+                <li><code>aura.removed</code>: A player took the aura off.</li>
+              </ul>
+            </li>
+            <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
           </ul>
+          <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-          <p>Stop the server, replace the jar and start it. Permissions you set stay as they are. Update MCLibs to 0.13.1 too, which answers <code>help</code> for commands that have no help of their own.</p>
+          <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
         </section>
       </article>
 

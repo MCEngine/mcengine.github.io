@@ -36,7 +36,7 @@
           reward floats above the kill so the player sees it straight away.</p>
         <div class="chip-row" style="margin-top:1.2rem">
           <span class="chip">Version 5.0.0</span>
-          <span class="chip">Requires MCLibs 0.13.0+ and MCEconomy</span>
+          <span class="chip">Requires MCLibs 0.14.0+ and MCEconomy</span>
           <span class="chip">Minecraft 26.3 and 26.4</span>
           <span class="chip">SpigotMC, PaperMC, FoliaMC</span>
         </div>
@@ -135,7 +135,7 @@
             MCEconomy. The server loads both of them before it.</p>
         </div>
         <ol>
-          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.13.0 or newer and <a href="../mceconomy/">MCEconomy</a> 3.0.0 or newer first.</li>
+          <li>Install <a href="../../mcengine/mclibs/">MCLibs</a> 0.14.0 or newer and <a href="../mceconomy/">MCEconomy</a> 3.0.0 or newer first.</li>
           <li>Add the MCEconomySlayerRewards plugin file and restart the server. It works right away and keeps its data in a local file.</li>
           <li>To use another storage, choose where the kill and reward history is stored in the settings, then restart.</li>
         </ol>
@@ -161,6 +161,16 @@
       <h2 class="section-title">Ask the AI, and change the settings</h2>
       <p><code>/slayerrewards ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/slayerrewards chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCEconomySlayerRewards that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 10.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.15.0, or newer.</p>
       <p>MCEconomySlayerRewards has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcclauneck.mceconomyslayerrewards.command.settings</code>, tell the AI what to change, such as "pay at most 30 kills a minute". The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
+    </section>
+
+    <section class="panel" id="log">
+      <h2 class="section-title">Event and audit log</h2>
+      <p>MCEconomySlayerRewards writes what happens to the <a href="../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/slayerrewards log events</code> shows it, and <code>/slayerrewards log audit</code> shows who changed what. Both need <code>mcclauneck.mceconomyslayerrewards.command.log</code>, which operators have. Commands, menus, AI tools, settings and warnings are recorded in every plugin. These entries are only in MCEconomySlayerRewards:</p>
+      <ul>
+        <li><code>mob.killed</code> (event): A player killed a mob: the mob and the world, never the place.</li>
+        <li><code>reward.paid</code> (event): A kill was paid: the mob, the currency and the amount.</li>
+        <li><code>history.deleted</code> (event): Old kills were deleted from the history.</li>
+      </ul>
     </section>
 
     <section class="panel" id="modules">

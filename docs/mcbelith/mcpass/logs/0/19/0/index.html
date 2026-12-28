@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCPass 0.19.0 — Change log — MCBelith documentation</title>
+  <meta name="description" content="What changed in version 0.19.0 of MCPass.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcbelith";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcbelith/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcbelith/logs/logs.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container narrow">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../../../../">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../">Change log</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>0.19.0</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">Change log</span>
+        <h1>MCPass 0.19.0</h1>
+        <p class="lead">MCPass keeps an event log and an audit log.</p>
+      </section>
+
+      <div class="logs-layout">
+        <div class="logs-main">
+          <article class="panel log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">0.19.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2026-12-28</span>
+            </div>
+            <p class="log-entry__summary">Players are told only about the commands they may use.</p>
+            <section class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--new">Added</span></div>
+              <ul class="log-list">
+                <li>Every subcommand has a permission: <code>mcpass.gui</code>, <code>mcpass.get</code>, <code>mcpass.list</code>, <code>mcpass.active</code>, <code>mcpass.level</code> and <code>mcpass.unlock</code> are new. Everyone has them, so nothing changes until you take one away.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--improve">Fixed</span></div>
+              <ul class="log-list">
+                <li>The server no longer prints the operator commands of MCPass to every player: the usage line of <code>/mcpass</code> only points to <code>/mcpass help</code>, which lists what the reader may use.</li>
+                <li>The server hides <code>/mcpass</code> from a player who has none of its permissions.</li>
+                <li><code>/mcpass help</code> and tab completion list only the subcommands you may use, and <code>/mcpass level</code> names <code>/pass unlock</code> only to someone who may use it.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <div class="log-group__title"><span class="log-tag log-tag--note">Upgrading</span></div>
+              <p>MCPass keeps an event log and an audit log.</p>
+              <section class="log-group">
+                <h3><span class="log-tag log-tag--new">Added</span></h3>
+                <ul>
+                  <li><code>/mcpass log events</code> shows what happened, and <code>/mcpass log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcpass.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/mcpass ask</code>.</li>
+                  <li>Entries of MCPass itself:
+                    <ul>
+                      <li><code>pass.level_bought</code>: A player bought a level: the pass, the level, the price, and why it was refused.</li>
+                      <li><code>pass.given</code>: A player got a pass.</li>
+                      <li><code>pass.activated</code>: A pass became the active one.</li>
+                      <li><code>pass.deactivated</code>: The active pass was cleared.</li>
+                      <li><code>pass.points_added</code>: Points were added or taken.</li>
+                      <li><code>pass.points_set</code>: The points were set.</li>
+                      <li><code>pass.end_changed</code>: The end of a pass changed.</li>
+                      <li><code>pass.level_changed</code>: The level changed: before and after.</li>
+                      <li><code>pass_type.saved</code>: A kind of pass was created or changed.</li>
+                      <li><code>pass_type.items_changed</code>: A page of items was edited.</li>
+                      <li><code>pass_type.price_changed</code>: The currency, the price or the highest level changed.</li>
+                    </ul>
+                  </li>
+                  <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
+                </ul>
+                <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
+              </section>
+              <section class="log-group">
+                <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+                <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
+              </section>
+          </article>
+        </div>
+
+        <nav class="logs-nav" aria-label="Versions">
+          <p class="logs-nav__title">Versions</p>
+          <ul>
+            <li><a class="is-current" href="./"><span>0.19.0</span><span class="pill">Latest</span></a></li>
+            <li><a href="../../../0/18/0/"><span>0.18.0</span></a></li>
+            <li><a href="../../../0/17/0/"><span>0.17.0</span></a></li>
+            <li><a href="../../../0/16/0/"><span>0.16.0</span></a></li>
+            <li><a href="../../../0/15/0/"><span>0.15.0</span></a></li>
+            <li><a href="../../../0/14/1/"><span>0.14.1</span></a></li>
+            <li><a href="../../../0/14/0/"><span>0.14.0</span></a></li>
+            <li><a href="../../../0/13/0/"><span>0.13.0</span></a></li>
+            <li><a href="../../../0/12/0/"><span>0.12.0</span></a></li>
+            <li><a href="../../../0/11/1/"><span>0.11.1</span></a></li>
+            <li><a href="../../../0/11/0/"><span>0.11.0</span></a></li>
+            <li><a href="../../../0/4/0/"><span>0.4.0</span></a></li>
+            <li><a href="../../../0/3/0/"><span>0.3.0</span></a></li>
+            <li><a href="../../../0/2/0/"><span>0.2.0</span></a></li>
+            <li><a href="../../../0/1/0/"><span>0.1.0</span></a></li>
+            <li><a href="../../../0/0/0/"><span>0.0.0</span></a></li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js"></script>
+</body>
+</html>

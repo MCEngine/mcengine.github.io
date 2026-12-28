@@ -42,7 +42,7 @@
         <div class="logs-main">
           <article class="panel log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">0.18.0</span>
+              <span class="log-entry__version">0.19.0</span>
               <span class="badge badge--ok">Latest</span>
               <span class="log-entry__date">2026-12-28</span>
             </div>
@@ -63,15 +63,42 @@
             </section>
             <section class="log-group">
               <div class="log-group__title"><span class="log-tag log-tag--note">Upgrading</span></div>
-              <p>Stop the server, replace the jar and start it. Permissions you set stay as they are. Update MCLibs to 0.13.1 too, which answers <code>help</code> for commands that have no help of their own.</p>
-            </section>
+              <p>MCPass keeps an event log and an audit log.</p>
+              <section class="log-group">
+                <h3><span class="log-tag log-tag--new">Added</span></h3>
+                <ul>
+                  <li><code>/mcpass log events</code> shows what happened, and <code>/mcpass log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcpass.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/mcpass ask</code>.</li>
+                  <li>Entries of MCPass itself:
+                    <ul>
+                      <li><code>pass.level_bought</code>: A player bought a level: the pass, the level, the price, and why it was refused.</li>
+                      <li><code>pass.given</code>: A player got a pass.</li>
+                      <li><code>pass.activated</code>: A pass became the active one.</li>
+                      <li><code>pass.deactivated</code>: The active pass was cleared.</li>
+                      <li><code>pass.points_added</code>: Points were added or taken.</li>
+                      <li><code>pass.points_set</code>: The points were set.</li>
+                      <li><code>pass.end_changed</code>: The end of a pass changed.</li>
+                      <li><code>pass.level_changed</code>: The level changed: before and after.</li>
+                      <li><code>pass_type.saved</code>: A kind of pass was created or changed.</li>
+                      <li><code>pass_type.items_changed</code>: A page of items was edited.</li>
+                      <li><code>pass_type.price_changed</code>: The currency, the price or the highest level changed.</li>
+                    </ul>
+                  </li>
+                  <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
+                </ul>
+                <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
+              </section>
+              <section class="log-group">
+                <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+                <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
+              </section>
           </article>
         </div>
 
         <nav class="logs-nav" aria-label="Versions">
           <p class="logs-nav__title">Versions</p>
           <ul>
-            <li><a class="is-current" href="./"><span>0.18.0</span><span class="pill">Latest</span></a></li>
+            <li><a class="is-current" href="./"><span>0.19.0</span><span class="pill">Latest</span></a></li>
+            <li><a href="0/18/0/"><span>0.18.0</span></a></li>
             <li><a href="0/17/0/"><span>0.17.0</span></a></li>
             <li><a href="0/16/0/"><span>0.16.0</span></a></li>
             <li><a href="0/15/0/"><span>0.15.0</span></a></li>

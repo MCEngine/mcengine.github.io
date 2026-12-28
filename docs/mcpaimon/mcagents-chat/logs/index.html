@@ -36,21 +36,31 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.17.1</span>
+          <span class="log-entry__version">0.18.0</span>
           <span class="badge badge--ok">Latest</span>
           <span class="log-entry__date">2026-12-28</span>
         </div>
-        <p>Players are told only about the commands they may use.</p>
+        <p>MCAgentsChat keeps an event log and an audit log.</p>
         <section class="log-group">
-          <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+          <h3><span class="log-tag log-tag--new">Added</span></h3>
           <ul>
-            <li>The server no longer prints the operator commands of MCAgentsChat to every player: the usage lines of its commands name no subcommand.</li>
-            <li><code>/mcagentschat help</code> names the commands of MCAgents only to someone who may use them.</li>
+            <li><code>/mcagentschat log events</code> shows what happened, and <code>/mcagentschat log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcpaimon.mcagentschat.command.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/mcagentschat ask</code>.</li>
+            <li>Entries of MCAgentsChat itself:
+              <ul>
+                <li><code>chat.opened</code>: A conversation started, and about which plugin.</li>
+                <li><code>chat.answered</code>: The AI answered: the model and the tokens, never what was said.</li>
+                <li><code>chat.ended</code>: A conversation ended, with its tokens.</li>
+                <li><code>chat.released</code>: The player left the server, and the conversation waits for them.</li>
+                <li><code>chat.restored</code>: The conversation went on after a join or on another server.</li>
+              </ul>
+            </li>
+            <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
           </ul>
+          <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-          <p>Stop the server, replace the jar and start it. Permissions you set stay as they are. Update MCLibs to 0.13.1 too, which answers <code>help</code> for commands that have no help of their own.</p>
+          <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
         </section>
       </article>
 
