@@ -10,6 +10,7 @@ updated: 2026-12-28
 
 ## 2026
 
+- 2026-12-28: [[2026-12-28-log-releases|Log Releases]]
 - 2026-12-28: [[2026-12-28-command-visibility-releases|Command Visibility Releases]]
 - 2026-12-27: [[2026-12-27-server-type-releases|Server Type Releases]]
 - 2026-12-27: [[2026-12-27-analytics-releases|Analytics Releases]]

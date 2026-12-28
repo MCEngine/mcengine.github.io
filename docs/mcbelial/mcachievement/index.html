@@ -30,11 +30,11 @@
       <h1>MCAchievement</h1>
       <p class="lead">MCAchievement keeps the achievements of your server. You define them in the settings, and other plugins or an AI agent award them.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.12.2</span>
+        <span class="badge">v0.13.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.9.0+</span>
+        <span class="badge">Needs MCLibs 0.14.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
@@ -65,11 +65,19 @@
       <p>MCAchievement has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcbelial.mcachievement.command.settings</code>, tell the AI what to change, such as "give the explorer achievement 20 points". The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 
+    <section class="panel" id="log">
+      <h2 class="section-title">Event and audit log</h2>
+      <p>MCAchievement writes what happens to the <a href="../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/mcachievement log events</code> shows it, and <code>/mcachievement log audit</code> shows who changed what. Both need <code>mcbelial.mcachievement.command.log</code>, which operators have. Commands, menus, AI tools, settings and warnings are recorded in every plugin. These entries are only in MCAchievement:</p>
+      <ul>
+        <li><code>achievement.unlocked</code> (event): A player unlocked an achievement, and which one.</li>
+      </ul>
+    </section>
+
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCAchievement-0.12.2.jar</code> from the
+      <p>Download <code>MCAchievement-0.13.0.jar</code> from the
         <a href="https://github.com/MCBelial/mcachievement/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.14.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         MCAchievement uses SQLite, a file in its own folder, so nothing has to be set up.</p>
     </section>
 

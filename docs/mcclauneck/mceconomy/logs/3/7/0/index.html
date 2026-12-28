@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCEconomy 3.7.0 — change log — MCClauneck</title>
+  <meta name="description" content="What changed in version 3.7.0 of MCEconomy.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcclauneck";
+    window.PAGE_SECTION = "mceconomy";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcclauneck/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcclauneck/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="container stack">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../../../../">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../../">MCEconomy</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../">Change log</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">3.7.0</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">MCEconomy · permalink</span>
+        <h1>Version 3.7.0</h1>
+        <p class="lead">MCEconomy keeps an event log and an audit log.</p>
+      </section>
+
+      <div class="logs-layout">
+        <div class="logs-main">
+          <article class="log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">3.7.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2026-12-28</span>
+            </div>
+            <p>MCEconomy keeps an event log and an audit log.</p>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <ul>
+                <li><code>/mceconomy log events</code> shows what happened, and <code>/mceconomy log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcclauneck.mceconomy.command.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/mceconomy ask</code>.</li>
+                <li>Entries of MCEconomy itself:
+                  <ul>
+                    <li><code>balance.changed</code>: A balance went up or down: the scope, the currency, the amount, the new balance and what it was for. A transfer writes one entry for each of the two players.</li>
+                    <li><code>transaction.noted</code>: A plugin noted a transaction without moving money.</li>
+                    <li><code>currency.saved</code>: A currency was created or changed.</li>
+                    <li><code>account.created</code>: A player got a wallet.</li>
+                  </ul>
+                </li>
+                <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
+              </ul>
+              <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
+            </section>
+          </article>
+        </div>
+
+        <aside class="logs-nav" aria-label="Versions">
+          <h2>Versions</h2>
+          <ul>
+            <li class="is-current"><a href="./">3.7.0 <span class="pill">Latest</span></a></li>
+            <li><a href="../../../3/6/2/">3.6.2</a></li>
+            <li><a href="../../../3/6/1/">3.6.1</a></li>
+            <li><a href="../../../3/6/0/">3.6.0</a></li>
+            <li><a href="../../../3/5/1/">3.5.1</a></li>
+            <li><a href="../../../3/5/0/">3.5.0</a></li>
+            <li><a href="../../../3/4/0/">3.4.0</a></li>
+            <li><a href="../../../3/3/1/">3.3.1</a></li>
+            <li><a href="../../../3/3/0/">3.3.0</a></li>
+            <li><a href="../../../3/2/0/">3.2.0</a></li>
+            <li><a href="../../../3/1/0/">3.1.0</a></li>
+            <li><a href="../../../3/0/1/">3.0.1</a></li>
+            <li><a href="../../../3/0/0/">3.0.0</a></li>
+            <li><a href="../../../1/1/0/">1.1.0</a></li>
+            <li><a href="../../../1/0/0/">1.0.0</a></li>
+          </ul>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

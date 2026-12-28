@@ -28,7 +28,7 @@
         MCAgents is the MCPaimon core plugin. It gives a server one way to reach an AI
         provider, one registry of safe, permission-aware tools, and one place API keys
         live — then hands all of that to the plugins built on top of it. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.12.0 or newer on the same server.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.14.0 or newer on the same server.
       </p>
       <div class="btn-row">
         <a class="btn btn--primary" href="https://github.com/MCPaimon/mcagents" target="_blank" rel="noopener">View on GitHub</a>
@@ -280,6 +280,22 @@
       <h2 class="section-title">Ask the AI, and change the settings</h2>
       <p><code>/agents ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/agents chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCAgents that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.16.0, or newer.</p>
       <p>MCAgents has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcpaimon.mcagents.command.settings</code>, tell the AI what to change. The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
+    </section>
+
+    <section class="panel" id="log">
+      <h2 class="section-title">Event and audit log</h2>
+      <p>MCAgents writes what happens to the <a href="../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/agents log events</code> shows it, and <code>/agents log audit</code> shows who changed what. Both need <code>mcpaimon.mcagents.command.log</code>, which operators have. Commands, menus, AI tools, settings and warnings are recorded in every plugin. These entries are only in MCAgents:</p>
+      <ul>
+        <li><code>conversation.saved</code> (event): An exchange with the AI was saved: the model and the tokens, never what was said.</li>
+        <li><code>key.saved</code> (audit): A player or the server got an API key. The key is never written.</li>
+        <li><code>key.removed</code> (audit): A key was removed.</li>
+        <li><code>model.added</code> (audit): A model was added to the list.</li>
+        <li><code>model.selected</code> (audit): A player chose a model.</li>
+        <li><code>mode.changed</code> (audit): A player chose another agent mode.</li>
+        <li><code>limit.changed</code> (audit): A limit of a player changed.</li>
+        <li><code>prompt.saved</code> (audit): A prompt was saved: its id, never its text.</li>
+        <li><code>prompt.tools_changed</code> (audit): The tools of a saved prompt changed.</li>
+      </ul>
     </section>
 
     <section class="panel" id="modules">

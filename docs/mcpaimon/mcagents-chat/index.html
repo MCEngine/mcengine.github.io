@@ -45,7 +45,7 @@
     <section>
       <div class="notice">
         MCAgentsChat <strong>requires <a href="../mcagents/">MCAgents</a> 10.1.0 and
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.13.0</strong>, or newer. MCAgents
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.14.0</strong>, or newer. MCAgents
         is the core provider — it holds the API keys, the models, and the tools —
         and this plugin is the way a player reaches it. The server does not start it
         without both of them.
@@ -242,6 +242,18 @@
     <section class="panel" id="settings">
       <h2 class="section-title">Change the settings</h2>
       <p>MCAgentsChat has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database. Operators, and players with <code>mcpaimon.mcagentschat.command.settings</code>, tell the AI what to change with <code>/mcagentschat ask</code> or <code>/mcagentschat chat</code>. The AI never sees a password, token or key.</p>
+    </section>
+
+    <section class="panel" id="log">
+      <h2 class="section-title">Event and audit log</h2>
+      <p>MCAgentsChat writes what happens to the <a href="../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/mcagentschat log events</code> shows it, and <code>/mcagentschat log audit</code> shows who changed what. Both need <code>mcpaimon.mcagentschat.command.log</code>, which operators have. Commands, menus, AI tools, settings and warnings are recorded in every plugin. These entries are only in MCAgentsChat:</p>
+      <ul>
+        <li><code>chat.opened</code> (event): A conversation started, and about which plugin.</li>
+        <li><code>chat.answered</code> (event): The AI answered: the model and the tokens, never what was said.</li>
+        <li><code>chat.ended</code> (event): A conversation ended, with its tokens.</li>
+        <li><code>chat.released</code> (event): The player left the server, and the conversation waits for them.</li>
+        <li><code>chat.restored</code> (event): The conversation went on after a join or on another server.</li>
+      </ul>
     </section>
 
     <section class="panel" id="modules">

@@ -35,7 +35,7 @@
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
         <span class="badge badge--accent">Own database</span>
-        <span class="badge">Requires MCLibs 0.13.0+ and MCIdentity 7.0.0+</span>
+        <span class="badge">Requires MCLibs 0.14.0+ and MCIdentity 7.0.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Agent skills</a>
@@ -311,7 +311,7 @@
           <tbody>
             <tr><td>Java 25 or newer</td><td>Matches the core plugin.</td></tr>
             <tr><td>SpigotMC, PaperMC, or Folia</td><td>Minecraft 26.3 or 26.4. Folia has no 26.4 version yet. One universal jar; the server type is detected at startup.</td></tr>
-            <tr><td><strong>MCLibs 0.13.0 or newer</strong></td><td>Hard dependency. It holds the code every plugin of the family shares.</td></tr>
+            <tr><td><strong>MCLibs 0.14.0 or newer</strong></td><td>Hard dependency. It holds the code every plugin of the family shares.</td></tr>
             <tr><td><strong>MCIdentity 7.0.0 or newer</strong></td><td>Hard dependency. It says which profession a player wears. On an older core the add-on logs an error and switches itself off.</td></tr>
             <tr><td>MythicMobs</td><td>Optional. It owns and runs every skill, so nothing can be cast without it.</td></tr>
             <tr><td>A database</td><td>Optional in practice: SQLite is the default and needs no setup.</td></tr>
@@ -413,6 +413,16 @@
       <h2 class="section-title">Ask the AI, and change the settings</h2>
       <p><code>/skill ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/skill chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCIdentitySkills that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>
       <p>MCIdentitySkills has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcoriax.mcidentity.skill.command.settings</code>, tell the AI what to change, such as "keep the equipped skills in MySQL". The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
+    </section>
+
+    <section class="panel" id="log">
+      <h2 class="section-title">Event and audit log</h2>
+      <p>MCIdentitySkills writes what happens to the <a href="../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/skill log events</code> shows it, and <code>/skill log audit</code> shows who changed what. Both need <code>mcoriax.mcidentity.skill.command.log</code>, which operators have. Commands, menus, AI tools, settings and warnings are recorded in every plugin. These entries are only in MCIdentitySkills:</p>
+      <ul>
+        <li><code>skill.used</code> (event): A player used a skill, and whether it was cast, refused, cancelled by another plugin or failed. A click during the cooldown is not written.</li>
+        <li><code>skill.equipped</code> (event): A skill went into a slot, or why it did not.</li>
+        <li><code>skill.given</code> (audit): A skill item was given to a player.</li>
+      </ul>
     </section>
 
     <section class="panel" id="modules">

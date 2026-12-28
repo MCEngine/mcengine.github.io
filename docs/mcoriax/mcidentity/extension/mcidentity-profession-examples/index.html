@@ -30,11 +30,11 @@
         <a class="btn" href="LICENSE/">License</a>
       </div>
       <div class="btn-row" style="margin-top:1rem">
-        <span class="badge badge--accent">v0.7.1</span>
+        <span class="badge badge--accent">v0.8.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Requires MCLibs 0.10.0+ and MCIdentity 8.0.0+</span>
+        <span class="badge">Requires MCLibs 0.14.0+ and MCIdentity 8.0.0+</span>
       </div>
     </section>
     <section class="section">
@@ -131,9 +131,17 @@
       <h2 class="section-title">Ask the AI</h2>
       <p><code>/mcidentityprofessionexamples ask &lt;text&gt;</code> asks the AI one question, and <code>/mcidentityprofessionexamples chat</code> starts a conversation that you end with <code>exit</code>. Both need <a href="../../../../mcpaimon/mcagents/">MCAgents</a> and <a href="../../../../mcpaimon/mcagents-chat/">MCAgentsChat</a>. The AI can change the professions of the add-on for operators.</p>
     </section>
+    <section class="panel" id="log">
+      <h2 class="section-title">Event and audit log</h2>
+      <p>MCIdentityProfessionExamples writes what happens to the <a href="../../../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/mcidentityprofessionexamples log events</code> shows it, and <code>/mcidentityprofessionexamples log audit</code> shows who changed what. Both need <code>mcoriax.mcidentityprofessionexamples.command.log</code>, which operators have. Commands, menus, AI tools, settings and warnings are recorded in every plugin. These entries are only in MCIdentityProfessionExamples:</p>
+      <ul>
+        <li><code>professions.registered</code> (event): How many professions the add-on handed to MCIdentity at the start.</li>
+      </ul>
+    </section>
+
     <section class="section panel" id="install">
       <h2>Install</h2>
-      <ol><li>Put <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.10.0 or newer, <a href="../../installation/">MCIdentity</a> 8.0.0 or newer and this jar in the plugins folder of your server.</li><li>Restart the server. The profession list of MCIdentity now shows all of them.</li></ol>
+      <ol><li>Put <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.14.0 or newer, <a href="../../installation/">MCIdentity</a> 8.0.0 or newer and this jar in the plugins folder of your server.</li><li>Restart the server. The profession list of MCIdentity now shows all of them.</li></ol>
     </section>
     <section class="section panel" id="change">
       <h2>Change them</h2>

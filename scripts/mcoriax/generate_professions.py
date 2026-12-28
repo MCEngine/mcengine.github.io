@@ -23,7 +23,7 @@ ORG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
                    "docs", "mcoriax")
 CORE = os.path.join(ORG, "mcidentity", "profession")
 ADDON = os.path.join(ORG, "mcidentity", "extension", "mcidentity-profession-examples")
-VERSION = "0.7.1"
+VERSION = "0.8.0"
 SCOPE = "mcoriax/mcidentity"
 STAT_ORDER = ["energy", "health", "food", "strength", "defense",
               "wisdom", "luck", "agility", "resilience"]
@@ -695,7 +695,7 @@ def addon_page():
     body.append('        <span class="badge badge--ok">SpigotMC</span>')
     body.append('        <span class="badge badge--ok">PaperMC</span>')
     body.append('        <span class="badge badge--ok">Folia</span>')
-    body.append('        <span class="badge">Requires MCLibs 0.10.0+ and MCIdentity 8.0.0+</span>')
+    body.append('        <span class="badge">Requires MCLibs 0.14.0+ and MCIdentity 8.0.0+</span>')
     body.append('      </div>')
     body.append('    </section>')
     body.append('    <section class="section">')
@@ -709,10 +709,18 @@ def addon_page():
     body.append('      <h2 class="section-title">Ask the AI</h2>')
     body.append('      <p><code>/mcidentityprofessionexamples ask &lt;text&gt;</code> asks the AI one question, and <code>/mcidentityprofessionexamples chat</code> starts a conversation that you end with <code>exit</code>. Both need <a href="../../../../mcpaimon/mcagents/">MCAgents</a> and <a href="../../../../mcpaimon/mcagents-chat/">MCAgentsChat</a>. The AI can change the professions of the add-on for operators.</p>')
     body.append('    </section>')
+    body.append("""    <section class="panel" id="log">
+      <h2 class="section-title">Event and audit log</h2>
+      <p>MCIdentityProfessionExamples writes what happens to the <a href="../../../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/mcidentityprofessionexamples log events</code> shows it, and <code>/mcidentityprofessionexamples log audit</code> shows who changed what. Both need <code>mcoriax.mcidentityprofessionexamples.command.log</code>, which operators have. Commands, menus, AI tools, settings and warnings are recorded in every plugin. These entries are only in MCIdentityProfessionExamples:</p>
+      <ul>
+        <li><code>professions.registered</code> (event): How many professions the add-on handed to MCIdentity at the start.</li>
+      </ul>
+    </section>
+""")
     body.append('    <section class="section panel" id="install">')
     body.append('      <h2>Install</h2>')
     body.append('      <ol>'
-                '<li>Put <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.10.0 or newer, <a href="../../installation/">MCIdentity</a> '
+                '<li>Put <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.14.0 or newer, <a href="../../installation/">MCIdentity</a> '
                 '8.0.0 or newer and this jar in the plugins folder of your server.</li>'
                 '<li>Restart the server. The profession list of MCIdentity now shows all of them.</li>'
                 '</ol>')

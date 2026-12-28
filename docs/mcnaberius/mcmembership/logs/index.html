@@ -36,28 +36,36 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">4.5.2</span>
+            <span class="log-entry__version">4.6.0</span>
             <span class="badge badge--ok">Latest</span>
             <span class="log-entry__date">2026-12-28</span>
           </div>
-          <p>Players are told only about the commands they may use.</p>
+          <p>MCMembership keeps an event log and an audit log.</p>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
             <ul>
-              <li>The server no longer prints the operator commands of MCMembership to every player: the usage line of <code>/membership</code> only points to <code>/membership help</code>, which lists what the reader may use.</li>
-              <li><code>/membership help</code> lists the commands you may use, in the console too.</li>
+              <li><code>/membership log events</code> shows what happened, and <code>/membership log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcnaberius.mcmembership.command.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/membership ask</code>.</li>
+              <li>Entries of MCMembership itself:
+                <ul>
+                  <li><code>membership.given</code>: A membership was given or its end changed: the membership and when it ends.</li>
+                  <li><code>membership.revoked</code>: A membership was taken away.</li>
+                </ul>
+              </li>
+              <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
             </ul>
+            <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Stop the server, replace the jar and start it. Permissions you set stay as they are. Update MCLibs to 0.13.1 too, which answers <code>help</code> for commands that have no help of their own.</p>
+            <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">4.5.2 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">4.6.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="4/5/2/">4.5.2</a></li>
           <li><a href="4/5/1/">4.5.1</a></li>
           <li><a href="4/5/0/">4.5.0</a></li>
           <li><a href="4/4/1/">4.4.1</a></li>

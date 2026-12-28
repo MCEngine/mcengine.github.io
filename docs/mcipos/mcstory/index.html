@@ -30,11 +30,11 @@
       <h1>MCStory</h1>
       <p class="lead">MCStory is the historian of the server. It gathers what happens, lets an AI agent turn it into stories and achievements, and keeps them.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.13.1</span>
+        <span class="badge">v0.14.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.9.0+</span>
+        <span class="badge">Needs MCLibs 0.14.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
@@ -75,11 +75,21 @@
       <p>MCStory has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database, which all servers of a network can share. Operators, and players with <code>mcipos.mcstory.command.settings</code>, tell the AI what to change, such as "stop writing stories about deaths". The AI never sees a password, token or key: you type it in the chat, and it is stored encrypted.</p>
     </section>
 
+    <section class="panel" id="log">
+      <h2 class="section-title">Event and audit log</h2>
+      <p>MCStory writes what happens to the <a href="../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/story log events</code> shows it, and <code>/story log audit</code> shows who changed what. Both need <code>mcipos.mcstory.command.log</code>, which operators have. Commands, menus, AI tools, settings and warnings are recorded in every plugin. These entries are only in MCStory:</p>
+      <ul>
+        <li><code>story.written</code> (event): A story was saved: its id, title, writer and length, never its text.</li>
+        <li><code>achievement.awarded</code> (event): A player was awarded an achievement, or had it already.</li>
+        <li><code>story.changed</code> (audit): A story was changed.</li>
+      </ul>
+    </section>
+
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCStory-0.13.1.jar</code> from the
+      <p>Download <code>MCStory-0.14.0.jar</code> from the
         <a href="https://github.com/MCIpos/mcstory/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.9.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.14.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         MCStory uses SQLite, a file in its own folder, so nothing has to be set up.</p>
     </section>
 

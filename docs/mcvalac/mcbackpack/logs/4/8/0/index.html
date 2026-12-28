@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCBackpack change log 4.8.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCBackpack.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcvalac";
+    window.PAGE_SECTION = "mcbackpack";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCBackpack</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">4.8.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 4.8.0</h1>
+      <p class="lead">MCBackpack keeps an event log and an audit log.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">4.8.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-28</span>
+          </div>
+          <p>MCBackpack keeps an event log and an audit log.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li><code>/bp log events</code> shows what happened, and <code>/bp log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcbackpack.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/bp ask</code>.</li>
+              <li>Entries of MCBackpack itself:
+                <ul>
+                  <li><code>backpack.created</code>: A backpack was made: its id, size and owner.</li>
+                  <li><code>backpack.claimed</code>: A player took over a backpack without an owner.</li>
+                  <li><code>backpack.opened</code>: A backpack was opened, or was open on another server.</li>
+                  <li><code>backpack.stored</code>: The items were stored. Which items is never written.</li>
+                  <li><code>backpack.texture_changed</code>: A backpack got another texture.</li>
+                  <li><code>backpack.password_set</code>: A backpack got a password. The password is never written.</li>
+                  <li><code>backpack.password_tried</code>: Someone typed a password, and whether it was right.</li>
+                  <li><code>backpack.password_removed</code>: The password was removed.</li>
+                </ul>
+              </li>
+              <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
+            </ul>
+            <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">4.8.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../4/7/0/">4.7.0</a></li>
+          <li><a href="../../../4/6/0/">4.6.0</a></li>
+          <li><a href="../../../4/5/0/">4.5.0</a></li>
+          <li><a href="../../../4/4/0/">4.4.0</a></li>
+          <li><a href="../../../4/3/0/">4.3.0</a></li>
+          <li><a href="../../../4/2/1/">4.2.1</a></li>
+          <li><a href="../../../4/2/0/">4.2.0</a></li>
+          <li><a href="../../../4/1/0/">4.1.0</a></li>
+          <li><a href="../../../4/0/0/">4.0.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

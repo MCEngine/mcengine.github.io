@@ -30,11 +30,11 @@
       <h1>MCPackage</h1>
       <p class="lead">MCPackage finds plugins, checks their versions, resolves what they depend on and downloads them, by command or through an AI agent.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.22.1</span>
+        <span class="badge">v0.23.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.13.0+</span>
+        <span class="badge">Needs MCLibs 0.14.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
@@ -79,11 +79,24 @@
       <p>Tokens of GitHub, GitLab, Modrinth and Hangar are set once for all plugins with <code>/mclibs token set &lt;platform&gt; global</code>. A token for one project wins over the global one, and it counts without a restart.</p>
     </section>
 
+    <section class="panel" id="log">
+      <h2 class="section-title">Event and audit log</h2>
+      <p>MCPackage writes what happens to the <a href="../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/mcpackage log events</code> shows it, and <code>/mcpackage log audit</code> shows who changed what. Both need <code>mcseere.mcpackage.log</code>, which operators have. Commands, menus, AI tools, settings and warnings are recorded in every plugin. These entries are only in MCPackage:</p>
+      <ul>
+        <li><code>updates.checked</code> (event): A check for updates ended: how many plugins were checked, updated, available, failed or not known.</li>
+        <li><code>package.updated</code> (audit): An update was staged or failed: the version before and after, and why it failed.</li>
+        <li><code>package.installed</code> (audit): A plugin was installed, skipped or failed: the platform, the project, the version and the file.</li>
+        <li><code>package.uninstalled</code> (audit): A plugin was removed, or why not.</li>
+        <li><code>package.recorded</code> (audit): A jar in the folder was recorded.</li>
+        <li><code>version.saved</code> (audit): A person or the AI told the version of a plugin.</li>
+      </ul>
+    </section>
+
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCPackage-0.22.1.jar</code> from the
+      <p>Download <code>MCPackage-0.23.0.jar</code> from the
         <a href="https://github.com/MCSeere/mcpackage/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.13.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.14.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         Nothing has to be set up.</p>
     </section>
 
