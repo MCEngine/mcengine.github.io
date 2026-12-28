@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the documentation site repository, including documented orgs, build and test health, and hosting, as last verified.
 tags:
   - agents/state
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # Project Status
@@ -25,7 +25,7 @@ updated: 2026-12-26
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
 | Local preview | `python3 -m http.server 8000 --directory docs` | pages load, no console error | 2026-12-26 |
-| Links | `python3 scripts/check_links.py` | 0 problems | 2026-12-26 |
+| Links | `python3 scripts/check_links.py` | 0 problems | 2026-12-28 |
 
 ## Versions and Environment
 
@@ -33,6 +33,7 @@ updated: 2026-12-26
 
 ## Last Change
 
+- [[2026-12-28-command-visibility-releases|Command Visibility Releases]]
 - [[2026-12-27-server-type-releases|Server Type Releases]]
 - [[2026-12-27-analytics-releases|Analytics Releases]]
 - [[2026-12-26-data-integrity-releases|Data Integrity Releases]]

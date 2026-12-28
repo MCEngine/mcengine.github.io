@@ -36,7 +36,7 @@
           define. A player may own many passes, keeps exactly one active, and can buy its levels
           with a currency from MCEconomy.</p>
         <div class="chip-row" style="margin-top:1.2rem">
-          <span class="chip">Version 0.17.0</span>
+          <span class="chip">Version 0.18.0</span>
           <span class="chip">Requires MCLibs 0.9.0 or newer</span>
           <span class="chip">SpigotMC, PaperMC, Folia</span>
           <span class="chip">Minecraft 26.3 and 26.4</span>
@@ -149,12 +149,12 @@
           <table>
             <thead><tr><th>Command</th><th>What it does</th><th>Permission</th></tr></thead>
             <tbody>
-              <tr><td><code>/mcpass gui</code></td><td>Opens your passes.</td><td>none</td></tr>
-              <tr><td><code>/mcpass get &lt;pass&gt;</code></td><td>Gives you the activation head of a pass you own. It works only for you.</td><td>none</td></tr>
-              <tr><td><code>/mcpass list</code></td><td>Lists your passes.</td><td>none</td></tr>
-              <tr><td><code>/mcpass active</code></td><td>Shows your active pass and its points.</td><td>none</td></tr>
-              <tr><td><code>/mcpass level</code></td><td>Shows the active pass's level, its cap and the next price.</td><td>none</td></tr>
-              <tr><td><code>/mcpass unlock</code></td><td>Buys the next level of the active pass.</td><td>none</td></tr>
+              <tr><td><code>/mcpass gui</code></td><td>Opens your passes.</td><td><code>mcpass.gui</code></td></tr>
+              <tr><td><code>/mcpass get &lt;pass&gt;</code></td><td>Gives you the activation head of a pass you own. It works only for you.</td><td><code>mcpass.get</code></td></tr>
+              <tr><td><code>/mcpass list</code></td><td>Lists your passes.</td><td><code>mcpass.list</code></td></tr>
+              <tr><td><code>/mcpass active</code></td><td>Shows your active pass and its points.</td><td><code>mcpass.active</code></td></tr>
+              <tr><td><code>/mcpass level</code></td><td>Shows the active pass's level, its cap and the next price.</td><td><code>mcpass.level</code></td></tr>
+              <tr><td><code>/mcpass unlock</code></td><td>Buys the next level of the active pass.</td><td><code>mcpass.unlock</code></td></tr>
               <tr><td><code>/mcpass create &lt;pass&gt; [texture]</code></td><td>Creates a pass.</td><td><code>mcpass.create</code></td></tr>
               <tr><td><code>/mcpass editor [pass]</code></td><td>Opens the editor. Naming a new pass creates it.</td><td><code>mcpass.editor</code>, and <code>mcpass.create</code> for a new pass</td></tr>
               <tr><td><code>/mcpass give &lt;pass&gt; [player]</code></td><td>Gives an activation head.</td><td><code>mcpass.admin</code></td></tr>
@@ -165,7 +165,7 @@
           </table>
         </div>
         <p>The plugin makes the same check once after every server start and writes the result to the server log.</p>
-        <p style="margin-top:1rem">The three permissions are for operators by default.</p>
+        <p style="margin-top:1rem">Everyone has the first six permissions by default. The others are for operators. <code>/mcpass help</code> and tab completion show you only the commands you may use.</p>
       </section>
 
       <section id="storage" class="section doc-section">

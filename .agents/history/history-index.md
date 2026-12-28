@@ -3,13 +3,14 @@ name: History Index
 description: Reverse-chronological index of all change records for this repository.
 tags:
   - agents/history
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # History Index
 
 ## 2026
 
+- 2026-12-28: [[2026-12-28-command-visibility-releases|Command Visibility Releases]]
 - 2026-12-27: [[2026-12-27-server-type-releases|Server Type Releases]]
 - 2026-12-27: [[2026-12-27-analytics-releases|Analytics Releases]]
 - 2026-12-26: [[2026-12-26-data-integrity-releases|Data Integrity Releases]]

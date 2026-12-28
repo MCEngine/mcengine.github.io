@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCBackpack change log 4.7.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCBackpack.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcvalac";
+    window.PAGE_SECTION = "mcbackpack";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCBackpack</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">4.7.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 4.7.0</h1>
+      <p class="lead">Players are told only about the commands they may use.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+          <div class="log-entry__head">
+            <span class="log-entry__version">4.7.0</span>
+            <span class="badge badge--ok">Latest</span>
+            <span class="log-entry__date">2026-12-28</span>
+          </div>
+          <p>Players are told only about the commands they may use.</p>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <ul>
+              <li>The password commands have permissions: <code>mcbackpack.setpwd</code>, <code>mcbackpack.changepwd</code> and <code>mcbackpack.deletepwd</code>. Everyone has them, so nothing changes until you take one away.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+            <ul>
+              <li>The server no longer prints the operator commands of MCBackpack to every player: the usage line of <code>/bp</code> only points to <code>/bp help</code>, which lists what the reader may use.</li>
+              <li>The server hides <code>/bp</code> from a player who has none of its permissions.</li>
+              <li>Tab completion offers no arguments of a subcommand the player may not use, and <code>/bp setpwd</code> suggests <code>changepwd</code> and <code>deletepwd</code> only to someone who may use them.</li>
+            </ul>
+          </section>
+          <section class="log-group">
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Stop the server, replace the jar and start it. Permissions you set stay as they are. Update MCLibs to 0.13.1 too, which answers <code>help</code> for commands that have no help of their own.</p>
+          </section>
+        </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">4.7.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../4/6/0/">4.6.0</a></li>
+          <li><a href="../../../4/5/0/">4.5.0</a></li>
+          <li><a href="../../../4/4/0/">4.4.0</a></li>
+          <li><a href="../../../4/3/0/">4.3.0</a></li>
+          <li><a href="../../../4/2/1/">4.2.1</a></li>
+          <li><a href="../../../4/2/0/">4.2.0</a></li>
+          <li><a href="../../../4/1/0/">4.1.0</a></li>
+          <li><a href="../../../4/0/0/">4.0.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

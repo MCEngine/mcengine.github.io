@@ -30,7 +30,7 @@
       <h1>MCLibs</h1>
       <p class="lead">MCLibs holds the code that MCEngine family plugins share, as one server plugin for SpigotMC, PaperMC and Folia. Install it once and every plugin that needs it uses the same copy.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.13.0</span>
+        <span class="badge">v0.13.1</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -55,7 +55,7 @@
     <section class="panel">
       <h2 class="section-title">Install</h2>
       <ol>
-        <li>Download <code>MCLibs-0.13.0.jar</code> from the
+        <li>Download <code>MCLibs-0.13.1.jar</code> from the
           <a href="https://github.com/MCEngine/mclibs/releases" target="_blank" rel="noopener">GitHub releases</a>.</li>
         <li>Put it in <code>plugins/</code>, beside the plugins that ask for it.</li>
         <li>Restart the server. The first start needs internet access, because the server downloads the libraries then.</li>
@@ -82,6 +82,7 @@
       <h2 class="section-title">Check for a newer version</h2>
       <p>Every plugin of the family tells you when a newer version of it exists. It looks at the tags of its own repository once after every server start and writes the result to the server log. A command ending in <code>version check</code>, such as <code>/mclibs version check</code>, makes the same check at any time.</p>
       <p>Each command has its own permission node, for operators by default. The one of MCLibs is <code>mcengine.mclibs.command.version</code>. Nothing is downloaded or installed: you update the plugin yourself.</p>
+      <p>A player is told only about the commands that player may use, in the help of a plugin and in tab completion. A plugin without a help command of its own gets one from MCLibs 0.13.1.</p>
       <p>A public repository needs no token. For a private repository, set a token with <code>/mclibs token set github global</code>. Without one, the check uses the environment variable <code>GITHUB_TOKEN</code>, or <code>GITLAB_TOKEN</code> for GitLab.</p>
     </section>
 
@@ -99,7 +100,7 @@
 
     <section class="panel">
       <h2 class="section-title">Compatibility</h2>
-      <p>MCLibs 0.13.0 supports Minecraft 26.3 and 26.4 on SpigotMC and PaperMC, and 26.3 on Folia, which has no 26.4 version yet.</p>
+      <p>MCLibs 0.13.1 supports Minecraft 26.3 and 26.4 on SpigotMC and PaperMC, and 26.3 on Folia, which has no 26.4 version yet.</p>
       <p>Many plugins share one MCLibs jar, so a public type or method is removed or changed only in a new major version. While the version starts with 0, a new minor version counts as major.</p>
     </section>
 
