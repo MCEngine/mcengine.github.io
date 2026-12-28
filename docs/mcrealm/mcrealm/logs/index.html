@@ -36,39 +36,30 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.17.0</span>
+            <span class="log-entry__version">0.17.1</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-27</span>
+            <span class="log-entry__date">2026-12-28</span>
           </div>
-          <p>The analytics now show which server software the network runs, such as Spigot, Paper or Folia, and how much players play on each.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
-            <ul>
-              <li><code>/mcrealm analytics servertypes [range]</code>: for each server type its servers, players, visits, most players at once and time played, the most played first. It needs the permission <code>mcrealm.mcrealm.analytics.view</code>, like the other reports.</li>
-              <li>The setting <code>analytics.server_type</code> gives a server a type of your own. Left empty, the server uses the name its software gives itself, so other software shows up without an update.</li>
-              <li><strong>For developers:</strong> <code>serverTypes</code> of <code>MCRealmProvider</code> returns the same report.</li>
-            </ul>
-          </section>
+          <p>Players are told only about the commands they may use.</p>
           <section class="log-group">
             <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
             <ul>
-              <li><code>/mcrealm analytics top</code> shows the names of servers. It showed their ids until another report had read the names.</li>
+              <li>The server no longer prints the operator commands of MCRealm to every player: the usage line of <code>/mcrealm</code> only points to <code>/mcrealm help</code>, which lists what the reader may use.</li>
+              <li>The server hides <code>/mcrealm</code> from a player who has none of its permissions.</li>
+              <li>The usage, help and tab completion of <code>/mcrealm world</code>, <code>universe</code> and <code>personal</code> name only the actions you may use.</li>
             </ul>
           </section>
           <section class="log-group">
             <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <ul>
-              <li>With <code>database.type: central</code>, update the central server to 1.7.0 first.</li>
-              <li>One new table or collection is made at the start, <code>realm_activity_server_type</code>. Visits from before the update count for the type a server has at its first start with this version.</li>
-              <li>To go back, start 0.16.0 on the same database. It ignores the new table.</li>
-            </ul>
+            <p>Stop the server, replace the jar and start it. Permissions you set stay as they are. Update MCLibs to 0.13.1 too, which answers <code>help</code> for commands that have no help of their own. A player who has only grants for one realm or world needs one general permission to see <code>/mcrealm</code>, see Permissions.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.17.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.17.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/17/0/">0.17.0</a></li>
           <li><a href="0/16/0/">0.16.0</a></li>
           <li><a href="0/15/0/">0.15.0</a></li>
           <li><a href="0/14/0/">0.14.0</a></li>

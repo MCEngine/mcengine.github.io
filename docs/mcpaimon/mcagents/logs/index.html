@@ -36,16 +36,22 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">10.1.1</span>
+          <span class="log-entry__version">10.1.2</span>
           <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2026-12-26</span>
+          <span class="log-entry__date">2026-12-28</span>
         </div>
-        <p>MCAgents starts on a new server again.</p>
+        <p>Players are told only about the commands they may use.</p>
         <section class="log-group">
           <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
           <ul>
-            <li>With SQLite, the default storage, MCAgents stopped at the first start because the folder <code>plugins/MCAgents/</code> did not exist. MCAgents creates the folder now.</li>
+            <li>The server no longer prints the operator commands of MCAgents to every player: the usage line of <code>/agents</code> only points to <code>/agents help</code>, which lists what the reader may use.</li>
+            <li><code>/agents model</code> and <code>/agents provider</code> name <code>add</code> only to someone who may use it.</li>
+            <li>The message about a refused API key no longer names <code>/agents server token set</code>, which only operators can use.</li>
           </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+          <p>Stop the server, replace the jar and start it. Permissions you set stay as they are. Update MCLibs to 0.13.1 too, which answers <code>help</code> for commands that have no help of their own.</p>
         </section>
       </article>
 

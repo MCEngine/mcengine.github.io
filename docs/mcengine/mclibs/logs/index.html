@@ -37,38 +37,30 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.13.0</span>
+            <span class="log-entry__version">0.13.1</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-26</span>
+            <span class="log-entry__date">2026-12-28</span>
           </div>
-          <p>Only the folder of MCLibs holds files now, and all plugins share one table of tokens.</p>
+          <p>Players are told only about the commands they may use.</p>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
             <ul>
-              <li><code>/mclibs token set &lt;platform&gt; &lt;global|project&gt;</code> saves the token of GitHub, GitLab, Modrinth or another platform once for every plugin. MCLibs asks for the token after the command and stores it encrypted. <code>/mclibs token list</code> never shows one.</li>
-              <li><code>/mclibs files list|read|delete &lt;plugin&gt; [file]</code> shows the text files that plugins and their AI keep in the database.</li>
-              <li>For developers: <code>PlatformTokens.find</code> and <code>LocalData.files</code>.</li>
+              <li><code>/mclibs</code> and its groups <code>settings</code>, <code>token</code> and <code>files</code> list only the commands the reader may use, and <code>/mclibs</code> is hidden from a player who may use none.</li>
+              <li>The usage line of <code>/mclibs</code>, which the server prints to everyone, names no subcommand.</li>
+              <li><code>help</code> of a plugin that has no help of its own shows <code>version check</code> only to someone who may use it.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
-            <ul>
-              <li>The AI saves the text files of a plugin in <code>plugins/MCLibs/local.db</code>. No file appears in the folder of that plugin.</li>
-              <li>An old <code>config.yml</code> in the folder of a plugin is ignored, and the log says that you can delete it.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Removed</span></h3>
-            <ul>
-              <li><code>version_check.token</code>, in the <code>config.yml</code> of MCLibs and in the settings of every plugin. Set the token again with <code>/mclibs token set github global</code>.</li>
-            </ul>
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Stop the server, replace the jar and start it. Permissions you set stay as they are.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.13.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.13.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/13/0/">0.13.0</a></li>
           <li><a href="0/12/0/">0.12.0</a></li>
           <li><a href="0/11/0/">0.11.0</a></li>
           <li><a href="0/10/0/">0.10.0</a></li>

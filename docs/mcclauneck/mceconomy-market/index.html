@@ -128,9 +128,10 @@
         <div class="section__head"><h2>Commands and permission</h2></div>
         <div class="deflist">
           <div class="deflist__row"><div class="deflist__term">Open a market</div><div>The market command with a market name, and optionally a page. Every player can use it.</div></div>
-          <div class="deflist__row"><div class="deflist__term">Create a market</div><div>The market command with the create option and a new name. Refused if that name is taken.</div></div>
+          <div class="deflist__row"><div class="deflist__term">Create a market</div><div>The market command with the create option and a new name. Refused if that name is taken, or is <code>help</code>.</div></div>
           <div class="deflist__row"><div class="deflist__term">Edit a market</div><div>The market command with the edit option, a market name, and optionally a page.</div></div>
           <div class="deflist__row"><div class="deflist__term">Admin permission</div><div>Creating and editing need the market admin permission. Browsing, buying, and selling need nothing.</div></div>
+          <div class="deflist__row"><div class="deflist__term">Help</div><div><code>/market help</code> lists the commands you may use.</div></div>
           <div class="deflist__row"><div class="deflist__term">Suggestions</div><div>While typing, the command suggests existing market names. Admins also see the create and edit options.</div></div>
           <div class="deflist__row"><div class="deflist__term">Version check</div><div><code>/market version check</code> tells operators whether a newer version exists. It needs <code>mcclauneck.mceconomymarket.command.version</code>. The plugin makes the same check once after every server start and writes the result to the server log. The repository is private, so the check needs a GitHub token that may read it: set it once for all plugins with <code>/mclibs token set github global</code>, or use the environment variable <code>GITHUB_TOKEN</code>.</div></div>
         </div>

@@ -36,37 +36,28 @@
       <div class="logs-main">
         <article class="log-entry">
           <div class="log-entry__head">
-            <span class="log-entry__version">0.22.0</span>
+            <span class="log-entry__version">0.22.1</span>
             <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-26</span>
+            <span class="log-entry__date">2026-12-28</span>
           </div>
-          <p>MCPackage has no folder of its own any more, and it uses the tokens that MCLibs keeps for all plugins. It needs MCLibs 0.13.0 or newer.</p>
+          <p>Players are told only about the commands they may use.</p>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+            <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
             <ul>
-              <li>Tokens of GitHub, GitLab, Modrinth and Hangar come from <code>/mclibs token set &lt;platform&gt; &lt;global|project&gt;</code>. A token for one project wins over the global one, and it counts at once.</li>
-              <li>The text files with the versions of this server are in the database of MCLibs on that server. <code>/mclibs files list MCPackage</code> shows them.</li>
-              <li>Jars that wait for the next start are in <code>plugins/MCLibs/mcpackage/</code>.</li>
+              <li>The server no longer prints the operator commands of MCPackage to every player: the usage line of <code>/mcpackage</code> only points to <code>/mcpackage help</code>, which lists what the reader may use.</li>
             </ul>
           </section>
           <section class="log-group">
-            <h3><span class="log-tag log-tag--improve">Removed</span></h3>
-            <ul>
-              <li>The settings <code>platforms.{id}.token</code>. Set the tokens again with <code>/mclibs token set</code>.</li>
-            </ul>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">After the update</span></h3>
-            <ul>
-              <li>Tell the AI in <code>/package chat</code> once more which versions this server runs. The old folder <code>plugins/MCPackage/</code> can go after the first start.</li>
-            </ul>
+            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+            <p>Stop the server, replace the jar and start it. Permissions you set stay as they are. Update MCLibs to 0.13.1 too, which answers <code>help</code> for commands that have no help of their own.</p>
           </section>
         </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.22.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.22.1 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/22/0/">0.22.0</a></li>
           <li><a href="0/21/0/">0.21.0</a></li>
           <li><a href="0/20/0/">0.20.0</a></li>
           <li><a href="0/19/0/">0.19.0</a></li>
