@@ -44,7 +44,7 @@ name: mcidentityskills-equip-skill
 description: Lets another plugin equip the skill item a player holds into a skill slot of MCIdentitySkills. Use it when your own menu or command changes the equipped skills of a player.
 metadata:
   tags: agents/skill plugin/mcidentityskills
-  updated: "2026-12-24"
+  updated: "2027-01-01"
 ---
 
 # Equip a Skill
@@ -57,11 +57,11 @@ Moves the skill item in a player's main hand into a free slot, 1 to 10. It canno
 
 ## Prerequisites
 
-- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.12.0 on the server with MCLibs and MCIdentity 7.0.0 or newer.
+- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.20.0 on the server with MCLibs, MCIdentity 9.0.0 and MCIdentityProfessions 0.1.0 or newer.
 - `plugin.yml` of your plugin:
 
 ```yaml
-softdepend: [MCLibs, MCIdentity, MCIdentitySkills]
+softdepend: [MCLibs, MCIdentity, MCIdentityProfessions, MCIdentitySkills]
 ```
 
 - `build.gradle` of your plugin, next to your server API. `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a GitHub account and a token that can read packages.
@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.19.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.19.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.20.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.20.0'
 }
 ```
 

@@ -22,112 +22,44 @@
 
     <span class="eyebrow">Reference</span>
     <h1>Commands &amp; Permissions</h1>
-    <p class="lead">Every /identity command, what it does, and the permission it needs.</p>
+    <p class="lead">Every /identity command and the permission it needs. Nodes start with <code>mcoriax.mcidentity.command.</code></p>
 
     <section class="section">
       <h2>Commands</h2>
-      <div class="cmd-list">
-        <div class="cmd">
-          <div class="cmd__sig">/identity</div>
-          <p>Open the main menu.</p>
-        </div>
-        <div class="cmd">
-          <div class="cmd__sig">/identity help</div>
-          <p>Show the commands you may use.</p>
-        </div>
-        <div class="cmd">
-          <div class="cmd__sig">/identity check</div>
-          <p>Show the worn profession, its level and EXP, your stat points and all nine stats.</p>
-        </div>
-        <div class="cmd">
-          <div class="cmd__sig">/identity wear &lt;profession&gt;</div>
-          <p>Wear a profession. Tab completion lists only the professions you may wear. It is refused while the swap cooldown runs, while another change is in progress, or when another plugin refuses it.</p>
-        </div>
-        <div class="cmd">
-          <div class="cmd__sig">/identity unwear</div>
-          <p>Take the profession off and go back to the base Player profession.</p>
-        </div>
-        <div class="cmd">
-          <div class="cmd__sig">/identity stats</div>
-          <p>Show your unspent stat points. /identity stats get does the same.</p>
-        </div>
-        <div class="cmd">
-          <div class="cmd__sig">/identity stats add &lt;stat_type&gt; &lt;amount&gt;</div>
-          <p>Spend stat points on energy, health, food, strength, defense, wisdom, luck, agility or resilience. For example, /identity stats add food 5 spends five points on food.</p>
-        </div>
-        <div class="cmd">
-          <div class="cmd__sig">/identity inventory [page]</div>
-          <p>Open the inventory of your identity, when the server has it switched on.</p>
-        </div>
-        <div class="cmd">
-          <div class="cmd__sig">/identity enderchest [page]</div>
-          <p>Open the ender chest of your identity, when the server has it switched on.</p>
-        </div>
-        <div class="cmd">
-          <div class="cmd__sig">/identity inventory set &lt;true|false&gt;</div>
-          <p>Switch the inventories of identities on or off. They are off at first. The choice is saved in the database.</p>
-        </div>
-        <div class="cmd">
-          <div class="cmd__sig">/identity enderchest set &lt;true|false&gt;</div>
-          <p>Switch the ender chests of identities on or off, apart from the inventories. They are off at first.</p>
-        </div>
-        <div class="cmd">
-          <div class="cmd__sig">/identity version check</div>
-          <p>Tells you whether a newer version of MCIdentity exists. MCIdentity makes the same check once after every server start and writes the result to the server log.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Permissions</h2>
-      <p>Every command has its own permission node. Everyone has them by default, except the ones that change the server. A player who lacks one does not see that command in the help or in tab completion.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Permission</th><th>Allows</th><th>Default</th></tr></thead>
+          <thead><tr><th>Command</th><th>Does</th><th>Permission</th><th>Default</th></tr></thead>
           <tbody>
-            <tr><td>mcoriax.mcidentity.command.use</td><td>Opening the menu with /identity</td><td>Everyone</td></tr>
-            <tr><td>mcoriax.mcidentity.command.help</td><td>/identity help</td><td>Everyone</td></tr>
-            <tr><td>mcoriax.mcidentity.command.check</td><td>/identity check</td><td>Everyone</td></tr>
-            <tr><td>mcoriax.mcidentity.command.stats</td><td>Viewing and spending stat points</td><td>Everyone</td></tr>
-            <tr><td>mcoriax.mcidentity.command.wear</td><td>/identity wear, and wearing from the menu</td><td>Everyone</td></tr>
-            <tr><td>mcoriax.mcidentity.command.unwear</td><td>/identity unwear, and taking off from the menu</td><td>Everyone</td></tr>
-            <tr><td>mcoriax.mcidentity.command.inventory</td><td>/identity inventory</td><td>Everyone</td></tr>
-            <tr><td>mcoriax.mcidentity.command.enderchest</td><td>/identity enderchest</td><td>Everyone</td></tr>
-            <tr><td>mcoriax.mcidentity.command.inventory.set</td><td>/identity inventory set</td><td>Operators</td></tr>
-            <tr><td>mcoriax.mcidentity.command.enderchest.set</td><td>/identity enderchest set</td><td>Operators</td></tr>
-            <tr><td>mcoriax.mcidentity.command.version</td><td>/identity version check</td><td>Operators</td></tr>
-            <tr><td>mcoriax.mcidentity.*</td><td>Every command, AI tool and profession</td><td>Operators</td></tr>
+            <tr><td><code>/identity</code>, <code>/identity help</code></td><td>Show the help, or the commands you may use</td><td><code>use</code>, <code>help</code></td><td>Everyone</td></tr>
+            <tr><td><code>/identity check</code></td><td>Your stat points and all nine stats</td><td><code>check</code></td><td>Everyone</td></tr>
+            <tr><td><code>/identity stats</code>, <code>/identity stats add &lt;stat_type&gt; &lt;amount&gt;</code></td><td>See or spend stat points on energy, health, food, strength, defense, wisdom, luck, agility or resilience</td><td><code>stats</code></td><td>Everyone</td></tr>
+            <tr><td><code>/identity inventory [page]</code>, <code>/identity enderchest [page]</code></td><td>Open the storage of your identity, when switched on</td><td><code>inventory</code>, <code>enderchest</code></td><td>Everyone</td></tr>
+            <tr><td><code>/identity inventory set &lt;true|false&gt;</code>, <code>/identity enderchest set &lt;true|false&gt;</code></td><td>Switch that storage on or off for every identity. Off at first</td><td><code>inventory.set</code>, <code>enderchest.set</code></td><td>Operators</td></tr>
+            <tr><td><code>/identity version check</code></td><td>Look for a newer version</td><td><code>version</code></td><td>Operators</td></tr>
+            <tr><td><code>/identity ask &lt;text&gt;</code>, <code>/identity chat</code></td><td>Ask the AI. Needs MCAgents and MCAgentsChat</td><td><code>ask</code>, <code>chat</code></td><td>Everyone</td></tr>
+            <tr><td><code>/identity log</code></td><td>The event and audit log</td><td><code>log</code></td><td>Operators</td></tr>
           </tbody>
         </table>
       </div>
     </section>
-
     <section class="section">
-      <h2>Who may wear which profession</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Permission</th><th>Allows</th><th>Default</th></tr></thead>
-          <tbody>
-            <tr><td>mcoriax.mcidentity.profession.*</td><td>Wearing every profession</td><td>Everyone</td></tr>
-            <tr><td>mcoriax.mcidentity.profession.&lt;name&gt;</td><td>Wearing one profession, such as mcoriax.mcidentity.profession.miner</td><td>Nobody, until you grant it</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>To limit a group, set the first node to false for that group and grant the single ones. The base Player profession needs no permission.</p>
+      <h2>All at once</h2>
+      <p><code>mcoriax.mcidentity.*</code> (operators) grants every command and AI tool. A player who lacks a node does not see that command in the help or in tab completion.</p>
     </section>
-
     <section class="section">
       <h2>AI tools</h2>
-      <p>With <a href="../../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 or newer, an AI can answer a player's questions about their own profession and stats. Deny a node to hide that tool from a player.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Permission</th><th>What the AI may read</th><th>Default</th></tr></thead>
           <tbody>
-            <tr><td>mcoriax.mcidentity.tool.mcidentity_get_my_identity</td><td>The worn profession, its level and EXP, and the unspent stat points</td><td>Everyone</td></tr>
-            <tr><td>mcoriax.mcidentity.tool.mcidentity_get_my_stats</td><td>The nine stats and the current health, energy and food</td><td>Everyone</td></tr>
+            <tr><td><code>mcoriax.mcidentity.tool.mcidentity_get_my_stats</code></td><td>The nine stats and the current health, energy and food</td><td>Everyone</td></tr>
           </tbody>
         </table>
       </div>
+    </section>
+    <section class="section">
+      <h2>Professions</h2>
+      <p><code>/identity wear</code> and <code>/identity unwear</code> are gone since 9.0.0. Use <code>/profession</code> of <a href="../../mcidentity-professions/">MCIdentityProfessions</a>.</p>
     </section>
   </main>
 

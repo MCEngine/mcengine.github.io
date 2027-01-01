@@ -44,7 +44,7 @@ name: mcidentityrune-register-rune
 description: Lets another plugin register its own rune types in MCIdentityRune. Use it when your plugin brings runes that players can equip.
 metadata:
   tags: agents/skill plugin/mcidentityrune
-  updated: "2026-12-24"
+  updated: "2027-01-01"
 ---
 
 # Register a Rune Type
@@ -58,7 +58,7 @@ A rune type is a code, a display name and an optional item.
 ## Prerequisites
 
 - Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
-- The server runs MCIdentityRune 0.9.0 with MCLibs and MCIdentity 7.0.0 or newer.
+- The server runs MCIdentityRune 0.16.0 with MCLibs and MCIdentity 9.0.0 or newer.
 - `plugin.yml` of your plugin:
 
 ```yaml
@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.15.0'
-    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.15.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.16.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.16.0'
 }
 ```
 

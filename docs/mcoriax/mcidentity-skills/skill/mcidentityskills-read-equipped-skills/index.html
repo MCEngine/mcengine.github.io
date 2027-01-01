@@ -44,7 +44,7 @@ name: mcidentityskills-read-equipped-skills
 description: Lets another plugin read the equipped skills and item cooldowns of a player in MCIdentitySkills. Use it when you show a loadout or act on which skills a player has.
 metadata:
   tags: agents/skill plugin/mcidentityskills
-  updated: "2026-12-24"
+  updated: "2027-01-01"
 ---
 
 # Read Equipped Skills
@@ -57,11 +57,11 @@ Each player has ten skill slots, 1 to 10; slot 10 is the ultimate. An equipped s
 
 ## Prerequisites
 
-- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.12.0 on the server with MCLibs and MCIdentity 7.0.0 or newer.
+- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.20.0 on the server with MCLibs, MCIdentity 9.0.0 and MCIdentityProfessions 0.1.0 or newer.
 - `plugin.yml` of your plugin:
 
 ```yaml
-softdepend: [MCLibs, MCIdentity, MCIdentitySkills]
+softdepend: [MCLibs, MCIdentity, MCIdentityProfessions, MCIdentitySkills]
 ```
 
 - `build.gradle` of your plugin, next to your server API. `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a GitHub account and a token that can read packages.
@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.19.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.19.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.20.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.20.0'
 }
 ```
 

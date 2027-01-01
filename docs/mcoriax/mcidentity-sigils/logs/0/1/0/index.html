@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.1.0 — MCIdentitySigils</title>
+  <meta name="description" content="What changed in version 0.1.0 of MCIdentitySigils.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../mcidentity/">Home</a><span class="sep">/</span>
+      <a href="../../../../../mcidentity/logs/">Change Logs</a><span class="sep">/</span>
+      <a href="../../../">MCIdentitySigils</a><span class="sep">/</span><span>0.1.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentitySigils</span>
+    <h1>Change Log — MCIdentitySigils 0.1.0</h1>
+    <p class="lead">The first release. Sigils, removed from the MCIdentity core, come back as this add-on.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+        <div class="log-entry__head">
+          <span class="log-entry__version">0.1.0</span>
+          <span class="badge badge--ok">Latest</span>
+          <span class="log-entry__date">2027-01-01</span>
+        </div>
+        <p>The first release. Sigils, removed from the MCIdentity core, come back as this add-on.</p>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--new">Added</span></h3>
+          <ul>
+            <li>Sigils from the setting <code>sigils</code> and from other plugins.</li>
+            <li><code>/sigil</code> with <code>help</code>, <code>list</code>, <code>check</code>, <code>wear</code>, <code>unwear</code>, <code>version check</code>, <code>ask</code>, <code>chat</code> and <code>log</code>.</li>
+            <li>The worn sigil before the player's name, through MCIdentity 9.0.0.</li>
+            <li>Storage on SQLite, MySQL, PostgreSQL and MongoDB.</li>
+            <li>The AI tools <code>get_my_sigil</code> and <code>list_sigils</code>.</li>
+          </ul>
+        </section>
+      </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>

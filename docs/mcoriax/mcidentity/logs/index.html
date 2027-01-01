@@ -28,32 +28,32 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">8.1.0</span>
+          <span class="log-entry__version">9.0.0</span>
           <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2026-12-28</span>
+          <span class="log-entry__date">2027-01-01</span>
         </div>
-        <p>MCIdentity keeps an event log and an audit log.</p>
+        <p>MCIdentity now holds only the identity system: stats, stat points, health, food, energy and the storage of an identity.</p>
         <section class="log-group">
           <h3><span class="log-tag log-tag--new">Added</span></h3>
           <ul>
-            <li><code>/identity log events</code> shows what happened, and <code>/identity log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcoriax.mcidentity.command.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/identity ask</code>.</li>
-            <li>Entries of MCIdentity itself:
-              <ul>
-                <li><code>profession.changed</code>: A player put a profession on or took it off.</li>
-                <li><code>level.changed</code>: A profession reached another level: the level before and after.</li>
-                <li><code>exp.changed</code>: A profession gained EXP. At most one entry a minute for each player and profession. It says where the EXP started, so nothing is lost.</li>
-                <li><code>stats.changed</code>: Stat points were spent, or single stats changed.</li>
-                <li><code>progress.set</code>: A level or EXP was set.</li>
-                <li><code>stats.set</code>: All stats were set.</li>
-              </ul>
-            </li>
-            <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
+            <li><code>IdentityDisplay</code>, so add-ons add action bar text and name tags.</li>
+            <li><code>MCIdentityDodgeEvent</code>.</li>
           </ul>
-          <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
         </section>
         <section class="log-group">
-          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-          <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
+          <h3><span class="log-tag log-tag--note">Changed</span></h3>
+          <ul>
+            <li><code>/identity</code> shows the help.</li>
+            <li><code>ActiveProfessionSession</code> is now <code>IdentitySession</code>, without profession and progress.</li>
+          </ul>
+        </section>
+        <section class="log-group">
+          <h3><span class="log-tag log-tag--note">Removed</span></h3>
+          <ul>
+            <li>Professions, EXP, effects, the profession menu, <code>/identity wear</code> and <code>/identity unwear</code>, and their permission nodes, events and API. They are in <a href="../../mcidentity-professions/">MCIdentityProfessions</a>.</li>
+            <li>The settings <code>professions</code>, <code>textures</code> and <code>profession_swap_cooldown</code>.</li>
+            <li>The AI tool <code>mcidentity_get_my_identity</code>.</li>
+          </ul>
         </section>
       </article>
 

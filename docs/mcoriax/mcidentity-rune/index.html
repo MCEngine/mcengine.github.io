@@ -33,7 +33,7 @@
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
         <span class="badge badge--accent">Own database</span>
-        <span class="badge">Requires MCLibs 0.14.0+ and MCIdentity 7.0.0+</span>
+        <span class="badge">Requires MCLibs 0.14.0+ and MCIdentity 9.0.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
@@ -54,7 +54,7 @@
       <ul>
         <li>It creates and owns its data in <strong>its own</strong> storage, with no link to anything the core plugin stores.</li>
         <li>It has its own /rune command and its own menu, on its own version line.</li>
-        <li>It reads one thing from the core: which profession you are wearing.</li>
+        <li>With <a href="../mcidentity-professions/">MCIdentityProfessions</a> installed, it reads which profession you are wearing.</li>
       </ul>
     </section>
 
@@ -63,13 +63,14 @@
       <h2>Runes belong to the player</h2>
       <p class="lead">
         A player has one character, and their runes stay the same whichever profession they wear.
-        The worn profession only decides whether runes can be used at all.
+        MCIdentityProfessions is optional: without it every player may use runes. With it, the worn profession decides whether runes can be used at all.
       </p>
 
       <div class="table-wrap">
         <table>
           <thead><tr><th>Situation</th><th>Result</th></tr></thead>
           <tbody>
+            <tr><td>No MCIdentityProfessions installed</td><td><span class="addon-verdict addon-verdict--allow">allowed</span></td></tr>
             <tr><td>Wearing a profession</td><td><span class="addon-verdict addon-verdict--allow">allowed</span> — reads and writes your own slots</td></tr>
             <tr><td>Wearing the base Player profession</td><td><span class="addon-verdict addon-verdict--deny">denied</span> — the base profession has no rune slots</td></tr>
             <tr><td>No worn profession known yet</td><td><span class="addon-verdict addon-verdict--deny">denied</span> — the core has not loaded the player</td></tr>
@@ -265,11 +266,12 @@
             <tr><td>Java 25 or newer</td><td>Matches the core plugin.</td></tr>
             <tr><td>SpigotMC, PaperMC, or Folia</td><td>Minecraft 26.3 or 26.4. Folia has no 26.4 version yet. One universal jar; the server type is detected at startup.</td></tr>
             <tr><td><strong>MCLibs 0.14.0 or newer</strong></td><td>Hard dependency. It holds the code every plugin of the family shares.</td></tr>
-            <tr><td><strong>MCIdentity 7.0.0 or newer</strong></td><td>Hard dependency. It says which profession a player wears. On an older core the add-on logs an error and switches itself off.</td></tr>
+            <tr><td><strong>MCIdentity 9.0.0 or newer</strong></td><td>Hard dependency. On an older core the add-on logs an error and switches itself off.</td></tr>
             <tr><td>A database</td><td>Optional in practice: SQLite is the default and needs no setup.</td></tr>
           </tbody>
         </table>
       </div>
+      <p>MCIdentityProfessions 0.1.0 or newer is optional.</p>
 
       <ol class="addon-flow">
         <li>Put the MCIdentityRune jar into your server's plugins folder, alongside MCLibs and MCIdentity.</li>

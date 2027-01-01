@@ -34,7 +34,7 @@
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
         <span class="badge badge--accent">Own database</span>
-        <span class="badge">Requires MCLibs 0.14.0+ and MCIdentity 7.0.0+</span>
+        <span class="badge">Requires MCLibs 0.14.0+ and MCIdentity 9.0.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
@@ -53,7 +53,7 @@
       <ul>
         <li>It creates and owns its data in <strong>its own</strong> storage, with no link to anything the core plugin stores.</li>
         <li>It has its own /cosmetic command and its own menu, on its own version line.</li>
-        <li>It reads one thing from the core: whether you wear a profession.</li>
+        <li>It needs no profession: only your character must be loaded.</li>
       </ul>
     </section>
 
@@ -96,16 +96,15 @@
     <section class="section">
       <h2>Cosmetics belong to the player</h2>
       <p class="lead">
-        A player has one character, and their look stays the same whichever profession they wear.
+        A player has one character, and their look is theirs alone.
       </p>
 
       <div class="table-wrap">
         <table>
           <thead><tr><th>Situation</th><th>Result</th></tr></thead>
           <tbody>
-            <tr><td>Wearing a profession</td><td><span class="addon-verdict addon-verdict--allow">allowed</span></td></tr>
-            <tr><td>Wearing the base Player profession</td><td><span class="addon-verdict addon-verdict--allow">allowed</span> &mdash; the base profession may wear cosmetics like any other</td></tr>
-            <tr><td>No worn profession known yet</td><td><span class="addon-verdict addon-verdict--deny">denied</span> &mdash; the core has not loaded the player</td></tr>
+            <tr><td>Character loaded</td><td><span class="addon-verdict addon-verdict--allow">allowed</span></td></tr>
+            <tr><td>Character not loaded yet</td><td><span class="addon-verdict addon-verdict--deny">denied</span></td></tr>
             <tr><td>Core plugin unreachable</td><td><span class="addon-verdict addon-verdict--deny">denied</span> &mdash; the add-on shows nothing and writes nothing rather than guessing</td></tr>
           </tbody>
         </table>
@@ -220,7 +219,7 @@
             <tr><td>Java 25 or newer</td><td>Matches the core plugin.</td></tr>
             <tr><td>SpigotMC, PaperMC, or Folia</td><td>Minecraft 26.3 or 26.4. Folia has no 26.4 version yet. One universal jar; the server type is detected at startup.</td></tr>
             <tr><td><strong>MCLibs 0.14.0 or newer</strong></td><td>Hard dependency. It holds the code every plugin of the family shares.</td></tr>
-            <tr><td><strong>MCIdentity 7.0.0 or newer</strong></td><td>Hard dependency. It says whether a player wears a profession. On an older core the add-on logs an error and switches itself off.</td></tr>
+            <tr><td><strong>MCIdentity 9.0.0 or newer</strong></td><td>Hard dependency. It holds the character. On an older core the add-on logs an error and switches itself off.</td></tr>
             <tr><td>A database</td><td>Optional in practice: SQLite is the default and needs no setup.</td></tr>
           </tbody>
         </table>

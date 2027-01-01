@@ -1,15 +1,15 @@
 ---
 name: regenerate-profession-pages
-description: Re-runs the MCIdentity profession page generator after the bundled professions or the EXP action catalog change.
+description: Re-runs the MCIdentityProfessions page generator after the bundled professions or the EXP action catalog change.
 metadata:
   tags: agents/skill area/scripts
   related: "profession-generator"
-  updated: "2026-12-24"
+  updated: "2027-01-01"
 ---
 
 # Regenerate Profession Pages
 
-Outcome: `docs/mcoriax/mcidentity/profession/` and `docs/mcoriax/mcidentity/extension/mcidentity-profession-examples/` match the generator data.
+Outcome: `docs/mcoriax/mcidentity-professions/profession/` and `docs/mcoriax/mcidentity-professions/extension/mcidentity-profession-examples/` match the generator data.
 
 ## When to Use
 

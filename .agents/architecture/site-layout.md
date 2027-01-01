@@ -11,7 +11,7 @@ related:
   - "[[0007-every-plugin-below-its-org]]"
 source-paths:
   - docs/
-updated: 2026-12-26
+updated: 2027-01-01
 ---
 
 # Site Layout
@@ -37,7 +37,7 @@ updated: 2026-12-26
 
 The folder of a plugin or an extension is its repository name (`mcidentity-skills`, `mceconomy-market`): [[0007-every-plugin-below-its-org]].
 
-Redirect stubs stay at every address that was published before: `/github/`, `/gitlab/`, `/mcengine/{github,gitlab}/`, `/mcengine/server-expressjs/**`, `/mcoriax/mcidentity/profession/{code}/`, and every address under `/{org}/extension/`.
+Redirect stubs stay at every address that was published before: `/github/`, `/gitlab/`, `/mcengine/{github,gitlab}/`, `/mcengine/server-expressjs/**`, `/mcoriax/mcidentity/profession/{code}/`, every address that moved from `/mcoriax/mcidentity/` to `/mcoriax/mcidentity-professions/`, and every address under `/{org}/extension/`.
 
 ## Structure
 

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCIdentitySigils — Sigils before the player name</title>
+  <meta name="description" content="MCIdentitySigils is an add-on of MCIdentity: a player wears one sigil, shown before their name.">
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/mcoriax/addon/addon.css">
+  <script>window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcoriax"; window.PAGE_SECTION = "mcidentity-sigils";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCOriax</a><span class="sep">/</span><span>MCIdentitySigils</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Add-on plugin · MCIdentitySigils</span>
+      <h1>One sigil, before your name.</h1>
+      <p class="lead"><strong>MCIdentitySigils</strong> lets each player wear at most one sigil, a code and a display name, which <a href="../mcidentity/">MCIdentity</a> shows before their name. It is kept across restarts.</p>
+      <div class="addon-hero__badges">
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge">Requires MCLibs and MCIdentity 9.0.0+</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="skills/">Skills</a>
+        <a class="btn" href="logs/">Change log</a>
+        <a class="btn" href="https://github.com/MCOriax/mcidentity-sigils" target="_blank" rel="noopener">Source on GitHub</a>
+        <a class="btn" href="LICENSE/">License</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Where sigils come from</h2>
+      <p>From the setting <code>sigils</code>, applied after a restart, and from other plugins. A worn sigil that is no longer registered is kept and not shown.</p>
+    </section>
+    <section class="section">
+      <h2>Commands &amp; permissions</h2>
+      <p>Nodes start with <code>mcoriax.mcidentity.sigil.command.</code></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Command</th><th>Does</th><th>Permission</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td><code>/sigil</code>, <code>/sigil help</code></td><td>The help</td><td>help</td><td>everyone</td></tr>
+            <tr><td><code>/sigil list</code></td><td>List the sigils</td><td>list</td><td>everyone</td></tr>
+            <tr><td><code>/sigil check</code></td><td>Show your sigil</td><td>check</td><td>everyone</td></tr>
+            <tr><td><code>/sigil wear &lt;code&gt;</code></td><td>Wear a sigil</td><td>wear</td><td>everyone</td></tr>
+            <tr><td><code>/sigil unwear</code></td><td>Take it off</td><td>unwear</td><td>everyone</td></tr>
+            <tr><td><code>/sigil version check</code></td><td>Look for a newer version</td><td>version</td><td>operators</td></tr>
+            <tr><td><code>/sigil ask &lt;text&gt;</code>, <code>/sigil chat</code></td><td>Ask the AI</td><td>ask, chat</td><td>everyone</td></tr>
+            <tr><td><code>/sigil log</code></td><td>Event and audit log</td><td>log</td><td>operators</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>mcoriax.mcidentity.sigil.wear.*</code> is true for everyone. To limit it, revoke it and grant <code>mcoriax.mcidentity.sigil.wear.&lt;code&gt;</code>. The AI tools <code>get_my_sigil</code> and <code>list_sigils</code> only read.</p>
+    </section>
+    <section class="section">
+      <h2>Storage</h2>
+      <p>SQLite (default), MySQL, PostgreSQL or MongoDB. The central server does not store sigils.</p>
+    </section>
+    <section class="section">
+      <h2>For developers</h2>
+      <p>Take <code>MCIdentitySigilsProvider</code> from the services manager to register sigils and read or change the worn one. Each job has a <a href="skills/">skill</a>.</p>
+    </section>
+
+    <section class="panel" id="modules">
+      <h2 class="section-title">Modules</h2>
+      <ul>
+          <li><a href="api/">API</a> &mdash; The sigil type and the storage contract.</li>
+          <li><a href="common/">Common</a> &mdash; The provider and storage backends.</li>
+          <li><a href="bukkit/">Bukkit</a> &mdash; The plugin: command, listener, name tag.</li>
+          <li><a href="tools/">Tools</a> &mdash; The read-only AI tools.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../js/site.js" defer></script>
+</body>
+</html>

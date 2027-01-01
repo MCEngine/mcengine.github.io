@@ -44,7 +44,7 @@ name: mcidentityskills-listen-skill-events
 description: Lets another plugin watch or cancel the equip and use events of MCIdentitySkills. Use it to add your own rule, such as no skills in a safe zone.
 metadata:
   tags: agents/skill plugin/mcidentityskills
-  updated: "2026-12-24"
+  updated: "2027-01-01"
 ---
 
 # Listen to Skill Events
@@ -57,11 +57,11 @@ Both events fire after the profession check passed. Cancelling one adds a rule o
 
 ## Prerequisites
 
-- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.12.0 on the server with MCLibs and MCIdentity 7.0.0 or newer.
+- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.20.0 on the server with MCLibs, MCIdentity 9.0.0 and MCIdentityProfessions 0.1.0 or newer.
 - `plugin.yml` of your plugin:
 
 ```yaml
-softdepend: [MCLibs, MCIdentity, MCIdentitySkills]
+softdepend: [MCLibs, MCIdentity, MCIdentityProfessions, MCIdentitySkills]
 ```
 
 - `build.gradle` of your plugin, next to your server API. `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a GitHub account and a token that can read packages.
@@ -80,9 +80,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.19.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.19.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-bukkit:0.19.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.20.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.20.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-bukkit:0.20.0'
 }
 ```
 

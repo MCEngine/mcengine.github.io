@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Key Features — MCIdentity</title>
-  <meta name="description" content="An overview of what the MCIdentity plugin offers: one character per player, professions with their own level, passive leveling, menus and more.">
+  <meta name="description" content="An overview of what MCIdentity offers: one character per player, stats, identity storage, add-ons and storage backends.">
   <link rel="stylesheet" href="../../../css/shared/main.css">
   <link rel="stylesheet" href="../../../css/shared/layout.css">
   <link rel="stylesheet" href="../../../css/shared/components.css">
@@ -22,76 +22,46 @@
 
     <span class="eyebrow">Overview</span>
     <h1>Key Features</h1>
-    <p class="lead">A high-level tour of what MCIdentity brings to your server.</p>
+    <p class="lead">What MCIdentity brings to your server.</p>
 
     <div class="features-grid">
       <div class="feature-item">
         <h3><span class="ic" aria-hidden="true">👤</span> One character per player</h3>
-        <p>Everything belongs to the player's own Minecraft account. A player has nine stats and a pool of unspent stat points, and keeps them whatever they wear.</p>
+        <p>Everything belongs to the player's own Minecraft account: nine stats and a pool of unspent stat points.</p>
       </div>
       <div class="feature-item">
-        <h3><span class="ic" aria-hidden="true">🎭</span> Professions to wear</h3>
-        <p>A player wears one profession at a time, picked in the <a href="../gui/">menu</a> or with a <a href="../commands/">command</a>. A player who wears nothing is a base Player.</p>
+        <h3><span class="ic" aria-hidden="true">❤️</span> Live health, food and energy</h3>
+        <p>The stats set the maximum. Respawn refills them, and the action bar shows them.</p>
       </div>
       <div class="feature-item">
-        <h3><span class="ic" aria-hidden="true">📈</span> Progress per profession</h3>
-        <p>Every profession keeps its own level and EXP for each player, so wearing it again resumes where the player left it. Each level gained in any profession gives 100 stat points.</p>
+        <h3><span class="ic" aria-hidden="true">🎒</span> Identity storage</h3>
+        <p>An identity can own an inventory and an ender chest, apart from what the player carries. Both are off at first. MCMultiverse or MCRealm keeps the items, so one of the two must be installed.</p>
       </div>
       <div class="feature-item">
-        <h3><span class="ic" aria-hidden="true">🔐</span> Permissions decide who may wear what</h3>
-        <p>Everyone may wear every profession by default. Take that away from a group and grant single professions to limit it. The base Player profession is always allowed.</p>
-      </div>
-      <div class="feature-item">
-        <h3><span class="ic" aria-hidden="true">⏱️</span> Swap cooldown</h3>
-        <p>A setting can make players wait a number of minutes between two profession changes. It is off by default.</p>
-      </div>
-      <div class="feature-item">
-        <h3><span class="ic" aria-hidden="true">🎒</span> Your inventory stays yours</h3>
-        <p>Changing a profession never touches the inventory or the ender chest of the player, and death keeps the worn profession.</p>
-        <p>An identity can also own an inventory and an ender chest of its own, apart from what the player carries. Both are off at first, and an operator switches each on its own with <code>/identity inventory set true</code> and <code>/identity enderchest set true</code>. <a href="../../../mcmultiverse/mcmultiverse/">MCMultiverse</a> or <a href="../../../mcrealm/mcrealm/">MCRealm</a> keeps the items, so one of the two must be installed.</p>
-      </div>
-      <div class="feature-item">
-        <h3><span class="ic" aria-hidden="true">🧍</span> Base Player profession</h3>
-        <p>The base profession is built into the plugin. It is not in the settings and cannot be changed by server owners.</p>
-      </div>
-      <div class="feature-item">
-        <h3><span class="ic" aria-hidden="true">🕰️</span> Passive base leveling</h3>
-        <p>Every online player gains 1 EXP per second on the base Player profession, whatever they wear. A level takes 86,400 EXP, one day of play time, and there is no highest level. Gains are kept in memory and saved every five minutes, when the player leaves and when the server stops.</p>
-      </div>
-      <div class="feature-item">
-        <h3><span class="ic" aria-hidden="true">🏷️</span> Profession name tags</h3>
-        <p>The worn profession is shown before the player's name in chat and in the tab list.</p>
-      </div>
-      <div class="feature-item">
-        <h3><span class="ic" aria-hidden="true">✦</span> Skills, runes and cosmetics as add-ons</h3>
-        <p>Skills live in <a href="../../mcidentity-skills/">MCIdentitySkills</a>, runes in <a href="../../mcidentity-rune/">MCIdentityRune</a>, and skins and auras in <a href="../../mcidentity-cosmetic/">MCIdentityCosmetic</a>. <a href="../../mcidentity-perks/">MCIdentityPerks</a> is in development. Each add-on stores its own data for the player and asks MCIdentity which profession is worn.</p>
+        <h3><span class="ic" aria-hidden="true">✦</span> Add-ons</h3>
+        <p><a href="../../mcidentity-professions/">Professions</a>, <a href="../../mcidentity-sigils/">sigils</a>, <a href="../../mcidentity-skills/">skills</a>, <a href="../../mcidentity-rune/">runes</a> and <a href="../../mcidentity-cosmetic/">cosmetics</a> are separate plugins that store their own data for the player.</p>
       </div>
       <div class="feature-item">
         <h3><span class="ic" aria-hidden="true">🗄️</span> Your choice of storage</h3>
-        <p>Data can live in SQLite, which needs no setup, in MySQL, PostgreSQL or MongoDB, or on the <a href="../server/">central server</a>. Every choice behaves the same and runs in the background. See <a href="../storage/">Data Storage</a>.</p>
+        <p>SQLite, MySQL, PostgreSQL, MongoDB or the <a href="../server/">central server</a>. See <a href="../storage/">Data Storage</a>.</p>
       </div>
       <div class="feature-item">
         <h3><span class="ic" aria-hidden="true">❄️</span> Login protection</h3>
-        <p>With the central server, players are asked to come back in a minute while the storage is not ready, so nobody joins with missing data. The plugin tries again every ten seconds.</p>
+        <p>With the central server, players are asked to come back in a minute while the storage is not ready.</p>
       </div>
       <div class="feature-item">
         <h3><span class="ic" aria-hidden="true">🤖</span> AI tools</h3>
-        <p>With <a href="../../../mcpaimon/mcagents/">MCAgents</a> installed, a player can ask an AI about their own profession and stats. The AI can only read, and only the data of the player who asks.</p>
+        <p>With <a href="../../../mcpaimon/mcagents/">MCAgents</a>, a player can ask an AI about their own stats. The AI only reads.</p>
       </div>
       <div class="feature-item">
         <h3><span class="ic" aria-hidden="true">🧱</span> SpigotMC, PaperMC and Folia</h3>
-        <p>One jar runs on all three. On Folia every task runs on the thread that owns the player or place it touches.</p>
+        <p>One jar runs on all three.</p>
       </div>
       <div class="feature-item">
         <h3><span class="ic" aria-hidden="true">🧩</span> Open to other plugins</h3>
-        <p>Other plugins can read the worn profession, progress and stats, and react to profession changes. See the <a href="../api/">Developer API</a>.</p>
+        <p>A small shared API reads and changes stats, opens identity storage and adds display text. See the <a href="../api/">Developer API</a>.</p>
       </div>
     </div>
-
-      <div class="callout callout--info">
-        <span class="callout__icon" aria-hidden="true">➡️</span>
-        <div class="callout__body"><p>Ready to try it? Head to <a href="../installation/">Installation &amp; Setup</a>, or browse the <a href="../extension/mcidentity-profession-examples/">example professions</a>.</p></div>
-      </div>
   </main>
 
   <div id="site-footer"></div>

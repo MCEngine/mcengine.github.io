@@ -44,7 +44,7 @@ name: mcidentitycosmetic-draw-aura
 description: Lets another plugin draw the aura a player wears in MCIdentityCosmetic, which stores only the aura code. Use it when players should see an effect for their aura.
 metadata:
   tags: agents/skill plugin/mcidentitycosmetic
-  updated: "2026-12-26"
+  updated: "2027-01-01"
 ---
 
 # Draw the Aura of a Player
@@ -60,7 +60,7 @@ There is no aura registry. You match the stored text yourself. Unknown codes sho
 ## Prerequisites
 
 - Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
-- The server runs MCIdentityCosmetic 0.8.0 with MCLibs and MCIdentity 7.0.0 or newer.
+- The server runs MCIdentityCosmetic 0.15.0 with MCLibs and MCIdentity 9.0.0 or newer.
 - `plugin.yml` of your plugin:
 
 ```yaml
@@ -89,8 +89,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.14.0'
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.14.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.15.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.15.0'
     compileOnly 'io.github.mcengine:mclibs-bukkit:0.13.0'
 }
 ```
@@ -200,17 +200,17 @@ getServer().getPluginManager().registerEvents(new AuraPainter(this), this);
      Bukkit's services manager. It is `null` while MCIdentityCosmetic is disabled.
    - `Cosmetics(String skin, String aura)` with `hasAura()`. Nothing stored or failing storage gives no aura.
    - The future completes on a storage thread, so the example goes back through `runForEntity`.
-   - The aura stays stored when the player wears no profession.
+   - The aura stays stored when the player leaves.
    - To react faster to `/cosmetic aura`, also listen to
      `io.github.mcoriax.mcidentitycosmetic.bukkit.event.MCIdentityCosmeticSetEvent` (artifact
-     `io.github.mcoriax:mcidentity-cosmetic-bukkit:0.14.0`). Use `@EventHandler(priority = EventPriority.MONITOR,
+     `io.github.mcoriax:mcidentity-cosmetic-bukkit:0.15.0`). Use `@EventHandler(priority = EventPriority.MONITOR,
      ignoreCancelled = true)`, check `getKind() == MCIdentityCosmeticSetEvent.Kind.AURA`, and take `getValue()`
      (`null` means cleared). It fires before the value is stored, so do not read storage in the handler.
      The `/cosmetic` command is the only thing that fires it.
 
 ## Verification
 
-1. Run `/cosmetic aura ember` as an operator who wears a profession. Flames appear within 5 seconds.
+1. Run `/cosmetic aura ember` as an operator. Flames appear within 5 seconds.
 2. Run `/cosmetic aura clear`. They stop within 5 seconds.
 </div>
     </section>

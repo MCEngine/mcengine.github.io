@@ -44,7 +44,7 @@ name: mcidentityrune-equip-rune
 description: Lets another plugin put a rune into an empty slot of a player in MCIdentityRune. Use it when your plugin rewards or sells runes.
 metadata:
   tags: agents/skill plugin/mcidentityrune
-  updated: "2026-12-24"
+  updated: "2027-01-01"
 ---
 
 # Equip a Rune into an Empty Slot
@@ -60,7 +60,7 @@ It checks no permission, profession or slot number and fires no event. Check you
 ## Prerequisites
 
 - Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
-- The server runs MCIdentityRune 0.9.0 with MCLibs and MCIdentity 7.0.0 or newer.
+- The server runs MCIdentityRune 0.16.0 with MCLibs and MCIdentity 9.0.0 or newer.
 - `plugin.yml` of your plugin:
 
 ```yaml
@@ -82,8 +82,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.15.0'
-    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.15.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.16.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.16.0'
 }
 ```
 

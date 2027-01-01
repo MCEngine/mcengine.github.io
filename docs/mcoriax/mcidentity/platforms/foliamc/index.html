@@ -39,7 +39,7 @@
       <h2>How it runs</h2>
       <p>MCIdentity ships as one jar for every platform. When it starts, it detects Folia first and switches to Folia's region-aware scheduling. Instead of one main thread, Folia runs many region threads, so the plugin sends each task to the thread that owns the player or place it touches. The scheduling comes from MCLibs, which every MCEngine plugin shares.</p>
       <ul>
-        <li>Menus, profession changes and stat updates are scheduled onto the region that owns the player or place.</li>
+        <li>Stat updates are scheduled onto the region that owns the player or place.</li>
         <li>Storage I/O still runs on the asynchronous worker pool, exactly as on Spigot and Paper.</li>
         <li>Custom MCIdentity events mark themselves asynchronous whenever they are fired off a primary thread, so third-party handlers must stay thread-safe.</li>
       </ul>
@@ -47,7 +47,7 @@
 
     <section class="section">
       <h2>Async safety for integrations</h2>
-      <p>Because events can fire on region threads, any plugin listening to MCIdentity events on Folia should treat handlers as potentially asynchronous. When you must call thread-confined Bukkit API (inventories, entities), schedule back onto the appropriate region or global scheduler rather than calling it directly. The <a href="../../api/#integration">Developer API</a> covers this in detail.</p>
+      <p>Because events can fire on region threads, any plugin listening to MCIdentity events on Folia should treat handlers as potentially asynchronous. When you must call thread-confined Bukkit API (inventories, entities), schedule back onto the appropriate region or global scheduler rather than calling it directly. The <a href="../../listeners/">Developer API</a> covers this in detail.</p>
     </section>
 
     <section class="section">

@@ -44,7 +44,7 @@ name: mcidentitycosmetic-set-skin
 description: Lets another plugin set or clear the skin a player wears in MCIdentityCosmetic. Use it when your plugin grants or removes a skin, such as from a shop or a reward.
 metadata:
   tags: agents/skill plugin/mcidentitycosmetic
-  updated: "2026-12-24"
+  updated: "2027-01-01"
 ---
 
 # Set the Skin of a Player
@@ -55,12 +55,12 @@ MCIdentityCosmetic stores the skin by player UUID, apart from the aura.
 
 - Your plugin gives a player a skin, or takes it away.
 
-The write checks no permission and no profession, and fires no event. Check your own rules first.
+The write checks no permission, and fires no event. Check your own rules first.
 
 ## Prerequisites
 
 - Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
-- The server runs MCIdentityCosmetic 0.8.0 with MCLibs and MCIdentity 7.0.0 or newer.
+- The server runs MCIdentityCosmetic 0.15.0 with MCLibs and MCIdentity 9.0.0 or newer.
 - `plugin.yml` of your plugin:
 
 ```yaml
@@ -82,8 +82,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.14.0'
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.14.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.15.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.15.0'
 }
 ```
 
