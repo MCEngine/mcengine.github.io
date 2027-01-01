@@ -60,8 +60,8 @@
         <li>The central server backend sends each operation to the central server over the network, signed with the configured key, instead of talking to a database.</li>
         <li>Every read and write runs in the background on its own worker threads, so the game never pauses to wait for storage.</li>
         <li>Data that is in use is cached in memory, so most reads never reach the backend at all.</li>
-        <li>If a read fails when a player joins, that player gets a message and plays without a profession until they join again. Nothing they own is overwritten.</li>
-        <li>EXP that cannot be saved is kept and tried again every five minutes and when the server stops. The plugin waits up to ten seconds for changes that are still being saved.</li>
+        <li>If a read fails when a player joins, that player gets a message and plays without stats until they join again. Nothing they own is overwritten.</li>
+        <li>The plugin waits up to ten seconds for changes that are still being saved.</li>
         <li>Stat names are checked against a fixed list before they are stored, both by the plugin and, for the central server, by the server as well.</li>
       </ul>
     </section>
@@ -77,7 +77,7 @@
 
       <div class="callout callout--warn">
         <span class="callout__icon" aria-hidden="true">⚠️</span>
-        <div class="callout__body"><p><strong>Upgrading from 4.x or older:</strong> data from those versions is not read. Start on a new, empty database. The step from 5.x keeps all data as it is.</p></div>
+        <div class="callout__body"><p><strong>Upgrading from 4.x or older:</strong> data from those versions is not read. Start on a new, empty database. The step from 5.x keeps all data as it is. Since 9.0.0 profession data belongs to <a href="../../mcidentity-professions/">MCIdentityProfessions</a>.</p></div>
       </div>
     </section>
 
@@ -87,11 +87,7 @@
         <table>
           <thead><tr><th>What</th><th>Contents</th></tr></thead>
           <tbody>
-            <tr><td>Professions</td><td>The list of professions the server knows.</td></tr>
             <tr><td>Stats</td><td>Each player's unspent stat points and nine stats: energy, health, food, strength, defense, wisdom, luck, agility and resilience.</td></tr>
-            <tr><td>Worn profession</td><td>What each player wears and since when. A player without an entry is a base Player.</td></tr>
-            <tr><td>Progress</td><td>The level and EXP of every profession a player has worn.</td></tr>
-            <tr><td>Log</td><td>A permanent record of every time a profession is put on or taken off.</td></tr>
           </tbody>
         </table>
       </div>

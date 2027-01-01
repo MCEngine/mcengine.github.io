@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wear or Take Off a Sigil — MCEngine docs</title>
+  <meta name="description" content="Puts a sigil on a player or takes it off through MCIdentitySigils. Use it when your plugin rewards or removes sigils.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCIdentitySigils</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Wear or Take Off a Sigil</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCIdentitySigils</span>
+      <h1>Wear or Take Off a Sigil</h1>
+      <p class="lead">Puts a sigil on a player or takes it off through MCIdentitySigils. Use it when your plugin rewards or removes sigils.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcidentitysigils-wear-sigil/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcidentitysigils-wear-sigil/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcidentitysigils-wear-sigil
+description: Puts a sigil on a player or takes it off through MCIdentitySigils. Use it when your plugin rewards or removes sigils.
+metadata:
+  tags: agents/skill plugin/mcidentitysigils
+  updated: "2026-12-29"
+---
+
+# Wear or Take Off a Sigil
+
+## When to Use
+
+- A quest, shop or command of yours changes a sigil.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
+- The server runs MCIdentitySigils 0.1.0 with MCLibs and MCIdentity 9.0.0 or newer.
+- `plugin.yml` of your plugin: `softdepend: [MCIdentitySigils]`
+- `build.gradle` of your plugin. `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a GitHub account and a token that reads packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCOriax/mcidentity-sigils'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcoriax:mcidentity-sigils-api:0.1.0'
+    compileOnly 'io.github.mcoriax:mcidentity-sigils-common:0.1.0'
+}
+```
+
+- Never shade these libraries into your jar.
+
+## Steps
+
+1. Take the provider:
+
+```java
+MCIdentitySigilsProvider sigils = Bukkit.getServicesManager().load(MCIdentitySigilsProvider.class);
+```
+
+It is `io.github.mcoriax.mcidentitysigils.common.MCIdentitySigilsProvider`.
+
+2. `sigils.setActiveSigil(playerUuid, "pride")` or `sigils.clearActiveSigil(playerUuid)`. Both give a
+   `CompletableFuture&lt;Void&gt;` that fails when the storage does not answer. No permission is checked.
+3. To show the new name at once, call `refreshDisplay(playerUuid)` of
+   `io.github.mcoriax.mcidentity.common.MCIdentityProvider` (library `io.github.mcoriax:mcidentity-common:9.0.0`, from
+   the services manager) when the future completes.
+
+## Without MCIdentitySigils
+
+`load` gives `null`. Create your class only when `isPluginEnabled("MCIdentitySigils")`.
+
+## Verification
+
+`/sigil check` shows the new value.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCIdentitySigils</a>
+      <a class="btn" href="../../">About MCIdentitySigils</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

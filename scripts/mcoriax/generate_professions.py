@@ -21,10 +21,12 @@ import exp_actions
 
 ORG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                    "docs", "mcoriax")
-CORE = os.path.join(ORG, "mcidentity", "profession")
-ADDON = os.path.join(ORG, "mcidentity", "extension", "mcidentity-profession-examples")
-VERSION = "0.8.0"
-SCOPE = "mcoriax/mcidentity"
+PLUGIN = os.path.join(ORG, "mcidentity-professions")
+CORE = os.path.join(PLUGIN, "profession")
+OLD = os.path.join(ORG, "mcidentity")
+ADDON = os.path.join(PLUGIN, "extension", "mcidentity-profession-examples")
+VERSION = "0.9.0"
+SCOPE = "mcoriax"
 STAT_ORDER = ["energy", "health", "food", "strength", "defense",
               "wisdom", "luck", "agility", "resilience"]
 
@@ -573,9 +575,9 @@ def detail_page(code, p):
     body.append('    </section>')
     body.append('  </main>')
 
-    return (head("%s — Profession — MCIdentity" % p["name"],
-                 "Max level, starting stats, and how to level up the %s profession in MCIdentity."
-                 % p["name"], up, "extension")
+    return (head("%s — Profession — MCIdentityProfessions" % p["name"],
+                 "Max level, starting stats, and how to level up the %s profession in MCIdentityProfessions."
+                 % p["name"], up, "mcidentity-professions")
             + "\n".join(body) + foot(up))
 
 
@@ -584,24 +586,24 @@ def core_page():
     body = []
     body.append('  <main class="container">')
     body.append('    <nav class="breadcrumbs" aria-label="Breadcrumb">')
-    body.append('      <a href="../">Home</a><span class="sep">/</span><span>Professions</span>')
+    body.append('      <a href="../">MCIdentityProfessions</a><span class="sep">/</span><span>Professions</span>')
     body.append('    </nav>')
     body.append('    <span class="eyebrow">Classes &amp; leveling</span>')
     body.append('    <h1>Professions &amp; EXP</h1>')
     body.append('    <p class="lead">A player wears one profession at a time, and each profession keeps '
-                'its own level and EXP. MCIdentity holds the system. The professions themselves come '
+                'its own level and EXP. MCIdentityProfessions holds the system. The professions themselves come '
                 'from the settings: yours, or those of an add-on.</p>')
     body.append('    <section class="section panel" id="get">')
     body.append('      <h2>Where professions come from</h2>')
     body.append('      <ul>'
                 '<li><strong>Ready-made.</strong> <a href="../extension/mcidentity-profession-examples/">'
                 'MCIdentityProfessionExamples</a> brings %d professions, such as miner, farmer and archer.</li>'
-                '<li><strong>Your own.</strong> Tell the AI with <code>/identity chat</code>, or save it with <code>/mclibs settings set MCIdentity</code> as one of the <code>professions</code>. The '
+                '<li><strong>Your own.</strong> Tell the AI with <code>/profession chat</code>, or save it with <code>/mclibs settings set MCIdentityProfessions</code> as one of the <code>professions</code>. The '
                 '<a href="../skill/profession-configure/">profession-configure</a> skill has examples of everything a profession can do.</li>'
                 '<li><strong>From a jar.</strong> A plugin can bring professions, effects and EXP actions of its own. '
-                'See <a href="../extensions/">Extensions</a>.</li>'
+                'See the <a href="../skills/">skills</a>.</li>'
                 '<li><strong>Both.</strong> When two professions use the same unique name, the one in the settings of '
-                'MCIdentity wins.</li>'
+                'MCIdentityProfessions wins.</li>'
                 '</ul>' % len(ORDER))
     body.append('      <p>The base Player profession always exists and needs no setting. Since version 8.0.0 '
                 'professions are in the database, and the files of older versions are not read. Save your own '
@@ -619,7 +621,7 @@ def core_page():
                 '<li><strong>A unique name</strong>, written in lower case, that identifies the profession.</li>'
                 '<li><strong>A display name</strong> that players see.</li>'
                 '<li><strong>The maximum level</strong> and <strong>the EXP needed per level</strong>.</li>'
-                '<li><strong>Starting stats</strong> for all nine attributes. Stats belong to the player, not to the profession, so MCIdentity does not apply these when the profession is worn. Other plugins can read them.</li>'
+                '<li><strong>Starting stats</strong> for all nine attributes. Stats belong to the player, not to the profession, so MCIdentityProfessions does not apply these when the profession is worn. Other plugins can read them.</li>'
                 '<li><strong>Bonus points</strong>, which other plugins can read in the same way.</li>'
                 '<li><strong>Skins</strong>, the first of which is the head shown in the profession list.</li>'
                 '<li><strong>EXP rules</strong>: which of the actions below earn experience, and how much.</li>'
@@ -644,10 +646,10 @@ def core_page():
     body.append('    </section>')
 
     body.append('  </main>')
-    return (head("Professions & EXP — MCIdentity",
-                 "How MCIdentity professions work, where they come from, and worked examples for every one "
+    return (head("Professions & EXP — MCIdentityProfessions",
+                 "How professions work, where they come from, and worked examples for every one "
                  "of the %d EXP gain actions." % len(exp_actions.ACTIONS),
-                 up, "profession")
+                 up, "mcidentity-professions")
             + "\n".join(body) + foot(up))
 
 
@@ -673,14 +675,13 @@ def addon_page():
     body = []
     body.append('  <main class="container">')
     body.append('    <nav class="breadcrumbs" aria-label="Breadcrumb">')
-    body.append('      <a href="../../">Home</a><span class="sep">/</span>'
-                '<a href="../../extensions/">Extensions</a><span class="sep">/</span><span>Example professions</span>')
+    body.append('      <a href="../../">MCIdentityProfessions</a><span class="sep">/</span><span>Example professions</span>')
     body.append('    </nav>')
     body.append('    <section class="hero">')
     body.append('      <span class="eyebrow">Add-on plugin &middot; MCIdentityProfessionExamples</span>')
     body.append('      <h1>%d professions, ready to wear.</h1>' % len(ORDER))
     body.append('      <p class="lead"><strong>MCIdentityProfessionExamples</strong> gives '
-                '<a href="../../">MCIdentity</a> %d professions, each with its own max level, '
+                '<a href="../../">MCIdentityProfessions</a> %d professions, each with its own max level, '
                 'EXP rules and starting stats. Use them as they are, change them, or copy one as the start of '
                 'your own.</p>' % len(ORDER))
     body.append('      <div class="btn-row" style="margin-top:1.3rem">')
@@ -695,7 +696,7 @@ def addon_page():
     body.append('        <span class="badge badge--ok">SpigotMC</span>')
     body.append('        <span class="badge badge--ok">PaperMC</span>')
     body.append('        <span class="badge badge--ok">Folia</span>')
-    body.append('        <span class="badge">Requires MCLibs 0.14.0+ and MCIdentity 8.0.0+</span>')
+    body.append('        <span class="badge">Requires MCLibs 0.14.0+, MCIdentity 9.0.0+ and MCIdentityProfessions 0.1.0+</span>')
     body.append('      </div>')
     body.append('    </section>')
     body.append('    <section class="section">')
@@ -713,16 +714,16 @@ def addon_page():
       <h2 class="section-title">Event and audit log</h2>
       <p>MCIdentityProfessionExamples writes what happens to the <a href="../../../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/mcidentityprofessionexamples log events</code> shows it, and <code>/mcidentityprofessionexamples log audit</code> shows who changed what. Both need <code>mcoriax.mcidentityprofessionexamples.command.log</code>, which operators have. Commands, menus, AI tools, settings and warnings are recorded in every plugin. These entries are only in MCIdentityProfessionExamples:</p>
       <ul>
-        <li><code>professions.registered</code> (event): How many professions the add-on handed to MCIdentity at the start.</li>
+        <li><code>professions.registered</code> (event): How many professions the add-on handed to MCIdentityProfessions at the start.</li>
       </ul>
     </section>
 """)
     body.append('    <section class="section panel" id="install">')
     body.append('      <h2>Install</h2>')
     body.append('      <ol>'
-                '<li>Put <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.14.0 or newer, <a href="../../installation/">MCIdentity</a> '
-                '8.0.0 or newer and this jar in the plugins folder of your server.</li>'
-                '<li>Restart the server. The profession list of MCIdentity now shows all of them.</li>'
+                '<li>Put <a href="../../../../mcengine/mclibs/">MCLibs</a> 0.14.0 or newer, <a href="../../../mcidentity/installation/">MCIdentity</a> '
+                '9.0.0 or newer, <a href="../../">MCIdentityProfessions</a> 0.1.0 or newer and this jar in the plugins folder of your server.</li>'
+                '<li>Restart the server. The profession list of MCIdentityProfessions now shows all of them.</li>'
                 '</ol>')
     body.append('    </section>')
     body.append('    <section class="section panel" id="change">')
@@ -734,7 +735,7 @@ def addon_page():
                 '<li><strong>Change one:</strong> <code>/mclibs settings set MCIdentityProfessionExamples professions.miner.level.max 60</code>.</li>'
                 '<li><strong>Remove one:</strong> <code>/mclibs settings remove MCIdentityProfessionExamples professions.miner</code>.</li>'
                 '<li><strong>Get it back as it was:</strong> <code>/mclibs settings reset MCIdentityProfessionExamples professions.miner</code>.</li>'
-                '<li><strong>Add your own:</strong> save it in the settings of MCIdentity. It also replaces an example with the same '
+                '<li><strong>Add your own:</strong> save it in the settings of MCIdentityProfessions. It also replaces an example with the same '
                 'unique name.</li>'
                 '</ul>')
     body.append('      <p>What a profession can hold is on <a href="../../profession/#custom">Professions &amp; EXP</a>.</p>')
@@ -763,19 +764,20 @@ def addon_page():
     body.append('    </section>')
     body.append('  </main>')
     return (head("MCIdentityProfessionExamples — Ready-made professions",
-                 "MCIdentityProfessionExamples is an add-on that gives MCIdentity %d ready-made professions."
-                 % len(ORDER), up, "extension")
+                 "MCIdentityProfessionExamples is an add-on that gives MCIdentityProfessions %d ready-made professions."
+                 % len(ORDER), up, "mcidentity-professions")
             + "\n".join(body) + foot(up))
 
 
-def moved_page(code):
-    path = "mcoriax/mcidentity/extension/mcidentity-profession-examples/%s/" % code
+def moved_page(path):
+    """A redirect from an address in the core plugin to a page below docs/."""
+    up = "../" * (4 if path.endswith("/profession/") else 5)
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Moved</title>\n'
             '  <meta name="robots" content="noindex">\n'
             '  <link rel="canonical" href="https://mcengine.github.io/%s">\n'
-            '  <meta http-equiv="refresh" content="0; url=../../../../%s">\n</head>\n<body>\n'
-            '  <p>This page moved to <a href="../../../../%s">https://mcengine.github.io/%s</a>.</p>\n'
-            '</body>\n</html>\n' % (path, path, path, path))
+            '  <meta http-equiv="refresh" content="0; url=%s%s">\n</head>\n<body>\n'
+            '  <p>This page moved to <a href="%s%s">https://mcengine.github.io/%s</a>.</p>\n'
+            '</body>\n</html>\n' % (path, up, path, up, path, path))
 
 
 def write(path, content):
@@ -788,9 +790,11 @@ def write(path, content):
 def main():
     write(os.path.join(CORE, "index.html"), core_page())
     write(os.path.join(ADDON, "index.html"), addon_page())
+    write(os.path.join(OLD, "profession", "index.html"), moved_page("mcoriax/mcidentity-professions/profession/"))
     for code in ORDER:
         write(os.path.join(ADDON, code, "index.html"), detail_page(code, PROFESSIONS[code]))
-        write(os.path.join(CORE, code, "index.html"), moved_page(code))
+        write(os.path.join(OLD, "profession", code, "index.html"),
+              moved_page("mcoriax/mcidentity-professions/extension/mcidentity-profession-examples/%s/" % code))
     print("Generated %d profession pages + 2 index pages." % len(ORDER))
 
 

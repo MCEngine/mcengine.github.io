@@ -44,7 +44,7 @@ name: mcidentityskills-add-custom-skill
 description: Lets another plugin add its own identity skill from its jar, so that a skill item with its code runs the plugin code instead of MythicMobs. Use it when you write a skill in Java for MCIdentitySkills.
 metadata:
   tags: agents/skill plugin/mcidentityskills
-  updated: "2026-12-24"
+  updated: "2027-01-01"
 ---
 
 # Add a Custom Skill
@@ -59,11 +59,11 @@ Not for a skill already made in MythicMobs: a skill item runs those by itself.
 
 ## Prerequisites
 
-- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.12.0 on the server with MCLibs and MCIdentity 7.0.0 or newer.
+- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.20.0 on the server with MCLibs, MCIdentity 9.0.0 and MCIdentityProfessions 0.1.0 or newer.
 - `plugin.yml` of your plugin:
 
 ```yaml
-softdepend: [MCLibs, MCIdentity, MCIdentitySkills]
+softdepend: [MCLibs, MCIdentity, MCIdentityProfessions, MCIdentitySkills]
 ```
 
 - `build.gradle` of your plugin, next to your server API. `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a GitHub account and a token that can read packages.
@@ -82,8 +82,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.19.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.19.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.20.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.20.0'
 }
 ```
 

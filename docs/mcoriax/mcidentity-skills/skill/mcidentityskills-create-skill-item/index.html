@@ -44,7 +44,7 @@ name: mcidentityskills-create-skill-item
 description: Lets another plugin create a skill item of MCIdentitySkills and give it to a player. Use it when a quest, shop or reward hands out skills.
 metadata:
   tags: agents/skill plugin/mcidentityskills
-  updated: "2026-12-24"
+  updated: "2027-01-01"
 ---
 
 # Create a Skill Item
@@ -57,11 +57,11 @@ A skill item is a player head that carries a skill code and one profession. Righ
 
 ## Prerequisites
 
-- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.12.0 on the server with MCLibs and MCIdentity 7.0.0 or newer.
+- Java 25, a plugin for SpigotMC, PaperMC or Folia, and MCIdentitySkills 0.20.0 on the server with MCLibs, MCIdentity 9.0.0 and MCIdentityProfessions 0.1.0 or newer.
 - `plugin.yml` of your plugin:
 
 ```yaml
-softdepend: [MCLibs, MCIdentity, MCIdentitySkills]
+softdepend: [MCLibs, MCIdentity, MCIdentityProfessions, MCIdentitySkills]
 ```
 
 - `build.gradle` of your plugin, next to your server API. `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a GitHub account and a token that can read packages.
@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.19.0'
-    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.19.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-api:0.20.0'
+    compileOnly 'io.github.mcoriax:mcidentity-skills-common:0.20.0'
 }
 ```
 
@@ -122,7 +122,7 @@ dependencies {
 2. The signature is `CompletableFuture&lt;Boolean&gt; giveSkillItem(UUID playerUuid, SkillData skill)`. `false` means the player is offline or the item could not be written. What does not fit in the inventory drops at their feet. This is the only way to make a skill item: it writes a seal, and an item without one is refused. No permission is checked.
 3. `SkillData(String skillCode, String profession, String displayName, String skillSkin, int cooldownSeconds)`:
    - `skillCode`: a MythicMobs skill or a custom skill id. Required.
-   - `profession`: the MCIdentity profession code that may use it. Required.
+   - `profession`: the MCIdentityProfessions profession code that may use it. Required.
    - `displayName`, `skillSkin`: may be `null`.
    - `cooldownSeconds`: 0 to 86400; 0 adds no cooldown.
 

@@ -22,7 +22,7 @@ source-paths:
   - docs/mcnaberius/
   - docs/mcbelial/
   - docs/mcvalac/
-updated: 2026-12-26
+updated: 2027-01-01
 ---
 
 # Org Sections
@@ -32,7 +32,7 @@ updated: 2026-12-26
 | Path | Holds |
 |------|-------|
 | `docs/mcengine/` | Org page, `mclibs/` with modules and logs, and `gradle-plugin/` (`getting-started`, `conventions`, `configuration`, `publishing`, `migrating`, `logs`), `server-axum/`, `actions/` |
-| `docs/mcoriax/` | `mcidentity/` (`features`, `profession`, `commands`, `gui`, `storage`, `installation`, modules, logs, `extensions/`, `extension/mcidentity-profession-examples/` and more) and `mcidentity-{skills,rune,cosmetic,perks}/` |
+| `docs/mcoriax/` | `mcidentity/` (`features`, `commands`, `storage`, `installation`, modules, logs, `extensions/` and more), `mcidentity-professions/` (with `profession/` and `extension/mcidentity-profession-examples/`) and `mcidentity-{sigils,skills,rune,cosmetic,perks}/` |
 | `docs/mcclauneck/` | `mceconomy/`, `mceconomy-market/` and `mceconomy-slayer-rewards/`, each with modules and logs |
 | `docs/mcpaimon/` | `mcagents/` with modules and logs, and `mcagents-{chat,npc}/` |
 | `docs/mcbelith/` | `mcpass/` with modules and logs |

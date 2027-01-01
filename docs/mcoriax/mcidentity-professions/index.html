@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCIdentityProfessions — Professions for MCIdentity</title>
+  <meta name="description" content="MCIdentityProfessions is the profession add-on of MCIdentity: one worn profession at a time, with level and EXP per profession.">
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/mcoriax/addon/addon.css">
+  <script>window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcoriax"; window.PAGE_SECTION = "mcidentity-professions";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCOriax</a><span class="sep">/</span><span>MCIdentityProfessions</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Add-on plugin · MCIdentityProfessions</span>
+      <h1>One player, many professions.</h1>
+      <p class="lead"><strong>MCIdentityProfessions</strong> lets a player wear one profession at a time and level each one on its own, while their stats stay with them in <a href="../mcidentity/">MCIdentity</a>.</p>
+      <div class="addon-hero__badges">
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge">Requires MCLibs and MCIdentity 9.0.0+</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="skills/">Skills</a>
+        <a class="btn" href="logs/">Change log</a>
+        <a class="btn" href="https://github.com/MCOriax/mcidentity-professions" target="_blank" rel="noopener">Source on GitHub</a>
+        <a class="btn" href="LICENSE/">License</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What it does</h2>
+      <ul>
+        <li>A menu and the <code>/profession</code> command to wear and take off professions, with an optional swap cooldown.</li>
+        <li>Level and EXP kept per profession, earned through more than 70 <a href="profession/">EXP actions</a>. Each level gives stat points.</li>
+        <li>The base <code>player</code> profession levels passively with play time.</li>
+        <li>Effects that other plugins add run while a profession is worn, and the level shows on the action bar and name tag.</li>
+        <li>Professions come from settings or other jars. <a href="extension/mcidentity-profession-examples/">MCIdentityProfessionExamples</a> brings 21 ready-made ones.</li>
+      </ul>
+    </section>
+    <section class="section">
+      <h2>Commands &amp; permissions</h2>
+      <p>Nodes start with <code>mcoriax.mcidentity.professions.command.</code></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Command</th><th>Does</th><th>Permission</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td><code>/profession</code></td><td>Open the profession menu</td><td>use</td><td>everyone</td></tr>
+            <tr><td><code>/profession help</code></td><td>List what you may use</td><td>help</td><td>everyone</td></tr>
+            <tr><td><code>/profession check</code></td><td>Worn profession, level and EXP</td><td>check</td><td>everyone</td></tr>
+            <tr><td><code>/profession wear &lt;profession&gt;</code></td><td>Wear a profession</td><td>wear</td><td>everyone</td></tr>
+            <tr><td><code>/profession unwear</code></td><td>Back to the base <code>player</code> profession</td><td>unwear</td><td>everyone</td></tr>
+            <tr><td><code>/profession version check</code></td><td>Look for a newer version</td><td>version</td><td>operators</td></tr>
+            <tr><td><code>/profession ask &lt;text&gt;</code>, <code>/profession chat</code></td><td>Ask the AI, needs MCAgentsChat</td><td>ask, chat</td><td>everyone</td></tr>
+            <tr><td><code>/profession log</code></td><td>Event and audit log</td><td>log</td><td>operators</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Wearing a profession also needs <code>mcoriax.mcidentity.profession.&lt;code&gt;</code> or <code>mcoriax.mcidentity.profession.*</code> (everyone by default). The AI tool <code>mcidentity_get_my_profession</code> reads only your own profession.</p>
+    </section>
+    <section class="section">
+      <h2>Installing</h2>
+      <p>Put the jar, MCIdentity 9.0.0 or newer and MCLibs into <code>plugins</code> and restart. SQLite needs no setup; MySQL, PostgreSQL, MongoDB and the central server are settings.</p>
+    </section>
+    <section class="section">
+      <h2>Upgrading from MCIdentity 8</h2>
+      <ul>
+        <li>The tables keep their names. With a shared database or the central server, use the same database settings as MCIdentity.</li>
+        <li>SQLite: with the server stopped, copy <code>plugins/MCIdentity/mcidentity.db</code> to <code>plugins/MCIdentityProfessions/mcidentityprofessions.db</code>.</li>
+        <li>Move your <code>professions</code> settings and <code>profession_swap_cooldown</code> here. Wear permissions are unchanged.</li>
+      </ul>
+    </section>
+    <section class="section">
+      <h2>For developers</h2>
+      <p>Take <code>MCIdentityProfessionsProvider</code> from the services manager to register professions and effects, read and change the worn profession and award EXP. The events <code>MCProfessionEquipEvent</code> and <code>MCProfessionUnequipEvent</code> can be cancelled. Each job has a <a href="skills/">skill</a>.</p>
+    </section>
+
+    <section class="panel" id="modules">
+      <h2 class="section-title">Modules</h2>
+      <ul>
+          <li><a href="api/">API</a> &mdash; Professions, sessions, progress and effects.</li>
+          <li><a href="common/">Common</a> &mdash; Storage backends and the provider.</li>
+          <li><a href="bukkit/">Bukkit</a> &mdash; The plugin: menu, command, listeners and events.</li>
+          <li><a href="tools/">Tools</a> &mdash; The AI tool.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../js/site.js" defer></script>
+</body>
+</html>

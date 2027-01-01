@@ -15,7 +15,9 @@ PLUGINS = {
     "mcidentity-rune": ("MCIdentityRune", "mcoriax/mcidentity-rune"),
     "mcidentity-cosmetic": ("MCIdentityCosmetic", "mcoriax/mcidentity-cosmetic"),
     "mcidentity-profession-examples": (
-        "MCIdentityProfessionExamples", "mcoriax/mcidentity/extension/mcidentity-profession-examples"),
+        "MCIdentityProfessionExamples", "mcoriax/mcidentity-professions/extension/mcidentity-profession-examples"),
+    "mcidentity-professions": ("MCIdentityProfessions", "mcoriax/mcidentity-professions"),
+    "mcidentity-sigils": ("MCIdentitySigils", "mcoriax/mcidentity-sigils"),
     "mceconomy": ("MCEconomy", "mcclauneck/mceconomy"),
     "mceconomy-market": ("MCEconomyMarket", "mcclauneck/mceconomy-market"),
     "mceconomy-slayer-rewards": ("MCEconomySlayerRewards", "mcclauneck/mceconomy-slayer-rewards"),

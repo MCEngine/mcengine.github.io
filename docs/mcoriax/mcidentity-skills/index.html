@@ -35,7 +35,7 @@
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
         <span class="badge badge--accent">Own database</span>
-        <span class="badge">Requires MCLibs 0.14.0+ and MCIdentity 7.0.0+</span>
+        <span class="badge">Requires MCLibs, MCIdentity 9.0.0+ and MCIdentityProfessions 0.1.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Agent skills</a>
@@ -85,7 +85,7 @@
         </div>
         <ul class="skill-item-card__keys">
           <li>Skill <span class="skill-item-card__req">required</span> <span>The MythicMobs skill cast when the item is used.</span></li>
-          <li>Profession <span class="skill-item-card__req">required</span> <span>The MCIdentity profession allowed to hold and cast the item.</span></li>
+          <li>Profession <span class="skill-item-card__req">required</span> <span>The profession allowed to hold and cast the item.</span></li>
           <li>Display name <span>The name shown in messages; falls back to the skill.</span></li>
           <li>Look <span>Which model the item uses; falls back to the default look.</span></li>
           <li>Cooldown <span>A light re-use guard in seconds; none or zero leaves cooldowns entirely to MythicMobs.</span></li>
@@ -115,7 +115,7 @@
     <section class="section">
       <h2>Profession restriction</h2>
       <p class="lead">
-        A player may equip or use a skill item only while the MCIdentity profession they wear
+        A player may equip or use a skill item only while the profession they wear in <a href="../mcidentity-professions/">MCIdentityProfessions</a>
         matches the profession stored on the item.
       </p>
       <p>
@@ -312,7 +312,8 @@
             <tr><td>Java 25 or newer</td><td>Matches the core plugin.</td></tr>
             <tr><td>SpigotMC, PaperMC, or Folia</td><td>Minecraft 26.3 or 26.4. Folia has no 26.4 version yet. One universal jar; the server type is detected at startup.</td></tr>
             <tr><td><strong>MCLibs 0.14.0 or newer</strong></td><td>Hard dependency. It holds the code every plugin of the family shares.</td></tr>
-            <tr><td><strong>MCIdentity 7.0.0 or newer</strong></td><td>Hard dependency. It says which profession a player wears. On an older core the add-on logs an error and switches itself off.</td></tr>
+            <tr><td><strong>MCIdentity 9.0.0 or newer</strong></td><td>Hard dependency. On an older core the add-on logs an error and switches itself off.</td></tr>
+            <tr><td><strong>MCIdentityProfessions 0.1.0 or newer</strong></td><td>Hard dependency. It says which profession a player wears.</td></tr>
             <tr><td>MythicMobs</td><td>Optional. It owns and runs every skill, so nothing can be cast without it.</td></tr>
             <tr><td>A database</td><td>Optional in practice: SQLite is the default and needs no setup.</td></tr>
           </tbody>

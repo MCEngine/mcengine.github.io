@@ -34,17 +34,16 @@
           <p>MySQL, PostgreSQL, and MongoDB each have their own connection section in the settings: fill in the host, database name, and login for the one you pick. To share data across a whole network through the <a href="../server/">central server</a> instead, switch the storage type to the central server and give the plugin two things: the address of your deployment and the API token that deployment was started with. An optional timeout controls how long the plugin waits for an answer.</p>
         </li>
         <li><p>Restart the server after a change of the configuration. The plugin connects to the selected storage on startup and logs a clear error if it cannot reach it. A mistake in the storage settings, such as an unknown storage type, switches the plugin off with a message.</p></li>
-        <li><p>Add professions. A new server has only the base Player profession. Install <a href="../extension/mcidentity-profession-examples/">MCIdentityProfessionExamples</a> for 21 ready-made ones, or <a href="../profession/#custom">add your own</a>.</p></li>
+        <li><p>Add the add-ons you want, such as <a href="../../mcidentity-professions/">MCIdentityProfessions</a>.</p></li>
       </ol>
     </section>
 
     <section class="section">
-      <h2>Death behaviour</h2>
-      <p>A player keeps the profession they wear when they die. The profession never changes the inventory or the ender chest of the player.</p>
+      <h2>Shared storage</h2>
       <div class="callout callout--info">
         <span class="callout__icon" aria-hidden="true">🌐</span>
         <div class="callout__body">
-          <p>With a shared backend (MySQL, PostgreSQL, MongoDB, or the central server), every game server on the network uses the same connection settings, so professions, levels and stats follow players between servers automatically.</p>
+          <p>With a shared backend (MySQL, PostgreSQL, MongoDB, or the central server), every game server on the network uses the same connection settings, so stats follow players between servers automatically.</p>
         </div>
       </div>
     </section>

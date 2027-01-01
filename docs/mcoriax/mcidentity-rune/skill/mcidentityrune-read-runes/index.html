@@ -44,7 +44,7 @@ name: mcidentityrune-read-runes
 description: Lets another plugin read the runes a player has equipped in MCIdentityRune, with their names. Use it when your plugin shows or checks the runes of a player, online or offline.
 metadata:
   tags: agents/skill plugin/mcidentityrune
-  updated: "2026-12-24"
+  updated: "2027-01-01"
 ---
 
 # Read the Equipped Runes of a Player
@@ -58,7 +58,7 @@ MCIdentityRune stores which rune a player holds in which slot.
 ## Prerequisites
 
 - Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
-- The server runs MCIdentityRune 0.9.0 with MCLibs and MCIdentity 7.0.0 or newer.
+- The server runs MCIdentityRune 0.16.0 with MCLibs and MCIdentity 9.0.0 or newer.
 - `plugin.yml` of your plugin:
 
 ```yaml
@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.15.0'
-    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.15.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-api:0.16.0'
+    compileOnly 'io.github.mcoriax:mcidentity-rune-common:0.16.0'
 }
 ```
 
@@ -149,7 +149,7 @@ The class is never created. `load` gives `null` while MCIdentityRune is not enab
 
 ## Verification
 
-1. As an operator wearing a profession other than `player`, run `/rune register strength Strength` and
+1. As an operator (wearing a profession other than `player` if the server has MCIdentityProfessions), run `/rune register strength Strength` and
    `/rune set 1 strength`. Then call `log` for that player. It names slot 1.
 </div>
     </section>

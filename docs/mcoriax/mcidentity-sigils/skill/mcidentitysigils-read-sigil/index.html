@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read the Worn Sigil — MCEngine docs</title>
+  <meta name="description" content="Reads the sigil a player wears in MCIdentitySigils. Use it when your plugin reacts to sigils.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcoriax";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCIdentitySigils</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Read the Worn Sigil</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCIdentitySigils</span>
+      <h1>Read the Worn Sigil</h1>
+      <p class="lead">Reads the sigil a player wears in MCIdentitySigils. Use it when your plugin reacts to sigils.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcidentitysigils-read-sigil/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcidentitysigils-read-sigil/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcidentitysigils-read-sigil
+description: Reads the sigil a player wears in MCIdentitySigils. Use it when your plugin reacts to sigils.
+metadata:
+  tags: agents/skill plugin/mcidentitysigils
+  updated: "2026-12-29"
+---
+
+# Read the Worn Sigil
+
+## When to Use
+
+- Your plugin gives a perk or shows text by sigil.
+
+## Prerequisites
+
+- Java 25, and a plugin for SpigotMC, PaperMC or Folia that already has the server API.
+- The server runs MCIdentitySigils 0.1.0 with MCLibs and MCIdentity 9.0.0 or newer.
+- `plugin.yml` of your plugin: `softdepend: [MCIdentitySigils]`
+- `build.gradle` of your plugin. `GITHUB_ACTOR` and `GITHUB_TOKEN` hold a GitHub account and a token that reads packages.
+
+```groovy
+repositories {
+    maven {
+        url = 'https://maven.pkg.github.com/MCOriax/mcidentity-sigils'
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'io.github.mcoriax:mcidentity-sigils-api:0.1.0'
+    compileOnly 'io.github.mcoriax:mcidentity-sigils-common:0.1.0'
+}
+```
+
+- Never shade these libraries into your jar.
+
+## Steps
+
+1. Take the provider:
+
+```java
+MCIdentitySigilsProvider sigils = Bukkit.getServicesManager().load(MCIdentitySigilsProvider.class);
+```
+
+It is `io.github.mcoriax.mcidentitysigils.common.MCIdentitySigilsProvider`.
+
+2. Online player, from RAM: `Optional&lt;String&gt; code = sigils.getActiveSigil(playerUuid);`
+3. Any player, from storage: `sigils.loadActiveSigil(playerUuid).thenAccept(code -&gt; ...);`
+   The future completes on a storage thread; go back to the player's thread before you use the server API.
+4. Name of a code: `sigils.getSigil(code).map(sigil -&gt; sigil.displayName())`, with `io.github.mcoriax.mcidentitysigils.api.model.Sigil`.
+
+## Without MCIdentitySigils
+
+`load` gives `null`. Create your class only when `isPluginEnabled("MCIdentitySigils")`.
+
+## Verification
+
+Run `/sigil wear &lt;code&gt;` and check that `getActiveSigil` gives that code.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCIdentitySigils</a>
+      <a class="btn" href="../../">About MCIdentitySigils</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -29,29 +29,20 @@
     <div class="logs-layout">
       <article class="log-entry">
         <div class="log-entry__head">
-          <span class="log-entry__version">0.19.0</span>
+          <span class="log-entry__version">0.20.0</span>
           <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2026-12-28</span>
+          <span class="log-entry__date">2027-01-01</span>
         </div>
-        <p>MCIdentitySkills keeps an event log and an audit log.</p>
+        <p>Professions left the MCIdentity core, so MCIdentitySkills now reads the worn profession from MCIdentityProfessions.</p>
         <section class="log-group">
-          <h3><span class="log-tag log-tag--new">Added</span></h3>
+          <h3><span class="log-tag log-tag--note">Changed</span></h3>
           <ul>
-            <li><code>/skill log events</code> shows what happened, and <code>/skill log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcoriax.mcidentity.skill.command.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/skill ask</code>.</li>
-            <li>Entries of MCIdentitySkills itself:
-              <ul>
-                <li><code>skill.used</code>: A player used a skill, and whether it was cast, refused, cancelled by another plugin or failed. A click during the cooldown is not written.</li>
-                <li><code>skill.equipped</code>: A skill went into a slot, or why it did not.</li>
-                <li><code>skill.given</code>: A skill item was given to a player.</li>
-              </ul>
-            </li>
-            <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
+            <li>Needs MCIdentity 9.0.0 or newer and MCIdentityProfessions 0.1.0 or newer, which is now a hard dependency.</li>
           </ul>
-          <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
         </section>
         <section class="log-group">
           <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-          <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
+          <p>Stop the server, update MCIdentity, add MCIdentityProfessions, replace this jar and start the server. Equipped skills stay.</p>
         </section>
       </article>
 
