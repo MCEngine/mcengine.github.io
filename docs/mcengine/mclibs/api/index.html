@@ -62,7 +62,7 @@
         <li><strong>Account key.</strong> <code>Account</code> is a type, such as <code>player</code>, and a UUID. Every plugin that stores data per account uses it.</li>
         <li><strong>AI provider.</strong> <code>AgentService</code> is what MCAgents offers other plugins: send a request to an agent, register tools, and read which model a caller runs on.</li>
         <li><strong>AI tools.</strong> <code>AgentTool</code> is a tool an AI can call, and <code>ToolCaller</code> is the account it is called for.</li>
-        <li><strong>Settings.</strong> <code>AgentsSettings</code> and <code>Modality</code> are a plugin's own <code>agents</code> settings, where <code>global</code> means what MCAgents uses.</li>
+        <li><strong>Settings.</strong> <code>AgentsSettings</code> and <code>Modality</code> are the <code>agents</code> settings that every plugin shares, where <code>global</code> means what MCAgents uses.</li>
         <li><strong>Prompts.</strong> <code>PromptLibrary</code> reads the saved prompts of the server and of each account.</li>
         <li><strong>Account inventories.</strong> <code>AccountInventories</code> gives a clan, a party or any other account an inventory and an ender chest. MCMultiverse and MCRealm both offer it.</li>
         <li><strong>Access rules.</strong> <code>AccessRule</code> and its related types decide who may enter a world or a realm. MCMultiverse and MCRealm share them.</li>

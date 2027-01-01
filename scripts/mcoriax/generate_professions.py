@@ -6,7 +6,7 @@ It writes the "Professions & EXP" page of the core plugin, the page of the
 add-on that brings the 21 example professions, one page per profession, and a
 redirect at the address each profession page had when the core shipped them.
 The profession data below is a normalised copy of the add-on's
-``settings.yml``. The EXP action reference comes from the catalog in
+``DefaultSettings.java``. The EXP action reference comes from the catalog in
 ``exp_actions.py``. Re-run the script whenever either changes. The pages
 contain no code: the examples of EXP rules are rendered as plain tables.
 
@@ -107,7 +107,7 @@ TRIGGERS = {
     "shield_block": "Block incoming damage with a shield",
 }
 
-# Normalised profession data (from bukkit/src/main/resources/settings.yml).
+# Normalised profession data (from the defaults in DefaultSettings.java).
 # actions: list of (action_key, value) where value is a string (simple/range or
 # numeric-condition) or a list of (subkey, value) tuples for keyed variants.
 PROFESSIONS = {

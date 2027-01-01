@@ -28,24 +28,26 @@
 
     <div class="logs-layout">
       <article class="log-entry">
-        <div class="log-entry__head">
-          <span class="log-entry__version">0.16.0</span>
-          <span class="badge badge--ok">Latest</span>
-          <span class="log-entry__date">2027-01-01</span>
-        </div>
-        <p>Professions are now optional.</p>
-        <section class="log-group">
-          <h3><span class="log-tag log-tag--note">Changed</span></h3>
-          <ul>
-            <li>Needs MCIdentity 9.0.0 or newer.</li>
-            <li>MCIdentityProfessions 0.1.0 or newer is optional. With it, runes need a profession other than <code>player</code>, as before. Without it, every player may use runes.</li>
-          </ul>
-        </section>
-        <section class="log-group">
-          <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-          <p>Stop the server, update MCIdentity, add MCIdentityProfessions if you want the profession rule, replace this jar and start the server. Equipped runes stay.</p>
-        </section>
-      </article>
+            <div class="log-entry__head">
+              <span class="log-entry__version">0.17.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2027-01-01</span>
+            </div>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul>
+                <li>MCIdentityRune needs MCLibs 0.15.0 or newer. Update every MCEngine plugin at the same time.</li>
+                <li>The AI key and models are set once for every plugin, as settings of MCLibs: <code>/mclibs settings set MCLibs agents.text &lt;model&gt;</code>.</li>
+                <li>The setting defaults are in the code of the plugin. The jar has no <code>settings.yml</code>. Settings you changed are still in the database and still count.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+              <ul>
+                <li>The <code>agents</code> settings of MCIdentityRune. A model or key you set for this plugin no longer counts.</li>
+              </ul>
+            </section>
+          </article>
 
       <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
       <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
