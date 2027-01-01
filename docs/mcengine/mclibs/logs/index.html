@@ -36,33 +36,30 @@
     <div class="logs-layout">
       <div class="logs-main">
         <article class="log-entry">
-          <div class="log-entry__head">
-            <span class="log-entry__version">0.14.0</span>
-            <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-28</span>
-          </div>
-          <p>MCLibs keeps an event log and an audit log for every plugin.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
-            <ul>
-              <li><code>/{command} log events</code> and <code>/{command} log audit</code> show what happened in a plugin and who changed what, with filters for the player, the type, the severity, the time and the server. <code>/mclibs log</code> shows all plugins together. Each command needs its own permission, which operators have.</li>
-              <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, joins and leaves, and an hourly line on memory, threads and tick rate are recorded.</li>
-              <li>Whoever may read a log can ask the AI about it.</li>
-              <li>Entries wait on the disk of the server while the database is away. Events are kept 90 days and the audit log 365. The block <code>log</code> in <code>plugins/MCLibs/config.yml</code> changes both.</li>
-              <li>For developers: <code>PluginLogs</code>, <code>PluginLog.observe</code> and <code>LogDraft</code>, with the skills "Record a Log" and "Read a Log".</li>
-            </ul>
-            <p>The log never holds chat, prompts, passwords, tokens, keys, network addresses, coordinates or the contents of items.</p>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Stop the server, replace the jar and start it. With <code>database.type: central</code>, update the central server to 1.8.0 too. Plugins that do not use the log yet keep working.</p>
-          </section>
-        </article>
+            <div class="log-entry__head">
+              <span class="log-entry__version">0.15.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2027-01-01</span>
+            </div>
+            <p>One place for the AI models of every plugin, and no <code>settings.yml</code> anywhere.</p>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul>
+                <li>The AI key and the model for each of the nine kinds of AI work are settings of MCLibs, shared by every plugin: <code>/mclibs settings set MCLibs agents.text &lt;model&gt;</code>.</li>
+                <li>For developers: <code>PluginSettings.load(plugin, defaults)</code> takes the defaults as YAML text from your code, and <code>AgentsConfig.shared()</code> replaces <code>AgentsConfig.read</code>.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <p>Stop the server, replace the jar and update every MCEngine plugin at the same time. A plugin built for 0.14.0 does not start with 0.15.0. Models you set for one plugin no longer count, so set them once for MCLibs.</p>
+            </section>
+          </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.14.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.15.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/14/0/">0.14.0</a></li>
           <li><a href="0/13/1/">0.13.1</a></li>
           <li><a href="0/13/0/">0.13.0</a></li>
           <li><a href="0/12/0/">0.12.0</a></li>

@@ -35,41 +35,30 @@
     <div class="logs-layout">
       <div class="logs-main">
         <article class="log-entry">
-          <div class="log-entry__head">
-            <span class="log-entry__version">0.3.0</span>
-            <span class="badge badge--ok">Latest</span>
-            <span class="log-entry__date">2026-12-28</span>
-          </div>
-          <p>MCParty keeps an event log and an audit log.</p>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--new">Added</span></h3>
-            <ul>
-              <li><code>/mcparty log events</code> shows what happened, and <code>/mcparty log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcbarbatos.mcparty.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/mcparty ask</code>.</li>
-              <li>Entries of MCParty itself:
-                <ul>
-                  <li><code>party.created</code>: A party was created: its id, name and leader.</li>
-                  <li><code>party.renamed</code>: A party got another name.</li>
-                  <li><code>party.joined</code>: A player joined.</li>
-                  <li><code>party.left</code>: A player left or was removed. The entry says who did it.</li>
-                  <li><code>party.leader_changed</code>: The lead went to another member.</li>
-                  <li><code>party.disbanded</code>: A party ended.</li>
-                  <li><code>party.items_returned</code>: The items of an ended party were given back.</li>
-                </ul>
-              </li>
-              <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
-            </ul>
-            <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
-          </section>
-          <section class="log-group">
-            <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-            <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
-          </section>
-        </article>
+            <div class="log-entry__head">
+              <span class="log-entry__version">0.4.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2027-01-01</span>
+            </div>
+            <p>MCParty ships no <code>settings.yml</code> any more, and needs MCLibs 0.15.0.</p>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul>
+                <li>The default settings are part of the plugin's code. Your settings stay in the database of MCLibs and are read as before.</li>
+                <li>The AI key and models are set once for every plugin, as settings of MCLibs: <code>/mclibs settings set MCLibs agents.text &lt;model&gt;</code>.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <p>Stop the server, update MCLibs to 0.15.0 or newer together with every other MCEngine plugin, replace the jar and start the server.</p>
+            </section>
+          </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.3.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.4.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/3/0/">0.3.0</a></li>
           <li><a href="0/2/2/">0.2.2</a></li>
           <li><a href="0/2/1/">0.2.1</a></li>
           <li><a href="0/2/0/">0.2.0</a></li>

@@ -43,29 +43,21 @@
         <div class="logs-main">
           <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">5.1.0</span>
+              <span class="log-entry__version">5.2.0</span>
               <span class="badge badge--ok">Latest</span>
-              <span class="log-entry__date">2026-12-28</span>
+              <span class="log-entry__date">2027-01-01</span>
             </div>
-            <p>MCEconomySlayerRewards keeps an event log and an audit log.</p>
+            <p>MCEconomySlayerRewards has no <code>settings.yml</code> any more, and no AI settings of its own.</p>
             <section class="log-group">
-              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
               <ul>
-                <li><code>/slayerrewards log events</code> shows what happened, and <code>/slayerrewards log audit</code> who changed what, with filters for the player, the type, the severity, the time and the server. Both need <code>mcclauneck.mceconomyslayerrewards.command.log</code>, which operators have. Whoever has it can also ask the AI, with <code>/slayerrewards ask</code>.</li>
-                <li>Entries of MCEconomySlayerRewards itself:
-                  <ul>
-                    <li><code>mob.killed</code>: A player killed a mob: the mob and the world, never the place.</li>
-                    <li><code>reward.paid</code>: A kill was paid: the mob, the currency and the amount.</li>
-                    <li><code>history.deleted</code>: Old kills were deleted from the history.</li>
-                  </ul>
-                </li>
-                <li>Every use of a command, every menu, every use of an AI tool, each changed setting, failed and slow database calls, warnings, the start and the stop are recorded too.</li>
+                <li>The setting defaults are part of the code. The database of MCLibs still holds what you changed.</li>
+                <li>The AI key and the models are settings of MCLibs, set once for every plugin: <code>/mclibs settings set MCLibs agents.text &lt;model&gt;</code>.</li>
               </ul>
-              <p>The log never holds chat, passwords, tokens, keys, addresses, coordinates or items.</p>
             </section>
             <section class="log-group">
               <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-              <p>Stop the server, update MCLibs to 0.14.0 or newer, replace the jar and start the server. Permissions you set stay as they are. With <code>database.type: central</code> in MCLibs, the central server needs 1.8.0 or newer.</p>
+              <p>Stop the server, update MCLibs to 0.15.0 or newer together with every MCEngine plugin, replace the jar and start the server. An <code>agents</code> setting you changed for MCEconomySlayerRewards no longer counts, so set it once for MCLibs.</p>
             </section>
           </article>
         </div>
@@ -73,7 +65,8 @@
         <aside class="logs-nav" aria-label="Versions">
           <h2>Versions</h2>
           <ul>
-            <li class="is-current"><a href="./">5.1.0 <span class="pill">Latest</span></a></li>
+            <li class="is-current"><a href="./">5.2.0 <span class="pill">Latest</span></a></li>
+            <li><a href="5/1/0/">5.1.0</a></li>
             <li><a href="5/0/2/">5.0.2</a></li>
             <li><a href="5/0/1/">5.0.1</a></li>
             <li><a href="5/0/0/">5.0.0</a></li>

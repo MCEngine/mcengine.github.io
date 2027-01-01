@@ -44,7 +44,7 @@ name: mcidentityprofessions-register-profession
 description: Lets another plugin add professions to MCIdentityProfessions, from Java code or from the settings of the plugin. Use it when your plugin brings professions that players can wear.
 metadata:
   tags: agents/skill plugin/mcidentityprofessions
-  updated: "2026-12-29"
+  updated: "2027-01-01"
 ---
 
 # Add Professions from a Plugin
@@ -79,8 +79,8 @@ Not for a server that only wants its own profession: the setting `professions` o
    }
 
    dependencies {
-       compileOnly 'io.github.mcoriax:mcidentity-professions-common:0.1.0'
-       compileOnly 'io.github.mcengine:mclibs-bukkit:0.14.0'
+       compileOnly 'io.github.mcoriax:mcidentity-professions-common:0.2.0'
+       compileOnly 'io.github.mcengine:mclibs-bukkit:0.15.0'
    }
    ```
 
@@ -105,7 +105,7 @@ Not for a server that only wants its own profession: the setting `professions` o
 
        @Override
        public void onEnable() {
-           PluginSettings.load(this);
+           PluginSettings.load(this, DEFAULTS);
            MCIdentityProfessionsProvider provider = getServer().getServicesManager().load(MCIdentityProfessionsProvider.class);
            if (provider == null) {
                getLogger().warning("MCIdentityProfessions is disabled, so there are no professions to add.");
@@ -131,21 +131,23 @@ Not for a server that only wants its own profession: the setting `professions` o
    }
    ```
 
-   `PluginSettings` of MCLibs fills `getConfig()` from the `settings.yml` in your jar and from the changes in the database, so the server owner changes a profession with `/mclibs settings set MyPlugin professions.miner.level.max 60`. Leave out the part you do not need.
+   `PluginSettings` of MCLibs fills `getConfig()` from the text `DEFAULTS` and from the changes in the database, so the server owner changes a profession with `/mclibs settings set MyPlugin professions.miner.level.max 60`. Leave out the part you do not need.
 
-2. For the settings, create `src/main/resources/settings.yml`. The key of a block is the code of the profession:
+2. For the settings, add `DEFAULTS` to `MyPlugin`, as YAML text. The key of a block is the code of the profession. Ship no `settings.yml`:
 
-   ```yaml
-   professions:
-     miner:
-       display_name: "Miner"
-       level:
-         max: 50
-         exp_up: 500
-       break_ore:
-         coal_ore: 2
-         iron_ore: 4
-         diamond_ore: 20~30
+   ```java
+   private static final String DEFAULTS = """
+       professions:
+         miner:
+           display_name: "Miner"
+           level:
+             max: 50
+             exp_up: 500
+           break_ore:
+             coal_ore: 2
+             iron_ore: 4
+             diamond_ore: 20~30
+       """;
    ```
 
 ## Functions
