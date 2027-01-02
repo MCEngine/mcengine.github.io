@@ -36,7 +36,7 @@
           define. A player may own many passes, keeps exactly one active, and can buy its levels
           with a currency from MCEconomy.</p>
         <div class="chip-row" style="margin-top:1.2rem">
-          <span class="chip">Version 0.21.0</span>
+          <span class="chip">Version 0.22.0</span>
           <span class="chip">Requires MCLibs 0.15.0 or newer</span>
           <span class="chip">SpigotMC, PaperMC, Folia</span>
           <span class="chip">Minecraft 26.3 and 26.4</span>
@@ -157,7 +157,7 @@
               <tr><td><code>/mcpass unlock</code></td><td>Buys the next level of the active pass.</td><td><code>mcpass.unlock</code></td></tr>
               <tr><td><code>/mcpass create &lt;pass&gt; [texture]</code></td><td>Creates a pass.</td><td><code>mcpass.create</code></td></tr>
               <tr><td><code>/mcpass editor [pass]</code></td><td>Opens the editor. Naming a new pass creates it.</td><td><code>mcpass.editor</code>, and <code>mcpass.create</code> for a new pass</td></tr>
-              <tr><td><code>/mcpass give &lt;pass&gt; [player]</code></td><td>Gives an activation head.</td><td><code>mcpass.admin</code></td></tr>
+              <tr><td><code>/mcpass give &lt;pass&gt; [player] [amount]</code></td><td>Gives pass keys. A key is used up by whoever claims the pass, so it can be given away or sold.</td><td><code>mcpass.admin</code></td></tr>
               <tr><td><code>/mcpass texture &lt;pass&gt; &lt;texture&gt;</code></td><td>Sets a pass's head texture.</td><td><code>mcpass.admin</code></td></tr>
               <tr><td><code>/mcpass currency &lt;pass&gt; &lt;currency&gt; &lt;price&gt; &lt;cap&gt;</code></td><td>Makes a pass sell levels. The word none in place of the currency stops it; levels already bought are kept.</td><td><code>mcpass.admin</code></td></tr>
               <tr><td><code>/mcpass version check</code></td><td>Tells you whether a newer version exists.</td><td><code>mcpass.version</code></td></tr>
@@ -206,13 +206,9 @@
       </section>
 
     <section class="panel" id="new">
-      <h2 class="section-title">New in 0.21.0</h2>
+      <h2 class="section-title">New in 0.22.0</h2>
       <ul>
-        <li><code>/mcpass all</code> lists every pass of the server.</li>
-        <li>Operators give a pass (<code>/mcpass grant</code>), add points (<code>/mcpass points</code>) and change the name players see (<code>/mcpass rename</code>). The pass id stays, so nobody loses a pass to a rename.</li>
-        <li>AI tools give a pass and points, create and rename a pass, buy the next level and change the active pass. A person confirms each one. A pass or points can be the reward of another plugin.</li>
-        <li>Without MCEconomy, the unlock command is hidden, and typing it answers "Plugin MCEconomy isn't installed."</li>
-        <li>A SQL database from an older version needs one new column first; the change log says which.</li>
+        <li>Pass keys: <code>/mcpass give</code> and the AI tool <code>mcpass_give_key</code> hand out heads that players use, give away or sell. Whoever claims the pass uses the key up; a player who already owns it keeps it.</li>
       </ul>
     </section>
 
@@ -228,6 +224,7 @@
       <ul>
         <li><code>pass.level_bought</code> (event): A player bought a level: the pass, the level, the price, and why it was refused.</li>
         <li><code>pass.given</code> (audit): A player got a pass.</li>
+        <li><code>pass.key_given</code> and <code>pass.key_used</code> (audit): keys handed out, and passes claimed with them.</li>
         <li><code>pass.activated</code> (audit): A pass became the active one.</li>
         <li><code>pass.deactivated</code> (audit): The active pass was cleared.</li>
         <li><code>pass.points_added</code> (audit): Points were added or taken.</li>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCQuest change log 0.1.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in version 0.2.0 of MCQuest.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcforas";
+    window.PAGE_SECTION = "mcquest";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCQuest</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">0.2.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 0.2.0</h1>
+      <p class="lead">What changed in MCQuest 0.2.0.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">0.2.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2027-01-02</span>
+            </div>
+            <p>Players start quests with quest keys, which they can give or sell.</p>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <ul>
+                <li>Quest keys: an item that starts one quest on a right click. Operators give them with <code>/quest admin key &lt;player&gt; &lt;id&gt; [amount]</code> or the AI tool <code>quest_give_key</code>.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Removed</span></h3>
+              <ul>
+                <li><code>/quest start</code> and the AI tool <code>quest_start</code>.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <p>Stop the server, replace the jar and start the server.</p>
+            </section>
+          </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../0/2/0/">0.2.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../0/1/0/">0.1.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

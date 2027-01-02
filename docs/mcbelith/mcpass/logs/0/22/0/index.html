@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCPass 0.22.0 — Change log — MCBelith documentation</title>
+  <meta name="description" content="What changed in version 0.22.0 of MCPass.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcbelith";
+    window.PAGE_SECTION = "logs";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/mcbelith/shared/theme.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcbelith/logs/logs.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container narrow">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../../../../">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../../../">Change log</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>0.22.0</span>
+      </nav>
+
+      <section class="hero">
+        <span class="eyebrow">Change log</span>
+        <h1>MCPass 0.22.0</h1>
+        <p class="lead">What changed in MCPass 0.22.0.</p>
+      </section>
+
+      <div class="logs-layout">
+        <div class="logs-main">
+          <article class="panel log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">0.22.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2027-01-02</span>
+            </div>
+            <p>Passes can be handed out as keys that players use, give away or sell.</p>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <ul>
+                <li><code>/mcpass give &lt;pass&gt; [player] [amount]</code> and the AI tool <code>mcpass_give_key</code> give pass keys. Other plugins can use the tool as a reward.</li>
+                <li>Log entries <code>pass.key_given</code> and <code>pass.key_used</code>.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul>
+                <li>A head bound to nobody is used up by the player who claims the pass. A player who already owns the pass keeps it.</li>
+                <li><code>/mcpass give</code> needs a pass that exists and an online player.</li>
+              </ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <p>Stop the server, replace the jar and start the server. Heads already handed out without an owner become single use keys.</p>
+            </section>
+          </article>
+        </div>
+
+        <nav class="logs-nav" aria-label="Versions">
+          <p class="logs-nav__title">Versions</p>
+          <ul>
+            <li><a class="is-current" href="../../../0/22/0/"><span>0.22.0</span><span class="pill">Latest</span></a></li>
+            <li><a href="../../../0/21/0/"><span>0.21.0</span></a></li>
+            <li><a href="../../../0/20/0/"><span>0.20.0</span></a></li>
+            <li><a href="../../../0/19/0/"><span>0.19.0</span></a></li>
+            <li><a href="../../../0/18/0/"><span>0.18.0</span></a></li>
+            <li><a href="../../../0/17/0/"><span>0.17.0</span></a></li>
+            <li><a href="../../../0/16/0/"><span>0.16.0</span></a></li>
+            <li><a href="../../../0/15/0/"><span>0.15.0</span></a></li>
+            <li><a href="../../../0/14/1/"><span>0.14.1</span></a></li>
+            <li><a href="../../../0/14/0/"><span>0.14.0</span></a></li>
+            <li><a href="../../../0/13/0/"><span>0.13.0</span></a></li>
+            <li><a href="../../../0/12/0/"><span>0.12.0</span></a></li>
+            <li><a href="../../../0/11/1/"><span>0.11.1</span></a></li>
+            <li><a href="../../../0/11/0/"><span>0.11.0</span></a></li>
+            <li><a href="../../../0/4/0/"><span>0.4.0</span></a></li>
+            <li><a href="../../../0/3/0/"><span>0.3.0</span></a></li>
+            <li><a href="../../../0/2/0/"><span>0.2.0</span></a></li>
+            <li><a href="../../../0/1/0/"><span>0.1.0</span></a></li>
+            <li><a href="../../../0/0/0/"><span>0.0.0</span></a></li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js"></script>
+</body>
+</html>
