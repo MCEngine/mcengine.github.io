@@ -200,7 +200,7 @@
         </div>
         <div class="card">
           <h3>How many rounds</h3>
-          <p><code>/agents iterations set</code> says how many rounds an agent may take for one message: 5 by default, a number up to 100, or <code>unlimit</code>. An agent stops by itself when its work is done, and one that repeats itself is stopped.</p>
+          <p><code>/agents iterations set</code> says how many rounds an agent may take for one message: 5 by default, a number up to 100, or <code>unlimit</code>. An agent stops by itself when its work is done, and one that repeats itself is stopped. A change that worked is never made again for the same message. To get several of the same, say how many in one message.</p>
         </div>
         <div class="card">
           <h3>A newer version</h3>
@@ -277,11 +277,11 @@
     </section>
 
     <section class="panel" id="new">
-      <h2 class="section-title">New in 10.4.0</h2>
+      <h2 class="section-title">New in 10.4.1</h2>
       <ul>
-        <li>The AI can look up a player by name or UUID and list who is online, in every conversation. It never gets a place or an address. Nodes: <code>mcpaimon.mcagents.tool.find_player</code> and <code>mcpaimon.mcagents.tool.list_online_players</code>, for everyone.</li>
-        <li>Click <code>/agents confirm &lt;code&gt;</code> or <code>/agents deny &lt;code&gt;</code> in the message to put it in your chat line. The confirm button is now labelled Run.</li>
-        <li>Confirmations that are asked, given, refused or too late are in the log.</li>
+        <li>A change that worked is not run again for the same message, even when the AI asks for it again.</li>
+        <li>The AI sees what it already did and with which values, so it does not add the same number a second time.</li>
+        <li>In a chat, the AI no longer repeats an earlier request by itself.</li>
       </ul>
     </section>
 
