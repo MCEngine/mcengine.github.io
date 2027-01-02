@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCQuest — MCEngine docs</title>
+  <meta name="description" content="MCQuest gives players quests with time limits, attempt limits and rewards.">
+  <script>
+    window.SITE_ROOT = "../../";
+    window.PAGE_SCOPE = "mcforas";
+    window.PAGE_SECTION = "mcquest";
+  </script>
+  <link rel="stylesheet" href="../../css/shared/main.css">
+  <link rel="stylesheet" href="../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/repo/repo.css">
+  <script src="../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">MCForas</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">MCQuest</span>
+    </nav>
+        <section class="hero">
+      <span class="eyebrow">Plugin · MCForas</span>
+      <h1>MCQuest</h1>
+      <p class="lead">Quests with a time limit, a limit of attempts and rewards. Operators and the AI create them while the server runs.</p>
+      <div class="repo-hero__meta">
+        <span class="badge">v0.1.0</span>
+        <span class="badge badge--ok">SpigotMC</span>
+        <span class="badge badge--ok">PaperMC</span>
+        <span class="badge badge--ok">Folia</span>
+        <span class="badge">Needs MCLibs 0.16.0+</span>
+      </div>
+      <div class="btn-row" style="margin-top:1.3rem">
+        <a class="btn btn--primary" href="https://github.com/MCForas/mcquest" target="_blank" rel="noopener">Source on GitHub</a>
+        <a class="btn" href="skills/">Skills</a>
+        <a class="btn" href="api/">Developer API</a>
+        <a class="btn" href="logs/">Change log</a>
+        <a class="btn" href="LICENSE/">License</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Periods</h2>
+      <table>
+        <thead><tr><th>Period</th><th>Starts over</th></tr></thead>
+        <tbody>
+          <tr><td><code>daily</code></td><td>Every day.</td></tr>
+          <tr><td><code>weekly</code></td><td>Every Monday.</td></tr>
+          <tr><td><code>monthly</code></td><td>On the first of a month.</td></tr>
+          <tr><td><code>yearly</code></td><td>On 1 January.</td></tr>
+          <tr><td><code>permanent</code></td><td>Never.</td></tr>
+          <tr><td><code>limited</code></td><td>Never. Only a set number of players can complete it, or any number.</td></tr>
+        </tbody>
+      </table>
+      <p>Days start at midnight of the server, or of the time zone in the settings.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Attempts, success and failure</h2>
+      <ul>
+        <li>A player starts a quest. Only then does progress count.</li>
+        <li>The attempt succeeds at the goal. It fails when the time runs out, the player gives up, the period starts over, or all places of a limited quest are taken first.</li>
+        <li>A quest can have a time limit for each attempt, such as 30 minutes or 3 days.</li>
+        <li>A quest can have a limit of attempts. A player who used them all cannot try again until its period starts over, and never again for a permanent or limited quest.</li>
+        <li>A quest can be set to be done again after a success.</li>
+        <li>Goals count kills, broken blocks, crafted items, fish and joins, or move only by an operator, the AI or another plugin.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Rewards</h2>
+      <p>A quest can give any number of rewards. Items work alone. With <a href="../../mcpaimon/mcagents/">MCAgents</a>, a reward can also be money of <a href="../../mcclauneck/mceconomy/">MCEconomy</a>, a title of <a href="../../mcnaberius/mcmembership/">MCMembership</a>, an achievement of <a href="../../mcbelial/mcachievement/">MCAchievement</a> 0.16.0 or newer, or a reward tool of any other plugin. Operators can add only a reward that they may give themselves.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Realms</h2>
+      <p>With <a href="../../mcrealm/mcrealm/">MCRealm</a>, every realm has its own progress, attempts and places of limited quests.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Commands</h2>
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/quest list</code></td><td>The quests and your state.</td></tr>
+          <tr><td><code>/quest info &lt;id&gt;</code></td><td>One quest.</td></tr>
+          <tr><td><code>/quest start &lt;id&gt;</code></td><td>Starts an attempt.</td></tr>
+          <tr><td><code>/quest abandon &lt;id&gt;</code></td><td>Gives it up. This counts as a failure.</td></tr>
+          <tr><td><code>/quest admin create &lt;id&gt; [period] [objective] [target] [goal]</code></td><td>Creates a quest.</td></tr>
+          <tr><td><code>/quest admin set &lt;id&gt; &lt;field&gt; &lt;value&gt;</code></td><td>Changes one field.</td></tr>
+          <tr><td><code>/quest admin reward &lt;id&gt; add|clear</code></td><td>Adds or removes rewards.</td></tr>
+          <tr><td><code>/quest admin delete &lt;id&gt;</code></td><td>Deletes a quest and all progress.</td></tr>
+          <tr><td><code>/quest admin progress &lt;player&gt; &lt;id&gt; [amount]</code></td><td>Adds progress.</td></tr>
+          <tr><td><code>/quest admin reset &lt;player&gt; &lt;id&gt;</code></td><td>Gives a player a fresh start. A taken place stays taken.</td></tr>
+        </tbody>
+      </table>
+      <p>Every command has its own permission. The <code>admin</code> commands are for operators, and help and tab completion show only what you may use. The AI has tools for the same jobs. The full list is in the <a href="https://github.com/MCForas/mcquest/blob/master/wiki/reference/commands.md" target="_blank" rel="noopener">commands reference</a>.</p>
+    </section>
+
+    <section class="panel" id="ask-the-ai">
+      <h2 class="section-title">Ask the AI, and change the settings</h2>
+      <p><code>/quest ask &lt;text&gt;</code> asks the AI one question or gives it one task, such as creating a quest. <code>/quest chat</code> starts a conversation that you end with <code>exit</code>. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a>.</p>
+      <p>MCQuest has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database.</p>
+    </section>
+
+    <section class="panel" id="log">
+      <h2 class="section-title">Event and audit log</h2>
+      <p>MCQuest writes to the <a href="../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/quest log events</code> and <code>/quest log audit</code> show it. These entries are only in MCQuest:</p>
+      <ul>
+        <li><code>quest.started</code> and <code>quest.start_refused</code>: who started a quest, or why not.</li>
+        <li><code>quest.progress</code>: each quarter of the goal.</li>
+        <li><code>quest.succeeded</code> and <code>quest.failed</code>: how each attempt ended, with the reason of a failure.</li>
+        <li><code>quest.reward_granted</code> and <code>quest.reward_failed</code>: what was given.</li>
+        <li><code>quest.saved</code>, <code>quest.deleted</code>, <code>quest.reset</code>: changes by operators and the AI.</li>
+        <li><code>quest.place_taken</code> and <code>quest.place_refused</code>: places of limited quests.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">Install</h2>
+      <p>Download <code>MCQuest-0.1.0.jar</code> from the <a href="https://github.com/MCForas/mcquest/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.16.0 or newer. MCQuest uses SQLite, so nothing has to be set up. A network can share quests in MySQL, MariaDB, PostgreSQL or MongoDB. Storage on the <a href="../../mcengine/server-axum/">central server</a> needs its version 1.12.0, which is not released yet.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">For developers</h2>
+      <p>Other plugins use one class, <code>MCQuestProvider</code>, from the Bukkit services manager. The <a href="skills/">skills</a> show each job.</p>
+    </section>
+
+    <section class="panel" id="modules">
+      <h2 class="section-title">Modules</h2>
+      <ul>
+        <li><a href="api/">API</a> &mdash; Pure Java types: the quest, its progress and what a storage has to offer.</li>
+        <li><a href="common/">Common</a> &mdash; <code>MCQuestProvider</code> with the rules, the storages and the AI tools.</li>
+        <li><a href="bukkit/">Bukkit</a> &mdash; The plugin on every server: start, stop, the command and the events.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

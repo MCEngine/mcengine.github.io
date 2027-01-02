@@ -32,6 +32,7 @@ PLUGINS = {
     "mclog": ("MCLog", "mcvassago/mclog"),
     "mcrealm": ("MCRealm", "mcrealm/mcrealm"),
     "mcparty": ("MCParty", "mcbarbatos/mcparty"),
+    "mcquest": ("MCQuest", "mcforas/mcquest"),
     "mcmultiverse": ("MCMultiverse", "mcmultiverse/mcmultiverse"),
 }
 

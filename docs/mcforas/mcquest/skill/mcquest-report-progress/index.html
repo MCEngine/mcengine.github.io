@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Quest Progress — MCEngine docs</title>
+  <meta name="description" content="Add progress to a player&#x27;s running MCQuest quest from another plugin, such as when your own event happens. Use when a plugin should fill a manual quest.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcforas";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCQuest</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Report Quest Progress</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCQuest</span>
+      <h1>Report Quest Progress</h1>
+      <p class="lead">Add progress to a player&#x27;s running MCQuest quest from another plugin, such as when your own event happens. Use when a plugin should fill a manual quest.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcquest-report-progress/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcquest-report-progress/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcquest-report-progress
+description: Add progress to a player's running MCQuest quest from another plugin, such as when your own event happens. Use when a plugin should fill a manual quest.
+---
+
+# Report Quest Progress
+
+1. Add `softdepend: [MCQuest]` to `plugin.yml`.
+2. Compile against `io.github.mcforas:mcquest-common` (`compileOnly`).
+3. Take the API from the services manager and add progress:
+
+```java
+MCQuestProvider quests = getServer().getServicesManager().load(MCQuestProvider.class);
+if (quests != null) {
+    quests.advance(player.getUniqueId(), "my_quest", 1).thenAccept(answer -&gt; getLogger().fine(answer));
+}
+```
+
+Only a player who started the quest and is online gains progress. An answer that starts with `Error:` says why nothing
+was counted. The call does not block.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCQuest</a>
+      <a class="btn" href="../../">About MCQuest</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

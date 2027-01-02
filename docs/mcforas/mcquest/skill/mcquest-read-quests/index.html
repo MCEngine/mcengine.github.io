@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read Quests — MCEngine docs</title>
+  <meta name="description" content="Read the quests of MCQuest and one player&#x27;s state from another plugin. Use when a menu, scoreboard or NPC shows quests.">
+  <script>
+    window.SITE_ROOT = "../../../../";
+    window.PAGE_SCOPE = "mcforas";
+    window.PAGE_SECTION = "skills";
+  </script>
+  <link rel="stylesheet" href="../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../css/skill/skill.css">
+  <script src="../../../../js/site.js" defer></script>
+  <script src="../../../../js/copy.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">MCQuest</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../skills/">Skills</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Read Quests</span>
+    </nav>
+    <section class="hero">
+      <span class="eyebrow">Skill · MCQuest</span>
+      <h1>Read Quests</h1>
+      <p class="lead">Read the quests of MCQuest and one player&#x27;s state from another plugin. Use when a menu, scoreboard or NPC shows quests.</p>
+    </section>
+
+    <section class="skill-file" id="file-skill">
+      <div class="skill-bar">
+        <p>Save it in your own project as <strong>skills/mcquest-read-quests/SKILL.md</strong></p>
+        <button class="btn btn--primary" type="button" data-copy="file-skill-text">Copy the skill</button>
+      </div>
+      <div class="skill" id="file-skill-text" data-path="skills/mcquest-read-quests/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
+name: mcquest-read-quests
+description: Read the quests of MCQuest and one player's state from another plugin. Use when a menu, scoreboard or NPC shows quests.
+---
+
+# Read Quests
+
+1. Add `softdepend: [MCQuest]` to `plugin.yml`.
+2. Compile against `io.github.mcforas:mcquest-common` (`compileOnly`).
+
+```java
+MCQuestProvider quests = getServer().getServicesManager().load(MCQuestProvider.class);
+quests.quests();                                   // every definition, from memory
+quests.list(player.getUniqueId()).thenAccept(text -&gt; ...);          // one line per quest
+quests.info(player.getUniqueId(), "zombies").thenAccept(text -&gt; ...);
+quests.start(player.getUniqueId(), "zombies").thenAccept(text -&gt; ...);
+```
+
+Futures complete off the game thread; go back through your scheduler before touching the world.
+</div>
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="../../skills/">All skills of MCQuest</a>
+      <a class="btn" href="../../">About MCQuest</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
