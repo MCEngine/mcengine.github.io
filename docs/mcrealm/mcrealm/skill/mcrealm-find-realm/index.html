@@ -151,6 +151,7 @@ public final class Realms {
 | `Optional&lt;Realm&gt; realm(UUID realmId)` | The realm with this id |
 | `Optional&lt;Realm&gt; realmByName(String realmName)` | The realm with this name. Names are lower case |
 | `Realm globalRealm()` | The realm `global`, which always exists |
+| `Optional&lt;UUID&gt; scopeOf(UUID playerUuid)` | The id of the realm an online player is in; empty otherwise. Also the MCLibs `PlayerScopes` service, so you need no MCRealm type |
 | `Realm realmOfWorld(String worldName)` | The realm of a world. A world MCRealm does not know is in `global` |
 | `List&lt;RealmType&gt; realmTypes()` | Every realm type, by code |
 | `Optional&lt;RealmType&gt; realmType(String systemCode)` | The type with this code, such as `personal` |

@@ -32,7 +32,7 @@
         servers store their data here instead of in their own database, so every server sees the same
         accounts, worlds and rules.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v1.8.0</span>
+        <span class="badge">v1.10.0</span>
         <span class="badge badge--ok">SQLite</span>
         <span class="badge badge--ok">PostgreSQL</span>
         <span class="badge badge--ok">MySQL</span>
@@ -73,6 +73,15 @@
         encrypted. Since 1.2.0 the server also keeps the unique names of accounts and the parties of
         <a href="../../mcbarbatos/mcparty/">MCParty</a>.</p>
       <p>Since 1.8.0 it also stores the <a href="../mclibs/#logs">event log and the audit log</a> of every plugin, so one query shows what happened on all servers of a network.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">New in 1.9 and 1.10</h2>
+      <ul>
+        <li>Titles of <a href="../../mcnaberius/mcmembership/">MCMembership</a>, achievement definitions of <a href="../../mcbelial/mcachievement/">MCAchievement</a>, pass names, story deletion and rune type deletion. MCMembership 5.0.0, MCAchievement 0.15.0, MCPass 0.21.0, MCStory 0.16.0 and MCIdentityRune 0.18.0 need 1.9.0.</li>
+        <li>1.10.0 keeps the profession wear history of <a href="../../mcoriax/mcidentity-professions/">MCIdentityProfessions</a> 0.4.0 and removes the old profession log.</li>
+        <li>Upgrading to 1.9.0 drops all stored memberships and achievement progress. Back up first, and update MCMembership and MCAchievement at the same time.</li>
+      </ul>
     </section>
 
     <section class="panel">

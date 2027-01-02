@@ -136,7 +136,7 @@ public final class PartyChest {
    `CompletableFuture&lt;Boolean&gt; openEnderChest(UUID player, int page)`. Pages start at 1.
 3. The answer is `true` when the menu opened. `false` means the player was told why, for example because the page
    is open on another server.
-4. The future fails when the player is in no party, when neither MCMultiverse nor MCRealm runs, or when the server switched this storage
+4. Ask `areItemsAvailable()` before you offer the storage. The future fails when the player is in no party, when neither MCMultiverse nor MCRealm runs, or when the server switched this storage
    off. `provider().isStorageEnabled(PartyStorage.ENDERCHEST)` tells it before, for example to hide your button. `PartyStorage` is in
    `io.github.mcbarbatos.mcparty.api`. Leave `setStorageEnabled` to a menu for operators: it changes every party.
 5. MCMultiverse and MCRealm save the items when the menu closes. Do not cancel or copy clicks in that menu.

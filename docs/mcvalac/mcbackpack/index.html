@@ -30,7 +30,7 @@
       <h1>MCBackpack</h1>
       <p class="lead">MCBackpack gives players backpacks: items that hold other items, keep them on every server that shares the storage, and can be locked with a password.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v4.9.0</span>
+        <span class="badge">v4.11.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -70,6 +70,14 @@
       <p><code>/backpack</code> is an alias. <code>mcbackpack.create</code>, <code>mcbackpack.texture</code> and <code>mcbackpack.get</code> are for operators by default. <code>mcbackpack.setpwd</code>, <code>mcbackpack.changepwd</code> and <code>mcbackpack.deletepwd</code> are for everyone by default.</p>
     </section>
 
+    <section class="panel" id="new">
+      <h2 class="section-title">New in 4.11.0</h2>
+      <ul>
+        <li><code>/bp give &lt;player&gt; [size]</code> gives an online player a new backpack, for operators and the console.</li>
+        <li>An AI tool gives a backpack after a person confirms, and other plugins can give one as a reward.</li>
+      </ul>
+    </section>
+
     <section class="panel" id="ask-the-ai">
       <h2 class="section-title">Ask the AI, and change the settings</h2>
       <p><code>/bp ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/bp chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCBackpack that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 10.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.15.0, or newer.</p>
@@ -93,7 +101,7 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCBackpack-4.9.0.jar</code> from the
+      <p>Download <code>MCBackpack-4.11.0.jar</code> from the
         <a href="https://github.com/MCValac/mcbackpack/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
         <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.15.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         MCBackpack uses SQLite, a file in its own folder, so nothing has to be set up.</p>

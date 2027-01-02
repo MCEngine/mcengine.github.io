@@ -28,7 +28,7 @@
         MCAgents is the MCPaimon core plugin. It gives a server one way to reach an AI
         provider, one registry of safe, permission-aware tools, and one place API keys
         live — then hands all of that to the plugins built on top of it. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.15.0 or newer on the same server.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.16.0 or newer on the same server.
       </p>
       <div class="btn-row">
         <a class="btn btn--primary" href="https://github.com/MCPaimon/mcagents" target="_blank" rel="noopener">View on GitHub</a>
@@ -274,6 +274,15 @@
         references, and source code live in the repositories on
         <a href="https://github.com/MCPaimon" target="_blank" rel="noopener">GitHub</a>.
       </div>
+    </section>
+
+    <section class="panel" id="new">
+      <h2 class="section-title">New in 10.4.0</h2>
+      <ul>
+        <li>The AI can look up a player by name or UUID and list who is online, in every conversation. It never gets a place or an address. Nodes: <code>mcpaimon.mcagents.tool.find_player</code> and <code>mcpaimon.mcagents.tool.list_online_players</code>, for everyone.</li>
+        <li>Click <code>/agents confirm &lt;code&gt;</code> or <code>/agents deny &lt;code&gt;</code> in the message to put it in your chat line. The confirm button is now labelled Run.</li>
+        <li>Confirmations that are asked, given, refused or too late are in the log.</li>
+      </ul>
     </section>
 
     <section class="panel" id="ask-the-ai">

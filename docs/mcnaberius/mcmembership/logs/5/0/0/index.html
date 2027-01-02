@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCMembership change log 5.0.0 — MCEngine docs</title>
+  <meta name="description" content="What changed in the releases of MCMembership.">
+  <script>
+    window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcnaberius";
+    window.PAGE_SECTION = "mcmembership";
+  </script>
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <script src="../../../../../../js/site.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../">MCMembership</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../../../">Change log</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">5.0.0</span>
+    </nav>
+    <section>
+      <span class="eyebrow">Release notes</span>
+      <h1>Change log — 5.0.0</h1>
+      <p class="lead">Titles are now real things you make, not free text. No title exists until someone makes one.</p>
+    </section>
+
+    <div class="logs-layout">
+      <div class="logs-main">
+        <article class="log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">5.0.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2027-01-02</span>
+            </div>
+            <p>Titles are now real things you make, not free text. No title exists until someone makes one.</p>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <ul><li><code>/membership titles</code> lists every title, for everyone.</li><li>For operators, each with its own permission: <code>/membership title create|rename|display|texture|delete|holders</code>, <code>/membership list &lt;player&gt;</code>, <code>/membership grant &lt;player&gt; &lt;title&gt; [duration]</code> and <code>/membership revoke &lt;player&gt; &lt;title&gt;</code>.</li><li>AI tools for all of these. <code>give_title</code> is in the <code>reward</code> category, so another plugin can give a title as a reward.</li><li>Renaming a title keeps its holders.</li><li>Ended memberships are archived, and the log records titles made, renamed, changed and deleted, and memberships that ended.</li></ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul><li>Only an existing title can be given, also by other plugins. <code>revokeMembership</code> of the API now answers whether the account held it.</li><li>The <code>types</code> texture settings are gone. A title has its own texture; <code>default_texture</code> is used for one without.</li><li>Needs MCLibs 0.16.0 or newer.</li></ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <ol><li>Stop the server and back up the database.</li><li>Drop the tables <code>memberships</code> and <code>archived_memberships</code> of MCMembership (with MongoDB, the collections). Their rows are not carried over, and the plugin does not start with the old tables.</li><li>With <code>database.type: central</code>, update the central server to 1.9.0 or newer first. It drops the old membership rows itself.</li><li>Update MCLibs to 0.16.0, replace the jar, start the server and make your titles.</li></ol>
+            </section>
+          </article>
+      </div>
+      <aside class="logs-nav panel" aria-label="Versions">
+        <p class="logs-nav__title">Versions</p>
+        <ul>
+          <li><a class="is-current" href="../../../">5.0.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="../../../4/7/0/">4.7.0</a></li>
+          <li><a href="../../../4/6/0/">4.6.0</a></li>
+          <li><a href="../../../4/5/2/">4.5.2</a></li>
+          <li><a href="../../../4/5/1/">4.5.1</a></li>
+          <li><a href="../../../4/5/0/">4.5.0</a></li>
+          <li><a href="../../../4/4/1/">4.4.1</a></li>
+          <li><a href="../../../4/4/0/">4.4.0</a></li>
+          <li><a href="../../../4/3/0/">4.3.0</a></li>
+          <li><a href="../../../4/2/1/">4.2.1</a></li>
+          <li><a href="../../../4/2/0/">4.2.0</a></li>
+          <li><a href="../../../4/1/0/">4.1.0</a></li>
+          <li><a href="../../../4/0/0/">4.0.0</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -36,22 +36,22 @@
     <div class="logs-layout">
       <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">10.3.0</span>
+              <span class="log-entry__version">10.4.0</span>
               <span class="badge badge--ok">Latest</span>
-              <span class="log-entry__date">2027-01-01</span>
+              <span class="log-entry__date">2027-01-02</span>
             </div>
-            <p>MCAgents needs MCLibs 0.15.0 and has no <code>settings.yml</code> anymore.</p>
+            <p>MCAgents needs MCLibs 0.16.0.</p>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <ul><li>The AI can look up a player by name or UUID and list who is online, in every conversation. It never gets a place or an address. Nodes: <code>mcpaimon.mcagents.tool.find_player</code> and <code>mcpaimon.mcagents.tool.list_online_players</code>, for everyone.</li><li>Click <code>/agents confirm &lt;code&gt;</code> or <code>/agents deny &lt;code&gt;</code> in the message to put it in your chat line.</li><li>Confirmations that are asked, given, refused or too late are in the log.</li><li>Plugins can list the tools of one category, such as the rewards.</li></ul>
+            </section>
             <section class="log-group">
               <h3><span class="log-tag log-tag--improve">Changed</span></h3>
-              <ul>
-                <li>The models of the nine kinds of AI work are no longer settings of MCAgents. It reads the shared ones of MCLibs, where <code>global</code> means <code>openrouter/free</code>.</li>
-                <li>The AI key and models are set once for every plugin: <code>/mclibs settings set MCLibs agents.text &lt;model&gt;</code>.</li>
-                <li>The default settings are in the code of the plugin. The settings you changed stay in the database.</li>
-              </ul>
+              <ul><li>The button <code>[Run it]</code> is now <code>[Run]</code>.</li></ul>
             </section>
             <section class="log-group">
               <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-              <p>Stop the server, replace the jar and update MCLibs and every MCEngine plugin at the same time. Models and keys that you set for MCAgents alone no longer count, so set them once for MCLibs.</p>
+              <p>Stop the server, update MCLibs to 0.16.0 and replace the jar.</p>
             </section>
           </article>
 

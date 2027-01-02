@@ -80,6 +80,18 @@
         <li>Move your <code>professions</code> settings and <code>profession_swap_cooldown</code> here. Wear permissions are unchanged.</li>
       </ul>
     </section>
+    <section class="section" id="usage">
+      <h2>Wear history</h2>
+      <p>Every time a profession is worn is stored: who, when, why, when it ended, what replaced it, and the online time spent wearing it. Time offline does not count, and dying does not end a wear.</p>
+      <ul>
+        <li><code>/profession usage [player]</code> shows what a player has worn the most and the newest wears. Operators only, node <code>mcoriax.mcidentity.professions.command.usage</code>.</li>
+        <li><code>/profession wearers &lt;profession&gt;</code> shows how many players have worn a profession, and who. Operators only, node <code>mcoriax.mcidentity.professions.command.wearers</code>.</li>
+        <li><code>/profession set &lt;player&gt; &lt;profession&gt;</code> sets the profession of a player, for operators and the console.</li>
+        <li>The AI tool <code>mcidentity_get_profession_usage</code> reads the history for operators. Another AI tool sets a profession after a person confirms, and other plugins can give a profession as a reward.</li>
+      </ul>
+      <p>With the central server, this needs server-axum 1.10.0. The old profession log table is no longer read.</p>
+    </section>
+
     <section class="section">
       <h2>For developers</h2>
       <p>Take <code>MCIdentityProfessionsProvider</code> from the services manager to register professions and effects, read and change the worn profession and award EXP. The events <code>MCProfessionEquipEvent</code> and <code>MCProfessionUnequipEvent</code> can be cancelled. Each job has a <a href="skills/">skill</a>.</p>

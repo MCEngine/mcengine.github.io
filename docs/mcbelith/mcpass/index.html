@@ -36,7 +36,7 @@
           define. A player may own many passes, keeps exactly one active, and can buy its levels
           with a currency from MCEconomy.</p>
         <div class="chip-row" style="margin-top:1.2rem">
-          <span class="chip">Version 0.19.0</span>
+          <span class="chip">Version 0.21.0</span>
           <span class="chip">Requires MCLibs 0.15.0 or newer</span>
           <span class="chip">SpigotMC, PaperMC, Folia</span>
           <span class="chip">Minecraft 26.3 and 26.4</span>
@@ -204,6 +204,17 @@
           thread before touching the game. The active pass of an online player can also be read at
           once from memory.</p>
       </section>
+
+    <section class="panel" id="new">
+      <h2 class="section-title">New in 0.21.0</h2>
+      <ul>
+        <li><code>/mcpass all</code> lists every pass of the server.</li>
+        <li>Operators give a pass (<code>/mcpass grant</code>), add points (<code>/mcpass points</code>) and change the name players see (<code>/mcpass rename</code>). The pass id stays, so nobody loses a pass to a rename.</li>
+        <li>AI tools give a pass and points, create and rename a pass, buy the next level and change the active pass. A person confirms each one. A pass or points can be the reward of another plugin.</li>
+        <li>Without MCEconomy, the unlock command is hidden, and typing it answers "Plugin MCEconomy isn't installed."</li>
+        <li>A SQL database from an older version needs one new column first; the change log says which.</li>
+      </ul>
+    </section>
 
     <section class="panel" id="ask-the-ai">
       <h2 class="section-title">Ask the AI, and change the settings</h2>
