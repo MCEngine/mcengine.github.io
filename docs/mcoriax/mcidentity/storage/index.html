@@ -77,7 +77,7 @@
 
       <div class="callout callout--warn">
         <span class="callout__icon" aria-hidden="true">⚠️</span>
-        <div class="callout__body"><p><strong>Upgrading from 4.x or older:</strong> data from those versions is not read. Start on a new, empty database. The step from 5.x keeps all data as it is. Since 9.0.0 profession data belongs to <a href="../../mcidentity-professions/">MCIdentityProfessions</a>.</p></div>
+        <div class="callout__body"><p><strong>Upgrading from 4.x or older:</strong> data from those versions is not read. Start on a new, empty database. Stats saved before 10.0.0 are not read. Since 9.0.0 profession data belongs to <a href="../../mcidentity-professions/">MCIdentityProfessions</a>.</p></div>
       </div>
     </section>
 
@@ -87,7 +87,8 @@
         <table>
           <thead><tr><th>What</th><th>Contents</th></tr></thead>
           <tbody>
-            <tr><td>Stats</td><td>Each player's unspent stat points and nine stats: energy, health, food, strength, defense, wisdom, luck, agility and resilience.</td></tr>
+            <tr><td>Identity keys</td><td>Each key's unspent stat points and nine stats (energy, health, food, strength, defense, wisdom, luck, agility and resilience), and who wears it.</td></tr>
+            <tr><td>Switches</td><td>Whether <code>drop_on_death</code> is on.</td></tr>
           </tbody>
         </table>
       </div>

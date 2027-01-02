@@ -29,17 +29,17 @@
     <div class="logs-layout">
       <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">0.4.0</span>
+              <span class="log-entry__version">0.5.0</span>
               <span class="badge badge--ok">Latest</span>
               <span class="log-entry__date">2027-01-02</span>
             </div>
             <section class="log-group">
-              <h3><span class="log-tag log-tag--new">Added</span></h3>
-              <ul><li>Every time a profession is worn is stored: who, when, why, when it ended, what replaced it, and the online time spent wearing it.</li><li><code>/profession usage [player]</code> and <code>/profession wearers &lt;profession&gt;</code>, for operators.</li><li>The AI tool <code>mcidentity_get_profession_usage</code>, for operators.</li></ul>
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul><li>Professions, level and EXP belong to the worn identity key. Without a key there is none.</li><li>The wear history records a key being put on, taken off and dropped on death.</li><li>Needs MCIdentity 10.0.0.</li></ul>
             </section>
             <section class="log-group">
-              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
-              <ul><li><code>logAction</code> and <code>ActionType</code> are replaced by <code>recordWear</code> and <code>WearCause</code>.</li><li>The table <code>profession_wears</code> replaces <code>profession_logs</code>. The old table is not read and can be dropped.</li><li>With <code>database.type: central</code>, needs server-axum 1.10.0.</li></ul>
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <p>Progress saved by 0.4.0 was stored by player and is not carried over.</p>
             </section>
           </article>
 

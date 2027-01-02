@@ -27,7 +27,7 @@
     <section class="section panel" id="import">
       <h2>Getting the library</h2>
       <ul>
-        <li>Published to GitHub Packages under MCOriax/mcidentity. The current version is <strong>9.2.0</strong>.</li>
+        <li>Published to GitHub Packages under MCOriax/mcidentity. The current version is <strong>10.0.0</strong>.</li>
         <li>Three modules: api, common and bukkit. Each brings the ones before it.</li>
         <li>Compile against it, do not bundle it. A token with <code>read:packages</code> is needed.</li>
         <li>Declare MCIdentity as a dependency, or a soft dependency when your plugin also runs without it.</li>
@@ -40,18 +40,19 @@
         <table>
           <thead><tr><th>Area</th><th>What a plugin can do</th></tr></thead>
           <tbody>
-            <tr><td>Stats</td><td>Read all nine or one, replace them, or add to one safely.</td></tr>
+            <tr><td>Identity keys</td><td>Create a key, read the worn one, put a key on or take it off, and read or set <code>drop_on_death</code>.</td></tr>
+            <tr><td>Stats</td><td>Read all nine or one of the key a player wears, replace them, or add to one safely.</td></tr>
             <tr><td>Health, food and energy</td><td>Change them now.</td></tr>
             <tr><td>Identity storage</td><td>Open the inventory and ender chest of an identity.</td></tr>
             <tr><td>Display</td><td>Add action bar text and name tags with <code>IdentityDisplay</code>.</td></tr>
-            <tr><td>Events</td><td>React to spent stat points and dodges, see <a href="../listeners/">Events</a>.</td></tr>
+            <tr><td>Events</td><td>React to spent stat points, dodges, and keys put on or taken off, see <a href="../listeners/">Events</a>.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section class="section panel" id="warning">
-      <h2>One player, one account</h2>
-      <p>A player has one character, stored under the player's own Minecraft account. Store your data the same way. The profession API is in <a href="../../mcidentity-professions/api/">MCIdentityProfessions</a>.</p>
+      <h2>Loaded is not the same as wearing a key</h2>
+      <p>A session exists only while a player wears a key. Ask <code>isLoaded</code> to know whether a player's data is ready. Data of your own that should follow a key is stored by the key's id. The profession API is in <a href="../../mcidentity-professions/api/">MCIdentityProfessions</a>.</p>
     </section>
   </main>
 

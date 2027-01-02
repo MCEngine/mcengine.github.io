@@ -29,21 +29,17 @@
     <div class="logs-layout">
       <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">0.18.0</span>
+              <span class="log-entry__version">0.19.0</span>
               <span class="badge badge--ok">Latest</span>
               <span class="log-entry__date">2027-01-02</span>
             </div>
             <section class="log-group">
-              <h3><span class="log-tag log-tag--new">Added</span></h3>
-              <ul><li><code>/rune set &lt;slot&gt; &lt;code&gt; &lt;player&gt;</code> and <code>/rune clear &lt;slot&gt; &lt;player&gt;</code> change the runes of an online player. Each needs its own operator permission.</li><li><code>/rune rename &lt;code&gt; &lt;display name&gt;</code> and <code>/rune delete &lt;code&gt;</code>. Deleting a type also empties the slots that hold it.</li><li>Operator AI tools to equip, clear, register, rename and delete runes. Each change waits for a confirmation. Other plugins can give a rune as a reward.</li><li>The log records renamed and deleted rune types.</li></ul>
-            </section>
-            <section class="log-group">
               <h3><span class="log-tag log-tag--improve">Changed</span></h3>
-              <ul><li>MCIdentityRune needs MCLibs 0.16.0 or newer.</li></ul>
+              <ul><li>Needs MCIdentity 10.0.0.</li><li>A player without an identity key can use runes that need no profession.</li></ul>
             </section>
             <section class="log-group">
-              <h3><span class="log-tag log-tag--note">Known limits</span></h3>
-              <ul><li>With the central server database, deleting a rune type needs server-axum 1.9.0.</li></ul>
+              <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
+              <p>Update MCIdentity to 10.0.0, then replace the jar.</p>
             </section>
           </article>
 
