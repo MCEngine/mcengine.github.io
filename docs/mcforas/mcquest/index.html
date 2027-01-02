@@ -30,7 +30,7 @@
       <h1>MCQuest</h1>
       <p class="lead">Quests with a time limit, a limit of attempts and rewards. Operators and the AI create them while the server runs.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.1.0</span>
+        <span class="badge">v0.2.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -64,7 +64,7 @@
     <section class="panel">
       <h2 class="section-title">Attempts, success and failure</h2>
       <ul>
-        <li>A player starts a quest. Only then does progress count.</li>
+        <li>A player starts a quest by right clicking its <strong>quest key</strong>. Only then does progress count. A key is an item, so a player can use it, give it away or sell it.</li>
         <li>The attempt succeeds at the goal. It fails when the time runs out, the player gives up, the period starts over, or all places of a limited quest are taken first.</li>
         <li>A quest can have a time limit for each attempt, such as 30 minutes or 3 days.</li>
         <li>A quest can have a limit of attempts. A player who used them all cannot try again until its period starts over, and never again for a permanent or limited quest.</li>
@@ -90,13 +90,13 @@
         <tbody>
           <tr><td><code>/quest list</code></td><td>The quests and your state.</td></tr>
           <tr><td><code>/quest info &lt;id&gt;</code></td><td>One quest.</td></tr>
-          <tr><td><code>/quest start &lt;id&gt;</code></td><td>Starts an attempt.</td></tr>
           <tr><td><code>/quest abandon &lt;id&gt;</code></td><td>Gives it up. This counts as a failure.</td></tr>
           <tr><td><code>/quest admin create &lt;id&gt; [period] [objective] [target] [goal]</code></td><td>Creates a quest.</td></tr>
           <tr><td><code>/quest admin set &lt;id&gt; &lt;field&gt; &lt;value&gt;</code></td><td>Changes one field.</td></tr>
           <tr><td><code>/quest admin reward &lt;id&gt; add|clear</code></td><td>Adds or removes rewards.</td></tr>
           <tr><td><code>/quest admin delete &lt;id&gt;</code></td><td>Deletes a quest and all progress.</td></tr>
           <tr><td><code>/quest admin progress &lt;player&gt; &lt;id&gt; [amount]</code></td><td>Adds progress.</td></tr>
+          <tr><td><code>/quest admin key &lt;player&gt; &lt;id&gt; [amount]</code></td><td>Gives keys of a quest.</td></tr>
           <tr><td><code>/quest admin reset &lt;player&gt; &lt;id&gt;</code></td><td>Gives a player a fresh start. A taken place stays taken.</td></tr>
         </tbody>
       </table>
@@ -114,6 +114,7 @@
       <p>MCQuest writes to the <a href="../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/quest log events</code> and <code>/quest log audit</code> show it. These entries are only in MCQuest:</p>
       <ul>
         <li><code>quest.started</code> and <code>quest.start_refused</code>: who started a quest, or why not.</li>
+        <li><code>quest.key_given</code>: who got keys of which quest.</li>
         <li><code>quest.progress</code>: each quarter of the goal.</li>
         <li><code>quest.succeeded</code> and <code>quest.failed</code>: how each attempt ended, with the reason of a failure.</li>
         <li><code>quest.reward_granted</code> and <code>quest.reward_failed</code>: what was given.</li>
@@ -124,7 +125,7 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCQuest-0.1.0.jar</code> from the <a href="https://github.com/MCForas/mcquest/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.16.0 or newer. MCQuest uses SQLite, so nothing has to be set up. A network can share quests in MySQL, MariaDB, PostgreSQL or MongoDB. Storage on the <a href="../../mcengine/server-axum/">central server</a> needs its version 1.12.0, which is not released yet.</p>
+      <p>Download <code>MCQuest-0.2.0.jar</code> from the <a href="https://github.com/MCForas/mcquest/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.16.0 or newer. MCQuest uses SQLite, so nothing has to be set up. A network can share quests in MySQL, MariaDB, PostgreSQL or MongoDB. Storage on the <a href="../../mcengine/server-axum/">central server</a> needs its version 1.12.0 or newer.</p>
     </section>
 
     <section class="panel">
