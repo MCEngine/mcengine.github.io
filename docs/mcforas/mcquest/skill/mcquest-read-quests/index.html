@@ -54,7 +54,7 @@ MCQuestProvider quests = getServer().getServicesManager().load(MCQuestProvider.c
 quests.quests();                                   // every definition, from memory
 quests.list(player.getUniqueId()).thenAccept(text -&gt; ...);          // one line per quest
 quests.info(player.getUniqueId(), "zombies").thenAccept(text -&gt; ...);
-quests.start(player.getUniqueId(), "zombies").thenAccept(text -&gt; ...);
+quests.giveKey(player.getName(), "zombies", 1).thenAccept(text -&gt; ...);
 ```
 
 Futures complete off the game thread; go back through your scheduler before touching the world.

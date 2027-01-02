@@ -80,7 +80,7 @@ Not for the level or the stats of a player.
    }
 
    dependencies {
-       compileOnly 'io.github.mcoriax:mcidentity-professions-common:0.2.0'
+       compileOnly 'io.github.mcoriax:mcidentity-professions-common:0.5.0'
    }
    ```
 
@@ -162,7 +162,7 @@ Not for the level or the stats of a player.
 
 | Function of `MCIdentityProfessionsProvider` | Result |
 |---|---|
-| `Optional&lt;String&gt; getActiveProfession(UUID)` | The code an online player wears, from RAM. `player` when they wear none. Empty when they are offline or still loading. |
+| `Optional&lt;String&gt; getActiveProfession(UUID)` | The code an online player wears, from RAM. `player` when they wear none. Empty when they are offline, still loading or wear no identity key. |
 | `CompletableFuture&lt;Optional&lt;String&gt;&gt; loadActiveProfession(UUID)` | The same from storage, for offline players. Empty when they never joined. |
 | `boolean hasProfession(String code)` | Whether a profession with this code is registered |
 | `ProfessionDefinition getProfession(String code)` | The profession. For a code that is not registered, one with default values, never null. |

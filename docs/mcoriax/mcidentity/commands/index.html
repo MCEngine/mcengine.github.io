@@ -31,6 +31,10 @@
           <thead><tr><th>Command</th><th>Does</th><th>Permission</th><th>Default</th></tr></thead>
           <tbody>
             <tr><td><code>/identity</code>, <code>/identity help</code></td><td>Show the help, or the commands you may use</td><td><code>use</code>, <code>help</code></td><td>Everyone</td></tr>
+            <tr><td>Use an identity key in your hand</td><td>Put the key on. Its stats and stat points are yours while you wear it</td><td><code>wear</code></td><td>Everyone</td></tr>
+            <tr><td><code>/identity unwear</code></td><td>Take your key off and get the item back</td><td><code>unwear</code></td><td>Everyone</td></tr>
+            <tr><td><code>/identity key give [player] [amount]</code></td><td>Give new identity keys, at most 64 at once</td><td><code>key.give</code></td><td>Operators</td></tr>
+            <tr><td><code>/identity drop_on_death set &lt;true|false&gt;</code></td><td>Whether dying drops the worn key. Off at first</td><td><code>drop_on_death.set</code></td><td>Operators</td></tr>
             <tr><td><code>/identity check</code></td><td>Your stat points and all nine stats</td><td><code>check</code></td><td>Everyone</td></tr>
             <tr><td><code>/identity stats</code>, <code>/identity stats add &lt;stat_type&gt; &lt;amount&gt;</code></td><td>See or spend stat points on energy, health, food, strength, defense, wisdom, luck, agility or resilience</td><td><code>stats</code></td><td>Everyone</td></tr>
             <tr><td><code>/identity inventory [page]</code>, <code>/identity enderchest [page]</code></td><td>Open the storage of your identity, when switched on</td><td><code>inventory</code>, <code>enderchest</code></td><td>Everyone</td></tr>
@@ -50,16 +54,19 @@
       <h2>AI tools</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Permission</th><th>What the AI may read</th><th>Default</th></tr></thead>
+          <thead><tr><th>Permission</th><th>What the AI may do</th><th>Default</th></tr></thead>
           <tbody>
             <tr><td><code>mcoriax.mcidentity.tool.mcidentity_get_my_stats</code></td><td>The nine stats and the current health, energy and food</td><td>Everyone</td></tr>
+            <tr><td><code>mcoriax.mcidentity.tool.mcidentity_unwear_my_key</code></td><td>Takes your own key off</td><td>Everyone</td></tr>
+            <tr><td><code>mcoriax.mcidentity.tool.mcidentity_give_key</code></td><td>Gives identity keys</td><td>Operators</td></tr>
+            <tr><td><code>mcoriax.mcidentity.tool.mcidentity_set_drop_on_death</code></td><td>Switches <code>drop_on_death</code></td><td>Operators</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section class="section">
       <h2>Professions</h2>
-      <p><code>/identity wear</code> and <code>/identity unwear</code> are gone since 9.0.0. Use <code>/profession</code> of <a href="../../mcidentity-professions/">MCIdentityProfessions</a>.</p>
+      <p>Professions are a separate plugin. Use <code>/profession</code> of <a href="../../mcidentity-professions/">MCIdentityProfessions</a>.</p>
     </section>
   </main>
 

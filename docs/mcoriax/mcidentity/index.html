@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MCIdentity — The identity system</title>
-  <meta name="description" content="MCIdentity is the identity system for SpigotMC, PaperMC and Folia: one character per player with stats, health, food and energy.">
+  <meta name="description" content="MCIdentity is the identity system for SpigotMC, PaperMC and Folia: identity keys with stats, health, food and energy.">
   <link rel="stylesheet" href="../../css/shared/main.css">
   <link rel="stylesheet" href="../../css/shared/layout.css">
   <link rel="stylesheet" href="../../css/shared/components.css">
@@ -19,8 +19,8 @@
     <section class="hero home-hero">
       <div>
         <span class="eyebrow">Minecraft · Bukkit family</span>
-        <h1>One player, one identity.</h1>
-        <p class="lead">MCIdentity is the identity system for <strong>SpigotMC</strong>, <strong>PaperMC</strong> and <strong>Folia</strong>. Each player has one character with nine <strong>stats</strong>, stat points and live health, food and energy. Everything else is an add-on, so a server installs only what it uses.</p>
+        <h1>Your identity is a key you wear.</h1>
+        <p class="lead">MCIdentity is the identity system for <strong>SpigotMC</strong>, <strong>PaperMC</strong> and <strong>Folia</strong>. An <strong>identity key</strong> item holds nine <strong>stats</strong> and stat points; whoever wears it gets them, with live health, food and energy. Everything else is an add-on, so a server installs only what it uses.</p>
         <div class="home-hero__badges">
           <span class="badge badge--ok">SpigotMC</span>
           <span class="badge badge--ok">PaperMC</span>
@@ -69,12 +69,13 @@
     </section>
     <section class="section panel">
       <h2>Version</h2>
-      <p>The current version is <strong>9.2.0</strong>. It needs <a href="../../mcengine/mclibs/">MCLibs</a> 0.15.0 or newer. Upgrading from 8: professions moved to <a href="../mcidentity-professions/">MCIdentityProfessions</a>.</p>
+      <p>The current version is <strong>10.0.0</strong>. It needs <a href="../../mcengine/mclibs/">MCLibs</a> 0.15.0 or newer. Stats saved by 9.x are not carried over. With the central server it needs server-axum 1.14.0.</p>
     </section>
     <section class="panel" id="new">
-      <h2 class="section-title">New in 9.2.0</h2>
+      <h2 class="section-title">New in 10.0.0</h2>
       <ul>
-        <li>Without MCMultiverse or MCRealm, <code>/identity inventory</code> and <code>/identity enderchest</code> are not in help or tab completion, and typing one answers "Plugin MCRealm or MCMultiverse isn't installed."</li>
+        <li>Identity keys own stats and stat points. No key, no stats.</li>
+        <li><code>drop_on_death</code>, off by default: dying drops the worn key.</li>
       </ul>
     </section>
 
@@ -90,6 +91,9 @@
       <ul>
         <li><code>stats.changed</code> (event): Stat points were spent, or single stats changed.</li>
         <li><code>stats.set</code> (audit): All stats were set.</li>
+        <li><code>key.created</code> (audit): A new identity key was made.</li>
+        <li><code>key.worn</code> and <code>key.unworn</code> (event): A key was put on, or taken off by command or death.</li>
+        <li><code>drop_on_death.set</code> (audit): The switch was changed.</li>
       </ul>
     </section>
 
@@ -99,7 +103,7 @@
           <li><a href="api/">API</a> &mdash; Pure Java contracts and models: stats and sessions.</li>
           <li><a href="common/">Common</a> &mdash; The storage backends, the helpers the add-ons use, and <code>MCIdentityProvider</code>.</li>
           <li><a href="bukkit/">Bukkit</a> &mdash; The plugin on every server: start-up, command, listeners and events.</li>
-          <li><a href="tools/">Tools</a> &mdash; The AI tool MCIdentity offers to MCAgents.</li>
+          <li><a href="tools/">Tools</a> &mdash; The AI tools MCIdentity offers to MCAgents.</li>
       </ul>
     </section>
   </main>
