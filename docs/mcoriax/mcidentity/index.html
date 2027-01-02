@@ -69,8 +69,15 @@
     </section>
     <section class="section panel">
       <h2>Version</h2>
-      <p>The current version is <strong>9.0.0</strong>. It needs <a href="../../mcengine/mclibs/">MCLibs</a> 0.15.0 or newer. Upgrading from 8: professions moved to <a href="../mcidentity-professions/">MCIdentityProfessions</a>.</p>
+      <p>The current version is <strong>9.2.0</strong>. It needs <a href="../../mcengine/mclibs/">MCLibs</a> 0.15.0 or newer. Upgrading from 8: professions moved to <a href="../mcidentity-professions/">MCIdentityProfessions</a>.</p>
     </section>
+    <section class="panel" id="new">
+      <h2 class="section-title">New in 9.2.0</h2>
+      <ul>
+        <li>Without MCMultiverse or MCRealm, <code>/identity inventory</code> and <code>/identity enderchest</code> are not in help or tab completion, and typing one answers "Plugin MCRealm or MCMultiverse isn't installed."</li>
+      </ul>
+    </section>
+
     <section class="panel" id="ask-the-ai">
       <h2 class="section-title">Ask the AI, and change the settings</h2>
       <p><code>/identity ask &lt;text&gt;</code> asks the AI one question or gives it one task. <code>/identity chat</code> starts a conversation that you end with <code>exit</code>. The AI gets only the tools of MCIdentity that you may use yourself, so an answer costs few tokens. Both need <a href="../../mcpaimon/mcagents/">MCAgents</a> 9.0.0 and <a href="../../mcpaimon/mcagents-chat/">MCAgentsChat</a> 0.14.0, or newer.</p>

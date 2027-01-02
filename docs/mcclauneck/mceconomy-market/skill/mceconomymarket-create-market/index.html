@@ -80,8 +80,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcclauneck:mceconomy-market-api:5.2.0'
-    compileOnly 'io.github.mcclauneck:mceconomy-market-common:5.2.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-api:5.3.0'
+    compileOnly 'io.github.mcclauneck:mceconomy-market-common:5.3.0'
 }
 ```
 
@@ -127,7 +127,7 @@ public final class ShopSetup {
 
    `MarketCreation createMarket(String name)`
 
-   - `name` must not be `null`. It is 1 to 64 letters, digits, `_` or `-`, and not `create` or `edit`.
+   - `name` must not be `null`. It is 1 to 64 letters, digits, `_` or `-`, and not `create`, `delete`, `edit`, `help` or `list`.
      The market is stored in the database under its name in lower case.
    - `io.github.mcclauneck.mceconomymarket.api.MarketCreation`: `CREATED`, `EXISTS` (a market has this name)
      or `INVALID_NAME`.

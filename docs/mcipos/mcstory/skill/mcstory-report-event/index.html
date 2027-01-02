@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Report an Event to MCStory — MCEngine docs</title>
-  <meta name="description" content="Lets another plugin tell MCStory that something happened, so its AI agent can write lore and achievements about it. Use it when your plugin has events worth remembering, such as a clan war or a boss kill.">
+  <meta name="description" content="Lets another plugin tell MCStory that something happened, so its AI agent can write lore about it. Use it when your plugin has events worth remembering, such as a clan war or a boss kill.">
   <script>
     window.SITE_ROOT = "../../../../";
     window.PAGE_SCOPE = "mcipos";
@@ -31,7 +31,7 @@
     <section class="hero">
       <span class="eyebrow">Skill · MCStory</span>
       <h1>Report an Event to MCStory</h1>
-      <p class="lead">Lets another plugin tell MCStory that something happened, so its AI agent can write lore and achievements about it. Use it when your plugin has events worth remembering, such as a clan war or a boss kill.</p>
+      <p class="lead">Lets another plugin tell MCStory that something happened, so its AI agent can write lore about it. Use it when your plugin has events worth remembering, such as a clan war or a boss kill.</p>
     </section>
 
     <section class="skill-file" id="file-skill">
@@ -41,7 +41,7 @@
       </div>
       <div class="skill" id="file-skill-text" data-path="skills/mcstory-report-event/SKILL.md" role="region" aria-label="The text of SKILL.md" tabindex="0">---
 name: mcstory-report-event
-description: Lets another plugin tell MCStory that something happened, so its AI agent can write lore and achievements about it. Use it when your plugin has events worth remembering, such as a clan war or a boss kill.
+description: Lets another plugin tell MCStory that something happened, so its AI agent can write lore about it. Use it when your plugin has events worth remembering, such as a clan war or a boss kill.
 metadata:
   tags: agents/skill plugin/mcstory
   updated: "2026-12-26"
@@ -49,7 +49,7 @@ metadata:
 
 # Report an Event to MCStory
 
-MCStory turns raw events into stories and achievements. This skill hands it an event of your plugin.
+MCStory turns raw events into stories. This skill hands it an event of your plugin.
 
 ## When to Use
 
@@ -88,8 +88,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcipos:mcstory-api:0.15.0'
-    compileOnly 'io.github.mcipos:mcstory-common:0.15.0'
+    compileOnly 'io.github.mcipos:mcstory-api:0.17.0'
+    compileOnly 'io.github.mcipos:mcstory-common:0.17.0'
     compileOnly 'io.github.mcengine:mclibs-api:0.9.0'
 }
 ```

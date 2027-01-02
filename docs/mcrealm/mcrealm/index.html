@@ -30,11 +30,11 @@
       <h1>MCRealm</h1>
       <p class="lead">MCRealm splits a network into isolated realms. A realm holds universes, a universe holds worlds, and a player's inventory pages, equipment, ender chest pages and chests belong to the realm of the world they stand in.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.17.1</span>
+        <span class="badge">v0.19.1</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.15.0+</span>
+        <span class="badge">Needs MCLibs 0.16.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="https://github.com/MCRealm/mcrealm" target="_blank" rel="noopener">Source on GitHub</a>
@@ -195,10 +195,10 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCRealm-0.17.1.jar</code> from the
+      <p>Download <code>MCRealm-0.19.1.jar</code> from the
         <a href="https://github.com/MCRealm/mcrealm/releases" target="_blank" rel="noopener">GitHub releases</a> and drop it in
         <code>plugins/</code>. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. It needs
-        <a href="../../mcengine/mclibs/">MCLibs</a> 0.15.0 or newer beside it and does not start without it.
+        <a href="../../mcengine/mclibs/">MCLibs</a> 0.16.0 or newer beside it and does not start without it.
         <code>database.type</code> chooses where the data lives. Without it, MCRealm uses the shared database of MCLibs.</p>
       <ul>
         <li><strong>SQLite</strong> is the default: a file in the folder of the plugin, with nothing to set up. It is for one
@@ -229,6 +229,16 @@
         Accounts are the <code>Account</code> type of the MCLibs <a href="../../mcengine/mclibs/api/">API module</a>, so compile
         against that too.</p>
       <p>The dependency coordinates are on the <a href="api/">API module</a> page.</p>
+    </section>
+
+    <section class="panel" id="new">
+      <h2 class="section-title">New in 0.19</h2>
+      <ul>
+        <li>Hoppers work with stored chests in loaded chunks: a hopper under a chest pulls from it, and hoppers, droppers and hopper minecarts put items into it.</li>
+        <li>A hopper minecart cannot pull from a stored chest, and a comparator reads it as empty.</li>
+        <li>AI tools for universes and memberships, and to read the activity report, events and audit log, for operators. A person confirms each change.</li>
+        <li>Other plugins can ask which realm a player is in, and give a higher personal world limit as a reward.</li>
+      </ul>
     </section>
 
     <section class="panel" id="ask-the-ai">

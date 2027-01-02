@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MCStory — MCEngine docs</title>
-  <meta name="description" content="MCStory is the historian of the server. It gathers what happens, lets an AI agent turn it into stories and achievements, and keeps them.">
+  <meta name="description" content="MCStory is the historian of the server. It gathers what happens, lets an AI agent turn it into stories, and keeps them.">
   <script>
     window.SITE_ROOT = "../../";
     window.PAGE_SCOPE = "mcipos";
@@ -28,9 +28,9 @@
     <section class="hero">
       <span class="eyebrow">Plugin · MCIpos</span>
       <h1>MCStory</h1>
-      <p class="lead">MCStory is the historian of the server. It gathers what happens, lets an AI agent turn it into stories and achievements, and keeps them.</p>
+      <p class="lead">MCStory is the historian of the server. It gathers what happens, lets an AI agent turn it into stories, and keeps them.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.14.0</span>
+        <span class="badge">v0.17.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -48,8 +48,8 @@
       <h2 class="section-title">What it does</h2>
       <ul>
         <li><strong>Gather.</strong> Events come from the server and from other plugins.</li>
-        <li><strong>Tell.</strong> With <a href="../../mcpaimon/mcagents/">MCAgents</a> installed, its agent writes the stories and awards achievements for them.</li>
-        <li><strong>Keep.</strong> Stories and achievements belong to the player account and stay in SQLite or on the <a href="../../mcengine/server-axum/">central server</a>.</li>
+        <li><strong>Tell.</strong> With <a href="../../mcpaimon/mcagents/">MCAgents</a> installed, its agent writes the stories. With <a href="../../mcbelial/mcachievement/">MCAchievement</a> 0.15.0 or newer too, it creates and awards achievements there.</li>
+        <li><strong>Keep.</strong> Stories belong to the player account and stay in SQLite or on the <a href="../../mcengine/server-axum/">central server</a>.</li>
       </ul>
     </section>
 
@@ -59,14 +59,14 @@
         <thead><tr><th>Command</th><th>What it does</th></tr></thead>
         <tbody>
           <tr><td><code>/story recent</code></td><td>Shows the newest stories.</td></tr>
-          <tr><td><code>/story achievements [player]</code></td><td>Shows your achievements, or those of another player.</td></tr>
+          <tr><td><code>/story delete &lt;id&gt; confirm</code></td><td>Deletes a story, for operators.</td></tr>
           <tr><td><code>/story create &lt;prompt&gt;</code></td><td>Lets the agent add or change a story.</td></tr>
           <tr><td><code>/story status</code></td><td>Shows the storage, the queue and the agent.</td></tr>
           <tr><td><code>/story version check</code></td><td>Tells you whether a newer version exists.</td></tr>
         </tbody>
       </table>
       <p>The version check needs <code>mcipos.mcstory.command.version</code>, for operators by default. The plugin makes the same check once after every server start and writes the result to the server log.</p>
-      <p>Nodes start with <code>mcipos.mcstory.command.</code>. Everyone may read; creating, the status and the achievements of others are for operators by default.</p>
+      <p>Nodes start with <code>mcipos.mcstory.command.</code>. Everyone may read; creating, deleting and the status are for operators by default. Achievements created by the agent have ids that start with <code>story_</code> and no reward; you see and manage them in MCAchievement.</p>
     </section>
 
     <section class="panel" id="ask-the-ai">
@@ -80,14 +80,13 @@
       <p>MCStory writes what happens to the <a href="../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/story log events</code> shows it, and <code>/story log audit</code> shows who changed what. Both need <code>mcipos.mcstory.command.log</code>, which operators have. Commands, menus, AI tools, settings and warnings are recorded in every plugin. These entries are only in MCStory:</p>
       <ul>
         <li><code>story.written</code> (event): A story was saved: its id, title, writer and length, never its text.</li>
-        <li><code>achievement.awarded</code> (event): A player was awarded an achievement, or had it already.</li>
         <li><code>story.changed</code> (audit): A story was changed.</li>
       </ul>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCStory-0.14.0.jar</code> from the
+      <p>Download <code>MCStory-0.17.0.jar</code> from the
         <a href="https://github.com/MCIpos/mcstory/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
         <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.15.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         MCStory uses SQLite, a file in its own folder, so nothing has to be set up.</p>
@@ -96,7 +95,7 @@
     <section class="panel">
       <h2 class="section-title">For developers</h2>
       <p>Other plugins use one class, <code>MCStoryProvider</code>, which MCStory registers with the Bukkit services manager. With it
-        a plugin can report an event, read and write stories, and read and award achievements. The <a href="skills/">skills</a> show each of these jobs, step by step, for you or your AI.</p>
+        a plugin can report an event, and read, write and delete stories. The <a href="skills/">skills</a> show each of these jobs, step by step, for you or your AI.</p>
     </section>
   </main>
 

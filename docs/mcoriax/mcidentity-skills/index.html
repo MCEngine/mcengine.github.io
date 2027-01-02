@@ -311,7 +311,7 @@
           <tbody>
             <tr><td>Java 25 or newer</td><td>Matches the core plugin.</td></tr>
             <tr><td>SpigotMC, PaperMC, or Folia</td><td>Minecraft 26.3 or 26.4. Folia has no 26.4 version yet. One universal jar; the server type is detected at startup.</td></tr>
-            <tr><td><strong>MCLibs 0.15.0 or newer</strong></td><td>Hard dependency. It holds the code every plugin of the family shares.</td></tr>
+            <tr><td><strong>MCLibs 0.16.0 or newer</strong></td><td>Hard dependency. It holds the code every plugin of the family shares.</td></tr>
             <tr><td><strong>MCIdentity 9.0.0 or newer</strong></td><td>Hard dependency. On an older core the add-on logs an error and switches itself off.</td></tr>
             <tr><td><strong>MCIdentityProfessions 0.1.0 or newer</strong></td><td>Hard dependency. It says which profession a player wears.</td></tr>
             <tr><td>MythicMobs</td><td>Optional. It owns and runs every skill, so nothing can be cast without it.</td></tr>
@@ -408,6 +408,14 @@
           </p>
         </div>
       </div>
+    </section>
+
+    <section class="panel" id="new">
+      <h2 class="section-title">New in 0.22.0</h2>
+      <ul>
+        <li>Operator AI tools give a skill item to a player and equip the skill item you hold, after a confirmation. Other plugins can give a skill item as a reward.</li>
+        <li>The log records when clearing strips a skill item.</li>
+      </ul>
     </section>
 
     <section class="panel" id="ask-the-ai">

@@ -30,11 +30,11 @@
       <h1>MCMembership</h1>
       <p class="lead">MCMembership gives player accounts memberships, such as a premium rank or a title, for a time or for good.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v4.6.0</span>
+        <span class="badge">v5.0.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
-        <span class="badge">Needs MCLibs 0.15.0+</span>
+        <span class="badge">Needs MCLibs 0.16.0+</span>
       </div>
       <div class="btn-row" style="margin-top:1.3rem">
         <a class="btn btn--primary" href="skills/">Skills</a>
@@ -47,9 +47,9 @@
     <section class="panel">
       <h2 class="section-title">What it does</h2>
       <ul>
-        <li><strong>Grant and revoke.</strong> A membership has a type and can have an end date. An ended one is archived, not lost.</li>
+        <li><strong>Grant and revoke.</strong> A membership names a title and can have an end date. An ended one is archived, not lost.</li>
         <li><strong>Accounts.</strong> A membership belongs to the player account, whatever profession the player wears. Other plugins can give their own kinds of accounts memberships.</li>
-        <li><strong>Titles.</strong> A membership doubles as a title, so you need no other title plugin.</li>
+        <li><strong>Titles.</strong> You make titles yourself; only an existing title can be given. Renaming one keeps its holders. Another plugin can give a title as a reward.</li>
         <li><strong>Storage.</strong> SQLite, MySQL, PostgreSQL, MongoDB, or the <a href="../../mcengine/server-axum/">central server</a> for a whole network.</li>
       </ul>
     </section>
@@ -60,12 +60,17 @@
         <thead><tr><th>Command</th><th>What it does</th></tr></thead>
         <tbody>
           <tr><td><code>/membership</code></td><td>Opens a menu with your own memberships.</td></tr>
+          <tr><td><code>/membership titles</code></td><td>Lists every title.</td></tr>
+          <tr><td><code>/membership title create|rename|display|texture|delete|holders</code></td><td>Makes and manages titles, for operators.</td></tr>
+          <tr><td><code>/membership list &lt;player&gt;</code></td><td>Lists the memberships of a player, for operators.</td></tr>
+          <tr><td><code>/membership grant &lt;player&gt; &lt;title&gt; [duration]</code></td><td>Gives a title, for operators.</td></tr>
+          <tr><td><code>/membership revoke &lt;player&gt; &lt;title&gt;</code></td><td>Takes a title away, for operators.</td></tr>
           <tr><td><code>/membership help</code></td><td>Lists the commands you may use.</td></tr>
           <tr><td><code>/membership version check</code></td><td>Tells you whether a newer version exists.</td></tr>
         </tbody>
       </table>
       <p>The version check needs <code>mcnaberius.mcmembership.command.version</code>, for operators by default. The plugin makes the same check once after every server start and writes the result to the server log.</p>
-      <p><code>mcnaberius.mcmembership.command.use</code> opens the menu and is for everyone by default.</p>
+      <p><code>mcnaberius.mcmembership.command.use</code> opens the menu and is for everyone by default. Each operator command has its own permission, and the AI has tools for all of them. Upgrading from 4 drops the old memberships: read the change log first.</p>
     </section>
 
     <section class="panel" id="ask-the-ai">
@@ -80,14 +85,15 @@
       <ul>
         <li><code>membership.given</code> (audit): A membership was given or its end changed: the membership and when it ends.</li>
         <li><code>membership.revoked</code> (audit): A membership was taken away.</li>
+        <li>Titles made, renamed, changed and deleted, and memberships that ended, are recorded too.</li>
       </ul>
     </section>
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCMembership-4.6.0.jar</code> from the
+      <p>Download <code>MCMembership-5.0.0.jar</code> from the
         <a href="https://github.com/MCNaberius/mcmembership/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
-        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.15.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
+        <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.16.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         MCMembership uses SQLite, a file in its own folder, so nothing has to be set up.</p>
     </section>
 
