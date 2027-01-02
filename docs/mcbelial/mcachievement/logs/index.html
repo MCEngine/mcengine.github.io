@@ -36,24 +36,30 @@
       <div class="logs-main">
         <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">0.16.0</span>
+              <span class="log-entry__version">0.17.0</span>
               <span class="badge badge--ok">Latest</span>
               <span class="log-entry__date">2027-01-02</span>
             </div>
+            <p>A reward with a mistake is refused when you set it, and you see it when a reward fails.</p>
             <section class="log-group">
               <h3><span class="log-tag log-tag--new">Added</span></h3>
-              <ul><li>Awarding an achievement can be the reward of another plugin, such as a quest of <a href="../../../mcforas/mcquest/">MCQuest</a>.</li></ul>
+              <ul><li><code>/achievement</code> is a short name of <code>/mcachievement</code>.</li><li>A player reads in the chat when they unlock an achievement.</li><li>The console and the log say why a reward failed.</li></ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul><li>Setting a reward checks its arguments. A missing one, an unknown one and a missing player are refused.</li><li>Creating or changing an achievement shows what unlocks it and what it gives.</li></ul>
             </section>
             <section class="log-group">
               <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-              <p>Stop the server and replace the jar.</p>
+              <p>Stop the server, replace the jar and start it.</p>
             </section>
           </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.16.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.17.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/16/0/">0.16.0</a></li>
           <li><a href="0/15/0/">0.15.0</a></li>
           <li><a href="0/14/0/">0.14.0</a></li>
           <li><a href="0/13/0/">0.13.0</a></li>
