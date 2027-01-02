@@ -30,7 +30,7 @@
       <h1>MCPackage</h1>
       <p class="lead">MCPackage finds plugins, checks their versions, resolves what they depend on and downloads them, by command or through an AI agent.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.25.0</span>
+        <span class="badge">v0.26.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -71,11 +71,17 @@
       <p><code>/package</code> is an alias. Every subcommand has its own node under <code>mcseere.mcpackage.</code>, for operators by default, because this plugin changes what the server runs.</p>
     </section>
 
+    <section class="panel" id="self-update">
+      <h2 class="section-title">How MCPackage and MCLibs are updated</h2>
+      <p>Both must be on the server before MCPackage can install anything. So MCPackage records them itself at every start, as GitHub releases of <code>MCSeere/mcpackage</code> and <code>MCEngine/mclibs</code>. A source you name for one of them is kept.</p>
+      <p><code>/mcpackage update</code> downloads a newer release of either one, as it does for every recorded plugin. Nothing is updated without that command. The new jar replaces the old one when the server stops, so it runs from the next start.</p>
+      <p>MCPackage cannot uninstall either one. A newer MCLibs may need newer plugins, so update them together.</p>
+    </section>
+
     <section class="panel" id="new">
-      <h2 class="section-title">New in 0.25.0</h2>
+      <h2 class="section-title">New in 0.26.0</h2>
       <ul>
-        <li><code>/package list</code> names the recorded plugins, for operators.</li>
-        <li>AI tools list, check, update and uninstall recorded plugins. The AI asks before it uninstalls or updates.</li>
+        <li>MCPackage can update itself and MCLibs.</li>
       </ul>
     </section>
 
@@ -102,7 +108,7 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCPackage-0.25.0.jar</code> from the
+      <p>Download <code>MCPackage-0.26.0.jar</code> from the
         <a href="https://github.com/MCSeere/mcpackage/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
         <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.15.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         Nothing has to be set up.</p>
