@@ -10,6 +10,7 @@ updated: 2027-01-02
 
 ## 2027
 
+- 2027-01-02: [[2027-01-02-quest-clears|Quest Clears]]
 - 2027-01-02: [[2027-01-02-quest-and-pass-keys|Quest and Pass Keys]]
 - 2027-01-02: [[2027-01-02-mcquest-pages|MCQuest Pages]]
 - 2027-01-02: [[2027-01-02-batch-releases|Batch Releases]]

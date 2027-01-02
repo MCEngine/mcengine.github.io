@@ -30,7 +30,7 @@
       <h1>MCQuest</h1>
       <p class="lead">Quests with a time limit, a limit of attempts and rewards. Operators and the AI create them while the server runs.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.2.0</span>
+        <span class="badge">v0.3.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -109,6 +109,11 @@
       <p>MCQuest has no configuration file. <a href="../../mcengine/mclibs/#settings">MCLibs keeps its settings</a> in a database.</p>
     </section>
 
+    <section class="panel" id="clears">
+      <h2 class="section-title">Record of every clear</h2>
+      <p>Every clear of a quest is kept for good, also after the quest is deleted: the player, the quest, the realm, the period it was cleared in, when the quest key was used and when the quest was cleared. So it can be counted later how often someone cleared a daily or weekly quest. A quest that was not cleared leaves no record. The <a href="#log">logs</a> are removed after a while; these records are not.</p>
+    </section>
+
     <section class="panel" id="log">
       <h2 class="section-title">Event and audit log</h2>
       <p>MCQuest writes to the <a href="../../mcengine/mclibs/#logs">log of MCLibs</a>. <code>/quest log events</code> and <code>/quest log audit</code> show it. These entries are only in MCQuest:</p>
@@ -125,7 +130,7 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCQuest-0.2.0.jar</code> from the <a href="https://github.com/MCForas/mcquest/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.16.0 or newer. MCQuest uses SQLite, so nothing has to be set up. A network can share quests in MySQL, MariaDB, PostgreSQL or MongoDB. Storage on the <a href="../../mcengine/server-axum/">central server</a> needs its version 1.12.0 or newer.</p>
+      <p>Download <code>MCQuest-0.3.0.jar</code> from the <a href="https://github.com/MCForas/mcquest/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.16.0 or newer. MCQuest uses SQLite, so nothing has to be set up. A network can share quests in MySQL, MariaDB, PostgreSQL or MongoDB. Storage on the <a href="../../mcengine/server-axum/">central server</a> needs its version 1.13.0 or newer.</p>
     </section>
 
     <section class="panel">
