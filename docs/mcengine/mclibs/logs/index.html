@@ -37,28 +37,29 @@
       <div class="logs-main">
         <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">0.15.0</span>
+              <span class="log-entry__version">0.16.0</span>
               <span class="badge badge--ok">Latest</span>
-              <span class="log-entry__date">2027-01-01</span>
+              <span class="log-entry__date">2027-01-02</span>
             </div>
-            <p>One place for the AI models of every plugin, and no <code>settings.yml</code> anywhere.</p>
             <section class="log-group">
-              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
-              <ul>
-                <li>The AI key and the model for each of the nine kinds of AI work are settings of MCLibs, shared by every plugin: <code>/mclibs settings set MCLibs agents.text &lt;model&gt;</code>.</li>
-                <li>For developers: <code>PluginSettings.load(plugin, defaults)</code> takes the defaults as YAML text from your code, and <code>AgentsConfig.shared()</code> replaces <code>AgentsConfig.read</code>.</li>
-              </ul>
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <ul><li>For developers: <code>PlayerScopes</code>, which MCRealm implements, and <code>AgentService#tools</code> with the <code>reward</code> tool category.</li><li>For developers: <code>PluginIntroduction</code>, which tells the AI which plugin a conversation is about.</li><li>The audit log records the path of every file the AI writes or deletes.</li></ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Fixed</span></h3>
+              <ul><li>The AI tool that changes a setting no longer fails with "A value is missing" when it adds an entry with an empty value.</li></ul>
             </section>
             <section class="log-group">
               <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-              <p>Stop the server, replace the jar and update every MCEngine plugin at the same time. A plugin built for 0.14.0 does not start with 0.15.0. Models you set for one plugin no longer count, so set them once for MCLibs.</p>
+              <p>Stop the server and replace the jar. Nothing else changes.</p>
             </section>
           </article>
       </div>
       <aside class="logs-nav panel" aria-label="Versions">
         <p class="logs-nav__title">Versions</p>
         <ul>
-          <li><a class="is-current" href="./">0.15.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a class="is-current" href="./">0.16.0 <span class="logs-nav__pill">Latest</span></a></li>
+          <li><a href="0/15/0/">0.15.0</a></li>
           <li><a href="0/14/0/">0.14.0</a></li>
           <li><a href="0/13/1/">0.13.1</a></li>
           <li><a href="0/13/0/">0.13.0</a></li>

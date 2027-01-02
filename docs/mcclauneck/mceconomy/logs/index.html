@@ -43,21 +43,17 @@
         <div class="logs-main">
           <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">3.8.0</span>
+              <span class="log-entry__version">3.9.0</span>
               <span class="badge badge--ok">Latest</span>
-              <span class="log-entry__date">2027-01-01</span>
+              <span class="log-entry__date">2027-01-02</span>
             </div>
-            <p>MCEconomy has no <code>settings.yml</code> any more, and no AI settings of its own.</p>
             <section class="log-group">
-              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
-              <ul>
-                <li>The setting defaults are part of the code. The database of MCLibs still holds what you changed.</li>
-                <li>The AI key and the models are settings of MCLibs, set once for every plugin: <code>/mclibs settings set MCLibs agents.text &lt;model&gt;</code>.</li>
-              </ul>
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <ul><li><code>/mceconomy give</code>, <code>/mceconomy take</code> and <code>/mceconomy set</code> change the money of an online player, each with its own permission for operators.</li><li><code>/balance &lt;player&gt;</code> shows the money of another online player, for operators.</li><li>AI tools to pay, give, take, set and read money. A person confirms each change. Giving money can also be the reward of another plugin.</li></ul>
             </section>
             <section class="log-group">
               <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-              <p>Stop the server, update MCLibs to 0.15.0 or newer together with every MCEngine plugin, replace the jar and start the server. An <code>agents</code> setting you changed for MCEconomy no longer counts, so set it once for MCLibs.</p>
+              <p>Stop the server, replace the jar and start the server.</p>
             </section>
           </article>
         </div>
@@ -65,7 +61,8 @@
         <aside class="logs-nav" aria-label="Versions">
           <h2>Versions</h2>
           <ul>
-            <li class="is-current"><a href="./">3.8.0 <span class="pill">Latest</span></a></li>
+            <li class="is-current"><a href="./">3.9.0 <span class="pill">Latest</span></a></li>
+            <li><a href="3/8/0/">3.8.0</a></li>
             <li><a href="3/7/0/">3.7.0</a></li>
             <li><a href="3/6/2/">3.6.2</a></li>
             <li><a href="3/6/1/">3.6.1</a></li>

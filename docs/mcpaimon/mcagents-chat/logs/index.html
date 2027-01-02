@@ -36,21 +36,18 @@
     <div class="logs-layout">
       <article class="log-entry">
             <div class="log-entry__head">
-              <span class="log-entry__version">0.19.0</span>
+              <span class="log-entry__version">0.20.0</span>
               <span class="badge badge--ok">Latest</span>
-              <span class="log-entry__date">2027-01-01</span>
+              <span class="log-entry__date">2027-01-02</span>
             </div>
-            <p>MCAgentsChat needs MCLibs 0.15.0 and has no <code>settings.yml</code> anymore.</p>
+            <p>The AI knows which plugin you are talking about.</p>
             <section class="log-group">
               <h3><span class="log-tag log-tag--improve">Changed</span></h3>
-              <ul>
-                <li>The AI key and models are set once for every plugin: <code>/mclibs settings set MCLibs agents.text &lt;model&gt;</code>.</li>
-                <li>The default settings are in the code of the plugin. The settings you changed stay in the database.</li>
-              </ul>
+              <ul><li><code>/{command} ask</code> and <code>chat</code> tell the AI what the plugin is and which of its commands you may use, so it stops naming commands of other plugins.</li><li>Every conversation can look up players with the shared tools of MCAgents 10.4.0.</li><li>The audit log records the path of every server file the AI writes, changes or deletes.</li></ul>
             </section>
             <section class="log-group">
               <h3><span class="log-tag log-tag--note">Upgrading</span></h3>
-              <p>Stop the server, replace the jar and update MCLibs and every MCEngine plugin at the same time. Models and keys that you set for MCAgentsChat alone no longer count, so set them once for MCLibs.</p>
+              <p>Stop the server, replace the jar, and update MCLibs to 0.16.0 and MCAgents to 10.4.0.</p>
             </section>
           </article>
 

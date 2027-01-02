@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Log 0.4.0 — MCIdentityProfessions</title>
+  <meta name="description" content="What changed in version 0.4.0 of MCIdentityProfessions.">
+  <link rel="stylesheet" href="../../../../../../css/shared/main.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/layout.css">
+  <link rel="stylesheet" href="../../../../../../css/shared/components.css">
+  <link rel="stylesheet" href="../../../../../../css/logs/logs.css">
+  <link rel="stylesheet" href="../../../../../../css/mcoriax/logs/logs.css">
+  <script>window.SITE_ROOT = "../../../../../../";
+    window.PAGE_SCOPE = "mcoriax/mcidentity"; window.PAGE_SECTION = "logs";</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../../../mcidentity/">Home</a><span class="sep">/</span>
+      <a href="../../../../../mcidentity/logs/">Change Logs</a><span class="sep">/</span>
+      <a href="../../../">MCIdentityProfessions</a><span class="sep">/</span><span>0.4.0</span>
+    </nav>
+
+    <span class="eyebrow">Release notes · MCIdentityProfessions</span>
+    <h1>Change Log — MCIdentityProfessions 0.4.0</h1>
+    <p class="lead">What changed in MCIdentityProfessions 0.4.0.</p>
+
+    <div class="logs-layout">
+      <article class="log-entry">
+            <div class="log-entry__head">
+              <span class="log-entry__version">0.4.0</span>
+              <span class="badge badge--ok">Latest</span>
+              <span class="log-entry__date">2027-01-02</span>
+            </div>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--new">Added</span></h3>
+              <ul><li>Every time a profession is worn is stored: who, when, why, when it ended, what replaced it, and the online time spent wearing it.</li><li><code>/profession usage [player]</code> and <code>/profession wearers &lt;profession&gt;</code>, for operators.</li><li>The AI tool <code>mcidentity_get_profession_usage</code>, for operators.</li></ul>
+            </section>
+            <section class="log-group">
+              <h3><span class="log-tag log-tag--improve">Changed</span></h3>
+              <ul><li><code>logAction</code> and <code>ActionType</code> are replaced by <code>recordWear</code> and <code>WearCause</code>.</li><li>The table <code>profession_wears</code> replaces <code>profession_logs</code>. The old table is not read and can be dropped.</li><li>With <code>database.type: central</code>, needs server-axum 1.10.0.</li></ul>
+            </section>
+          </article>
+
+      <!-- Version list lives in partials/logs-nav.html; js/site.js fills this in. -->
+      <aside class="logs-nav" id="logs-nav" aria-label="Log versions"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../../../../../../js/site.js" defer></script>
+</body>
+</html>
