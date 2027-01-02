@@ -30,7 +30,7 @@
       <h1>MCAchievement</h1>
       <p class="lead">MCAchievement keeps the achievements of your server. You define them in the settings, and other plugins or an AI agent award them.</p>
       <div class="repo-hero__meta">
-        <span class="badge">v0.16.0</span>
+        <span class="badge">v0.17.0</span>
         <span class="badge badge--ok">SpigotMC</span>
         <span class="badge badge--ok">PaperMC</span>
         <span class="badge badge--ok">Folia</span>
@@ -57,8 +57,16 @@
 
     <section class="panel">
       <h2 class="section-title">Commands</h2>
+      <p><code>/achievement</code> is a short name of <code>/mcachievement</code>.</p>
       <p><code>/mcachievement version check</code> tells operators whether a newer version exists. It needs <code>mcbelial.mcachievement.command.version</code>. The plugin makes the same check once after every server start and writes the result to the server log.</p>
       <p>Operators have commands to list, create, change, delete, award and revoke achievements and to set their rewards, each with its own permission. The AI has tools for the same. The help of <code>/mcachievement</code> lists the ones you may use. Old progress from before 0.15.0 does not fit: see the change log before you upgrade.</p>
+    </section>
+
+    <section class="panel" id="rewards">
+      <h2 class="section-title">Rewards</h2>
+      <p>A reward is a tool of another plugin, such as money from MCEconomy or a title from MCMembership. It needs <a href="../../mcpaimon/mcagents/">MCAgents</a>. MCAchievement checks a reward when you set it and refuses one with a mistake.</p>
+      <p>To give a title, choose <code>give_new_title</code> of <a href="../../mcnaberius/mcmembership/">MCMembership</a> 5.1.0. It makes the title when it does not exist yet. <code>give_title</code> works only with a title that exists.</p>
+      <p>The player reads in the chat that they unlocked the achievement. When a reward fails, the console says why. Correct the reward, then run <code>/achievement reward retry &lt;player&gt; &lt;id&gt;</code>. A new reward does not reach players who unlocked the achievement before, so use the same command for them.</p>
     </section>
 
     <section class="panel" id="ask-the-ai">
@@ -78,7 +86,7 @@
 
     <section class="panel">
       <h2 class="section-title">Install</h2>
-      <p>Download <code>MCAchievement-0.16.0.jar</code> from the
+      <p>Download <code>MCAchievement-0.17.0.jar</code> from the
         <a href="https://github.com/MCBelial/mcachievement/releases" target="_blank" rel="noopener">GitHub releases</a> and put it in
         <code>plugins/</code>, next to <a href="../../mcengine/mclibs/">MCLibs</a> 0.16.0 or newer. The one jar runs on SpigotMC and PaperMC for Minecraft 26.3 and 26.4, and on Folia 26.3. Restart the server.
         MCAchievement uses SQLite, a file in its own folder, so nothing has to be set up.</p>
